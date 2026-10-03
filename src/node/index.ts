@@ -1,7 +1,9 @@
 /**
- * uniden-api/node: the `serialport` adapter, the TCP adapter, the HTTP server and the CLI.
- * Node only; may depend on `serialport`.
- *
- * Pre-release placeholder: the adapters arrive in Phase 2, the server and CLI in Phase 3.
+ * uniden-api/node: the `serialport` adapter, the TCP adapter, port listing, and (later) the
+ * HTTP server and the CLI. Node only; may depend on `serialport`.
  */
-export { DEFAULT_BAUD_RATE } from "../core/port.js";
+export { DEFAULT_BAUD_RATE, UNIDEN_USB_VENDOR_ID } from "../core/port.js";
+export type { FoundPort, NodeSerialPortOptions, SerialPortLike, SerialPortModule } from "./ports/serial.js";
+export { NodeSerialPort, listPorts, processesHolding } from "./ports/serial.js";
+export type { TcpPortOptions } from "./ports/tcp.js";
+export { TcpPort } from "./ports/tcp.js";
