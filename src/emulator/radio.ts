@@ -139,6 +139,22 @@ export class EmulatedRadio {
 
   // Scenario walk ---------------------------------------------------------------------------------
 
+  /** The Index the radio would print for an object: a stable handle, unique across the scenario. */
+  private indexOf(kind: "system" | "site" | "department" | "channel", obj: object): number {
+    const lists = this.scenario.lists;
+    const systems = lists.flatMap((l) => l.systems);
+    switch (kind) {
+      case "system":
+        return 100 + systems.indexOf(obj as ScenarioSystem);
+      case "site":
+        return 200 + systems.flatMap((x) => x.sites ?? []).indexOf(obj as NonNullable<ScenarioSystem["sites"]>[number]);
+      case "department":
+        return 300 + systems.flatMap((x) => x.departments).indexOf(obj as ScenarioSystem["departments"][number]);
+      case "channel":
+        return 500 + systems.flatMap((x) => x.departments.flatMap((d) => d.channels)).indexOf(obj as ScenarioChannel);
+    }
+  }
+
   private monitored(): ScenarioList[] {
     return this.scenario.lists.filter((l) => (l.quickKey !== undefined ? this.quickKeys.get(l.quickKey) === "on" : l.monitor));
   }
@@ -295,23 +311,23 @@ export class EmulatedRadio {
       mode,
       screen,
       list: here ? { name: here.list.name, index: this.pos.list, qKey: here.list.quickKey ?? "None", nTag: here.list.numberTag ?? "None", dbCounter } : undefined,
-      system: here ? { name: here.system.name, index: 100 + this.pos.system, type: here.system.type, qKey: here.system.quickKey ?? "None", nTag: here.system.numberTag ?? "None", hold: this.holds.system, avoid: "Off" } : undefined,
+      system: here ? { name: here.system.name, index: this.indexOf("system", here.system), type: here.system.type, qKey: here.system.quickKey ?? "None", nTag: here.system.numberTag ?? "None", hold: this.holds.system, avoid: "Off" } : undefined,
       dualWatch: { pri: "Off", cc: this.closeCall === "Off" ? "Off" : this.closeCall === "CC DND" ? "DND" : "PRI", wx: "Off" },
       property: this.property(),
       popup: this.popup ?? undefined,
     };
     if (here && trunk) {
-      ctx.department = this.receiving ? { name: here.department?.name, index: 300 + this.pos.department, qKey: "None", hold: this.holds.department, avoid: "Off" } : { index: UNNAMED, qKey: "None", hold: this.holds.department, avoid: "Off" };
-      ctx.tgid = this.receiving && here.channel ? { index: 500 + this.pos.channel, tgid: `TGID:${here.channel.tgid ?? ""}`, name: here.channel.name, hold: this.holds.channel, nTag: "None" } : { index: UNNAMED, tgid: "TGID: ---", hold: this.holds.channel, nTag: "None" };
-      if (here.site) ctx.site = { name: here.site.name, index: 200 + this.pos.site, qKey: "None", hold: this.holds.site, mod: "NFM" };
+      ctx.department = this.receiving && here.department ? { name: here.department.name, index: this.indexOf("department", here.department), qKey: "None", hold: this.holds.department, avoid: "Off" } : { index: UNNAMED, qKey: "None", hold: this.holds.department, avoid: "Off" };
+      ctx.tgid = this.receiving && here.channel ? { index: this.indexOf("channel", here.channel), tgid: `TGID:${here.channel.tgid ?? ""}`, name: here.channel.name, hold: this.holds.channel, nTag: "None" } : { index: UNNAMED, tgid: "TGID: ---", hold: this.holds.channel, nTag: "None" };
+      if (here.site) ctx.site = { name: here.site.name, index: this.indexOf("site", here.site), qKey: "None", hold: this.holds.site, mod: "NFM" };
       if (here.site) ctx.siteFrequency = { freq: Number(here.site.frequencies[0] ?? "0").toFixed(6).padStart(10), nac: here.site.nac ?? "0", search: here.site.nacSearch === true };
       // Measured on the owner's radio: a site hold puts "SITE HOLD" in InfoArea1 (captures/live-gsi.bin).
       // The texts for the other holds have not been captured yet; they stay out until they are.
       if (this.holds.site) ctx.infoArea1 = "SITE HOLD";
       ctx.overwrite = this.receiving ? undefined : here.site?.nacSearch ? "ID Searching..." : "ID Scanning...";
     } else if (here) {
-      ctx.department = { name: here.department?.name, index: 300 + this.pos.department, qKey: "None", hold: this.holds.department, avoid: "Off" };
-      if (here.channel) ctx.conv = { name: here.channel.name, index: 500 + this.pos.channel, freq: ` ${Number(here.channel.frequency ?? "0").toFixed(6).padStart(10)}MHz`, mod: here.channel.modulation ?? "NFM", hold: this.holds.channel, nTag: "None", avoid: "Off" };
+      ctx.department = here.department ? { name: here.department.name, index: this.indexOf("department", here.department), qKey: "None", hold: this.holds.department, avoid: "Off" } : { index: UNNAMED, qKey: "None", hold: this.holds.department, avoid: "Off" };
+      if (here.channel) ctx.conv = { name: here.channel.name, index: this.indexOf("channel", here.channel), freq: ` ${Number(here.channel.frequency ?? "0").toFixed(6).padStart(10)}MHz`, mod: here.channel.modulation ?? "NFM", hold: this.holds.channel, nTag: "None", avoid: "Off" };
     }
     return ctx;
   }
@@ -357,20 +373,25 @@ export class EmulatedRadio {
         break;
       case "SYS": {
         const list = lists[Number(parent ?? 0)];
-        (list?.systems ?? []).forEach((s, i) => rows.push(`<SYS Index="${100 + i}" Name="${esc(s.name)}" Avoid="Off" SystemType="${esc(s.type)}" Q_Key="${s.quickKey ?? "None"}" N_Tag="${s.numberTag ?? "None"}" />`));
+        for (const s of list?.systems ?? []) rows.push(`<SYS Index="${this.indexOf("system", s)}" Name="${esc(s.name)}" Avoid="Off" SystemType="${esc(s.type)}" Q_Key="${s.quickKey ?? "None"}" N_Tag="${s.numberTag ?? "None"}" />`);
         break;
       }
       case "DEPT":
       case "SITE": {
-        const system = lists.flatMap((l) => l.systems)[Number(parent ?? 100) - 100];
-        if (kind === "DEPT") (system?.departments ?? []).forEach((d, i) => rows.push(`<DEPT Index="${300 + i}" Name="${esc(d.name)}" Avoid="Off" Q_Key="None" />`));
-        else (system?.sites ?? []).forEach((s, i) => rows.push(`<SITE Index="${200 + i}" Name="${esc(s.name)}" Avoid="Off" Q_Key="None" />`));
+        const system = lists.flatMap((l) => l.systems).find((x) => this.indexOf("system", x) === Number(parent));
+        if (kind === "DEPT") for (const d of system?.departments ?? []) rows.push(`<DEPT Index="${this.indexOf("department", d)}" Name="${esc(d.name)}" Avoid="Off" Q_Key="None" />`);
+        else for (const x of system?.sites ?? []) rows.push(`<SITE Index="${this.indexOf("site", x)}" Name="${esc(x.name)}" Avoid="Off" Q_Key="None" />`);
+        break;
+      }
+      case "SFREQ": {
+        const site = lists.flatMap((l) => l.systems.flatMap((x) => x.sites ?? [])).find((x) => this.indexOf("site", x) === Number(parent));
+        (site?.frequencies ?? []).forEach((f, i) => rows.push(`<SFREQ Index="${600 + i}" Freq="${Number(f).toFixed(6)}MHz" />`));
         break;
       }
       case "CFREQ":
       case "TGID": {
-        const dept = lists.flatMap((l) => l.systems.flatMap((s) => s.departments))[Number(parent ?? 300) - 300];
-        (dept?.channels ?? []).forEach((c, i) => rows.push(kind === "TGID" ? `<TGID Index="${500 + i}" Name="${esc(c.name)}" Avoid="Off" TGID="${esc(c.tgid ?? "")}" N_Tag="None" />` : `<CFREQ Index="${500 + i}" Name="${esc(c.name)}" Avoid="Off" Freq="${esc(c.frequency ?? "")}MHz" Mod="${c.modulation ?? "NFM"}" N_Tag="None" />`));
+        const dept = lists.flatMap((l) => l.systems.flatMap((x) => x.departments)).find((d) => this.indexOf("department", d) === Number(parent));
+        for (const c of dept?.channels ?? []) rows.push(kind === "TGID" ? `<TGID Index="${this.indexOf("channel", c)}" Name="${esc(c.name)}" Avoid="Off" TGID="${esc(c.tgid ?? "")}" N_Tag="None" />` : `<CFREQ Index="${this.indexOf("channel", c)}" Name="${esc(c.name)}" Avoid="Off" Freq="${esc(c.frequency ?? "")}MHz" Mod="${c.modulation ?? "NFM"}" N_Tag="None" />`);
         break;
       }
       default:

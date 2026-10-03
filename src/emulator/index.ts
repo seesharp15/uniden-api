@@ -16,6 +16,7 @@ export { SYNTHETIC_SCENARIO } from "./scenario.js";
 export type { ScreenKind, Timers, Timing } from "./radio.js";
 export { DEFAULT_TIMING, EmulatedRadio } from "./radio.js";
 export { MenuEngine } from "./menu.js";
+export { recordScenario, type RecordOptions } from "./record.js";
 export * as render from "./render.js";
 
 export const EMULATOR_MODELS = ["SDS100"] as const;

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { Connection, FrameDecoder, Scanner, applyHold, classifierFrom, encodeLatin1, monitorLists, parseDisplay, readScanState, resumeScan, setListMonitor, type ScannerData } from "../src/core/index.js";
 import { COMMANDS, ENUMS, MODEL_RECORDS, SCAN_RULES, SENTINELS } from "../src/data/index.js";
-import { createEmulator, type Timers } from "../src/emulator/index.js";
+import { SYNTHETIC_SCENARIO, createEmulator, recordScenario, type Timers } from "../src/emulator/index.js";
 
 const data: ScannerData = { commands: COMMANDS, enums: ENUMS, scanRules: SCAN_RULES, sentinels: SENTINELS, models: MODEL_RECORDS };
 
@@ -303,6 +303,26 @@ describe("the emulated SDS100, through the real library", () => {
     expect(emu.radio.volume).toBe(5);
     emu.radio.reset();
     expect(emu.radio.menu.open).toBe(false);
+  });
+
+  it("the recorder rebuilds a scenario from GLT walks, scrubbed by default, and the result drives a new emulator", async () => {
+    const { s } = await connect();
+    const scrubbed = await recordScenario(s);
+    expect(scrubbed.origin).toBe("recorded");
+    expect(scrubbed.lists.map((l) => l.name)).toEqual(["List 1", "List 2"]);
+    expect(scrubbed.lists[0]?.systems.map((x) => [x.name, x.type])).toEqual([
+      ["System 1", "P25 Trunk"],
+      ["System 2", "Conventional"],
+    ]);
+    expect(scrubbed.lists[0]?.systems[0]?.sites?.map((x) => x.frequencies.length)).toEqual([3, 2]);
+    expect(scrubbed.lists[0]?.systems[0]?.departments[0]?.channels.map((c) => c.tgid)).toEqual(["101", "102"]);
+    expect(scrubbed.lists[0]?.systems[1]?.departments[0]?.channels[0]).toMatchObject({ name: "Channel 5", frequency: "154.4150", modulation: "NFM" });
+    expect(JSON.stringify(scrubbed)).not.toContain("Demo");
+    const plain = await recordScenario(s, { scrubNames: false });
+    expect(plain.lists.map((l) => l.name)).toEqual(SYNTHETIC_SCENARIO.lists.map((l) => l.name));
+    const again = createEmulator({ scenario: scrubbed, timing: { gsiLagMs: 0 } });
+    expect(again.radio.reply("GLT,FL")).toContain('<FL Index="0" Name="List 1" Monitor="On" Q_Key="1" N_Tag="None" />');
+    again.stop();
   });
 
   it("a number key while scanning opens Quick Key Navigation; E toggles that list's quick key", async () => {
