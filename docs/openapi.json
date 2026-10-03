@@ -1,0 +1,3274 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "uniden-api scanner service",
+    "version": "0.0.0",
+    "description": "Control of a Uniden HomePatrol-family scanner over its serial protocol. One owner serializes commands; replies carry no transaction ids, so a timeout leaves the outcome unknown."
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "Connection"
+        ],
+        "summary": "Whether the service has the radio, and how.",
+        "operationId": "get_health",
+        "x-effect": "read-only",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/connection/reconnect": {
+      "post": {
+        "tags": [
+          "Connection"
+        ],
+        "summary": "Reopen the port. No command is replayed.",
+        "operationId": "post_v1_connection_reconnect",
+        "x-effect": "read-only",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/keep-alive": {
+      "post": {
+        "tags": [
+          "Connection"
+        ],
+        "summary": "Send KAL; nothing is awaited.",
+        "operationId": "post_v1_keep-alive",
+        "x-effect": "reversible",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/commands": {
+      "get": {
+        "tags": [
+          "Reference"
+        ],
+        "summary": "Every command the data package knows.",
+        "operationId": "get_v1_commands",
+        "x-effect": "read-only",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/service-types": {
+      "get": {
+        "tags": [
+          "Reference"
+        ],
+        "summary": "The 47 service slots in SVC order.",
+        "operationId": "get_v1_service-types",
+        "x-effect": "read-only",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/identity": {
+      "get": {
+        "tags": [
+          "Status"
+        ],
+        "summary": "MDL and VER.",
+        "operationId": "get_v1_identity",
+        "x-effect": "read-only",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/status": {
+      "get": {
+        "tags": [
+          "Status"
+        ],
+        "summary": "One GSI reading with the folded scan state.",
+        "operationId": "get_v1_status",
+        "x-effect": "read-only",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/scanner-state": {
+      "get": {
+        "tags": [
+          "Status"
+        ],
+        "summary": "The folded scan state alone.",
+        "operationId": "get_v1_scanner-state",
+        "x-effect": "read-only",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/display": {
+      "get": {
+        "tags": [
+          "Status"
+        ],
+        "summary": "STS, or GST with waterfall=true.",
+        "operationId": "get_v1_display",
+        "x-effect": "read-only",
+        "parameters": [
+          {
+            "name": "waterfall",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "boolean"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/charge": {
+      "get": {
+        "tags": [
+          "Status"
+        ],
+        "summary": "GCS charge status (refused by the SDS100).",
+        "operationId": "get_v1_charge",
+        "x-effect": "read-only",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/volume": {
+      "get": {
+        "tags": [
+          "Controls"
+        ],
+        "summary": "VOL.",
+        "operationId": "get_v1_volume",
+        "x-effect": "read-only",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Controls"
+        ],
+        "summary": "Set VOL.",
+        "operationId": "put_v1_volume",
+        "x-effect": "setting",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "level": {
+                    "description": "integer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/squelch": {
+      "get": {
+        "tags": [
+          "Controls"
+        ],
+        "summary": "SQL.",
+        "operationId": "get_v1_squelch",
+        "x-effect": "read-only",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Controls"
+        ],
+        "summary": "Set SQL.",
+        "operationId": "put_v1_squelch",
+        "x-effect": "setting",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "level": {
+                    "description": "integer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/keys": {
+      "post": {
+        "tags": [
+          "Controls"
+        ],
+        "summary": "Press a key.",
+        "operationId": "post_v1_keys",
+        "x-effect": "reversible",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "description": "key code"
+                  },
+                  "mode": {
+                    "description": "P (default), L, H or R"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tune": {
+      "post": {
+        "tags": [
+          "Controls"
+        ],
+        "summary": "Quick-search hold at a frequency in MHz.",
+        "operationId": "post_v1_tune",
+        "x-effect": "reversible",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "mhz": {
+                    "description": "number or string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Controls"
+        ],
+        "summary": "As POST /v1/tune.",
+        "operationId": "put_v1_tune",
+        "x-effect": "reversible",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "mhz": {
+                    "description": "number or string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/scan": {
+      "post": {
+        "tags": [
+          "Controls"
+        ],
+        "summary": "Scan from the top (JPM SCN_MODE).",
+        "operationId": "post_v1_scan",
+        "x-effect": "reversible",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/scan/resume": {
+      "post": {
+        "tags": [
+          "Controls"
+        ],
+        "summary": "Return to scanning from a menu, hold, replay or analysis, one layer at a time.",
+        "operationId": "post_v1_scan_resume",
+        "x-effect": "reversible",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "timeout": {
+                    "description": "seconds, default 8"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/mode": {
+      "post": {
+        "tags": [
+          "Controls"
+        ],
+        "summary": "JPM to a mode.",
+        "operationId": "post_v1_mode",
+        "x-effect": "reversible",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "description": "JPM mode"
+                  },
+                  "index": {
+                    "description": "index or name"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tags": {
+      "post": {
+        "tags": [
+          "Controls"
+        ],
+        "summary": "JNT to number tags.",
+        "operationId": "post_v1_tags",
+        "x-effect": "reversible",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "favorites": {
+                    "description": "0-99"
+                  },
+                  "system": {
+                    "description": "0-99"
+                  },
+                  "channel": {
+                    "description": "0-999"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/power-off": {
+      "post": {
+        "tags": [
+          "Controls"
+        ],
+        "summary": "POF; the connection closes.",
+        "operationId": "post_v1_power-off",
+        "x-effect": "hazardous",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/lists/{kind}": {
+      "get": {
+        "tags": [
+          "Objects"
+        ],
+        "summary": "GLT, every page joined.",
+        "operationId": "get_v1_lists_kind",
+        "x-effect": "read-only",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "parent",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "parent index where the kind needs one"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/monitor-lists": {
+      "get": {
+        "tags": [
+          "Objects"
+        ],
+        "summary": "The Select Lists to Monitor menu; enters and leaves the menu.",
+        "operationId": "get_v1_monitor-lists",
+        "x-effect": "reversible",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/monitor-lists/{index}": {
+      "put": {
+        "tags": [
+          "Objects"
+        ],
+        "summary": "Switch a favorites list on or off as a background job (202). Poll the job until its status leaves running.",
+        "operationId": "put_v1_monitor-lists_index",
+        "x-effect": "setting",
+        "parameters": [
+          {
+            "name": "index",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "description": "boolean"
+                  },
+                  "timeout": {
+                    "description": "seconds, default 90"
+                  },
+                  "reconcile": {
+                    "description": "seconds, default 20"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/monitor-lists/jobs": {
+      "get": {
+        "tags": [
+          "Objects"
+        ],
+        "summary": "Scan list toggles this service has run, newest first.",
+        "operationId": "get_v1_monitor-lists_jobs",
+        "x-effect": "read-only",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/monitor-lists/jobs/{id}": {
+      "get": {
+        "tags": [
+          "Objects"
+        ],
+        "summary": "One toggle job.",
+        "operationId": "get_v1_monitor-lists_jobs_id",
+        "x-effect": "read-only",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/hold": {
+      "post": {
+        "tags": [
+          "Objects"
+        ],
+        "summary": "HLD a target.",
+        "operationId": "post_v1_hold",
+        "x-effect": "reversible",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "description": "target kind"
+                  },
+                  "index": {
+                    "description": "index"
+                  },
+                  "parent": {
+                    "description": "parent index"
+                  },
+                  "database_counter": {
+                    "description": "generation check"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/holds/{kind}": {
+      "put": {
+        "tags": [
+          "Controls"
+        ],
+        "summary": "Set or release the current system, department, site or channel hold and report what the radio confirmed.",
+        "operationId": "put_v1_holds_kind",
+        "x-effect": "reversible",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "description": "boolean"
+                  },
+                  "timeout": {
+                    "description": "seconds, default 3"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/move": {
+      "post": {
+        "tags": [
+          "Objects"
+        ],
+        "summary": "NXT or PRV on a target.",
+        "operationId": "post_v1_move",
+        "x-effect": "reversible",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "description": "target kind"
+                  },
+                  "index": {
+                    "description": "index"
+                  },
+                  "parent": {
+                    "description": "parent"
+                  },
+                  "direction": {
+                    "description": "next or previous"
+                  },
+                  "count": {
+                    "description": "1-8"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/avoid": {
+      "post": {
+        "tags": [
+          "Objects"
+        ],
+        "summary": "AVD a target.",
+        "operationId": "post_v1_avoid",
+        "x-effect": "setting",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "description": "target kind"
+                  },
+                  "index": {
+                    "description": "index"
+                  },
+                  "parent": {
+                    "description": "parent"
+                  },
+                  "status": {
+                    "description": "1 permanent, 2 temporary (default), 3 stop"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/quick-keys": {
+      "get": {
+        "tags": [
+          "Filters"
+        ],
+        "summary": "FQK, SQK or DQK states.",
+        "operationId": "get_v1_quick-keys",
+        "x-effect": "read-only",
+        "parameters": [
+          {
+            "name": "favorites",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "favorites quick key for SQK/DQK"
+          },
+          {
+            "name": "system",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "system quick key for DQK"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Filters"
+        ],
+        "summary": "Write 100 states.",
+        "operationId": "put_v1_quick-keys",
+        "x-effect": "setting",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "states": {
+                    "description": "100 values of 0, 1 or 2"
+                  },
+                  "favorites": {
+                    "description": "scope"
+                  },
+                  "system": {
+                    "description": "scope"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/quick-keys/{key}": {
+      "put": {
+        "tags": [
+          "Filters"
+        ],
+        "summary": "Set one quick key, others unchanged.",
+        "operationId": "put_v1_quick-keys_key",
+        "x-effect": "setting",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "description": "boolean"
+                  },
+                  "favorites": {
+                    "description": "scope"
+                  },
+                  "system": {
+                    "description": "scope"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/services": {
+      "get": {
+        "tags": [
+          "Filters"
+        ],
+        "summary": "SVC flags by slot id.",
+        "operationId": "get_v1_services",
+        "x-effect": "read-only",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Filters"
+        ],
+        "summary": "Write all 47 flags.",
+        "operationId": "put_v1_services",
+        "x-effect": "setting",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "states": {
+                    "description": "47 booleans"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/services/{service}": {
+      "put": {
+        "tags": [
+          "Filters"
+        ],
+        "summary": "Set one slot by id or name.",
+        "operationId": "put_v1_services_service",
+        "x-effect": "setting",
+        "parameters": [
+          {
+            "name": "service",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "description": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/clock": {
+      "get": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "DTM.",
+        "operationId": "get_v1_clock",
+        "x-effect": "read-only",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Set DTM from a local ISO datetime.",
+        "operationId": "put_v1_clock",
+        "x-effect": "setting",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "local_datetime": {
+                    "description": "YYYY-MM-DDTHH:MM:SS"
+                  },
+                  "daylight_saving": {
+                    "description": "the DST flag as the radio takes it"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/location": {
+      "get": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "LCR.",
+        "operationId": "get_v1_location",
+        "x-effect": "read-only",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Set LCR.",
+        "operationId": "put_v1_location",
+        "x-effect": "setting",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "latitude": {
+                    "description": "degrees"
+                  },
+                  "longitude": {
+                    "description": "degrees"
+                  },
+                  "range": {
+                    "description": "the radio's units"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/recording": {
+      "get": {
+        "tags": [
+          "Recording"
+        ],
+        "summary": "URC state.",
+        "operationId": "get_v1_recording",
+        "x-effect": "read-only",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Recording"
+        ],
+        "summary": "Start or stop recording.",
+        "operationId": "put_v1_recording",
+        "x-effect": "setting",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "description": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/menu/open": {
+      "post": {
+        "tags": [
+          "Menus"
+        ],
+        "summary": "MNU an entry point.",
+        "operationId": "post_v1_menu_open",
+        "x-effect": "reversible",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "menu": {
+                    "description": "MNU id, default TOP"
+                  },
+                  "index": {
+                    "description": "index where needed"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/menu": {
+      "get": {
+        "tags": [
+          "Menus"
+        ],
+        "summary": "MSI, every page joined. Note: reading advances the radio's page cursor.",
+        "operationId": "get_v1_menu",
+        "x-effect": "reversible",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/menu/read": {
+      "post": {
+        "tags": [
+          "Menus"
+        ],
+        "summary": "As GET /v1/menu, as a POST because it moves the radio's page cursor.",
+        "operationId": "post_v1_menu_read",
+        "x-effect": "reversible",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/menu/value": {
+      "put": {
+        "tags": [
+          "Menus"
+        ],
+        "summary": "MSV: choose an item, take a value or enter text. A timeout abandons the reply the radio withholds while it loads.",
+        "operationId": "put_v1_menu_value",
+        "x-effect": "setting",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "description": "index, value or text"
+                  },
+                  "reserved": {
+                    "description": "first field, default empty"
+                  },
+                  "timeout": {
+                    "description": "seconds; when set the reply is abandoned on timeout"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/menu/back": {
+      "post": {
+        "tags": [
+          "Menus"
+        ],
+        "summary": "MSB: up one level, or out with exit_menu.",
+        "operationId": "post_v1_menu_back",
+        "x-effect": "reversible",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "exit_menu": {
+                    "description": "boolean"
+                  },
+                  "reserved": {
+                    "description": "first field"
+                  },
+                  "timeout": {
+                    "description": "seconds; abandons on timeout"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/push": {
+      "post": {
+        "tags": [
+          "Streams"
+        ],
+        "summary": "PSI with the given parameters; nothing awaited.",
+        "operationId": "post_v1_push",
+        "x-effect": "reversible",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "parameters": {
+                    "description": "the PSI fields"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/waterfall/push": {
+      "post": {
+        "tags": [
+          "Streams"
+        ],
+        "summary": "PWF.",
+        "operationId": "post_v1_waterfall_push",
+        "x-effect": "reversible",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "on_off": {
+                    "description": "ON or OFF"
+                  },
+                  "fft_type": {
+                    "description": "default 1"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/waterfall/read": {
+      "post": {
+        "tags": [
+          "Streams"
+        ],
+        "summary": "GWF: one 240-value frame.",
+        "operationId": "post_v1_waterfall_read",
+        "x-effect": "read-only",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "on_off": {
+                    "description": "ON"
+                  },
+                  "fft_type": {
+                    "description": "1"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/waterfall/binary": {
+      "post": {
+        "tags": [
+          "Streams"
+        ],
+        "summary": "GW2: a binary frame read by length.",
+        "operationId": "post_v1_waterfall_binary",
+        "x-effect": "read-only",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "parameters": {
+                    "description": "default [1, ON]"
+                  },
+                  "payload_bytes": {
+                    "description": "default 240"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analysis/start": {
+      "post": {
+        "tags": [
+          "Analysis"
+        ],
+        "summary": "AST: start an analysis; it is recorded from its first frame.",
+        "operationId": "post_v1_analysis_start",
+        "x-effect": "reversible",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "description": "analysis mode"
+                  },
+                  "parameters": {
+                    "description": "per mode"
+                  },
+                  "allow_removed": {
+                    "description": "send a mode marked removed on this model"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analysis/recording": {
+      "get": {
+        "tags": [
+          "Analysis"
+        ],
+        "summary": "Whether an analysis is being recorded. Reading never starts one.",
+        "operationId": "get_v1_analysis_recording",
+        "x-effect": "read-only",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Analysis"
+        ],
+        "summary": "Stop the open recording, or start one for an analysis running without one.",
+        "operationId": "post_v1_analysis_recording",
+        "x-effect": "read-only",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "description": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analysis/toggle-pause": {
+      "post": {
+        "tags": [
+          "Analysis"
+        ],
+        "summary": "APR: toggles; never retried.",
+        "operationId": "post_v1_analysis_toggle-pause",
+        "x-effect": "reversible",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "description": "analysis mode"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analysis/leave": {
+      "post": {
+        "tags": [
+          "Analysis"
+        ],
+        "summary": "Soft key 1 leaves the analysis; the radio resumes scanning.",
+        "operationId": "post_v1_analysis_leave",
+        "x-effect": "reversible",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analysis/sessions": {
+      "get": {
+        "tags": [
+          "Analysis"
+        ],
+        "summary": "Recorded analyses, newest first; the one still running is never listed.",
+        "operationId": "get_v1_analysis_sessions",
+        "x-effect": "read-only",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analysis/sessions/{id}": {
+      "get": {
+        "tags": [
+          "Analysis"
+        ],
+        "summary": "One recorded analysis.",
+        "operationId": "get_v1_analysis_sessions_id",
+        "x-effect": "read-only",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Analysis"
+        ],
+        "summary": "Delete a recorded analysis.",
+        "operationId": "delete_v1_analysis_sessions_id",
+        "x-effect": "read-only",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analysis/state": {
+      "get": {
+        "tags": [
+          "Analysis"
+        ],
+        "summary": "The running analysis folded into rows; kept says whether it is being recorded.",
+        "operationId": "get_v1_analysis_state",
+        "x-effect": "read-only",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/command": {
+      "post": {
+        "tags": [
+          "Advanced"
+        ],
+        "summary": "Any command, raw. Nothing is retried; the deny list applies unless allow_denied.",
+        "operationId": "post_v1_command",
+        "x-effect": "hazardous",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "command": {
+                    "description": "name"
+                  },
+                  "parameters": {
+                    "description": "fields"
+                  },
+                  "expect": {
+                    "description": "reply name(s)"
+                  },
+                  "timeout": {
+                    "description": "seconds"
+                  },
+                  "response": {
+                    "description": "false for no reply"
+                  },
+                  "on_timeout": {
+                    "description": "fail or abandon"
+                  },
+                  "allow_denied": {
+                    "description": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error",
+          "message"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      },
+      "WireReply": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "xml": {},
+          "binary_base64": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "raw_base64": {
+            "type": "string"
+          },
+          "is_error": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

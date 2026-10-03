@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uniden-api"
+version = "0.0.0"
+description = "A thin, typed Python client for the uniden-api HTTP service, generated from its OpenAPI document"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = []
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.urls]
+Repository = "https://github.com/seesharp15/uniden-api"
+
+[tool.setuptools]
+packages = ["uniden_api"]
+
+[tool.setuptools.package-data]
+uniden_api = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
