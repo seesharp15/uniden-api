@@ -105,6 +105,8 @@ export class EmulatedRadio {
    */
   call: { endsAt: number; delayUntil: number } | null = null;
   private nextCallAt = 0;
+  /** The signal of the call being received, in dBm: each call comes in at its own strength. */
+  private callRssi = -86;
   private lastIdleStepAt = 0;
   /** Modulation chosen with Func then soft key 3 (Mod), by site (trunked) or channel (conventional) Index. */
   readonly modulation = new Map<number, string>();
@@ -309,6 +311,7 @@ export class EmulatedRadio {
     const here = this.at();
     const delay = Number(here?.channel?.delay ?? "2");
     const endsAt = now + 2000 + Math.floor(this.random() * 6000);
+    this.callRssi = -105 + Math.floor(this.random() * 45);
     this.call = { endsAt, delayUntil: endsAt + Math.max(0, Number.isFinite(delay) ? delay : 2) * 1000 };
     this.receiving = true;
     this.notify();
@@ -498,9 +501,9 @@ export class EmulatedRadio {
       nac: trunk ? here?.site?.nac : undefined,
       frequency: Number(freq).toFixed(6).padStart(10),
       systemType: here?.system.type ?? "",
-      rssi: this.receiving ? "-86dBm  " : "---     ",
+      rssi: this.receiving ? `${this.callRssi}dBm`.padEnd(8) : "---     ",
       noise: String(12000 + Math.floor(this.random() * 20000)),
-      meter: this.receiving ? "\x8b\x8c\x8d" : "",
+      meter: this.receiving ? this.signalGlyphs() : "",
       icons: this.dir === "Up" ? "\x1a\x1b" : "\x1c\x1d", // the scan direction: up arrow, or down arrow
       knob: this.knob ? { kind: this.knob, level: this.knob === "volume" ? this.volume : this.squelch, battery: this.scenario.settings.battery ?? "BATT 4.18V" } : undefined,
       func: this.func,
@@ -622,7 +625,18 @@ export class EmulatedRadio {
   }
 
   private property(): GsiContext["property"] {
-    return { F: this.func ? "On" : "Off", VOL: this.volume, SQL: this.squelch, Sig: this.receiving ? 3 : 0, Att: this.attenuator ? "On" : "Off", Rec: this.recording ? "On" : "Off", KeyLock: "Off", P25Status: this.receiving ? "Data" : "None", Mute: "Mute", Backlight: this.backlight, A_Led: this.alertLight(), Dir: this.dir, Rssi: this.receiving ? "-101" : "-999" };
+    return { F: this.func ? "On" : "Off", VOL: this.volume, SQL: this.squelch, Sig: this.receiving ? this.signalLevel() : 0, Att: this.attenuator ? "On" : "Off", Rec: this.recording ? "On" : "Off", KeyLock: "Off", P25Status: this.receiving ? "Data" : "None", Mute: "Mute", Backlight: this.backlight, A_Led: this.alertLight(), Dir: this.dir, Rssi: this.receiving ? String(this.callRssi) : "-999" };
+  }
+
+  /** The signal of the call as the radio's 0-5 Sig and its two meter glyphs, from its RSSI. */
+  private signalLevel(): number {
+    return Math.max(1, Math.min(5, Math.round((this.callRssi + 110) / 9)));
+  }
+
+  private signalGlyphs(): string {
+    const level = this.signalLevel();
+    const pair = level >= 5 ? "\xae\xaf" : level >= 4 ? "\xac\xad" : level >= 2 ? "\xaa\xab" : "\xa8\xa9";
+    return pair;
   }
 
   /**

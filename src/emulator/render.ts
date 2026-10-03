@@ -58,7 +58,7 @@ export interface ScanScreen {
   systemType: string;
   rssi: string;
   noise: string;
-  /** Bytes 0x8b 0x8c 0x8d are the signal meter glyphs on line 16; empty when no signal. */
+  /** The signal meter's two glyphs after the clock (0xA8 0xA9 ... 0xAE 0xAF); empty when nothing is received. */
   meter: string;
   /** Icons at the end of the F0 row (0x1a 0x1b on the owner's radio: the battery and USB glyphs). */
   icons: string;
@@ -79,7 +79,8 @@ const FUNC_CLOSE_CALL = "\xd0\xd1\xd2\xd3\xd4\xd5\xd6\xd7\xd8";
 export function scanLines(s: ScanScreen): Line[] {
   const two = (n: number) => String(n).padStart(2);
   const lines: Line[] = [
-    { text: `${s.func ? "\x02\x03" : "  "}            ${clockText(s.clock)}`.padEnd(SMALL) },
+    // the signal meter follows the clock as two glyphs (0xA8/0xA9 weakest ... 0xAE/0xAF strongest), as the radio draws it
+    { text: `${s.func ? "\x02\x03" : "  "}            ${clockText(s.clock)}${s.meter ? ` ${s.meter}` : ""}`.padEnd(SMALL) },
     { text: `F0:${s.fqk}               ${s.icons}` },
     { text: `S0:${s.sqk}   VOL:${two(s.volume)} SQL:${two(s.squelch)} ` },
     { text: `D0:${s.dqk}   Tag:${s.tag} ` },
@@ -94,7 +95,7 @@ export function scanLines(s: ScanScreen): Line[] {
     { text: "RFSS ID: ---    Site ID: ---  " },
     { text: `WACN: ---       NOISE:${s.noise}   ` },
     { text: `${fit(s.systemType, 16)}RSSI: ${s.rssi}` },
-    { text: s.meter ? `               ${s.meter}` : "" },
+    { text: "" },
     // With Func lit the soft keys are Close Call (its own nine glyphs, 0xD0-0xD8), Site and Mod (the owner's radio)
     { text: s.func ? `${FUNC_CLOSE_CALL}    SITE       MOD   ` : ` ${(s.softKeys ?? ["SYSTEM", "DEPT", "CHANNEL"]).map((k, i) => fit(k, i === 0 ? 9 : 10)).join(" ")}`, style: "********* ********** *********" },
   ];
