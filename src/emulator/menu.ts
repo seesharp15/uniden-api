@@ -9,7 +9,7 @@
  * entries are the owner's objects are filled from the scenario.
  */
 import type { MenuNode, MenuTree } from "../data/types.js";
-import type { Scenario } from "./scenario.js";
+import type { Scenario, ScenarioDepartment, ScenarioList, ScenarioSite, ScenarioSystem } from "./scenario.js";
 
 export interface MenuLevel {
   node: MenuNode;
@@ -22,6 +22,8 @@ export interface MenuLevel {
   page: number;
   /** The owner's object this level is about (a favorites list, a system, ...), when entered through one. */
   instance?: { kind: string; name: string } | undefined;
+  /** A "Confirm Delete?" screen: E or the knob push runs it, any other key goes back. */
+  confirm?: { name: string; run: () => void } | undefined;
   /** For number entry. */
   input?: { text: string; fresh: boolean } | undefined;
   /** A prompt that is one step of a sequence (Set Date asks the year, then the month, then the day). */
@@ -38,6 +40,8 @@ export interface MenuEngineOptions {
 }
 
 const INFO_TYPES = new Set(["info", "prompt"]);
+/** The text entries that name the object they sit under. */
+const NAME_ENTRIES = new Set(["Rename", "Edit Name"]);
 
 export class MenuEngine {
   readonly tree: MenuTree;
@@ -111,7 +115,8 @@ export class MenuEngine {
       level.cursor = at >= 0 ? at : 0;
     }
     if (node.type === "number" || node.type === "text") {
-      level.input = { text: this.settings.get(key) ?? node.default ?? "", fresh: true };
+      const naming = NAME_ENTRIES.has(node.name) ? this.level?.instance?.name : undefined;
+      level.input = { text: naming ?? this.settings.get(key) ?? node.default ?? "", fresh: true };
     }
     this.stack.push(level);
   }
@@ -203,6 +208,11 @@ export class MenuEngine {
     const e = this.current();
     if (!l || !e) return "nothing";
     if (l.node.type === "value-list") {
+      if (l.node.name === "New System") {
+        this.back();
+        this.create("system", e.name);
+        return "entered";
+      }
       this.settings.set(l.key, e.name);
       this.back();
       return "chosen";
@@ -223,8 +233,171 @@ export class MenuEngine {
       this.push(e.node);
       return "info";
     }
-    // actions that would change or delete something: the emulator does nothing harmful
+    if (e.node.type === "action") return this.act(l, e);
+    // other actions that would change something: the emulator does nothing harmful
     return "nothing";
+  }
+
+  // The owner's objects, edited in memory --------------------------------------------------------
+
+  /** The objects the menu was entered through, found in the scenario by name. */
+  private resolve(): { list?: ScenarioList | undefined; system?: ScenarioSystem | undefined; site?: ScenarioSite | undefined; department?: ScenarioDepartment | undefined; channel?: ScenarioDepartment["channels"][number] | undefined } {
+    const listName = this.through("favorites-list");
+    const list = listName === undefined ? undefined : this.scenario.lists.find((x) => x.name === listName);
+    const systemName = this.through("system");
+    const system = systemName === undefined ? undefined : (list ? list.systems : this.scenario.lists.flatMap((x) => x.systems)).find((x) => x.name === systemName);
+    const siteName = this.through("site");
+    const site = siteName === undefined ? undefined : system?.sites?.find((x) => x.name === siteName);
+    const departmentName = this.through("department");
+    const department = departmentName === undefined ? undefined : system?.departments.find((x) => x.name === departmentName);
+    const channelName = this.through("channel");
+    const channel = channelName === undefined ? undefined : department?.channels.find((x) => x.name === channelName);
+    return { list, system, site, department, channel };
+  }
+
+  /** The array an object of this kind lives in, under the objects the menu came through. */
+  private siblings(kind: string): { name: string }[] | undefined {
+    const at = this.resolve();
+    switch (kind) {
+      case "favorites-list":
+        return this.scenario.lists;
+      case "system":
+        return at.list?.systems;
+      case "site":
+        if (at.system && !at.system.sites) at.system.sites = [];
+        return at.system?.sites;
+      case "department":
+        return at.system?.departments;
+      case "channel":
+        return at.department?.channels;
+      default:
+        return undefined;
+    }
+  }
+
+  private freeName(base: string, taken: { name: string }[]): string {
+    if (!taken.some((x) => x.name === base)) return base;
+    for (let n = 2; ; n++) if (!taken.some((x) => x.name === `${base} ${n}`)) return `${base} ${n}`;
+  }
+
+  /**
+   * A new object in the level it was asked for, as "New Favorites List" does on the radio: it is added
+   * and its editor opens. `type` is the system type New System asked for.
+   */
+  private create(kind: string, type?: string): void {
+    const into = this.siblings(kind);
+    const l = this.level;
+    if (!into || !l) return;
+    const base = { "favorites-list": "New Favorites List", system: "New System", site: "New Site", department: "New Department", channel: "New Channel" }[kind] ?? "New";
+    const name = this.freeName(base, into);
+    const conventional = type === "Conventional" || this.resolve().system?.type === "Conventional";
+    const made =
+      kind === "favorites-list"
+        ? { name, monitor: false, systems: [] }
+        : kind === "system"
+          ? { name, type: type ?? "Conventional", departments: [], ...(type === "Conventional" ? {} : { sites: [] }) }
+          : kind === "site"
+            ? { name, frequencies: [] }
+            : kind === "department"
+              ? { name, channels: [] }
+              : { name, ...(conventional ? { frequency: "0.0000", modulation: "AUTO" } : { tgid: "0" }) };
+    (into as object[]).push(made);
+    this.refresh();
+    const top = l;
+    const at = top.entries.findIndex((e) => e.instanceOf === kind && e.name === name);
+    if (at < 0) return;
+    top.cursor = at;
+    const entry = top.entries[at];
+    if (entry && entry.node.type !== "onoff-row") this.push(entry.node, undefined, { kind, name });
+  }
+
+  /** The actions on the owner's objects: New, Delete (after Confirm Delete?), Copy System. */
+  private act(l: MenuLevel, e: MenuLevel["entries"][number]): "entered" | "chosen" | "nothing" | "info" {
+    if (l.node.type === "instance-list" && e.name.startsWith("New ") && !e.instanceOf && l.node.instanceOf) {
+      this.create(l.node.instanceOf);
+      return "entered";
+    }
+    const instance = l.instance;
+    if (/^Delete( |$)/.test(e.name) && instance && this.siblings(instance.kind)) {
+      const kind = instance.kind;
+      const name = instance.name;
+      this.stack.push({
+        node: { name: "Confirm Delete?", type: "prompt", effect: "destructive", crawlSafe: false, sources: [] },
+        key: `${l.key} > ${e.name}`,
+        entries: [],
+        cursor: 0,
+        page: 0,
+        confirm: {
+          name,
+          run: () => {
+            const from = this.siblings(kind);
+            const at = from?.findIndex((x) => x.name === name) ?? -1;
+            if (from && at >= 0) from.splice(at, 1);
+          },
+        },
+      });
+      return "info";
+    }
+    if (e.name === "Copy System" && instance?.kind === "system") {
+      const from = this.siblings("system") as ScenarioSystem[] | undefined;
+      const original = from?.find((x) => x.name === instance.name);
+      if (from && original) from.push({ ...structuredClone(original), name: this.freeName(`${original.name} Copy`, from) });
+      this.back();
+      return "chosen";
+    }
+    return "nothing";
+  }
+
+  /** On a Confirm Delete? screen: yes deletes and returns to the list the object was in; anything else goes back. */
+  answerConfirm(yes: boolean): void {
+    const l = this.level;
+    if (!l?.confirm) return;
+    if (!yes) {
+      this.back();
+      return;
+    }
+    l.confirm.run();
+    this.stack.pop(); // the confirm screen
+    this.stack.pop(); // the deleted object's own level
+    this.refresh();
+  }
+
+  /** Recomputes the current level's entries (objects added, deleted or renamed), keeping the cursor on its entry. */
+  private refresh(): void {
+    const l = this.level;
+    if (!l || l.confirm) return;
+    const was = l.entries[l.cursor]?.name;
+    this.stack.pop();
+    this.stack.push(l);
+    l.entries = this.entriesOf(l.node, l.key);
+    const at = l.entries.findIndex((e) => e.name === was);
+    l.cursor = at >= 0 ? at : Math.min(l.cursor, Math.max(0, l.entries.length - 1));
+  }
+
+  /** A name typed into Rename or Edit Name: the object takes it, and settings kept under its old name follow. */
+  private rename(text: string): void {
+    const parent = this.stack[this.stack.length - 2];
+    const instance = parent?.instance;
+    const name = text.trim();
+    if (!instance || !name || name === instance.name) return;
+    const from = this.siblings(instance.kind);
+    const object = from?.find((x) => x.name === instance.name);
+    if (!object) return;
+    const old = instance.name;
+    object.name = name;
+    for (const level of this.stack) {
+      if (level.instance?.kind === instance.kind && level.instance.name === old) {
+        level.instance = { kind: instance.kind, name };
+        if (level.node.name === old) level.node = { ...level.node, name };
+      }
+      level.key = level.key.split(" > ").map((part) => (part === old ? name : part)).join(" > ");
+    }
+    for (const [key, value] of [...this.settings]) {
+      const parts = key.split(" > ");
+      if (!parts.includes(old)) continue;
+      this.settings.delete(key);
+      this.settings.set(parts.map((part) => (part === old ? name : part)).join(" > "), value);
+    }
   }
 
   /** A key in a number entry: digits as EnableKeys allows, `.` deletes, E takes, Menu cancels. */
@@ -258,7 +431,8 @@ export class MenuEngine {
   private take(): "chosen" {
     const l = this.level;
     if (!l) return "chosen";
-    if (l.input) this.settings.set(l.key, l.input.text);
+    if (l.input && NAME_ENTRIES.has(l.node.name)) this.rename(l.input.text);
+    else if (l.input) this.settings.set(l.key, l.input.text);
     const isInput = (n: MenuNode) => n.type === "number" || n.type === "text";
     const steps = l.sequence?.steps ?? (isInput(l.node) ? [l.node, ...(l.node.children ?? []).filter(isInput)] : [l.node]);
     const at = l.sequence?.at ?? 0;
@@ -280,6 +454,7 @@ export class MenuEngine {
   /** Menu: up one level with the cursor on the entry it came from; from the main menu out. */
   back(): boolean {
     this.stack.pop();
+    if (this.level?.node.type === "instance-list") this.refresh();
     return this.stack.length > 0;
   }
 

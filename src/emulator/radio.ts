@@ -221,7 +221,12 @@ export class EmulatedRadio {
   /** A call comes in on a channel the holds allow (the held channel itself under a channel hold). */
   private startCall(now: number): void {
     if (!this.holds.channel) {
-      const pool = this.channelsInScope();
+      // every monitored list gets its turn (a big list would otherwise take nearly every call), then a
+      // channel inside it, dispatch more often
+      const all = this.channelsInScope();
+      const listsWithChannels = [...new Set(all.map((c) => c.list))];
+      const list = listsWithChannels[Math.floor(this.random() * listsWithChannels.length)];
+      const pool = all.filter((c) => c.list === list);
       const total = pool.reduce((sum, c) => sum + c.weight, 0);
       if (!total) return;
       let pick = this.random() * total;
@@ -450,6 +455,9 @@ export class EmulatedRadio {
         const value = l.input.text;
         const added = l.node.input?.addedInformation ?? "";
         return renderSts(inputLines(this.menu.title, value, l.input.fresh ? 0 : value.length, added), STS_TAIL);
+      }
+      if (l?.confirm) {
+        return renderSts([{ text: this.menu.title, style: "_".repeat(24), large: true }, { text: l.confirm.name, large: true }, { text: "", large: true }, { text: 'Yes="E" / No="."', large: true }, ...Array.from({ length: 6 }, () => ({ text: "", large: true }))], STS_TAIL);
       }
       if (l && (l.node.type === "info" || l.node.type === "prompt")) {
         return renderSts([{ text: this.menu.title, style: "_".repeat(24), large: true }, ...((l.node.notes ?? []).slice(0, 8).map((n) => ({ text: n, large: true })) as Line[]), { text: "Press Any Key", large: true }].slice(0, 10), STS_TAIL);
@@ -772,6 +780,12 @@ export class EmulatedRadio {
         if (key === "A" || key === "L") this.menu.close();
         this.menuChanged();
       }
+      return;
+    }
+    if (l?.confirm) {
+      // Confirm Delete?: E (or the knob push) deletes, any other key goes back
+      this.menu.answerConfirm(key === "E" || key === "^");
+      this.menuChanged();
       return;
     }
     if (l && (l.node.type === "info" || l.node.type === "prompt")) {
