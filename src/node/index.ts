@@ -7,3 +7,6 @@ export type { FoundPort, NodeSerialPortOptions, SerialPortLike, SerialPortModule
 export { NodeSerialPort, listPorts, processesHolding } from "./ports/serial.js";
 export type { TcpPortOptions } from "./ports/tcp.js";
 export { TcpPort } from "./ports/tcp.js";
+export type { ServeOptions } from "./server.js";
+export { createHttpServer } from "./server.js";
+export { main as cli } from "./cli.js";
