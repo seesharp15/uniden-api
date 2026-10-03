@@ -4,14 +4,18 @@
 //   docs/commands/<NAME>.md     one page per command
 // The data is the only input; nothing here is written by hand. Run after build_data.
 
-import { mkdirSync, readFileSync, writeFileSync, readdirSync, rmSync } from "node:fs";
+// With --check, nothing is written: the script fails if the committed pages differ from what it
+// would render, so the pages can never drift from the data.
+
+import { existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 
+const check = process.argv.includes("--check");
 const root = new URL("..", import.meta.url).pathname;
 const file = JSON.parse(readFileSync(join(root, "src/data/commands.json"), "utf8"));
 const out = join(root, "docs/commands");
 mkdirSync(out, { recursive: true });
-for (const f of readdirSync(out)) if (f.endsWith(".md")) rmSync(join(out, f));
+if (!check) for (const f of readdirSync(out)) if (f.endsWith(".md")) rmSync(join(out, f));
 
 const MODELS = ["SDS100", "SDS150", "SDS200", "BCD436HP", "BCD536HP", "HP-1", "HP-2"];
 const MARK = { measured: "●", documented: "◐", reported: "◔", inferred: "?", conflicting: "≠", absent: "×", unknown: "·" };
@@ -140,6 +144,22 @@ function indexPage(cs) {
 }
 
 const cs = file.commands;
-for (const c of cs) writeFileSync(join(out, pageName(c) + ".md"), commandPage(c));
-writeFileSync(join(out, "index.md"), indexPage(cs));
-console.log(`gen-docs: ${cs.length} command pages in docs/commands/`);
+const pages = new Map(cs.map((c) => [pageName(c) + ".md", commandPage(c)]));
+pages.set("index.md", indexPage(cs));
+if (check) {
+  const stale = [];
+  for (const [name, text] of pages) {
+    const path = join(out, name);
+    if (!existsSync(path) || readFileSync(path, "utf8") !== text) stale.push(name);
+  }
+  const extra = readdirSync(out).filter((f) => f.endsWith(".md") && !pages.has(f));
+  if (stale.length || extra.length) {
+    console.error(`gen-docs --check: docs/commands is out of date (${stale.length} stale, ${extra.length} extra). Run: node scripts/gen-docs.mjs`);
+    for (const f of [...stale, ...extra].slice(0, 10)) console.error("  " + f);
+    process.exit(1);
+  }
+  console.log(`gen-docs --check: ${pages.size} pages match the data`);
+} else {
+  for (const [name, text] of pages) writeFileSync(join(out, name), text);
+  console.log(`gen-docs: ${cs.length} command pages in docs/commands/`);
+}
