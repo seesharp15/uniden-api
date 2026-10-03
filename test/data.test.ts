@@ -6,7 +6,9 @@ describe("the data package", () => {
     expect(COMMANDS.length).toBe(COMMANDS_FILE.count);
     const names = COMMANDS.map((c) => c.name);
     expect(new Set(names).size).toBe(names.length);
-    const sorted = [...names].sort((a, b) => a.toUpperCase().localeCompare(b.toUpperCase()) || a.localeCompare(b));
+    // Code-point order on the upper-cased name, then on the name: the same rule the generator uses.
+    const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+    const sorted = [...names].sort((a, b) => cmp(a.toUpperCase(), b.toUpperCase()) || cmp(a, b));
     expect(names).toEqual(sorted);
   });
 
