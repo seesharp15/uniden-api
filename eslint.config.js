@@ -10,7 +10,8 @@ import globals from "globals";
 const browserSafe = ["src/core/**", "src/web/**", "src/emulator/**", "src/data/**"];
 
 export default tseslint.config(
-  { ignores: ["dist/**", "node_modules/**", "packages/*/dist/**", "docs/.vitepress/cache/**"] },
+  // The root lint covers the library; each workspace package lints itself with its own tsconfig.
+  { ignores: ["dist/**", "node_modules/**", "packages/**", "docs/**", "python/**"] },
   eslint.configs.recommended,
   ...tseslint.configs.strictTypeChecked,
   ...tseslint.configs.stylisticTypeChecked,

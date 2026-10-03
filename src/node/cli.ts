@@ -11,6 +11,8 @@ import { COMMANDS, ENUMS, MODEL_RECORDS, SCAN_RULES, SENTINELS } from "../data/i
 import { NodeSerialPort, listPorts } from "./ports/serial.js";
 import { TcpPort } from "./ports/tcp.js";
 import { createHttpServer } from "./server.js";
+import { crawlMenus } from "./crawl.js";
+import { writeFileSync } from "node:fs";
 
 const DATA = { commands: COMMANDS, enums: ENUMS, scanRules: SCAN_RULES, sentinels: SENTINELS, models: MODEL_RECORDS };
 
@@ -98,8 +100,44 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
       await current.scanner.connection.close();
       return 0;
     }
+    case "crawl": {
+      // Read-only menu crawl: against the emulator (--emulator) first, then a radio (--port/--tcp).
+      let scanner: Scanner;
+      let stop: () => Promise<void>;
+      if (args.includes("--emulator")) {
+        const { createEmulator } = await import("../emulator/index.js");
+        const emu = createEmulator({ timing: { gsiLagMs: 0, msiLagMs: 0, listLoadMs: 0 }, replyDelayMs: 1 });
+        const connection = new Connection(emu.port, { timeout: 3000, classifier: classifierFrom(COMMANDS) });
+        await connection.open();
+        scanner = new Scanner(connection, DATA, { model: "SDS100" });
+        stop = async () => {
+          await connection.close();
+          emu.stop();
+        };
+      } else {
+        const attached = await attach(args);
+        scanner = attached.scanner;
+        stop = () => attached.scanner.connection.close();
+      }
+      try {
+        const { default: tree } = (await import("../data/menus/SDS100-1.23.15.json", { with: { type: "json" } })) as { default: unknown };
+        const report = await crawlMenus(scanner, { tree: tree as Parameters<typeof crawlMenus>[1]["tree"], log: (line) => {
+          console.log(line);
+        }, deadlineMs: Number(flag(args, "--minutes") ?? 15) * 60_000 });
+        const out = flag(args, "--out");
+        if (out) writeFileSync(out, JSON.stringify(report, null, 2));
+        const diffs = report.levels.filter((l) => l.diff.length);
+        console.log(`
+crawl: ${report.levels.length} levels read, ${diffs.length} with differences, ${report.unknownEntries.length} entries not in the tree, ${report.problems.length} problems; settings unchanged: ${report.unchanged}${out ? `; report in ${out}` : ""}`);
+        for (const l of diffs) for (const d of l.diff) console.log(`  ${l.path.join(" > ") || "(top)"}: ${d}`);
+        for (const p of report.problems) console.log(`  problem: ${p}`);
+        return report.problems.length ? 1 : 0;
+      } finally {
+        await stop();
+      }
+    }
     default:
-      console.log("usage: uniden-api ports [--all] | identify <device> | serve [--port <device> | --tcp host:port] [--http-port 8000] [--host 127.0.0.1] [--api-key ...] [--read-only]");
+      console.log("usage: uniden-api ports [--all] | identify <device> | serve [--port <device> | --tcp host:port] [--http-port 8000] [--host 127.0.0.1] [--api-key ...] [--read-only] | crawl (--emulator | --port <device>) [--out report.json] [--minutes 15]");
       return command === "help" ? 0 : 2;
   }
 }
