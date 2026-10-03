@@ -123,7 +123,7 @@ export async function crawlMenus(scanner: Scanner, options: CrawlOptions): Promi
     return last;
   };
 
-  const walk = async (node: MenuNode, path: string[], depth: number): Promise<void> => {
+  const walk = async (node: MenuNode, path: string[], depth: number, expectedTitle?: string): Promise<void> => {
     if (Date.now() > deadline) {
       problems.push(`deadline reached at ${path.join(" > ")}`);
       return;
@@ -169,7 +169,8 @@ export async function crawlMenus(scanner: Scanner, options: CrawlOptions): Promi
         unknownEntries.push({ path, name: i.name, index: i.index });
       }
     }
-    if ((node.title ?? node.name) !== title && node.name !== title) level.diff.push(`title: tree says "${node.title ?? node.name}", radio says "${title}"`);
+    const treeTitle = expectedTitle ?? node.title ?? node.name;
+    if (treeTitle !== title && node.name !== title) level.diff.push(`title: tree says "${treeTitle}", radio says "${title}"`);
     const treeType = node.type === "number" || node.type === "text" ? "TypeInput" : node.type === "location" ? "TypeLocation" : "TypeSelect";
     if (menuType !== treeType) level.diff.push(`type: tree says ${node.type} (${treeType}), radio says ${menuType}`);
 
@@ -214,7 +215,8 @@ export async function crawlMenus(scanner: Scanner, options: CrawlOptions): Promi
           level.skipped.push({ name: item.name, why: "selecting it did not open a level (the radio stayed here)" });
           continue;
         }
-        await walk(child, [...path, item.name], depth + 1);
+        // An owner's object (a favorites list, a system...) is titled by its own name.
+        await walk(child, [...path, item.name], depth + 1, child.name === "{instance}" ? item.name : undefined);
         await scanner.menuBack();
         const back = await readLevel({ is: title });
         if ((back.xml?.attributes.Name?.trim() ?? "") !== title) {
