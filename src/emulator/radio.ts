@@ -750,7 +750,12 @@ export class EmulatedRadio {
     if (this.quickKeyNav) { this.quickKeyNavKey(key); return; }
     switch (key) {
       case "F":
-        this.lightFunc();
+        // Func again while lit releases it (the owner, 2026-10-03)
+        if (func) {
+          this.func = false;
+          if (this.funcHandle) this.timers.clearTimeout(this.funcHandle);
+          this.touch();
+        } else this.lightFunc();
         return;
       case "M":
         this.knob = null;
@@ -857,6 +862,7 @@ export class EmulatedRadio {
   private setHold(kind: keyof EmulatedRadio["holds"], on: boolean): void {
     this.holds[kind] = on;
     if (kind === "channel") {
+      if (on && !this.call) this.landOnChannel();
       if (!on) {
         this.call = null;
         this.receiving = false;
@@ -867,6 +873,26 @@ export class EmulatedRadio {
     }
     const label = { system: "System", department: "Department", site: "Site" }[kind];
     this.flash([`${label} Hold ${on ? "On" : "Off"}`, ""]);
+  }
+
+  /**
+   * A channel hold taken between calls lands on a channel of the department being scanned (the last
+   * call's), picked at random among those the filters let through (the owner, 2026-10-03); during a call
+   * it holds that call's channel. A department with a single channel holds that one.
+   */
+  private landOnChannel(): void {
+    const here = this.at();
+    if (!here) return;
+    const channelsOf = (keep: (department: ScenarioSystem["departments"][number]) => boolean) =>
+      here.system.departments
+        .map((department, index) => ({ department, index }))
+        .filter(({ department }) => keep(department))
+        .flatMap(({ department, index }) => department.channels.map((channel, ci) => ({ index, ci, ok: this.scannable(here.system, department, channel) })).filter((c) => c.ok));
+    // the department being scanned (the last call's); one channel there is the one held
+    const pool = channelsOf((department) => department === here.department);
+    const pick = pool[Math.floor(this.random() * pool.length)];
+    if (!pick) return;
+    this.pos = { ...this.pos, department: pick.index, channel: pick.ci };
   }
 
   /** Quick Key Navigation: digits build a quick key 1-99, E takes it and toggles the list, Menu or Avoid leaves. */
