@@ -501,7 +501,7 @@ export class EmulatedRadio {
       rssi: this.receiving ? "-86dBm  " : "---     ",
       noise: String(12000 + Math.floor(this.random() * 20000)),
       meter: this.receiving ? "\x8b\x8c\x8d" : "",
-      icons: "\x1a\x1b",
+      icons: this.dir === "Up" ? "\x1a\x1b" : "\x1c\x1d", // the scan direction: up arrow, or down arrow
       knob: this.knob ? { kind: this.knob, level: this.knob === "volume" ? this.volume : this.squelch, battery: this.scenario.settings.battery ?? "BATT 4.18V" } : undefined,
       func: this.func,
       highlight: this.holds.channel ? "channel" : this.holds.department ? "department" : this.holds.site ? "site" : this.holds.system ? "system" : null,
@@ -777,6 +777,13 @@ export class EmulatedRadio {
         } else {
           this.dir = key === ">" ? "Up" : "Down";
           if (this.holds.channel || this.holds.department) this.step();
+          else if (this.call) {
+            // a turn while a call is coming in moves past it and scanning carries on (the owner, 2026-10-03)
+            this.call = null;
+            this.receiving = false;
+            this.nextCallAt = this.clock() + this.idleGap();
+            this.idleStep();
+          }
         }
         this.touch();
         return;
