@@ -10,7 +10,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, extname, relative } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
-const skipDirs = new Set(["node_modules", ".git", "dist", "coverage", ".vitest", ".venv", "__pycache__", ".pytest_cache", ".temp", "cache"]);
+const skipDirs = new Set(["node_modules", ".git", "dist", "coverage", ".vitest", ".venv", "__pycache__", ".pytest_cache", ".temp", "cache", "local"]);
 const forbiddenExtensions = new Set([".pdf", ".hpd", ".hpe", ".avd", ".cs", ".pdb", ".7z", ".bundle", ".xlsx", ".xlsm"]);
 const forbiddenNames = new Set(["scanner.inf", "profile.cfg", "f_list.cfg", "discvery.cfg", "app_data.cfg", "hpdb.cfg"]);
 const textExtensions = new Set([".ts", ".js", ".mjs", ".cjs", ".json", ".md", ".txt", ".yml", ".yaml", ".html", ".css"]);

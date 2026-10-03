@@ -6,6 +6,7 @@
 
 export interface ScenarioChannel {
   name: string;
+  avoid?: boolean;
   /** Conventional: the frequency in MHz as the radio prints it (`154.4150`). */
   frequency?: string;
   /** Trunked: the talkgroup id as printed (`28CB` or decimal). */
@@ -18,11 +19,15 @@ export interface ScenarioChannel {
 
 export interface ScenarioDepartment {
   name: string;
+  quickKey?: string;
+  avoid?: boolean;
   channels: ScenarioChannel[];
 }
 
 export interface ScenarioSite {
   name: string;
+  quickKey?: string;
+  avoid?: boolean;
   frequencies: string[];
   nac?: string;
   /** The site's NAC is set to search: GSI prints `SAS="NAC Search"` and the decoded NAC in SAD. */
@@ -35,6 +40,7 @@ export interface ScenarioSystem {
   type: string;
   quickKey?: string;
   numberTag?: string;
+  avoid?: boolean;
   sites?: ScenarioSite[];
   departments: ScenarioDepartment[];
 }
@@ -102,6 +108,7 @@ export const SYNTHETIC_SCENARIO: Scenario = {
           departments: [
             {
               name: "Fire",
+              quickKey: "1",
               channels: [
                 { name: "Fire Dispatch", tgid: "101", serviceType: "Fire Dispatch" },
                 { name: "Fire Tac 1", tgid: "102", serviceType: "Fire-Tac" },

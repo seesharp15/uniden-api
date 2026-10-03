@@ -239,11 +239,33 @@ export class EmulatedRadio {
     for (const l of this.listeners) l(this.screenKind());
   }
 
-  private fqkRow(): string {
+  /**
+   * A quick-key status row as the specification's example reads (`F0:01234-6*789`, RC2 p.18): a
+   * digit where that quick key is assigned, `-` where it is not, `*` on the one being scanned now.
+   */
+  private qkRow(assigned: Set<string>, current: string | undefined): string {
     return Array.from({ length: 10 }, (_, i) => {
-      const s = this.quickKeys.get(String(i));
-      return s === undefined ? "-" : s === "on" ? String(i) : "*";
+      const k = String(i);
+      if (k === current) return "*";
+      return assigned.has(k) ? k : "-";
     }).join("");
+  }
+
+  private fqkRow(): string {
+    const here = this.at();
+    return this.qkRow(new Set([...this.quickKeys.keys()].map((k) => String(Number(k) % 10))), here?.list.quickKey === undefined ? undefined : String(Number(here.list.quickKey) % 10));
+  }
+
+  private sqkRow(): string {
+    const here = this.at();
+    const assigned = new Set((here?.list.systems ?? []).map((x) => x.quickKey).filter((q): q is string => q !== undefined).map((q) => String(Number(q) % 10)));
+    return this.qkRow(assigned, here?.system.quickKey === undefined ? undefined : String(Number(here.system.quickKey) % 10));
+  }
+
+  private dqkRow(): string {
+    const here = this.at();
+    const assigned = new Set((here?.system.departments ?? []).map((d) => d.quickKey).filter((q): q is string => q !== undefined).map((q) => String(Number(q) % 10)));
+    return this.qkRow(assigned, here?.department?.quickKey === undefined ? undefined : String(Number(here.department.quickKey) % 10));
   }
 
   private scanScreenLines(): Line[] {
@@ -255,8 +277,8 @@ export class EmulatedRadio {
     const lines = scanLines({
       clock: new Date(this.clock()),
       fqk: this.fqkRow(),
-      sqk: here?.system.quickKey ? `-${here.system.quickKey}--------` : "----------",
-      dqk: "----------",
+      sqk: this.sqkRow(),
+      dqk: this.dqkRow(),
       volume: this.volume,
       squelch: this.squelch,
       tag: "--.--.---",

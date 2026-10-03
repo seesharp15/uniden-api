@@ -12,7 +12,16 @@ import { NodeSerialPort, listPorts } from "./ports/serial.js";
 import { TcpPort } from "./ports/tcp.js";
 import { createHttpServer } from "./server.js";
 import { crawlMenus } from "./crawl.js";
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
+import type { Scenario } from "../emulator/scenario.js";
+
+/** A scenario file for the emulator (`--scenario path.json`), checked for its version. */
+function loadScenario(path: string | undefined): Scenario | undefined {
+  if (!path) return undefined;
+  const parsed = JSON.parse(readFileSync(path, "utf8")) as Partial<Scenario>;
+  if (parsed.version !== 1 || !Array.isArray(parsed.lists)) throw new Error(`${path} is not a version 1 scenario`);
+  return parsed as Scenario;
+}
 
 const DATA = { commands: COMMANDS, enums: ENUMS, scanRules: SCAN_RULES, sentinels: SENTINELS, models: MODEL_RECORDS };
 
@@ -104,7 +113,9 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
       // The SDS100 emulator on a TCP socket: `uniden-api emulate --tcp-port 5000`, then any client with --tcp 127.0.0.1:5000.
       const { createEmulator } = await import("../emulator/index.js");
       const { serveEmulator } = await import("./emulate.js");
-      const emu = createEmulator();
+      const scenario = loadScenario(flag(args, "--scenario"));
+      const emu = createEmulator(scenario ? { scenario } : {});
+      console.log(`scenario: ${scenario ? `${flag(args, "--scenario") ?? ""} (${scenario.lists.length} lists)` : "synthetic"}`);
       const served = await serveEmulator({
         emulator: emu,
         host: flag(args, "--host") ?? "127.0.0.1",
@@ -128,7 +139,8 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
       let stop: () => Promise<void>;
       if (args.includes("--emulator")) {
         const { createEmulator } = await import("../emulator/index.js");
-        const emu = createEmulator({ timing: { gsiLagMs: 0, msiLagMs: 0, listLoadMs: 0 }, replyDelayMs: 1 });
+        const scenario = loadScenario(flag(args, "--scenario"));
+        const emu = createEmulator({ timing: { gsiLagMs: 0, msiLagMs: 0, listLoadMs: 0 }, replyDelayMs: 1, ...(scenario ? { scenario } : {}) });
         const connection = new Connection(emu.port, { timeout: 3000, classifier: classifierFrom(COMMANDS) });
         await connection.open();
         scanner = new Scanner(connection, DATA, { model: "SDS100" });
@@ -159,7 +171,7 @@ crawl: ${report.levels.length} levels read, ${diffs.length} with differences, ${
       }
     }
     default:
-      console.log("usage: uniden-api ports [--all] | identify <device> | serve [--port <device> | --tcp host:port] [--http-port 8000] [--host 127.0.0.1] [--api-key ...] [--read-only] | crawl (--emulator | --port <device>) [--out report.json] [--minutes 15] | emulate [--tcp-port 5000] [--host 127.0.0.1]");
+      console.log("usage: uniden-api ports [--all] | identify <device> | serve [--port <device> | --tcp host:port] [--http-port 8000] [--host 127.0.0.1] [--api-key ...] [--read-only] | crawl (--emulator [--scenario file.json] | --port <device>) [--out report.json] [--minutes 15] | emulate [--scenario file.json] [--tcp-port 5000] [--host 127.0.0.1]");
       return command === "help" ? 0 : 2;
   }
 }

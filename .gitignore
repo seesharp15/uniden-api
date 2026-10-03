@@ -22,3 +22,6 @@ profile.cfg
 f_list.cfg
 discvery.cfg
 app_data.cfg
+
+# Local, never committed: the owner's real card data and scenarios built from it.
+local/

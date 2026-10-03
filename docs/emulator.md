@@ -50,6 +50,18 @@ const emulator = createEmulator({
 });
 ```
 
+### A scenario from a real card
+
+The converter builds a scenario from the files on a card, or a copy of them: the favorites index, every favorites list file, and the profile's service types. The emulator then scans the same lists, systems, sites, departments and channels as the radio the card came from.
+
+```sh
+npx tsx scripts/scenario-from-card.mjs --card local/card --out local/scenario.json
+npx uniden-api emulate --scenario local/scenario.json
+npx uniden-api crawl --emulator --scenario local/scenario.json
+```
+
+A scenario built from a real card carries the owner's names, so it belongs under `local/`, which git and the publish check ignore. `--scrub` replaces every name with a generic one for a scenario that may leave the machine. The file's system types are mapped to the words GSI prints: `P25Standard` to `P25 Trunk` (measured), the others by the specification's vocabulary (inferred).
+
 `emulator.radio` is the model behind the port: read `volume`, `holds`, `menu.level`, `screenKind()`, or call `reply(line)` directly for a unit test that needs no connection. `snapshot()` and `restore()` save and reload the state.
 
 ## What it does not do
