@@ -12,7 +12,7 @@ Each claim ends with a mark and its source. ● measured on the owner's radio (m
 
 | Mark | Name | What it takes |
 |---|---|---|
-| ● | measured | Seen on the project owner's SDS100, with the bytes sent and received, the firmware and the date. |
+| ● | measured | Seen on the project owner's SDS100, with the bytes sent and received, the firmware and the date, in this project's own captures. RadioFreq's notes do not count, although they were made on the same radio: they are cited as reported until this project repeats the measurement. |
 | ◐ | documented | A named Uniden document or Uniden web page says it, with a page or path. |
 | ◔ | reported | A third party tested it on their own hardware and said so: a guide author, a forum post, another open-source project, or what Uniden's own client software does. RadioFreq's notes are marked this way too: they were made on the same SDS100, but they record what was seen rather than the bytes. |
 | ? | inferred | A reasonable reading from names, reply shapes or the older protocol family. Nobody has tested it. |
@@ -87,7 +87,7 @@ These are the project's own sources. They cannot be read directly, because they 
 | Key | Source | What it holds |
 |---|---|---|
 | `RADIO` | The project owner's SDS100, main-CPU firmware 1.23.15 and sub-CPU firmware 1.03.06, over USB serial, September and October 2026 | Wire sends and replies, round-trip times, menu walks |
-| `RF` | Notes made on the same SDS100 while building RadioFreq's demo radio: the key and menu behavior notes, the menu map and a recording of 1,115 screens. Cited with ◔, since they describe behavior without the wire bytes | Keys, popups, menu behavior and timing on firmware 1.23.15 |
+| `RF` | Notes made while building RadioFreq's demo radio on the same SDS100: key and menu behavior notes, the menu map and a recording of screens. Not a source of truth for this project; always cited as reported (◔) | Keys, popups, menu behavior and timing on firmware 1.23.15, pending repetition here |
 | `RESEARCH` | The project's research notes: the undocumented-command catalog, the command walk, the sub-CPU console table read from the firmware images, the file-format notes, the hardware hand-off log, the owner's console notes, and older community command lists | Analyses and syntheses. A note's own sources are cited instead wherever the note names them. |
 
 The notes are kept in a private workshop because they sit beside material that cannot be published. The facts drawn from them are published here with their bytes and dates.
