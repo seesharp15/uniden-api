@@ -45,3 +45,5 @@ export type { ChargeStatus, ClockStatus, Confirmation, Identity, LevelKind, Loca
 export { Scanner, classifierFrom, integer } from "./scanner.js";
 export type { HoldKind, HoldResult, MonitorItem, MonitorOutcome, ResumeResult } from "./routines.js";
 export { applyHold, leaveMenu, monitorItem, monitorLists, reconcileMonitor, resumeScan, setListMonitor, switchOnOffRow, waitForSnapshot } from "./routines.js";
+export type { AnalysisSession, AnalysisView, LogEntry, SessionStore, SessionSummary } from "./analysis.js";
+export { ANALYSIS_COMMANDS, ANALYSIS_ELEMENTS, AnalysisSessions, AnalysisState, MemorySessionStore, describeSession } from "./analysis.js";
