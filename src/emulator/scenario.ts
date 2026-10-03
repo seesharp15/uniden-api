@@ -25,6 +25,8 @@ export interface ScenarioSite {
   name: string;
   frequencies: string[];
   nac?: string;
+  /** The site's NAC is set to search: GSI prints `SAS="NAC Search"` and the decoded NAC in SAD. */
+  nacSearch?: boolean;
 }
 
 export interface ScenarioSystem {
@@ -94,7 +96,7 @@ export const SYNTHETIC_SCENARIO: Scenario = {
           type: "P25 Trunk",
           quickKey: "1",
           sites: [
-            { name: "North Simulcast", frequencies: ["851.0125", "851.2625", "852.3375"], nac: "3A4" },
+            { name: "North Simulcast", frequencies: ["851.0125", "851.2625", "852.3375"], nac: "3A4", nacSearch: true },
             { name: "South Simulcast", frequencies: ["853.0375", "853.7500"], nac: "3A5" },
           ],
           departments: [

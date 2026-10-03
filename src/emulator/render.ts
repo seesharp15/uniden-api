@@ -135,7 +135,9 @@ export interface GsiContext {
   tgid?: { index: number; tgid: string; name?: string | undefined; hold: boolean; nTag: string } | undefined;
   conv?: { name: string; index: number; freq: string; mod: string; hold: boolean; nTag: string; avoid: string } | undefined;
   site?: { name: string; index: number; qKey: string; hold: boolean; mod: string } | undefined;
-  siteFrequency?: { freq: string; nac: string } | undefined;
+  siteFrequency?: { freq: string; nac: string; search: boolean } | undefined;
+  /** ViewDescription's InfoArea1: `SITE HOLD` on the owner's radio during a site hold. */
+  infoArea1?: string | undefined;
   dualWatch: { pri: string; cc: string; wx: string };
   property: { F: string; VOL: number; SQL: number; Sig: number; Att: string; Rec: string; KeyLock: string; P25Status: string; Mute: string; Backlight: number; A_Led: string; Dir: string; Rssi: string };
   overwrite?: string | undefined;
@@ -162,11 +164,15 @@ export function renderGsi(c: GsiContext): string {
   }
   if (c.conv) out.push(`  <ConvFrequency ${attrs([["Name", c.conv.name], ["Index", c.conv.index], ["Avoid", c.conv.avoid], ["Freq", c.conv.freq], ["Mod", c.conv.mod], ["N_Tag", c.conv.nTag], ["Hold", c.conv.hold ? "On" : "Off"], ["SAS", "All"], ["SAD", "None"], ["RecSlot", "Slot None"], ["LVL", 0], ["IFX", "Off"], ["P_Ch", "Off"]])} />`);
   if (c.site) out.push(`  <Site ${attrs([["Name", c.site.name], ["Index", c.site.index], ["Avoid", "Off"], ["Q_Key", c.site.qKey], ["Hold", c.site.hold ? "On" : "Off"], ["Mod", c.site.mod]])} />`);
-  if (c.siteFrequency) out.push(`  <SiteFrequency ${attrs([["Freq", ` ${c.siteFrequency.freq}MHz`], ["IFX", "Off"], ["SAS", `NAC ${c.siteFrequency.nac}h`], ["SAD", "None"]])} />`);
+  if (c.siteFrequency) {
+    const nac = `NAC ${c.siteFrequency.nac}h`;
+    out.push(`  <SiteFrequency ${attrs([["Freq", ` ${c.siteFrequency.freq}MHz`], ["IFX", "Off"], ["SAS", c.siteFrequency.search ? "NAC Search" : nac], ["SAD", c.siteFrequency.search ? nac : "None"]])} />`);
+  }
   out.push(`  <DualWatch PRI="${c.dualWatch.pri}" CC="${c.dualWatch.cc}" WX="${c.dualWatch.wx}" />`);
   const p = c.property;
   out.push(`  <Property F="${p.F}" VOL="${p.VOL}" SQL="${p.SQL}" Sig="${p.Sig}" Att="${p.Att}" Rec="${p.Rec}" KeyLock="${p.KeyLock}" P25Status="${p.P25Status}" Mute="${p.Mute}" Backlight="${p.Backlight}" A_Led="${p.A_Led}" Dir="${p.Dir}" Rssi="${p.Rssi}" />`);
   out.push("  <ViewDescription>");
+  if (c.infoArea1) out.push(`    <InfoArea1 Text="${esc(c.infoArea1)}" />`);
   if (c.overwrite) out.push(`    <OverWrite Text="${esc(c.overwrite)}" />`);
   if (c.popup) out.push(`    <PopupScreen Text="${c.popup.map(esc).join("&#xD;")}">    </PopupScreen>`);
   out.push("  </ViewDescription>", "</ScannerInfo>");

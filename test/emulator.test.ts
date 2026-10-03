@@ -234,6 +234,22 @@ describe("the emulated SDS100, through the real library", () => {
     emu.stop();
   });
 
+  it("GSI matches the owner's captured document: element order, NAC Search, and SITE HOLD in InfoArea1", () => {
+    const emu = createEmulator({ timing: { gsiLagMs: 0 } });
+    const r = emu.radio;
+    r.reply("KEY,F,P");
+    r.reply("KEY,B,P"); // Func + B: site hold
+    r.popup = null;
+    const doc = r.gsi().slice(r.gsi().indexOf("<ScannerInfo"));
+    const tags = [...doc.matchAll(/<([A-Za-z0-9_]+)/g)].map((m) => m[1]);
+    expect(tags).toEqual(["ScannerInfo", "MonitorList", "System", "Department", "TGID", "UnitID", "Site", "SiteFrequency", "DualWatch", "Property", "ViewDescription", "InfoArea1", "OverWrite"]);
+    expect(doc).toContain('<SiteFrequency Freq=" 851.012500MHz" IFX="Off" SAS="NAC Search" SAD="NAC 3A4h" />');
+    expect(doc).toContain('<Site Name="North Simulcast" Index="200" Avoid="Off" Q_Key="None" Hold="On" Mod="NFM" />');
+    expect(doc).toContain('    <InfoArea1 Text="SITE HOLD" />\r    <OverWrite Text="ID Searching..." />');
+    expect(doc).toMatch(/<Property F="Off" VOL="5" SQL="5" Sig="\d" Att="Off" Rec="Off" KeyLock="Off" P25Status="\w+" Mute="Mute" Backlight="100" A_Led="Off" Dir="Up" Rssi="-?\d+" \/>/);
+    emu.stop();
+  });
+
   it("GSI trails the screen by the configured lag", () => {
     const t = fakeTime();
     const emu = createEmulator({ clock: t.clock, timers: t.timers, timing: { gsiLagMs: 1500 } });

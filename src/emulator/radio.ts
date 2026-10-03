@@ -304,8 +304,11 @@ export class EmulatedRadio {
       ctx.department = this.receiving ? { name: here.department?.name, index: 300 + this.pos.department, qKey: "None", hold: this.holds.department, avoid: "Off" } : { index: UNNAMED, qKey: "None", hold: this.holds.department, avoid: "Off" };
       ctx.tgid = this.receiving && here.channel ? { index: 500 + this.pos.channel, tgid: `TGID:${here.channel.tgid ?? ""}`, name: here.channel.name, hold: this.holds.channel, nTag: "None" } : { index: UNNAMED, tgid: "TGID: ---", hold: this.holds.channel, nTag: "None" };
       if (here.site) ctx.site = { name: here.site.name, index: 200 + this.pos.site, qKey: "None", hold: this.holds.site, mod: "NFM" };
-      if (here.site) ctx.siteFrequency = { freq: Number(here.site.frequencies[0] ?? "0").toFixed(6).padStart(10), nac: here.site.nac ?? "0" };
-      ctx.overwrite = this.receiving ? undefined : "ID Scanning...";
+      if (here.site) ctx.siteFrequency = { freq: Number(here.site.frequencies[0] ?? "0").toFixed(6).padStart(10), nac: here.site.nac ?? "0", search: here.site.nacSearch === true };
+      // Measured on the owner's radio: a site hold puts "SITE HOLD" in InfoArea1 (captures/live-gsi.bin).
+      // The texts for the other holds have not been captured yet; they stay out until they are.
+      if (this.holds.site) ctx.infoArea1 = "SITE HOLD";
+      ctx.overwrite = this.receiving ? undefined : here.site?.nacSearch ? "ID Searching..." : "ID Scanning...";
     } else if (here) {
       ctx.department = { name: here.department?.name, index: 300 + this.pos.department, qKey: "None", hold: this.holds.department, avoid: "Off" };
       if (here.channel) ctx.conv = { name: here.channel.name, index: 500 + this.pos.channel, freq: ` ${Number(here.channel.frequency ?? "0").toFixed(6).padStart(10)}MHz`, mod: here.channel.modulation ?? "NFM", hold: this.holds.channel, nTag: "None", avoid: "Off" };
