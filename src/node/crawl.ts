@@ -64,6 +64,8 @@ function findChild(node: MenuNode, name: string): MenuNode | undefined {
 
 function expectedNames(node: MenuNode): string[] {
   if (node.type === "value-list") return node.values ?? [];
+  // An input's children are the prompts that follow it (Set Year, then Set Month, then Set Day); nothing lists them.
+  if (node.type === "number" || node.type === "text") return [];
   return (node.children ?? []).filter((c) => !c.hiddenFromMsi && c.name !== "{instance}").map((c) => c.name);
 }
 
@@ -97,9 +99,14 @@ export async function crawlMenus(scanner: Scanner, options: CrawlOptions): Promi
 
   const raw = async (name: string, params: (string | number)[] = []): Promise<string> => decodeLatin1((await scanner.command(name, params)).raw);
 
-  /** MSI until its Name matches the expected title (the radio can describe the previous level right after a key). */
-  const readLevel = async (expectTitle: string | null): Promise<{ xml: XmlNode | null; pages: string[] }> => {
-    for (let attempt = 0; attempt < 6; attempt++) {
+  /**
+   * MSI until it describes the level we expect: right after a key the radio can still describe the
+   * previous level. `until` says what counts as arrived: a title we are returning to, or any title
+   * other than the one we just left.
+   */
+  const readLevel = async (until: { is: string } | { not: string } | null): Promise<{ xml: XmlNode | null; pages: string[] }> => {
+    let last: { xml: XmlNode | null; pages: string[] } = { xml: null, pages: [] };
+    for (let attempt = 0; attempt < 8; attempt++) {
       const pages: string[] = [];
       const xml = await scanner.transaction(async () => {
         const first = await scanner.connection.send("MSI");
@@ -107,11 +114,13 @@ export async function crawlMenus(scanner: Scanner, options: CrawlOptions): Promi
         pages.push(decodeLatin1(first.raw));
         return first.xml ?? null;
       });
-      const name = xml?.attributes.Name?.trim() ?? null;
-      if (expectTitle === null || name === expectTitle || xml?.attributes.MenuType !== "TypeSelect") return { xml, pages };
+      last = { xml, pages };
+      const name = xml?.attributes.Name?.trim() ?? "";
+      if (until === null || xml?.attributes.MenuType !== "TypeSelect") return last;
+      if ("is" in until ? name === until.is : name !== until.not) return last;
       await new Promise((r) => setTimeout(r, 300));
     }
-    return { xml: null, pages: [] };
+    return last;
   };
 
   const walk = async (node: MenuNode, path: string[], depth: number): Promise<void> => {
@@ -189,7 +198,7 @@ export async function crawlMenus(scanner: Scanner, options: CrawlOptions): Promi
       }
       try {
         await scanner.setMenuValue(item.index);
-        const { xml } = await readLevel(child.title ?? child.name);
+        const { xml } = await readLevel({ not: title });
         if (!xml) {
           problems.push(`entering "${item.name}" at ${path.join(" > ")}: no menu came back`);
           await scanner.menuBack();
@@ -198,7 +207,7 @@ export async function crawlMenus(scanner: Scanner, options: CrawlOptions): Promi
         if (xml.attributes.MenuType === "TypeError") {
           level.skipped.push({ name: item.name, why: "opened a screen MSI cannot describe (TypeError); pressed . then backed out" });
           await scanner.press(".");
-          await readLevel(title);
+          await readLevel({ is: title });
           continue;
         }
         if ((xml.attributes.Name?.trim() ?? "") === title && xml.attributes.MenuType === "TypeSelect") {
@@ -207,7 +216,7 @@ export async function crawlMenus(scanner: Scanner, options: CrawlOptions): Promi
         }
         await walk(child, [...path, item.name], depth + 1);
         await scanner.menuBack();
-        const back = await readLevel(title);
+        const back = await readLevel({ is: title });
         if ((back.xml?.attributes.Name?.trim() ?? "") !== title) {
           problems.push(`after "${item.name}" at ${path.join(" > ")}: expected to be back at "${title}", MSI says "${back.xml?.attributes.Name ?? "?"}"`);
           return;
@@ -227,7 +236,7 @@ export async function crawlMenus(scanner: Scanner, options: CrawlOptions): Promi
   };
 
   await scanner.openMenu("TOP");
-  await readLevel(options.tree.root.title ?? options.tree.root.name);
+  await readLevel({ is: options.tree.root.title ?? options.tree.root.name });
   try {
     await walk(options.tree.root, [], 0);
   } finally {

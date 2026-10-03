@@ -173,6 +173,28 @@ describe("the emulated SDS100, through the real library", () => {
     expect(r.menu.open).toBe(false);
   });
 
+  it("Set Date asks the year, then the month, then the day, and returns to Set Clock", async () => {
+    const { emu } = await connect();
+    const r = emu.radio;
+    r.reply("MNU,TOP,");
+    const settings = r.menu.level?.entries.find((e) => e.name === "Settings")?.index ?? -1;
+    r.reply(`MSV,,${settings}`);
+    const clock = r.menu.level?.entries.find((e) => e.name === "Set Clock")?.index ?? -1;
+    r.reply(`MSV,,${clock}`);
+    const date = r.menu.level?.entries.find((e) => e.name === "Set Date")?.index ?? -1;
+    r.reply(`MSV,,${date}`);
+    expect(r.reply("MSI")).toContain('Name="Set Year"');
+    expect(r.reply("MSI")).toContain('AddedInformation="(2018 - 2099)"');
+    r.reply("MSV,,2026");
+    expect(r.reply("MSI")).toContain('Name="Set Month"');
+    r.reply("MSV,,10");
+    expect(r.reply("MSI")).toContain('Name="Set Day"');
+    r.reply("MSV,,3");
+    expect(r.reply("MSI")).toContain('Name="Set Clock"');
+    expect(r.settings.get("Menu > Settings > Set Clock > Set Date")).toBe("2026");
+    r.reply("MSB,,RETURN_PREVOUS_MODE");
+  });
+
   it("holds engage and release through the real routine, with popups that swallow the next key", async () => {
     const { s, emu } = await connect();
     const on = await applyHold(s, "system", true, { timeout: 500 });

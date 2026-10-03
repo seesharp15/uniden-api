@@ -22,6 +22,8 @@ export interface MenuLevel {
   page: number;
   /** For number entry. */
   input?: { text: string; fresh: boolean } | undefined;
+  /** A prompt that is one step of a sequence (Set Date asks the year, then the month, then the day). */
+  sequence?: { steps: MenuNode[]; at: number } | undefined;
 }
 
 export interface MenuEngineOptions {
@@ -64,7 +66,9 @@ export class MenuEngine {
   /** The screen title: the node's title when it differs from its entry name. */
   get title(): string {
     const l = this.level;
-    return l ? (l.node.title ?? l.node.name) : "";
+    if (!l) return "";
+    if (l.sequence) return l.node.title ?? l.node.name;
+    return l.node.title ?? l.node.name;
   }
 
   path(): string {
@@ -93,9 +97,9 @@ export class MenuEngine {
     return null;
   }
 
-  private push(node: MenuNode): void {
+  private push(node: MenuNode, sequence?: MenuLevel["sequence"]): void {
     const key = [...this.stack.map((l) => l.node.name), node.name].join(" > ");
-    const level: MenuLevel = { node, key, entries: this.entriesOf(node, key), cursor: 0, page: 0 };
+    const level: MenuLevel = { node, key, entries: this.entriesOf(node, key), cursor: 0, page: 0, sequence };
     if (node.type === "value-list") {
       const current = this.settings.get(key) ?? node.default;
       const at = level.entries.findIndex((e) => e.name === current);
@@ -230,11 +234,17 @@ export class MenuEngine {
     return "nothing";
   }
 
-  /** Takes the typed value and goes back to the parent. */
+  /** Takes the typed value: the next prompt of a sequence opens, or the parent returns. */
   private take(): "chosen" {
     const l = this.level;
-    if (l?.input) this.settings.set(l.key, l.input.text);
-    this.back();
+    if (!l) return "chosen";
+    if (l.input) this.settings.set(l.key, l.input.text);
+    const isInput = (n: MenuNode) => n.type === "number" || n.type === "text";
+    const steps = l.sequence?.steps ?? (isInput(l.node) ? [l.node, ...(l.node.children ?? []).filter(isInput)] : [l.node]);
+    const at = l.sequence?.at ?? 0;
+    this.stack.pop();
+    const next = steps[at + 1];
+    if (next) this.push(next, { steps, at: at + 1 });
     return "chosen";
   }
 
