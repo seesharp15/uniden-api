@@ -196,10 +196,12 @@ describe("the emulated SDS100, through the real library", () => {
   });
 
   it("holds engage and release through the real routine, with popups that swallow the next key", async () => {
-    const { s, emu } = await connect();
+    const { s, emu } = await connect({ timing: { gsiLagMs: 0, msiLagMs: 0, listLoadMs: 0, popupMs: 50 } });
     const on = await applyHold(s, "system", true, { timeout: 500 });
     expect(on).toMatchObject({ confirmed: true, observed: true });
     expect(emu.radio.holds.system).toBe(true);
+    expect(emu.radio.popup).toEqual(["System Hold On", ""]);
+    await new Promise((done) => setTimeout(done, 80)); // the popup would take the release key
     const off = await applyHold(s, "system", false, { timeout: 500 });
     expect(off.confirmed).toBe(true);
     expect(emu.radio.holds.system).toBe(false);

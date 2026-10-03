@@ -93,6 +93,14 @@ export class EmulatedRadio {
   attenuator = false;
   receiving = false;
   pos: Position = { list: 0, system: 0, site: 0, department: 0, channel: 0 };
+  /**
+   * A call on the channel at `pos`: received until `endsAt`, then held for the channel's delay until
+   * `delayUntil`, then scanning resumes. Null while scanning between calls.
+   */
+  call: { endsAt: number; delayUntil: number } | null = null;
+  private nextCallAt = 0;
+  private lastIdleStepAt = 0;
+  private readonly serviceNames = new Map<string, string>();
   /** Lists loading after a monitor toggle: the radio answers nothing until this clears. */
   loadingUntil = 0;
   /** The screen as it was gsiLagMs ago, for GSI's lag. */
@@ -133,7 +141,10 @@ export class EmulatedRadio {
     this.closeCall = options.scenario.settings.closeCall ?? "Off";
     this.services = options.scenario.settings.services ?? Array.from({ length: 47 }, (_, i) => (i < 25 ? "1" : "0"));
     for (const l of options.scenario.lists) if (l.quickKey !== undefined) this.quickKeys.set(l.quickKey, l.monitor ? "on" : "off");
+    for (const t of options.enums.serviceTypes) if (t.name) this.serviceNames.set(t.id, t.name);
+    this.seedQuickKeySettings();
     this.pos = this.firstPosition();
+    this.nextCallAt = this.clock() + this.idleGap();
     this.sweep();
   }
 
@@ -175,50 +186,156 @@ export class EmulatedRadio {
     return { list, system, department, channel, site };
   }
 
-  /** Moves to the next object the sweep would visit, honouring holds and direction. */
+  /** The scenario objects at a position, for any list (not only the monitored ones). */
+  private channelsInScope(): { list: number; system: number; department: number; channel: number; weight: number }[] {
+    const here = this.at();
+    const lists = this.monitored();
+    const out: { list: number; system: number; department: number; channel: number; weight: number }[] = [];
+    lists.forEach((list, li) => {
+      if ((this.holds.system || this.holds.site || this.holds.department || this.holds.channel) && here && list !== here.list) return;
+      list.systems.forEach((system, si) => {
+        if (system.avoid) return;
+        if ((this.holds.system || this.holds.site || this.holds.department) && here && system !== here.system) return;
+        system.departments.forEach((department, di) => {
+          if (department.avoid) return;
+          if (this.holds.department && here && department !== here.department) return;
+          department.channels.forEach((channel, ci) => {
+            if (channel.avoid) return;
+            // dispatch talks most; tac and talk channels less
+            const busy = ["1", "2", "3", "4"].includes(channel.serviceType ?? "") ? 3 : 1;
+            out.push({ list: li, system: si, department: di, channel: ci, weight: busy });
+          });
+        });
+      });
+    });
+    return out;
+  }
+
+  /** How long the radio scans between calls: two to seven seconds. */
+  private idleGap(): number {
+    return 2000 + Math.floor(this.random() * 5000);
+  }
+
+  /** A call comes in on a channel the holds allow (the held channel itself under a channel hold). */
+  private startCall(now: number): void {
+    if (!this.holds.channel) {
+      const pool = this.channelsInScope();
+      const total = pool.reduce((sum, c) => sum + c.weight, 0);
+      if (!total) return;
+      let pick = this.random() * total;
+      const chosen = pool.find((c) => (pick -= c.weight) < 0) ?? pool[pool.length - 1];
+      if (!chosen) return;
+      const systemChanged = chosen.list !== this.pos.list || chosen.system !== this.pos.system;
+      this.pos = { ...this.pos, list: chosen.list, system: chosen.system, department: chosen.department, channel: chosen.channel, site: systemChanged && !this.holds.site ? 0 : this.pos.site };
+    }
+    const here = this.at();
+    const delay = Number(here?.channel?.delay ?? "2");
+    const endsAt = now + 2000 + Math.floor(this.random() * 6000);
+    this.call = { endsAt, delayUntil: endsAt + Math.max(0, Number.isFinite(delay) ? delay : 2) * 1000 };
+    this.receiving = true;
+    this.notify();
+  }
+
+  /** Between calls the radio sweeps: the sites of a trunked system (unless a site is held), then the next system. */
+  private idleStep(): void {
+    const here = this.at();
+    if (!here || this.holds.site || this.holds.channel) return;
+    const dir = this.dir === "Up" ? 1 : -1;
+    const sites = here.system.sites?.length ?? 0;
+    if (sites > 1) {
+      this.pos.site = (this.pos.site + dir + sites) % sites;
+      if (this.pos.site !== 0 || this.holds.system || this.holds.department) return;
+    }
+    if (this.holds.system || this.holds.department) return;
+    const lists = this.monitored();
+    this.pos.system += dir;
+    if (this.pos.system >= here.list.systems.length || this.pos.system < 0) {
+      this.pos.list = (this.pos.list + dir + lists.length) % Math.max(1, lists.length);
+      const next = lists[this.pos.list];
+      this.pos.system = dir > 0 ? 0 : Math.max(0, (next?.systems.length ?? 1) - 1);
+    }
+    this.pos.site = 0;
+  }
+
+  /** One beat of scanning: a call runs its course, or the sweep moves on until the next call comes in. */
+  private tick(): void {
+    if (this.menu.open || this.programMode) return;
+    const now = this.clock();
+    if (this.loadingUntil && now < this.loadingUntil) return;
+    if (this.call) {
+      const receiving = now < this.call.endsAt;
+      if (receiving !== this.receiving) {
+        this.receiving = receiving;
+        this.notify();
+      }
+      if (now < this.call.delayUntil) return;
+      this.call = null;
+      this.receiving = false;
+      this.nextCallAt = now + this.idleGap();
+      this.notify();
+      return;
+    }
+    if (now >= this.nextCallAt) {
+      this.startCall(now);
+      return;
+    }
+    if (now - this.lastIdleStepAt < this.timing.dwellMs) return;
+    this.lastIdleStepAt = now;
+    this.idleStep();
+    this.notify();
+  }
+
+  /** NXT, PRV and the knob in a hold: the next channel in the held department, or the next department of the held system. */
   private step(): void {
     const here = this.at();
     if (!here) return;
     const dir = this.dir === "Up" ? 1 : -1;
-    if (this.holds.channel) return;
-    if (this.holds.department) {
-      this.pos.channel = (this.pos.channel + dir + (here.department?.channels.length ?? 1)) % Math.max(1, here.department?.channels.length ?? 1);
-      return;
-    }
-    if (this.holds.system || this.holds.site) {
-      this.pos.channel = this.pos.channel + dir;
-      if (this.pos.channel >= (here.department?.channels.length ?? 1) || this.pos.channel < 0) {
-        this.pos.channel = this.pos.channel < 0 ? 0 : 0;
-        this.pos.department = (this.pos.department + dir + here.system.departments.length) % here.system.departments.length;
-      }
-      return;
-    }
-    this.pos.channel += dir;
-    if (this.pos.channel >= (here.department?.channels.length ?? 1) || this.pos.channel < 0) {
+    const channels = here.department?.channels.length ?? 0;
+    if (this.holds.department || this.holds.channel || !this.holds.system) {
+      if (channels) this.pos.channel = (this.pos.channel + dir + channels) % channels;
+    } else {
+      const departments = here.system.departments.length;
+      if (departments) this.pos.department = (this.pos.department + dir + departments) % departments;
       this.pos.channel = 0;
-      this.pos.department += dir;
-      if (this.pos.department >= here.system.departments.length || this.pos.department < 0) {
-        this.pos.department = 0;
-        this.pos.system += dir;
-        if (this.pos.system >= here.list.systems.length || this.pos.system < 0) {
-          this.pos.system = 0;
-          const lists = this.monitored();
-          this.pos.list = (this.pos.list + dir + lists.length) % Math.max(1, lists.length);
-        }
-      }
-      if (this.pos.department < 0) this.pos.department = Math.max(0, here.system.departments.length - 1);
-      if (this.pos.system < 0) this.pos.system = Math.max(0, here.list.systems.length - 1);
     }
-    this.receiving = this.random() < 0.3;
+    if (this.holds.channel) this.call = null;
+    this.touch();
   }
 
   private sweep(): void {
     if (this.sweepHandle) this.timers.clearTimeout(this.sweepHandle);
     this.sweepHandle = this.timers.setTimeout(() => {
-      if (!this.menu.open && !this.programMode) this.step();
+      this.tick();
       this.sweep();
-    }, this.timing.dwellMs);
+    }, Math.min(500, this.timing.dwellMs));
     this.timersHeld.push(this.sweepHandle);
+  }
+
+  /** The menu's Set FL Quick Key for each list starts at the scenario's quick key. */
+  private seedQuickKeySettings(): void {
+    for (const l of this.scenario.lists) this.settings.set(this.quickKeySettingKey(l.name), l.quickKey ?? ".");
+  }
+
+  private quickKeySettingKey(listName: string): string {
+    return `${this.menu.tree.root.name} > Manage Favorites > ${listName} > Set FL Quick Key`;
+  }
+
+  /** A quick key chosen in Manage Favorites takes effect: the F0 row shows it and Quick Key Navigation toggles it. */
+  private syncQuickKeys(): void {
+    for (const l of this.scenario.lists) {
+      const chosen = this.settings.get(this.quickKeySettingKey(l.name));
+      const wanted = chosen === undefined || chosen === "." || chosen === "Off" ? undefined : String(Number(chosen));
+      if (wanted === l.quickKey) continue;
+      const on = l.quickKey !== undefined ? this.quickKeys.get(l.quickKey) === "on" : l.monitor;
+      if (l.quickKey !== undefined) this.quickKeys.delete(l.quickKey);
+      if (wanted !== undefined) {
+        l.quickKey = wanted;
+        this.quickKeys.set(wanted, on ? "on" : "off");
+      } else {
+        delete l.quickKey;
+        l.monitor = on;
+      }
+    }
   }
 
   // Screens ---------------------------------------------------------------------------------------
@@ -236,6 +353,11 @@ export class EmulatedRadio {
 
   private touch(): void {
     this.screenChangedAt = this.clock();
+    this.notify();
+  }
+
+  /** Tells listeners the screen moved on (scanning, a call) without restarting GSI's lag. */
+  private notify(): void {
     for (const l of this.listeners) l(this.screenKind());
   }
 
@@ -244,9 +366,11 @@ export class EmulatedRadio {
    * digit where that quick key is assigned, `-` where it is not, `*` on the one being scanned now.
    */
   private qkRow(assigned: Set<string>, current: string | undefined): string {
+    // the owner's radio: the key being scanned shows its digit and blinks (digit, then a space)
+    const blinkOff = Math.floor(this.clock() / 500) % 2 === 1;
     return Array.from({ length: 10 }, (_, i) => {
       const k = String(i);
-      if (k === current) return "*";
+      if (k === current) return blinkOff ? " " : k;
       return assigned.has(k) ? k : "-";
     }).join("");
   }
@@ -272,8 +396,10 @@ export class EmulatedRadio {
     const here = this.at();
     const trunk = here?.system.type !== "Conventional";
     const chan = here?.channel;
-    const status = this.receiving && chan ? chan.name : trunk ? "ID Scanning..." : "Scanning...";
+    const onChannel = this.showsChannel();
+    const status = onChannel && chan ? chan.name : trunk ? "ID Scanning..." : "Scanning...";
     const freq = trunk ? (here?.site?.frequencies[0] ?? "   0.000000") : (chan?.frequency ?? "0.0000");
+    const tgid = chan?.tgid && /^\d+$/.test(chan.tgid) ? `${Number(chan.tgid).toString(16).toUpperCase()}h` : chan?.tgid;
     const lines = scanLines({
       clock: new Date(this.clock()),
       fqk: this.fqkRow(),
@@ -284,19 +410,34 @@ export class EmulatedRadio {
       tag: "--.--.---",
       system: here?.system.name ?? "",
       list: here?.list.name ?? "",
-      department: here?.department?.name ?? "",
+      department: onChannel || this.holds.department ? (here?.department?.name ?? "") : "",
       site: here?.site?.name ?? "",
       status,
       nac: trunk ? here?.site?.nac : undefined,
-      frequency: trunk ? ` ${Number(freq).toFixed(6).padStart(10)}` : ` ${Number(freq).toFixed(6).padStart(10)}`,
+      frequency: Number(freq).toFixed(6).padStart(10),
       systemType: here?.system.type ?? "",
-      rssi: this.receiving ? "-101dBm" : "---     ",
+      rssi: this.receiving ? "-86dBm  " : "---     ",
       noise: String(12000 + Math.floor(this.random() * 20000)),
       meter: this.receiving ? "\x8b\x8c\x8d" : "",
       icons: "\x1a\x1b",
       knob: this.knob ? { kind: this.knob, level: this.knob === "volume" ? this.volume : this.squelch, battery: this.scenario.settings.battery ?? "BATT 4.18V" } : undefined,
+      func: this.func,
+      highlight: this.holds.channel ? "channel" : this.holds.department ? "department" : this.holds.site ? "site" : this.holds.system ? "system" : null,
+      call: onChannel && chan ? { tgid: trunk ? tgid : undefined, service: this.serviceName(chan.serviceType) } : undefined,
     });
     return lines;
+  }
+
+  /** Whether the screen shows a channel: during a call and its delay, and always under a channel hold. */
+  private showsChannel(): boolean {
+    return this.call !== null || this.holds.channel;
+  }
+
+  /** A channel's service type (an RR tag id) by the name the radio shows: 2 is Law Dispatch. */
+  private serviceName(tag: string | undefined): string | undefined {
+    if (!tag) return undefined;
+    const n = Number(tag);
+    return this.serviceNames.get(n >= 208 ? `CST${n - 207}` : `PST${n}`);
   }
 
   sts(): string {
@@ -339,14 +480,15 @@ export class EmulatedRadio {
       popup: this.popup ?? undefined,
     };
     if (here && trunk) {
-      ctx.department = this.receiving && here.department ? { name: here.department.name, index: this.indexOf("department", here.department), qKey: "None", hold: this.holds.department, avoid: "Off" } : { index: UNNAMED, qKey: "None", hold: this.holds.department, avoid: "Off" };
-      ctx.tgid = this.receiving && here.channel ? { index: this.indexOf("channel", here.channel), tgid: `TGID:${here.channel.tgid ?? ""}`, name: here.channel.name, hold: this.holds.channel, nTag: "None" } : { index: UNNAMED, tgid: "TGID: ---", hold: this.holds.channel, nTag: "None" };
+      const named = this.showsChannel();
+      ctx.department = (named || this.holds.department) && here.department ? { name: here.department.name, index: this.indexOf("department", here.department), qKey: "None", hold: this.holds.department, avoid: "Off" } : { index: UNNAMED, qKey: "None", hold: this.holds.department, avoid: "Off" };
+      ctx.tgid = named && here.channel ? { index: this.indexOf("channel", here.channel), tgid: `TGID:${here.channel.tgid ?? ""}`, name: here.channel.name, hold: this.holds.channel, nTag: "None" } : { index: UNNAMED, tgid: "TGID: ---", hold: this.holds.channel, nTag: "None" };
       if (here.site) ctx.site = { name: here.site.name, index: this.indexOf("site", here.site), qKey: "None", hold: this.holds.site, mod: "NFM" };
       if (here.site) ctx.siteFrequency = { freq: Number(here.site.frequencies[0] ?? "0").toFixed(6).padStart(10), nac: here.site.nac ?? "0", search: here.site.nacSearch === true };
       // Measured on the owner's radio: a site hold puts "SITE HOLD" in InfoArea1 (captures/live-gsi.bin).
       // The texts for the other holds have not been captured yet; they stay out until they are.
       if (this.holds.site) ctx.infoArea1 = "SITE HOLD";
-      ctx.overwrite = this.receiving ? undefined : here.site?.nacSearch ? "ID Searching..." : "ID Scanning...";
+      ctx.overwrite = named ? undefined : here.site?.nacSearch ? "ID Searching..." : "ID Scanning...";
     } else if (here) {
       ctx.department = here.department ? { name: here.department.name, index: this.indexOf("department", here.department), qKey: "None", hold: this.holds.department, avoid: "Off" } : { index: UNNAMED, qKey: "None", hold: this.holds.department, avoid: "Off" };
       if (here.channel) ctx.conv = { name: here.channel.name, index: this.indexOf("channel", here.channel), freq: ` ${Number(here.channel.frequency ?? "0").toFixed(6).padStart(10)}MHz`, mod: here.channel.modulation ?? "NFM", hold: this.holds.channel, nTag: "None", avoid: "Off" };
@@ -508,21 +650,17 @@ export class EmulatedRadio {
           this.flash(["Close Call", this.closeCall === "Off" ? "CC Off" : this.closeCall]);
           return;
         }
-        this.holds.system = !this.holds.system;
-        this.flash([`System Hold ${this.holds.system ? "On" : "Off"}`, ""]);
+        this.setHold("system", !this.holds.system);
         return;
       case "B":
         if (func) {
-          this.holds.site = !this.holds.site;
-          this.flash([`Site Hold ${this.holds.site ? "On" : "Off"}`, ""]);
+          this.setHold("site", !this.holds.site);
           return;
         }
-        this.holds.department = !this.holds.department;
-        this.flash([`Department Hold ${this.holds.department ? "On" : "Off"}`, ""]);
+        this.setHold("department", !this.holds.department);
         return;
       case "C":
-        this.holds.channel = !this.holds.channel;
-        this.flash([`Channel Hold ${this.holds.channel ? "On" : "Off"}`, ""]);
+        this.setHold("channel", !this.holds.channel);
         return;
       case "4":
         if (func) {
@@ -545,11 +683,32 @@ export class EmulatedRadio {
         this.flash(["Avoid", "Temporary Avoid"]);
         return;
       default:
-        if (/^\d$/.test(key)) {
+        // Func then a number is that key's function (dimmer, weather, display mode...), not a quick key
+        if (/^\d$/.test(key) && !func) {
           this.quickKeyNav = { digits: key };
           this.touch();
         }
     }
+  }
+
+  /**
+   * A hold on or off. A system, department or site hold flashes its popup (the owner's radio: "Site Hold
+   * On"); a channel hold has none: the channel row is highlighted and the radio stays on it. A hold taken
+   * between calls holds what was last received; releasing it lets the scanning carry on.
+   */
+  private setHold(kind: keyof EmulatedRadio["holds"], on: boolean): void {
+    this.holds[kind] = on;
+    if (kind === "channel") {
+      if (!on) {
+        this.call = null;
+        this.receiving = false;
+        this.nextCallAt = this.clock() + this.idleGap();
+      }
+      this.touch();
+      return;
+    }
+    const label = { system: "System", department: "Department", site: "Site" }[kind];
+    this.flash([`${label} Hold ${on ? "On" : "Off"}`, ""]);
   }
 
   /** Quick Key Navigation: digits build a quick key 1-99, E takes it and toggles the list, Menu or Avoid leaves. */
@@ -637,6 +796,7 @@ export class EmulatedRadio {
 
   private menuChanged(): void {
     this.lastMenuSnapshot = this.lastMenuSnapshot && this.menu.open ? { ...this.lastMenuSnapshot, at: this.clock() } : null;
+    this.syncQuickKeys();
     this.touch();
   }
 
@@ -789,11 +949,12 @@ export class EmulatedRadio {
       }
       case "HLD":
         if (args.length !== 3) return "ERR";
-        if (args[0] === "SYS") this.holds.system = true;
-        else if (args[0] === "DEPT") this.holds.department = true;
-        else if (args[0] === "SITE") this.holds.site = true;
-        else if (args[0] === "CFREQ" || args[0] === "TGID") this.holds.channel = true;
-        this.touch();
+        // as the soft keys do (RadioFreq's hold tiles send HLD; whether the radio flashes on HLD is open)
+        if (args[0] === "SYS") this.setHold("system", true);
+        else if (args[0] === "DEPT") this.setHold("department", true);
+        else if (args[0] === "SITE") this.setHold("site", true);
+        else if (args[0] === "CFREQ" || args[0] === "TGID") this.setHold("channel", true);
+        else this.touch();
         return "HLD,OK";
       case "NXT":
       case "PRV":
@@ -877,6 +1038,10 @@ export class EmulatedRadio {
     this.quickKeyNav = null;
     this.loadingUntil = 0;
     this.pos = this.firstPosition();
+    this.call = null;
+    this.receiving = false;
+    this.nextCallAt = this.clock() + this.idleGap();
+    this.seedQuickKeySettings();
     this.volume = this.scenario.settings.volume;
     this.squelch = this.scenario.settings.squelch;
     this.lastGsiContext = null;

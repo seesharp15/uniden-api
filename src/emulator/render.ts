@@ -64,13 +64,19 @@ export interface ScanScreen {
   icons: string;
   knob?: { kind: "volume" | "squelch"; level: number; battery: string } | undefined;
   softKeys?: [string, string, string] | undefined;
+  /** Func lit: the F glyph (0x02 0x03) opens the top row, as the owner's radio draws it. */
+  func?: boolean | undefined;
+  /** The held level's row is highlighted (its style row all `*`), as the owner's radio draws a hold. */
+  highlight?: "system" | "department" | "site" | "channel" | null | undefined;
+  /** During a call: the talkgroup row (`TGID:191h`) and the service type row (`Law Dispatch`). */
+  call?: { tgid?: string | undefined; service?: string | undefined } | undefined;
 }
 
 /** The detail screen while scanning, 17 lines, lines 5, 7 and 9 large (the system, department and status). */
 export function scanLines(s: ScanScreen): Line[] {
   const two = (n: number) => String(n).padStart(2);
   const lines: Line[] = [
-    { text: `              ${clockText(s.clock)}`.padEnd(SMALL) },
+    { text: `${s.func ? "\x02\x03" : "  "}            ${clockText(s.clock)}`.padEnd(SMALL) },
     { text: `F0:${s.fqk}               ${s.icons}` },
     { text: `S0:${s.sqk}   VOL:${two(s.volume)} SQL:${two(s.squelch)} ` },
     { text: `D0:${s.dqk}   Tag:${s.tag} ` },
@@ -79,8 +85,8 @@ export function scanLines(s: ScanScreen): Line[] {
     { text: s.department, large: true },
     { text: s.site },
     { text: s.status, large: true },
-    { text: "" },
-    { text: s.nac ? `                P25 NAC:${s.nac}h  ` : "" },
+    { text: s.call?.tgid ? `TGID:${s.call.tgid}`.padEnd(SMALL) : "" },
+    { text: s.call ? (s.call.service ?? "").padEnd(SMALL) : s.nac ? `                P25 NAC:${s.nac}h  ` : "" },
     { text: `Sys ID: ---      ${s.frequency}MHz` },
     { text: "RFSS ID: ---    Site ID: ---  " },
     { text: `WACN: ---       NOISE:${s.noise}   ` },
@@ -88,6 +94,11 @@ export function scanLines(s: ScanScreen): Line[] {
     { text: s.meter ? `               ${s.meter}` : "" },
     { text: ` ${(s.softKeys ?? ["SYSTEM", "DEPT", "CHANNEL"]).map((k, i) => fit(k, i === 0 ? 9 : 10)).join(" ")}`, style: "********* ********** *********" },
   ];
+  const held = { system: 4, department: 6, site: 7, channel: 8 } as const;
+  if (s.highlight) {
+    const row = lines[held[s.highlight]];
+    if (row) row.style = "*".repeat(row.large ? LARGE : SMALL);
+  }
   if (s.knob) {
     const filled = Math.min(s.knob.level, 15);
     const empty = 15 - filled;

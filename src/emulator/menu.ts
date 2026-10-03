@@ -16,10 +16,12 @@ export interface MenuLevel {
   /** Where this level's setting lives: the ancestors' names and its own, joined. */
   key: string;
   /** The entries as shown, in order, with the tree node behind each (an instance has a synthetic node). */
-  entries: { name: string; node: MenuNode; value?: string | undefined; hidden: boolean; index: number }[];
+  entries: { name: string; node: MenuNode; value?: string | undefined; hidden: boolean; index: number; instanceOf?: string | undefined }[];
   cursor: number;
-  /** The MSI page cursor: each MSI read returns the next page and wraps. */
+  /** Unused: MSI lists the 20 entries around the cursor (see `nextPage`). Kept for snapshots. */
   page: number;
+  /** The owner's object this level is about (a favorites list, a system, ...), when entered through one. */
+  instance?: { kind: string; name: string } | undefined;
   /** For number entry. */
   input?: { text: string; fresh: boolean } | undefined;
   /** A prompt that is one step of a sequence (Set Date asks the year, then the month, then the day). */
@@ -97,9 +99,12 @@ export class MenuEngine {
     return null;
   }
 
-  private push(node: MenuNode, sequence?: MenuLevel["sequence"]): void {
+  private push(node: MenuNode, sequence?: MenuLevel["sequence"], instance?: MenuLevel["instance"]): void {
     const key = [...this.stack.map((l) => l.node.name), node.name].join(" > ");
-    const level: MenuLevel = { node, key, entries: this.entriesOf(node, key), cursor: 0, page: 0, sequence };
+    const level: MenuLevel = { node, key, entries: [], cursor: 0, page: 0, sequence, instance };
+    this.stack.push(level);
+    level.entries = this.entriesOf(node, key);
+    this.stack.pop();
     if (node.type === "value-list") {
       const current = this.settings.get(key) ?? node.default;
       const at = level.entries.findIndex((e) => e.name === current);
@@ -114,8 +119,8 @@ export class MenuEngine {
   private entriesOf(node: MenuNode, key: string): MenuLevel["entries"] {
     const entries: MenuLevel["entries"] = [];
     let index = 0;
-    const add = (name: string, child: MenuNode, value?: string) => {
-      entries.push({ name, node: child, value, hidden: child.hiddenFromMsi === true, index: index++ });
+    const add = (name: string, child: MenuNode, value?: string, instanceOf?: string) => {
+      entries.push({ name, node: child, value, hidden: child.hiddenFromMsi === true, index: index++, instanceOf });
     };
     const rowValue = (name: string, child: MenuNode, kind?: string) => this.settings.get(`${key} > ${name}`) ?? (kind ? this.instanceValue(kind, name) : undefined) ?? child.default ?? "Off";
     if (node.type === "value-list") {
@@ -129,7 +134,7 @@ export class MenuEngine {
       for (const c of node.children ?? []) if (c.name !== "{instance}") add(c.name, c, c.type === "onoff-row" ? rowValue(c.name, c) : undefined);
       for (const name of this.instances(kind)) {
         const child = template ? { ...template, name } : { name, type: "menu" as const, effect: "reversible" as const, crawlSafe: true, sources: [] };
-        add(name, child, child.type === "onoff-row" ? rowValue(name, child, kind) : undefined);
+        add(name, child, child.type === "onoff-row" ? rowValue(name, child, kind) : undefined, kind);
       }
       return entries;
     }
@@ -140,20 +145,35 @@ export class MenuEngine {
     return entries;
   }
 
-  /** The owner's objects a level lists, from the scenario. */
+  /** The object of a kind the menu was entered through (the nearest one up the stack), by name. */
+  private through(kind: string): string | undefined {
+    for (const level of [...this.stack].reverse()) if (level.instance?.kind === kind) return level.instance.name;
+    return undefined;
+  }
+
+  /**
+   * The owner's objects a level lists, from the scenario: under a favorites list only its systems,
+   * under a system only its sites and departments, under a department only its channels.
+   */
   private instances(kind: string): string[] {
     const s = this.scenario;
+    const listName = this.through("favorites-list");
+    const lists = listName === undefined ? s.lists : s.lists.filter((l) => l.name === listName);
+    const systemName = this.through("system");
+    const systems = lists.flatMap((l) => l.systems).filter((x) => systemName === undefined || x.name === systemName);
+    const departmentName = this.through("department");
+    const departments = systems.flatMap((x) => x.departments).filter((d) => departmentName === undefined || d.name === departmentName);
     switch (kind) {
       case "favorites-list":
         return s.lists.map((l) => l.name);
       case "system":
-        return s.lists.flatMap((l) => l.systems.map((x) => x.name));
+        return systems.map((x) => x.name);
       case "site":
-        return s.lists.flatMap((l) => l.systems.flatMap((x) => (x.sites ?? []).map((y) => y.name)));
+        return systems.flatMap((x) => (x.sites ?? []).map((y) => y.name));
       case "department":
-        return s.lists.flatMap((l) => l.systems.flatMap((x) => x.departments.map((d) => d.name)));
+        return departments.map((d) => d.name);
       case "channel":
-        return s.lists.flatMap((l) => l.systems.flatMap((x) => x.departments.flatMap((d) => d.channels.map((c) => c.name))));
+        return departments.flatMap((d) => d.channels.map((c) => c.name));
       default:
         return [];
     }
@@ -196,7 +216,7 @@ export class MenuEngine {
       return "flipped";
     }
     if (e.node.type === "menu" || e.node.type === "value-list" || e.node.type === "number" || e.node.type === "text" || e.node.type === "instance-list" || e.node.type === "onoff-list" || e.node.type === "location") {
-      this.push(e.node);
+      this.push(e.node, undefined, e.instanceOf ? { kind: e.instanceOf, name: e.name } : undefined);
       return "entered";
     }
     if (INFO_TYPES.has(e.node.type)) {
@@ -273,13 +293,18 @@ export class MenuEngine {
     return this.enter();
   }
 
-  /** The next MSI page for the current level; each read advances and wraps. */
+  /**
+   * The MSI page for the current level: the 20 listed entries around the cursor. Reading again without
+   * moving returns the same page; moving the cursor past them brings the next (RadioFreq's
+   * docs/live/sds100-behavior.md: "Move the cursor with the knob and read again").
+   */
   nextPage(): { page: number; pages: number } {
     const l = this.level;
     if (!l) return { page: 0, pages: 1 };
-    const pages = Math.max(1, Math.ceil(this.listed().length / 20));
-    const page = l.page;
-    l.page = (l.page + 1) % pages;
-    return { page, pages };
+    const listed = this.listed();
+    const pages = Math.max(1, Math.ceil(listed.length / 20));
+    const current = l.entries[l.cursor];
+    const at = current ? listed.indexOf(current) : -1;
+    return { page: at >= 0 ? Math.floor(at / 20) : 0, pages };
   }
 }
