@@ -47,3 +47,7 @@ export type { HoldKind, HoldResult, MonitorItem, MonitorOutcome, ResumeResult } 
 export { applyHold, leaveMenu, monitorItem, monitorLists, reconcileMonitor, resumeScan, setListMonitor, switchOnOffRow, waitForSnapshot } from "./routines.js";
 export type { AnalysisSession, AnalysisView, LogEntry, SessionStore, SessionSummary } from "./analysis.js";
 export { ANALYSIS_COMMANDS, ANALYSIS_ELEMENTS, AnalysisSessions, AnalysisState, MemorySessionStore, describeSession } from "./analysis.js";
+export type { Api, ApiOptions, Method, Route, RouteContext, RouteEffect, ToggleJob, WireReply } from "./http/api.js";
+export { createApi, frameText, frameToJson, toApiError } from "./http/api.js";
+export type { OpenApiOptions } from "./http/openapi.js";
+export { openApiDocument } from "./http/openapi.js";
