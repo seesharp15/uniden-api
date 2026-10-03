@@ -1,0 +1,1783 @@
+{
+  "generated": "2026-10-03",
+  "interim": "Seeded from the Python package's catalog on 2026-10-03; the sourced record from the research workshop replaces it.",
+  "keys": [
+    {
+      "code": "M",
+      "label": "Menu"
+    },
+    {
+      "code": "F",
+      "label": "Func, the F key; the rotary knob on a BCD536HP"
+    },
+    {
+      "code": "L",
+      "label": "Avoid"
+    },
+    {
+      "code": ".",
+      "label": "Dot, also No"
+    },
+    {
+      "code": "E",
+      "label": "Enter, also Yes"
+    },
+    {
+      "code": ">",
+      "label": "Rotary knob right"
+    },
+    {
+      "code": "<",
+      "label": "Rotary knob left"
+    },
+    {
+      "code": "^",
+      "label": "Rotary knob push"
+    },
+    {
+      "code": "V",
+      "label": "Backlight on an SDS100; volume knob push on a BCD536HP"
+    },
+    {
+      "code": "Q",
+      "label": "Squelch knob push; not on an SDS100"
+    },
+    {
+      "code": "Y",
+      "label": "Replay"
+    },
+    {
+      "code": "A",
+      "label": "Soft key 1, System; also leaves an analysis and resumes scanning"
+    },
+    {
+      "code": "B",
+      "label": "Soft key 2, Department"
+    },
+    {
+      "code": "C",
+      "label": "Soft key 3, Channel"
+    },
+    {
+      "code": "Z",
+      "label": "Zip"
+    },
+    {
+      "code": "T",
+      "label": "Service type; not on an SDS100"
+    },
+    {
+      "code": "R",
+      "label": "Range"
+    },
+    {
+      "code": "0",
+      "label": "Keypad 0"
+    },
+    {
+      "code": "1",
+      "label": "Keypad 1"
+    },
+    {
+      "code": "2",
+      "label": "Keypad 2"
+    },
+    {
+      "code": "3",
+      "label": "Keypad 3"
+    },
+    {
+      "code": "4",
+      "label": "Keypad 4"
+    },
+    {
+      "code": "5",
+      "label": "Keypad 5"
+    },
+    {
+      "code": "6",
+      "label": "Keypad 6"
+    },
+    {
+      "code": "7",
+      "label": "Keypad 7"
+    },
+    {
+      "code": "8",
+      "label": "Keypad 8"
+    },
+    {
+      "code": "9",
+      "label": "Keypad 9"
+    }
+  ],
+  "keyModes": [
+    {
+      "value": "P",
+      "label": "press",
+      "documented": true
+    },
+    {
+      "value": "L",
+      "label": "long press (BCD396T family; Uniden's x36 client does not use it)",
+      "documented": false
+    },
+    {
+      "value": "H",
+      "label": "hold down (Uniden's x36 client sends it on mouse down)",
+      "documented": false
+    },
+    {
+      "value": "R",
+      "label": "release (Uniden's x36 client sends it on mouse up)",
+      "documented": false
+    }
+  ],
+  "avoidStatus": [
+    {
+      "value": 1,
+      "label": "Permanent"
+    },
+    {
+      "value": 2,
+      "label": "Temporary"
+    },
+    {
+      "value": 3,
+      "label": "Stop avoiding"
+    }
+  ],
+  "holdTargets": [
+    "BAND_SCOPE",
+    "CC",
+    "CCHIT",
+    "CFREQ",
+    "CS_FREQ",
+    "DEPT",
+    "FTO",
+    "IREC_FILE",
+    "QS_FREQ",
+    "RPTR_FREQ",
+    "SITE",
+    "STGID",
+    "SWS_FREQ",
+    "SYS",
+    "TGID",
+    "UREC_FILE",
+    "WX"
+  ],
+  "navTargets": [
+    "BAND_SCOPE",
+    "CC",
+    "CCHIT",
+    "CFREQ",
+    "CS_FREQ",
+    "DEPT",
+    "FTO",
+    "IREC_FILE",
+    "QS_FREQ",
+    "RPTR_FREQ",
+    "SITE",
+    "STGID",
+    "SWS_FREQ",
+    "SYS",
+    "TGID",
+    "UREC_FILE",
+    "WX"
+  ],
+  "avoidTargets": [
+    "AFREQ",
+    "ATGID",
+    "CCHIT",
+    "CFREQ",
+    "CNV_DISCOV",
+    "DEPT",
+    "SITE",
+    "SYS",
+    "TGID",
+    "TRN_DISCOV"
+  ],
+  "targets": {
+    "AFREQ": {
+      "avoid": [
+        "frequency",
+        "empty"
+      ],
+      "hold": null,
+      "hold_note": "unsupported",
+      "label": "Search frequency to avoid",
+      "nav": null,
+      "nav_note": "unsupported",
+      "parent": "empty"
+    },
+    "ATGID": {
+      "avoid": [
+        "TGID",
+        "parent system Index"
+      ],
+      "hold": null,
+      "hold_note": "unsupported",
+      "label": "Avoided talkgroup",
+      "nav": null,
+      "nav_note": "unsupported",
+      "parent": "system Index"
+    },
+    "BAND_SCOPE": {
+      "avoid": null,
+      "avoid_note": "unsupported",
+      "hold": [
+        "frequency",
+        "empty"
+      ],
+      "label": "Band scope frequency",
+      "nav": [
+        "frequency",
+        "empty"
+      ],
+      "parent": "unsupported"
+    },
+    "CC": {
+      "avoid": null,
+      "avoid_note": "use AFREQ",
+      "hold": [
+        "empty",
+        "empty"
+      ],
+      "label": "Current Close Call hit",
+      "nav": [
+        "empty",
+        "empty"
+      ],
+      "parent": "unsupported"
+    },
+    "CCHIT": {
+      "avoid": [
+        "CC channel Index",
+        "empty"
+      ],
+      "hold": [
+        "CC channel Index",
+        "empty"
+      ],
+      "label": "Close Call hits channel",
+      "nav": [
+        "CC channel Index",
+        "empty"
+      ],
+      "parent": "department Index"
+    },
+    "CFREQ": {
+      "avoid": [
+        "channel Index",
+        "empty"
+      ],
+      "hold": [
+        "channel Index",
+        "empty"
+      ],
+      "label": "Conventional channel",
+      "nav": [
+        "channel Index",
+        "empty"
+      ],
+      "parent": "department Index"
+    },
+    "CNV_DISCOV": {
+      "avoid": [
+        "frequency",
+        "empty"
+      ],
+      "hold": null,
+      "hold_note": "unsupported",
+      "label": "Conventional discovery session",
+      "nav": null,
+      "nav_note": "unsupported",
+      "parent": "empty"
+    },
+    "CS_BANK": {
+      "avoid": null,
+      "avoid_note": "unsupported",
+      "hold": null,
+      "hold_note": "unsupported",
+      "label": "Custom search bank",
+      "nav": null,
+      "nav_note": "unsupported",
+      "parent": "empty"
+    },
+    "CS_FREQ": {
+      "avoid": null,
+      "avoid_note": "use AFREQ",
+      "hold": [
+        "frequency",
+        "parent bank Index"
+      ],
+      "label": "Custom search frequency",
+      "nav": [
+        "frequency",
+        "parent bank Index"
+      ],
+      "parent": "unsupported"
+    },
+    "DEPT": {
+      "avoid": [
+        "department Index",
+        "empty"
+      ],
+      "hold": [
+        "department Index",
+        "parent system Index"
+      ],
+      "label": "Department",
+      "nav": [
+        "department Index",
+        "parent system Index"
+      ],
+      "parent": "system Index"
+    },
+    "FL": {
+      "avoid": null,
+      "avoid_note": "unsupported",
+      "hold": null,
+      "hold_note": "unsupported",
+      "label": "Favorites list",
+      "nav": null,
+      "nav_note": "unsupported",
+      "parent": "empty"
+    },
+    "FTO": {
+      "avoid": null,
+      "avoid_note": "unsupported",
+      "hold": [
+        "tone-out channel Index",
+        "empty"
+      ],
+      "label": "Tone-out channel",
+      "nav": [
+        "tone-out channel Index",
+        "empty"
+      ],
+      "parent": "empty"
+    },
+    "IREC_FILE": {
+      "avoid": null,
+      "avoid_note": "unsupported",
+      "hold": [
+        "file Index",
+        "empty"
+      ],
+      "label": "Replay file",
+      "nav": [
+        "empty",
+        "empty (merged",
+        "unclear source row)"
+      ],
+      "parent": "empty"
+    },
+    "QS_FREQ": {
+      "avoid": null,
+      "avoid_note": "use AFREQ",
+      "hold": [
+        "frequency",
+        "empty"
+      ],
+      "label": "Quick search frequency",
+      "nav": [
+        "frequency",
+        "empty"
+      ],
+      "parent": "unsupported"
+    },
+    "RPTR_FREQ": {
+      "avoid": null,
+      "avoid_note": "cannot avoid repeater frequency",
+      "hold": [
+        "frequency",
+        "empty"
+      ],
+      "label": "Repeater find frequency",
+      "nav": [
+        "frequency",
+        "empty"
+      ],
+      "parent": "unsupported"
+    },
+    "SFREQ": {
+      "avoid": null,
+      "avoid_note": "unsupported",
+      "hold": null,
+      "hold_note": "unsupported",
+      "label": "Site frequency",
+      "nav": null,
+      "nav_note": "unsupported",
+      "parent": "site Index"
+    },
+    "SITE": {
+      "avoid": [
+        "site Index",
+        "empty"
+      ],
+      "hold": [
+        "site Index",
+        "empty"
+      ],
+      "label": "Site",
+      "nav": [
+        "site Index",
+        "empty"
+      ],
+      "parent": "system Index"
+    },
+    "STGID": {
+      "avoid": null,
+      "avoid_note": "use ATGID",
+      "hold": [
+        "TGID",
+        "site Index"
+      ],
+      "label": "Live talkgroup at a site",
+      "nav": [
+        "TGID",
+        "site Index"
+      ],
+      "parent": "unsupported"
+    },
+    "SWS_FREQ": {
+      "avoid": null,
+      "avoid_note": "use AFREQ",
+      "hold": [
+        "frequency",
+        "parent department Index"
+      ],
+      "label": "Search-with-scan frequency",
+      "nav": [
+        "frequency",
+        "parent department Index"
+      ],
+      "parent": "unsupported"
+    },
+    "SYS": {
+      "avoid": [
+        "system Index",
+        "empty"
+      ],
+      "hold": [
+        "system Index",
+        "empty"
+      ],
+      "label": "System",
+      "nav": [
+        "system Index",
+        "empty"
+      ],
+      "parent": "favorites Index"
+    },
+    "TGID": {
+      "avoid": [
+        "channel Index",
+        "empty"
+      ],
+      "hold": [
+        "channel Index",
+        "empty"
+      ],
+      "label": "Talkgroup channel",
+      "nav": [
+        "channel Index",
+        "empty"
+      ],
+      "parent": "department Index"
+    },
+    "TRN_DISCOV": {
+      "avoid": [
+        "TGID",
+        "empty"
+      ],
+      "hold": null,
+      "hold_note": "unsupported",
+      "label": "Trunking discovery session",
+      "nav": null,
+      "nav_note": "unsupported",
+      "parent": "empty"
+    },
+    "UREC_FILE": {
+      "avoid": null,
+      "avoid_note": "unsupported",
+      "hold": [
+        "file Index",
+        "empty"
+      ],
+      "label": "Recording file",
+      "nav": [
+        "file Index",
+        "empty"
+      ],
+      "parent": "folder Index"
+    },
+    "UREC_FOLDER": {
+      "avoid": null,
+      "avoid_note": "unsupported",
+      "hold": null,
+      "hold_note": "cannot select folder",
+      "label": "Recording folder",
+      "nav": null,
+      "nav_note": "cannot select folder",
+      "parent": "empty"
+    },
+    "WX": {
+      "avoid": null,
+      "avoid_note": "unsupported",
+      "hold": [
+        "WX channel Index",
+        "empty"
+      ],
+      "label": "Weather channel",
+      "nav": [
+        "WX channel Index",
+        "empty"
+      ],
+      "parent": "empty"
+    }
+  },
+  "targetLabels": {
+    "AFREQ": "Search frequency to avoid",
+    "ATGID": "Avoided talkgroup",
+    "BAND_SCOPE": "Band scope frequency",
+    "CC": "Current Close Call hit",
+    "CCHIT": "Close Call hits channel",
+    "CFREQ": "Conventional channel",
+    "CNV_DISCOV": "Conventional discovery session",
+    "CS_BANK": "Custom search bank",
+    "CS_FREQ": "Custom search frequency",
+    "DEPT": "Department",
+    "FL": "Favorites list",
+    "FTO": "Tone-out channel",
+    "IREC_FILE": "Replay file",
+    "QS_FREQ": "Quick search frequency",
+    "RPTR_FREQ": "Repeater find frequency",
+    "SFREQ": "Site frequency",
+    "SITE": "Site",
+    "STGID": "Live talkgroup at a site",
+    "SWS_FREQ": "Search-with-scan frequency",
+    "SYS": "System",
+    "TGID": "Talkgroup channel",
+    "TRN_DISCOV": "Trunking discovery session",
+    "UREC": "Recording folder",
+    "UREC_FILE": "Recording file",
+    "UREC_FOLDER": "Recording folder",
+    "WX": "Weather channel"
+  },
+  "listKinds": [
+    {
+      "kind": "AFREQ",
+      "parent": null,
+      "label": "Search frequency to avoid"
+    },
+    {
+      "kind": "ATGID",
+      "parent": "system",
+      "label": "Avoided talkgroup"
+    },
+    {
+      "kind": "CCHIT",
+      "parent": "department",
+      "label": "Close Call hits channel"
+    },
+    {
+      "kind": "CFREQ",
+      "parent": "department",
+      "label": "Conventional channel"
+    },
+    {
+      "kind": "CNV_DISCOV",
+      "parent": null,
+      "label": "Conventional discovery session"
+    },
+    {
+      "kind": "CS_BANK",
+      "parent": null,
+      "label": "Custom search bank"
+    },
+    {
+      "kind": "DEPT",
+      "parent": "system",
+      "label": "Department"
+    },
+    {
+      "kind": "FL",
+      "parent": null,
+      "label": "Favorites list"
+    },
+    {
+      "kind": "FTO",
+      "parent": null,
+      "label": "Tone-out channel"
+    },
+    {
+      "kind": "IREC_FILE",
+      "parent": null,
+      "label": "Replay file"
+    },
+    {
+      "kind": "SFREQ",
+      "parent": "site",
+      "label": "Site frequency"
+    },
+    {
+      "kind": "SITE",
+      "parent": "system",
+      "label": "Site"
+    },
+    {
+      "kind": "SYS",
+      "parent": "favorites list",
+      "label": "System"
+    },
+    {
+      "kind": "TGID",
+      "parent": "department",
+      "label": "Talkgroup channel"
+    },
+    {
+      "kind": "TRN_DISCOV",
+      "parent": null,
+      "label": "Trunking discovery session"
+    },
+    {
+      "kind": "UREC",
+      "parent": null,
+      "label": "Recording folder"
+    },
+    {
+      "kind": "UREC_FILE",
+      "parent": "folder",
+      "label": "Recording file"
+    },
+    {
+      "kind": "UREC_FOLDER",
+      "parent": null,
+      "label": "Recording folder"
+    },
+    {
+      "kind": "WX",
+      "parent": null,
+      "label": "Weather channel"
+    }
+  ],
+  "listFields": {
+    "FL": [
+      "I",
+      "n",
+      "d",
+      "e",
+      "x",
+      " ",
+      "N",
+      "a",
+      "m",
+      "e",
+      " ",
+      "M",
+      "o",
+      "n",
+      "i",
+      "t",
+      "o",
+      "r",
+      " ",
+      "Q",
+      "_",
+      "K",
+      "e",
+      "y",
+      " ",
+      "N",
+      "_",
+      "T",
+      "a",
+      "g"
+    ],
+    "SYS": [
+      "I",
+      "n",
+      "d",
+      "e",
+      "x",
+      " ",
+      "M",
+      "y",
+      "I",
+      "d",
+      " ",
+      "N",
+      "a",
+      "m",
+      "e",
+      " ",
+      "A",
+      "v",
+      "o",
+      "i",
+      "d",
+      " ",
+      "T",
+      "y",
+      "p",
+      "e",
+      " ",
+      "Q",
+      "_",
+      "K",
+      "e",
+      "y",
+      " ",
+      "N",
+      "_",
+      "T",
+      "a",
+      "g"
+    ],
+    "DEPT": [
+      "I",
+      "n",
+      "d",
+      "e",
+      "x",
+      " ",
+      "M",
+      "y",
+      "I",
+      "d",
+      " ",
+      "N",
+      "a",
+      "m",
+      "e",
+      " ",
+      "A",
+      "v",
+      "o",
+      "i",
+      "d",
+      " ",
+      "Q",
+      "_",
+      "K",
+      "e",
+      "y"
+    ],
+    "SITE": [
+      "I",
+      "n",
+      "d",
+      "e",
+      "x",
+      " ",
+      "M",
+      "y",
+      "I",
+      "d",
+      " ",
+      "N",
+      "a",
+      "m",
+      "e",
+      " ",
+      "A",
+      "v",
+      "o",
+      "i",
+      "d",
+      " ",
+      "Q",
+      "_",
+      "K",
+      "e",
+      "y"
+    ],
+    "CFREQ": [
+      "I",
+      "n",
+      "d",
+      "e",
+      "x",
+      " ",
+      "M",
+      "y",
+      "I",
+      "d",
+      " ",
+      "N",
+      "a",
+      "m",
+      "e",
+      " ",
+      "A",
+      "v",
+      "o",
+      "i",
+      "d",
+      " ",
+      "F",
+      "r",
+      "e",
+      "q",
+      " ",
+      "M",
+      "o",
+      "d",
+      " ",
+      "S",
+      "A",
+      "S",
+      " ",
+      "S",
+      "A",
+      "L",
+      " ",
+      "S",
+      "v",
+      "c",
+      "T",
+      "y",
+      "p",
+      "e",
+      " ",
+      "N",
+      "_",
+      "T",
+      "a",
+      "g"
+    ],
+    "TGID": [
+      "I",
+      "n",
+      "d",
+      "e",
+      "x",
+      " ",
+      "M",
+      "y",
+      "I",
+      "d",
+      " ",
+      "N",
+      "a",
+      "m",
+      "e",
+      " ",
+      "A",
+      "v",
+      "o",
+      "i",
+      "d",
+      " ",
+      "T",
+      "G",
+      "I",
+      "D",
+      " ",
+      "A",
+      "u",
+      "d",
+      "i",
+      "o",
+      "T",
+      "y",
+      "p",
+      "e",
+      " ",
+      "S",
+      "v",
+      "c",
+      "T",
+      "y",
+      "p",
+      "e",
+      " ",
+      "N",
+      "_",
+      "T",
+      "a",
+      "g"
+    ],
+    "SFREQ": [
+      "I",
+      "n",
+      "d",
+      "e",
+      "x",
+      " ",
+      "F",
+      "r",
+      "e",
+      "q"
+    ],
+    "AFREQ": [
+      "F",
+      "r",
+      "e",
+      "q",
+      " ",
+      "A",
+      "v",
+      "o",
+      "i",
+      "d"
+    ],
+    "ATGID": [
+      "T",
+      "G",
+      "I",
+      "D",
+      " ",
+      "A",
+      "v",
+      "o",
+      "i",
+      "d",
+      " ",
+      "i",
+      "n",
+      "d",
+      "e",
+      "x",
+      " ",
+      "N",
+      "a",
+      "m",
+      "e",
+      " ",
+      "D",
+      "e",
+      "p",
+      "t",
+      "N",
+      "a",
+      "m",
+      "e",
+      " ",
+      "D",
+      "e",
+      "p",
+      "t",
+      "I",
+      "n",
+      "d",
+      "e",
+      "x"
+    ],
+    "FTO": [
+      "I",
+      "n",
+      "d",
+      "e",
+      "x",
+      " ",
+      "F",
+      "r",
+      "e",
+      "q",
+      " ",
+      "M",
+      "o",
+      "d",
+      " ",
+      "N",
+      "a",
+      "m",
+      "e",
+      " ",
+      "T",
+      "o",
+      "n",
+      "e",
+      "A",
+      " ",
+      "T",
+      "o",
+      "n",
+      "e",
+      "B"
+    ],
+    "CS_BANK": [
+      "I",
+      "n",
+      "d",
+      "e",
+      "x",
+      " ",
+      "N",
+      "a",
+      "m",
+      "e",
+      " ",
+      "L",
+      "o",
+      "w",
+      "e",
+      "r",
+      " ",
+      "U",
+      "p",
+      "p",
+      "e",
+      "r",
+      " ",
+      "M",
+      "o",
+      "d",
+      " ",
+      "S",
+      "t",
+      "e",
+      "p"
+    ],
+    "UREC": [
+      "I",
+      "n",
+      "d",
+      "e",
+      "x",
+      " ",
+      "N",
+      "a",
+      "m",
+      "e"
+    ],
+    "IREC_FILE": [
+      "I",
+      "n",
+      "d",
+      "e",
+      "x",
+      " ",
+      "N",
+      "a",
+      "m",
+      "e",
+      " ",
+      "T",
+      "i",
+      "m",
+      "e"
+    ],
+    "UREC_FILE": [
+      "I",
+      "n",
+      "d",
+      "e",
+      "x",
+      " ",
+      "N",
+      "a",
+      "m",
+      "e",
+      " ",
+      "T",
+      "i",
+      "m",
+      "e"
+    ],
+    "TRN_DISCOV": [
+      "N",
+      "a",
+      "m",
+      "e",
+      " ",
+      "D",
+      "e",
+      "l",
+      "a",
+      "y",
+      " ",
+      "L",
+      "o",
+      "g",
+      "g",
+      "i",
+      "n",
+      "g",
+      " ",
+      "D",
+      "u",
+      "r",
+      "a",
+      "t",
+      "i",
+      "o",
+      "n",
+      " ",
+      "C",
+      "o",
+      "m",
+      "p",
+      "a",
+      "r",
+      "e",
+      "D",
+      "B",
+      " ",
+      "S",
+      "y",
+      "s",
+      "t",
+      "e",
+      "m",
+      "N",
+      "a",
+      "m",
+      "e",
+      " ",
+      "S",
+      "y",
+      "s",
+      "t",
+      "e",
+      "m",
+      "T",
+      "y",
+      "p",
+      "e",
+      " ",
+      "S",
+      "i",
+      "t",
+      "e",
+      "N",
+      "a",
+      "m",
+      "e",
+      " ",
+      "T",
+      "i",
+      "m",
+      "e",
+      "O",
+      "u",
+      "t",
+      "T",
+      "i",
+      "m",
+      "e",
+      "r",
+      " ",
+      "A",
+      "u",
+      "t",
+      "o",
+      "S",
+      "t",
+      "o",
+      "r",
+      "e"
+    ],
+    "CNV_DISCOV": [
+      "N",
+      "a",
+      "m",
+      "e",
+      " ",
+      "L",
+      "o",
+      "w",
+      "e",
+      "r",
+      " ",
+      "U",
+      "p",
+      "p",
+      "e",
+      "r",
+      " ",
+      "M",
+      "o",
+      "d",
+      " ",
+      "S",
+      "t",
+      "e",
+      "p",
+      " ",
+      "D",
+      "e",
+      "l",
+      "a",
+      "y",
+      " ",
+      "L",
+      "o",
+      "g",
+      "g",
+      "i",
+      "n",
+      "i",
+      "g",
+      " ",
+      "C",
+      "o",
+      "m",
+      "p",
+      "a",
+      "r",
+      "e",
+      "D",
+      "B",
+      " ",
+      "D",
+      "u",
+      "r",
+      "a",
+      "t",
+      "i",
+      "o",
+      "n",
+      " ",
+      "T",
+      "i",
+      "m",
+      "e",
+      "O",
+      "u",
+      "t",
+      "T",
+      "i",
+      "m",
+      "e",
+      "r",
+      " ",
+      "A",
+      "u",
+      "t",
+      "o",
+      "S",
+      "t",
+      "o",
+      "r",
+      "e"
+    ]
+  },
+  "jpmModes": [
+    {
+      "value": "CC_MODE",
+      "label": "Close Call",
+      "needsIndex": false
+    },
+    {
+      "value": "CDIS_MODE",
+      "label": "Conventional Discovery",
+      "needsIndex": true
+    },
+    {
+      "value": "CTM_MODE",
+      "label": "Custom Search ranges",
+      "needsIndex": false
+    },
+    {
+      "value": "FTO_MODE",
+      "label": "Tone-Out standby",
+      "needsIndex": false
+    },
+    {
+      "value": "IREC_MODE",
+      "label": "Replay recent audio",
+      "needsIndex": false
+    },
+    {
+      "value": "QSH_MODE",
+      "label": "Quick Search hold on one frequency",
+      "needsIndex": false
+    },
+    {
+      "value": "SCN_MODE",
+      "label": "Scan the enabled lists",
+      "needsIndex": false
+    },
+    {
+      "value": "TDIS_MODE",
+      "label": "Trunk Discovery",
+      "needsIndex": true
+    },
+    {
+      "value": "UREC_MODE",
+      "label": "Play saved recordings",
+      "needsIndex": true
+    },
+    {
+      "value": "WF_MODE",
+      "label": "Waterfall display",
+      "needsIndex": false
+    },
+    {
+      "value": "WX_MODE",
+      "label": "Weather channels and alerts",
+      "needsIndex": false
+    }
+  ],
+  "mnuIds": [
+    {
+      "value": "BRDCST_SCREEN",
+      "label": "Broadcast Screen menu (no index)",
+      "needsIndex": false
+    },
+    {
+      "value": "CC",
+      "label": "Close Call menu (no index)",
+      "needsIndex": false
+    },
+    {
+      "value": "CC_BAND",
+      "label": "Close Call Band menu (no index)",
+      "needsIndex": false
+    },
+    {
+      "value": "FTO_CHANNEL",
+      "label": "Tone-out Channel menu (tone-out channel Index)",
+      "needsIndex": true
+    },
+    {
+      "value": "MONITOR_LIST",
+      "label": "Select Lists to Monitor (no index)",
+      "needsIndex": false
+    },
+    {
+      "value": "SCAN_CHANNEL",
+      "label": "Channel menu (channel Index)",
+      "needsIndex": true
+    },
+    {
+      "value": "SCAN_DEPARTMENT",
+      "label": "Department menu (department Index)",
+      "needsIndex": true
+    },
+    {
+      "value": "SCAN_SITE",
+      "label": "Site menu (site Index)",
+      "needsIndex": true
+    },
+    {
+      "value": "SCAN_SYSTEM",
+      "label": "System menu (system Index)",
+      "needsIndex": true
+    },
+    {
+      "value": "SETTINGS",
+      "label": "Settings menu (no index)",
+      "needsIndex": false
+    },
+    {
+      "value": "SRCH_OPT",
+      "label": "Search/Close Call options (no index)",
+      "needsIndex": false
+    },
+    {
+      "value": "SRCH_RANGE",
+      "label": "Custom Search Bank menu (custom-bank Index)",
+      "needsIndex": true
+    },
+    {
+      "value": "TOP",
+      "label": "Main menu (no index)",
+      "needsIndex": false
+    },
+    {
+      "value": "WX",
+      "label": "Weather operation (no index)",
+      "needsIndex": false
+    }
+  ],
+  "analysisModes": [
+    {
+      "value": "ACTIVITY_LOG",
+      "label": "Activity Log",
+      "pausable": true,
+      "parameters": [
+        "site_index"
+      ],
+      "cadenceMs": null,
+      "acknowledged": false,
+      "site": true,
+      "removedOn": []
+    },
+    {
+      "value": "BAND_SCOPE",
+      "label": "Band Scope (legacy)",
+      "pausable": false,
+      "parameters": [
+        "center_frequency",
+        "span",
+        "step",
+        "modulation"
+      ],
+      "cadenceMs": 10,
+      "acknowledged": false,
+      "site": false,
+      "removedOn": [
+        "SDS100"
+      ]
+    },
+    {
+      "value": "CURRENT_ACTIVITY",
+      "label": "Current Activity",
+      "pausable": true,
+      "parameters": [
+        "site_index"
+      ],
+      "cadenceMs": 200,
+      "acknowledged": false,
+      "site": true,
+      "removedOn": []
+    },
+    {
+      "value": "LCN_FINDER",
+      "label": "LCN Finder",
+      "pausable": false,
+      "parameters": [
+        "site_index"
+      ],
+      "cadenceMs": 500,
+      "acknowledged": false,
+      "site": true,
+      "removedOn": []
+    },
+    {
+      "value": "LCN_MONITOR",
+      "label": "LCN Monitor",
+      "pausable": true,
+      "parameters": [
+        "site_index"
+      ],
+      "cadenceMs": 1000,
+      "acknowledged": false,
+      "site": true,
+      "removedOn": []
+    },
+    {
+      "value": "RAW_DATA_OUTPUT",
+      "label": "Raw Data Output (legacy)",
+      "pausable": true,
+      "parameters": [
+        "frequency",
+        "modulation",
+        "filter",
+        "global_attenuator"
+      ],
+      "cadenceMs": null,
+      "acknowledged": false,
+      "site": false,
+      "removedOn": [
+        "SDS100"
+      ]
+    },
+    {
+      "value": "RF_POWER_PLOT",
+      "label": "RF Power Plot",
+      "pausable": true,
+      "parameters": [
+        "frequency",
+        "modulation",
+        "sampling_rate"
+      ],
+      "cadenceMs": null,
+      "acknowledged": true,
+      "site": false,
+      "removedOn": [
+        "SDS100"
+      ]
+    },
+    {
+      "value": "SYSTEM_STATUS",
+      "label": "System Status",
+      "pausable": true,
+      "parameters": [
+        "site_index"
+      ],
+      "cadenceMs": null,
+      "acknowledged": true,
+      "site": true,
+      "removedOn": []
+    }
+  ],
+  "analysisValues": {
+    "frequency": [
+      250000,
+      13000000
+    ],
+    "span": [
+      200,
+      400,
+      600,
+      800,
+      1000,
+      2000,
+      4000,
+      6000,
+      8000,
+      10000,
+      20000,
+      40000,
+      60000,
+      80000,
+      100000,
+      200000
+    ],
+    "step": [
+      500,
+      625,
+      750,
+      833,
+      1000,
+      1500,
+      2000,
+      2500,
+      5000,
+      10000
+    ],
+    "modulation": [
+      "Auto",
+      "AM",
+      "NFM",
+      "FM",
+      "WFM",
+      "FMB"
+    ],
+    "sampling_rate": [
+      100,
+      200,
+      400,
+      800
+    ]
+  },
+  "serviceTypes": [
+    {
+      "id": "PST1",
+      "name": "Multi-Dispatch"
+    },
+    {
+      "id": "PST2",
+      "name": "Law Dispatch"
+    },
+    {
+      "id": "PST3",
+      "name": "Fire Dispatch"
+    },
+    {
+      "id": "PST4",
+      "name": "EMS Dispatch"
+    },
+    {
+      "id": "PST5",
+      "name": null
+    },
+    {
+      "id": "PST6",
+      "name": "Multi-Tac"
+    },
+    {
+      "id": "PST7",
+      "name": "Law Tac"
+    },
+    {
+      "id": "PST8",
+      "name": "Fire-Tac"
+    },
+    {
+      "id": "PST9",
+      "name": "EMS-Tac"
+    },
+    {
+      "id": "PST10",
+      "name": null
+    },
+    {
+      "id": "PST11",
+      "name": "Interop"
+    },
+    {
+      "id": "PST12",
+      "name": "Hospital"
+    },
+    {
+      "id": "PST13",
+      "name": "Ham"
+    },
+    {
+      "id": "PST14",
+      "name": "Public Works"
+    },
+    {
+      "id": "PST15",
+      "name": "Aircraft"
+    },
+    {
+      "id": "PST16",
+      "name": "Federal"
+    },
+    {
+      "id": "PST17",
+      "name": "Business"
+    },
+    {
+      "id": "PST18",
+      "name": null
+    },
+    {
+      "id": "PST19",
+      "name": null
+    },
+    {
+      "id": "PST20",
+      "name": "Railroad"
+    },
+    {
+      "id": "PST21",
+      "name": "Other"
+    },
+    {
+      "id": "PST22",
+      "name": "Multi-Talk"
+    },
+    {
+      "id": "PST23",
+      "name": "Law Talk"
+    },
+    {
+      "id": "PST24",
+      "name": "Fire-Talk"
+    },
+    {
+      "id": "PST25",
+      "name": "EMS-Talk"
+    },
+    {
+      "id": "PST26",
+      "name": "Transportation"
+    },
+    {
+      "id": "PST27",
+      "name": null
+    },
+    {
+      "id": "PST28",
+      "name": null
+    },
+    {
+      "id": "PST29",
+      "name": "Emergency Ops"
+    },
+    {
+      "id": "PST30",
+      "name": "Military"
+    },
+    {
+      "id": "PST31",
+      "name": "Media"
+    },
+    {
+      "id": "PST32",
+      "name": "Schools"
+    },
+    {
+      "id": "PST33",
+      "name": "Security"
+    },
+    {
+      "id": "PST34",
+      "name": "Utilities"
+    },
+    {
+      "id": "PST35",
+      "name": null
+    },
+    {
+      "id": "PST36",
+      "name": null
+    },
+    {
+      "id": "PST37",
+      "name": "Corrections"
+    },
+    {
+      "id": "CST1",
+      "name": "Custom 1"
+    },
+    {
+      "id": "CST2",
+      "name": "Custom 2"
+    },
+    {
+      "id": "CST3",
+      "name": "Custom 3"
+    },
+    {
+      "id": "CST4",
+      "name": "Custom 4"
+    },
+    {
+      "id": "CST5",
+      "name": "Custom 5"
+    },
+    {
+      "id": "CST6",
+      "name": "Custom 6"
+    },
+    {
+      "id": "CST7",
+      "name": "Custom 7"
+    },
+    {
+      "id": "CST8",
+      "name": "Custom 8"
+    },
+    {
+      "id": "CST9",
+      "name": "Racing Officials"
+    },
+    {
+      "id": "CST10",
+      "name": "Racing Teams"
+    }
+  ],
+  "urcErrors": [
+    {
+      "code": "0001",
+      "meaning": "file access error"
+    },
+    {
+      "code": "0002",
+      "meaning": "low battery (preliminary plan)"
+    },
+    {
+      "code": "0003",
+      "meaning": "recording session over limit (preliminary plan)"
+    },
+    {
+      "code": "0004",
+      "meaning": "documented in RC2; meaning to confirm"
+    }
+  ],
+  "stsTail": [
+    "squelch",
+    "mute",
+    "reserved",
+    "weather_alert",
+    "led_1",
+    "led_2",
+    "signal_level",
+    "backlight_color",
+    "backlight_dimmer"
+  ],
+  "gstTail": [
+    "mute",
+    "alert_led",
+    "charge_led",
+    "waterfall_mode",
+    "marker_frequency",
+    "modulation",
+    "marker_position",
+    "center_frequency",
+    "lower_frequency",
+    "upper_frequency",
+    "color_mode",
+    "fft_size"
+  ]
+}

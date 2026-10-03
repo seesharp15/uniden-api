@@ -63,8 +63,8 @@ export function encodeCommand(name: string, parameters: readonly (string | numbe
   for (const p of parameters) {
     const value = String(p);
     if (/[,\r\n\0]/.test(value)) throw new ArgumentError(name, "a parameter may not contain a comma, CR, LF or NUL; MSV takes a tab where a value needs a comma", value);
-    const bad = options.allowLatin1 ? /[^\x20-\x7e\xa0-\xff]/ : /[^\x20-\x7e]/;
-    if (bad.test(value)) throw new ArgumentError(name, "a parameter must be printable text (0x20-0x7E)", value);
+    const bad = options.allowLatin1 ? /[^\x20-\x7e\xa0-\xff\t]/ : /[^\x20-\x7e\t]/;
+    if (bad.test(value)) throw new ArgumentError(name, "a parameter must be printable text (0x20-0x7E), or a tab where MSV needs a comma", value);
     values.push(value);
   }
   return encodeLine([name, ...values].join(","));

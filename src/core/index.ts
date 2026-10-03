@@ -41,3 +41,5 @@ export type { SentinelRule, Snapshot } from "./snapshot.js";
 export { applySentinels, readSnapshot } from "./snapshot.js";
 export type { FoldOptions, ScanRule, ScanRules, ScanState } from "./scan-state.js";
 export { ScanContext, isParked, movedFrom, readScanState } from "./scan-state.js";
+export type { ChargeStatus, ClockStatus, Confirmation, Identity, LevelKind, Location, QuickKeyScope, ScannerData, ScannerOptions, Target } from "./scanner.js";
+export { Scanner, classifierFrom, integer } from "./scanner.js";

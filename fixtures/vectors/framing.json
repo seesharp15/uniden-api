@@ -121,6 +121,7 @@
     { "name": "exactly the buffer size is allowed", "command": "VOL", "parameters": ["<pad-to-256>"], "bytes": "<256 bytes>" },
     { "name": "one byte over the buffer is refused", "command": "VOL", "parameters": ["<pad-to-257>"], "error": "ArgumentError" },
     { "name": "a comma in a parameter is refused", "command": "MSV", "parameters": ["", "a,b"], "error": "ArgumentError" },
+    { "name": "a tab stands in for a comma in menu text", "command": "MSV", "parameters": ["", "a\tb"], "bytes": "MSV,,a\tb\r" },
     { "name": "a four-letter name is refused", "command": "MDLX", "parameters": [], "error": "ArgumentError" },
     { "name": "a non-printable byte is refused", "command": "MSV", "parameters": ["", "\u0001"], "error": "ArgumentError" }
   ],

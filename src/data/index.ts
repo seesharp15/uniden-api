@@ -6,7 +6,8 @@
 import commandsJson from "./commands.json" with { type: "json" };
 import modelsJson from "./models.json" with { type: "json" };
 import scanStateJson from "./scan-state.json" with { type: "json" };
-import type { CommandRecord, CommandsFile, Model, ModelRecord, ModelsFile, ScanStateFile } from "./types.js";
+import enumsJson from "./enums.json" with { type: "json" };
+import type { CommandRecord, CommandsFile, EnumsFile, Model, ModelRecord, ModelsFile, ScanStateFile } from "./types.js";
 
 export type * from "./types.js";
 
@@ -25,6 +26,8 @@ export const SCAN_STATE_FILE = scanStateJson as unknown as ScanStateFile;
 export const SCAN_RULES = SCAN_STATE_FILE;
 /** Attribute values that mean "no reading", replaced in the document with display text. */
 export const SENTINELS = Object.values(SCAN_STATE_FILE.sentinels);
+/** Keys, targets, list kinds, menu ids, modes, analyses, service slots. */
+export const ENUMS = enumsJson as unknown as EnumsFile;
 
 const byName = new Map<string, CommandRecord>(COMMANDS.map((c) => [c.name, c]));
 

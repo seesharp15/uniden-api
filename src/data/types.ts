@@ -252,3 +252,38 @@ export interface ScanStateFile {
   note?: string;
   staleMeans?: string;
 }
+
+/** The enumerations the typed command layer validates against. */
+export interface EnumsFile {
+  generated?: string;
+  interim?: string;
+  keys: { code: string; label: string; models?: Partial<Record<Model, boolean>> }[];
+  keyModes: { value: string; label: string; documented: boolean }[];
+  avoidStatus: { value: number; label: string }[];
+  holdTargets: string[];
+  navTargets: string[];
+  avoidTargets: string[];
+  /** Per target kind: what each command takes for it, as the specification's matrix has it. */
+  targets: Record<string, { label: string; parent: string; hold: string[] | null; nav: string[] | null; avoid: string[] | null; hold_note?: string; nav_note?: string; avoid_note?: string }>;
+  targetLabels: Record<string, string>;
+  listKinds: { kind: string; parent: string | null; label: string }[];
+  listFields?: Record<string, string[]>;
+  jpmModes: { value: string; label: string; needsIndex: boolean }[];
+  mnuIds: { value: string; label: string; needsIndex: boolean }[];
+  analysisModes: {
+    value: string;
+    label: string;
+    pausable: boolean;
+    parameters: string[];
+    cadenceMs?: number | null;
+    acknowledged: boolean;
+    site: boolean;
+    removedOn: Model[];
+  }[];
+  analysisValues: { frequency: [number, number]; span: number[]; step: number[]; modulation: string[]; sampling_rate: number[] };
+  /** The 47 service slots in order: PST1..PST37 then CST1..CST10. */
+  serviceTypes: { id: string; name: string | null }[];
+  urcErrors: { code: string; meaning: string }[];
+  stsTail?: string[];
+  gstTail?: string[];
+}
