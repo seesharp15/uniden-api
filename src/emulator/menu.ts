@@ -56,6 +56,13 @@ const P25_MENUS: Record<string, string[]> = {
   channel: ["Edit Name", "Edit TGID", "Set Channel Number Tag", "Set Service Type", "Set Delay Time", "Set Priority", "Set Alert", "Set Avoid", "Volume Offset", "Delete Channel", "New Channel"],
   "site-frequency": ["Edit Frequency", "Delete Frequency", "New Frequency"],
 };
+/** The channel alert menus and the channel field each one sets. */
+const ALERT_FIELDS: Record<string, "alertTone" | "alertVolume" | "alertColor" | "alertPattern"> = {
+  "Set Alert Tone": "alertTone",
+  "Set Level": "alertVolume",
+  "Set Alert Light": "alertColor",
+  "Set Pattern": "alertPattern",
+};
 /** Entries the radio draws but leaves out of MSI (SDS100-BEHAVIOR.md 4.4). */
 const HIDDEN_FROM_MSI = new Set(["Analyze", "Review Avoids", "Edit Band Plan"]);
 /** A site frequency as the radio names it: ` 851.012500MHz`. */
@@ -129,7 +136,11 @@ export class MenuEngine {
     level.entries = this.entriesOf(node, key);
     this.stack.pop();
     if (node.type === "value-list") {
-      const current = this.settings.get(key) ?? node.default;
+      // a channel's alert opens on what the channel stores
+      const alert = ALERT_FIELDS[node.name];
+      const stored = alert ? this.resolve().channel?.[alert] : undefined;
+      const shown = stored === undefined ? undefined : alert === "alertTone" ? (stored === "Off" ? "Off" : `Alert ${stored}`) : alert === "alertVolume" ? (stored === "Auto" ? "Auto" : `Level ${stored}`) : stored;
+      const current = shown ?? this.settings.get(key) ?? node.default;
       const at = level.entries.findIndex((e) => e.name === current);
       level.cursor = at >= 0 ? at : 0;
     }
@@ -248,6 +259,18 @@ export class MenuEngine {
     const e = this.current();
     if (!l || !e) return "nothing";
     if (l.node.type === "value-list") {
+      // a channel's alert is stored on the channel in its favorites list, and the radio asks the second
+      // half (Set Level after a tone, Set Pattern after a color) at once
+      const alert = ALERT_FIELDS[l.node.name];
+      const channel = alert ? this.resolve().channel : undefined;
+      if (alert && channel) {
+        channel[alert] = alert === "alertTone" ? (e.name === "Off" ? "Off" : e.name.replace(/^Alert /, "")) : alert === "alertVolume" ? e.name.replace(/^Level /, "") : e.name;
+        this.settings.set(l.key, e.name);
+        const next = l.node.children?.find((c) => c.type === "value-list");
+        this.stack.pop();
+        if (next && e.name !== "Off") this.push(next);
+        return "chosen";
+      }
       if (l.node.name === "New System") {
         const type = e.name;
         this.prompt(["Confirm?", 'Yes="E" / No="."'], () => {

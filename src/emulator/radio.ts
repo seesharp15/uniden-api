@@ -622,7 +622,21 @@ export class EmulatedRadio {
   }
 
   private property(): GsiContext["property"] {
-    return { F: this.func ? "On" : "Off", VOL: this.volume, SQL: this.squelch, Sig: this.receiving ? 3 : 0, Att: this.attenuator ? "On" : "Off", Rec: this.recording ? "On" : "Off", KeyLock: "Off", P25Status: this.receiving ? "Data" : "None", Mute: "Mute", Backlight: this.backlight, A_Led: "Off", Dir: this.dir, Rssi: this.receiving ? "-101" : "-999" };
+    return { F: this.func ? "On" : "Off", VOL: this.volume, SQL: this.squelch, Sig: this.receiving ? 3 : 0, Att: this.attenuator ? "On" : "Off", Rec: this.recording ? "On" : "Off", KeyLock: "Off", P25Status: this.receiving ? "Data" : "None", Mute: "Mute", Backlight: this.backlight, A_Led: this.alertLight(), Dir: this.dir, Rssi: this.receiving ? "-101" : "-999" };
+  }
+
+  /**
+   * The alert light (GSI A_Led): the color of the channel being received, if its favorites list gives it
+   * one, lit for the pattern: On steady, Slow Blink once a second, Fast Blink twice a second. Off otherwise. How fast the radio blinks, and whether A_Led itself blinks, are not measured.
+   */
+  private alertLight(): string {
+    const channel = this.receiving ? this.at()?.channel : undefined;
+    const color = channel?.alertColor;
+    if (!color || color === "Off") return "Off";
+    // half of a fast blink (250 ms) is shorter than a status poll, so a poller never misses the light twice running
+    const period = channel.alertPattern === "Slow Blink" ? 1000 : channel.alertPattern === "Fast Blink" ? 500 : 0;
+    if (period && this.clock() % period >= period / 2) return "Off";
+    return color;
   }
 
   /** GSI trails the screen by gsiLagMs: within that window the previous context is reported. */

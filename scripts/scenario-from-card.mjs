@@ -124,6 +124,10 @@ export function scenarioFromFiles(files, options = {}) {
           const delay = field(ch, cschema, "delay").trim();
           if (delay) channel.delay = delay;
           if (on(field(ch, cschema, "priority"))) channel.priority = true;
+          for (const key of ["alertTone", "alertVolume", "alertColor", "alertPattern"]) {
+            const value = field(ch, cschema, key).trim();
+            if (value && value !== "Off" && !(key === "alertVolume" && value === "Auto") && !(key === "alertPattern" && value === "On")) channel[key] = value;
+          }
           if (on(field(ch, cschema, "avoid"))) channel.avoid = true;
           department.channels.push(channel);
         }

@@ -15,6 +15,12 @@ export interface ScenarioChannel {
   serviceType?: string;
   delay?: string;
   priority?: boolean;
+  /** The channel's alert, as its favorites list stores it: tone Off or 1-9, volume Auto or 1-15. */
+  alertTone?: string;
+  alertVolume?: string;
+  /** The alert light: Off, Blue, Red, Magenta, Green, Cyan, Yellow or White; pattern On, Slow Blink or Fast Blink. */
+  alertColor?: string;
+  alertPattern?: string;
 }
 
 export interface ScenarioDepartment {
