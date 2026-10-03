@@ -26,6 +26,8 @@ export default tseslint.config(
       "@typescript-eslint/no-unnecessary-condition": "error",
       "@typescript-eslint/switch-exhaustiveness-check": "error",
       "@typescript-eslint/restrict-template-expressions": ["error", { allowNumber: true }],
+      // `x as string` says what is asserted; `x!` does not. Keep the explicit form.
+      "@typescript-eslint/non-nullable-type-assertion-style": "off",
     },
   },
   {

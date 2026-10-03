@@ -14,3 +14,20 @@ export {
   APIError,
 } from "./errors.js";
 export type { PortErrorKind } from "./errors.js";
+export type { XmlNode } from "./xml.js";
+export { parseXml, unescapeXml, xmlChild, xmlDocumentEnd, xmlFindAll } from "./xml.js";
+export type { DecodeResult, DecoderOptions, EncodeOptions, Frame, FrameKind, ReplyClass } from "./framing.js";
+export {
+  FrameDecoder,
+  FrameError,
+  MAX_COMMAND_BYTES,
+  decodeLatin1,
+  describeBytes,
+  encodeCommand,
+  encodeLatin1,
+  encodeLine,
+  encodeTabCommand,
+  isErrorFrame,
+  replyClass,
+  tabChecksum,
+} from "./framing.js";

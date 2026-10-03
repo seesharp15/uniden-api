@@ -1,0 +1,131 @@
+{
+  "description": "Language-neutral framing vectors: bytes in (Latin-1 text, with \\uXXXX for glyph bytes), frames out. Every case states where the shape came from.",
+  "cases": [
+    {
+      "name": "a command-prefixed acknowledgement",
+      "source": "Measured on the SDS100 fw 1.23.15, 2026-09-29: VOL,99 answered VOL,OK",
+      "chunks": ["VOL,OK\r"],
+      "frames": [{ "command": "VOL", "fields": ["OK"], "kind": "text", "class": "CMD,OK" }]
+    },
+    {
+      "name": "a bare ERR is its own frame",
+      "source": "Measured: an unknown command or a wrong field count answers a bare ERR",
+      "chunks": ["ERR\r"],
+      "frames": [{ "command": "ERR", "fields": [], "kind": "text", "class": "ERR" }]
+    },
+    {
+      "name": "a command-prefixed NG means not now",
+      "source": "Measured: FQK answers NG inside a menu",
+      "chunks": ["FQK,NG\r"],
+      "frames": [{ "command": "FQK", "fields": ["NG"], "kind": "text", "class": "CMD,NG" }]
+    },
+    {
+      "name": "an error code after ERR",
+      "source": "RC2: URC,ERR,0002 is a low battery",
+      "chunks": ["URC,ERR,0002\r"],
+      "frames": [{ "command": "URC", "fields": ["ERR", "0002"], "kind": "text", "class": "CMD,ERR" }]
+    },
+    {
+      "name": "a reply split across two reads",
+      "source": "Serial ports deliver arbitrary chunks",
+      "chunks": ["MDL,SD", "S100\r"],
+      "frames": [{ "command": "MDL", "fields": ["SDS100"], "kind": "text", "class": "data" }]
+    },
+    {
+      "name": "two replies in one read, with an empty line between",
+      "source": "A late reply can arrive in the same read as the next one; empty lines are skipped",
+      "chunks": ["MDL,SDS100\r\r\nVER,Version 1.23.15\r"],
+      "frames": [
+        { "command": "MDL", "fields": ["SDS100"], "kind": "text", "class": "data" },
+        { "command": "VER", "fields": ["Version 1.23.15"], "kind": "text", "class": "data" }
+      ]
+    },
+    {
+      "name": "display text keeps its glyph bytes, byte for byte",
+      "source": "Measured: STS lines carry 0xA8 0xA9 and 0x8B 0x8C 0x8D; 31 reads never split a frame",
+      "chunks": ["STS,0110,Line one ¨©,,Line two \u008b\u008c\u008d,**,0,0,0\r"],
+      "frames": [{ "command": "STS", "fields": ["0110", "Line one ¨©", "", "Line two \u008b\u008c\u008d", "**", "0", "0", "0"], "kind": "text", "class": "data" }]
+    },
+    {
+      "name": "a tab inside STS text does not make it a tab-layer frame",
+      "source": "Commas in display text arrive as tabs (RadioFreq brief A8)",
+      "chunks": ["STS,01,Fire\tRescue,,0\r"],
+      "frames": [{ "command": "STS", "fields": ["01", "Fire\tRescue", "", "0"], "kind": "text", "class": "data" }]
+    },
+    {
+      "name": "an XML reply assembled across reads",
+      "source": "RC2: GSI answers GSI,<XML>, then a document; XML spans several reads",
+      "chunks": ["GSI,<XML>,\r<?xml version=\"1.0\" encoding=\"utf-8\"?><ScannerInfo Mode=\"Scan Mode\" V_Screen=\"conventional_scan\"><Monitor", "List Name=\"Demo\" Index=\"1\" DB_Counter=\"5\"/><Property F=\"Off\" VOL=\"5\"/></ScannerInfo>\r"],
+      "frames": [{ "command": "GSI", "fields": ["<XML>"], "kind": "xml", "xmlRoot": "ScannerInfo", "xmlAttributes": { "Mode": "Scan Mode", "V_Screen": "conventional_scan" }, "xmlChildren": ["MonitorList", "Property"] }]
+    },
+    {
+      "name": "two XML documents back to back come out as two frames",
+      "source": "Paged GLT replies arrive as one GLT,<XML>, frame per page with Footer EOT",
+      "chunks": ["GLT,<XML>,\r<GLT><FL Name=\"A\" Index=\"1\"/><Footer No=\"1\" EOT=\"0\"/></GLT>\rGLT,<XML>,\r<GLT><FL Name=\"B\" Index=\"2\"/><Footer No=\"2\" EOT=\"1\"/></GLT>\r"],
+      "frames": [
+        { "command": "GLT", "fields": ["<XML>"], "kind": "xml", "xmlRoot": "GLT", "xmlChildren": ["FL", "Footer"] },
+        { "command": "GLT", "fields": ["<XML>"], "kind": "xml", "xmlRoot": "GLT", "xmlChildren": ["FL", "Footer"] }
+      ]
+    },
+    {
+      "name": "an attribute value with an escaped apostrophe and a > inside quotes",
+      "source": "Measured: the TypeError MSI carries &apos; and &#xD; in MenuErrorMsg Text",
+      "chunks": ["MSI,<XML>,\r<MSI MenuType=\"TypeError\" >  <MenuErrorMsg Text=\"can&apos;t > control&#xD;Please\" ScanButton=\"1\"  />  <Footer No=\"1\" EOT=\"1\"/></MSI>\r"],
+      "frames": [{ "command": "MSI", "fields": ["<XML>"], "kind": "xml", "xmlRoot": "MSI", "xmlAttributes": { "MenuType": "TypeError" }, "xmlChildren": ["MenuErrorMsg", "Footer"], "xmlChildAttribute": { "child": "MenuErrorMsg", "name": "Text", "value": "can't > control\rPlease" } }]
+    },
+    {
+      "name": "the HomePatrol tab layer with a correct checksum",
+      "source": "Measured: a bare AUF answers AUF<tab>ERR<tab>471; 471 is the byte sum of AUF<tab>ERR<tab>",
+      "chunks": ["AUF\tERR\t471\r"],
+      "frames": [{ "command": "AUF", "fields": ["ERR", "471"], "kind": "tab", "checksumOk": true }]
+    },
+    {
+      "name": "the tab layer with a wrong checksum is still a frame, marked",
+      "source": "The checksum is verified, not trusted",
+      "chunks": ["RMT\tERR\t100\r"],
+      "frames": [{ "command": "RMT", "fields": ["ERR", "100"], "kind": "tab", "checksumOk": false }]
+    },
+    {
+      "name": "a lower-case command's reply keeps its case",
+      "source": "cdb, cdc, rdc and esn are commands of their own on the SDS100",
+      "chunks": ["esn,0\r"],
+      "frames": [{ "command": "esn", "fields": ["0"], "kind": "text", "class": "data" }]
+    },
+    {
+      "name": "a configured binary payload is read by length, never scanned for a terminator",
+      "source": "RC2: GW2 answers 240 FFT bytes without separators (binaryLength 4 here to keep the vector short)",
+      "binary": { "GW2": 4 },
+      "chunks": ["GW2,\r\nÿ\u0000\r"],
+      "frames": [{ "command": "GW2", "fields": [], "kind": "binary", "binaryHex": "0d0aff00" }]
+    },
+    {
+      "name": "an error reply on a binary-configured command is text",
+      "source": "sdsctl: GW2,1,ON answered ERR on the SDS200",
+      "binary": { "GW2": 240 },
+      "chunks": ["GW2,ERR\r"],
+      "frames": [{ "command": "GW2", "fields": ["ERR"], "kind": "text", "class": "CMD,ERR" }]
+    },
+    {
+      "name": "a line without a valid identifier is a frame error, and decoding continues",
+      "source": "A fragment split early or a payload without framing",
+      "chunks": ["??garbage\rMDL,SDS100\r"],
+      "frames": [{ "command": "MDL", "fields": ["SDS100"], "kind": "text", "class": "data" }],
+      "errors": 1
+    }
+  ],
+  "encode": [
+    { "name": "a plain command", "command": "MDL", "parameters": [], "bytes": "MDL\r" },
+    { "name": "a command with fields", "command": "KEY", "parameters": ["M", "P"], "bytes": "KEY,M,P\r" },
+    { "name": "a lower-case command", "command": "cdb", "parameters": ["M", "0"], "bytes": "cdb,M,0\r" },
+    { "name": "a number parameter", "command": "VOL", "parameters": [5], "bytes": "VOL,5\r" },
+    { "name": "exactly the buffer size is allowed", "command": "VOL", "parameters": ["<pad-to-256>"], "bytes": "<256 bytes>" },
+    { "name": "one byte over the buffer is refused", "command": "VOL", "parameters": ["<pad-to-257>"], "error": "ArgumentError" },
+    { "name": "a comma in a parameter is refused", "command": "MSV", "parameters": ["", "a,b"], "error": "ArgumentError" },
+    { "name": "a four-letter name is refused", "command": "MDLX", "parameters": [], "error": "ArgumentError" },
+    { "name": "a non-printable byte is refused", "command": "MSV", "parameters": ["", "\u0001"], "error": "ArgumentError" }
+  ],
+  "tab": [
+    { "name": "RMT MODEL carries its byte-sum checksum", "fields": ["RMT", "MODEL"], "bytes": "RMT\tMODEL\t630\r" },
+    { "name": "AUF alone", "fields": ["AUF"], "bytes": "AUF\t229\r" }
+  ]
+}
