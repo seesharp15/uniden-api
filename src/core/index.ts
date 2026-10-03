@@ -31,3 +31,7 @@ export {
   replyClass,
   tabChecksum,
 } from "./framing.js";
+export type { CloseListener, CommandClassifier, ConnectionOptions, EffectClass, FrameListener, RequestOptions } from "./connection.js";
+export { Connection, PAGED, isLastPage, joinPages } from "./connection.js";
+export type { ScriptedPortOptions } from "./ports/memory.js";
+export { MemoryPort, ScriptedPort } from "./ports/memory.js";
