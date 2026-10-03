@@ -15,7 +15,16 @@ export interface SerialPortLike {
   close(callback?: (error: Error | null) => void): void;
   readonly isOpen: boolean;
   on(event: "error", listener: (error: Error) => void): unknown;
+  /** Discards bytes already received (serialport's flush). */
+  flush?(callback?: (error: Error | null) => void): void;
+  /** serialport's binding; on Unix it carries the fd poller the reads wait on. */
+  readonly port?: { poller?: { poll(flags: number): void } } | undefined;
 }
+
+/** libuv's writable poll flag, as @serialport/bindings-cpp's poller takes it. */
+const UV_WRITABLE = 2;
+/** How often the read side is nudged on macOS (see `nudgeReads`). */
+const NUDGE_MS = 20;
 
 export interface SerialPortModule {
   SerialPort: new (options: { path: string; baudRate: number; autoOpen: boolean; dataBits?: number; stopBits?: number; parity?: string }) => SerialPortLike & Readable & Writable;
@@ -67,6 +76,7 @@ export class NodeSerialPort implements RadioPort {
   private port: (SerialPortLike & Readable & Writable) | null = null;
   private readableStream: ReadableStream<Uint8Array> | null = null;
   private writableStream: WritableStream<Uint8Array> | null = null;
+  private nudge: ReturnType<typeof setInterval> | null = null;
 
   constructor(path: string, options: NodeSerialPortOptions = {}) {
     this.path = path;
@@ -105,12 +115,39 @@ export class NodeSerialPort implements RadioPort {
     port.on("error", () => {
       /* surfaced through the streams ending */
     });
+    // bytes left from a program that closed the port mid-reply would read as the start of our first reply
+    await new Promise<void>((resolve) => {
+      if (port.flush) port.flush(() => { resolve(); });
+      else resolve();
+    });
+    this.nudgeReads(port);
     this.port = port;
     this.readableStream = Readable.toWeb(port) as ReadableStream<Uint8Array>;
     this.writableStream = Writable.toWeb(port);
   }
 
+  /**
+   * On macOS 27 (serialport 13) the poller that wakes reads never reports a USB serial device readable
+   * on its own: every reply arrived only when the next command was written, one command late, and the
+   * connection fell out of step after the first menu (measured on the owner's SDS100, 2026-10-03).
+   * Asking the poller for writability wakes it, and it then hands over what is waiting, so the read side
+   * is nudged every NUDGE_MS while the port is open. Elsewhere it is not needed and not done.
+   */
+  private nudgeReads(port: SerialPortLike): void {
+    if (process.platform !== "darwin") return;
+    this.nudge = setInterval(() => {
+      try {
+        port.port?.poller?.poll(UV_WRITABLE);
+      } catch {
+        /* closing */
+      }
+    }, NUDGE_MS);
+    this.nudge.unref();
+  }
+
   async close(): Promise<void> {
+    if (this.nudge) clearInterval(this.nudge);
+    this.nudge = null;
     const port = this.port;
     this.port = null;
     this.readableStream = null;
