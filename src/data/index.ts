@@ -5,7 +5,8 @@
  */
 import commandsJson from "./commands.json" with { type: "json" };
 import modelsJson from "./models.json" with { type: "json" };
-import type { CommandRecord, CommandsFile, Model, ModelRecord, ModelsFile } from "./types.js";
+import scanStateJson from "./scan-state.json" with { type: "json" };
+import type { CommandRecord, CommandsFile, Model, ModelRecord, ModelsFile, ScanStateFile } from "./types.js";
 
 export type * from "./types.js";
 
@@ -19,6 +20,11 @@ export const COMMANDS_FILE = commandsJson as unknown as CommandsFile;
 export const COMMANDS: readonly CommandRecord[] = COMMANDS_FILE.commands;
 export const MODELS_FILE = modelsJson as unknown as ModelsFile;
 export const MODEL_RECORDS: readonly ModelRecord[] = MODELS_FILE.models;
+export const SCAN_STATE_FILE = scanStateJson as unknown as ScanStateFile;
+/** The GSI fold rules: which screens and modes mean what, which elements carry names and holds. */
+export const SCAN_RULES = SCAN_STATE_FILE;
+/** Attribute values that mean "no reading", replaced in the document with display text. */
+export const SENTINELS = Object.values(SCAN_STATE_FILE.sentinels);
 
 const byName = new Map<string, CommandRecord>(COMMANDS.map((c) => [c.name, c]));
 

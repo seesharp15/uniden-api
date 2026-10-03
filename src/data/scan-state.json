@@ -1,0 +1,159 @@
+{
+  "channelHolds": {
+    "CcHitsChannel": "CCHIT",
+    "ConvFrequency": "CFREQ",
+    "TGID": "TGID"
+  },
+  "channelTags": [
+    "ConvFrequency",
+    "TGID",
+    "SrchFrequency",
+    "CcHitsChannel",
+    "ToneOutChannel",
+    "WxChannel",
+    "ConventionalDiscovery"
+  ],
+  "classify": [
+    {
+      "modes": [
+        "Menu tree"
+      ],
+      "reason": "A menu is open on the scanner",
+      "screens": [
+        "direct_entry",
+        "menu_input",
+        "menu_selection"
+      ],
+      "state": "menu"
+    },
+    {
+      "reason": "An analysis is running on the scanner",
+      "screens": [
+        "analyze",
+        "analyze_system_status",
+        "rf_power_plot",
+        "waterfall"
+      ],
+      "state": "analysis"
+    },
+    {
+      "elements": [
+        "ReplayDescription"
+      ],
+      "reason": "The scanner is replaying a recording",
+      "state": "replay"
+    },
+    {
+      "any_hold": true,
+      "mode_contains": " hold",
+      "reason": null,
+      "state": "holding"
+    },
+    {
+      "reason": "Discovery is running on the scanner",
+      "screens": [
+        "discovery_conventional",
+        "discovery_trunking"
+      ],
+      "state": "discovery"
+    },
+    {
+      "elements": [
+        "WxMode"
+      ],
+      "reason": "The scanner is on weather",
+      "screens": [
+        "wx_alert"
+      ],
+      "state": "weather"
+    },
+    {
+      "modes": [
+        "Tone-Out"
+      ],
+      "reason": "The scanner is in tone-out",
+      "screens": [
+        "tone_out"
+      ],
+      "state": "tone_out"
+    },
+    {
+      "modes": [
+        "Close Call",
+        "Close Call Only",
+        "Custom Search",
+        "Quick Search"
+      ],
+      "reason": "Searching, not scanning the favorites lists",
+      "reason_takes_mode": true,
+      "screens": [
+        "cc_searching",
+        "close_call",
+        "custom_search",
+        "quick_search",
+        "repeater_find",
+        "reverse_frequency"
+      ],
+      "state": "search"
+    },
+    {
+      "modes": [
+        "Scan Mode",
+        "Service Scan",
+        "Trunk Scan"
+      ],
+      "reason": null,
+      "screens": [
+        "cchits_with_scan",
+        "conventional_scan",
+        "custom_with_scan",
+        "trunk_scan"
+      ],
+      "state": "scanning"
+    }
+  ],
+  "holdLevels": [
+    "channel",
+    "site",
+    "department",
+    "system"
+  ],
+  "note": "Apply `classify` in order; first match wins; no match is 'unknown' and not scanning. The Mode and V_Screen vocabularies the source prints are incomplete - a trunked channel hold reports 'Trunk Scan Hold', which is absent from them - so match on these rules and never on a fixed list of spellings.",
+  "retained": [
+    "favorites_list",
+    "system",
+    "department",
+    "site"
+  ],
+  "retainedElements": {
+    "department": "Department",
+    "favorites_list": "MonitorList",
+    "site": "Site",
+    "system": "System"
+  },
+  "scanningState": "scanning",
+  "staleMeans": "The scanner has stopped reporting that element, and the name is the last one it gave for it. Both halves hold together, so it reads either way round. A name is never carried over an element the scanner IS reporting, even one reported without a Name: the scanner can move within a database generation and report the new object by Index alone, and the carried name would be the one it left.",
+  "sweepingScreens": [
+    "cchits_with_scan",
+    "conventional_scan",
+    "custom_with_scan",
+    "trunk_scan"
+  ],
+  "unknownReason": {
+    "nothing": "The scanner reported neither a mode nor a screen",
+    "unrecognised": "The scanner reports {value!r}, which is not a mode this library reads as scanning"
+  },
+  "sentinels": {
+    "rssi": {
+      "absent": true,
+      "attribute": "Rssi",
+      "compare": "number",
+      "element": "Property",
+      "note": "Replace the attribute itself, not a derived copy: consumers read Property.Rssi straight out of the GSI XML as well as through properties.",
+      "sentinel": -999,
+      "text": "--"
+    }
+  },
+  "noRssi": "--",
+  "_note": "Interim copy of the Python catalog's scanState and sentinels sections (2026-10-03); the research workshop's sourced scan-state.json replaces it through build_data.py."
+}

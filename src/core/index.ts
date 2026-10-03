@@ -35,3 +35,9 @@ export type { CloseListener, CommandClassifier, ConnectionOptions, EffectClass, 
 export { Connection, PAGED, isLastPage, joinPages } from "./connection.js";
 export type { ScriptedPortOptions } from "./ports/memory.js";
 export { MemoryPort, ScriptedPort } from "./ports/memory.js";
+export type { Display, DisplayLine, ParseDisplayOptions } from "./display.js";
+export { GST_TAIL_NAMES, STS_TAIL_NAMES, parseDisplay } from "./display.js";
+export type { SentinelRule, Snapshot } from "./snapshot.js";
+export { applySentinels, readSnapshot } from "./snapshot.js";
+export type { FoldOptions, ScanRule, ScanRules, ScanState } from "./scan-state.js";
+export { ScanContext, isParked, movedFrom, readScanState } from "./scan-state.js";

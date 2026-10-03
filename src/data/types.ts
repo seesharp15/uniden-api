@@ -216,3 +216,39 @@ export interface ModelsFile {
   generated: string;
   models: ModelRecord[];
 }
+
+export interface SentinelRule {
+  element: string;
+  attribute: string;
+  compare?: "number" | "string";
+  sentinel: number | string;
+  text: string;
+  absent?: boolean;
+  note?: string;
+}
+
+/** The scan-state fold rules, as `scan-state.json` carries them. */
+export interface ScanStateFile {
+  classify: {
+    state: string;
+    screens?: string[];
+    modes?: string[];
+    elements?: string[];
+    mode_contains?: string;
+    any_hold?: boolean;
+    reason: string | null;
+    reason_takes_mode?: boolean;
+  }[];
+  unknownReason: { nothing: string; unrecognised: string };
+  channelTags: string[];
+  channelHolds?: Record<string, string>;
+  retainedElements: Record<string, string>;
+  retained: string[];
+  holdLevels: string[];
+  scanningState: string;
+  sweepingScreens: string[];
+  noRssi?: string;
+  sentinels: Record<string, SentinelRule>;
+  note?: string;
+  staleMeans?: string;
+}

@@ -1,0 +1,139 @@
+{
+  "description": "Hardware-anchored scan-state cases: raw GSI wire text in, folded state out. Carried over from the Python package's tests/scan_state_cases.json; every name in them is synthetic (County Fire, STATE, Central Simulcast, Dispatch).",
+  "note": [
+    "Anchored cases for the folded scanner state. Both transports are",
+    "checked against these, and the expectations come from protocol's physical",
+    "SDS100 captures and the source's mode-dependent presence matrix (p.18) -",
+    "not from either implementation, because two implementations agreeing tells",
+    "you nothing about whether either is right.",
+    "Each case is raw GSI wire text so each side parses it with its own decoder.",
+    "`before` establishes retained context by being read first, the way a real",
+    "connection does; `expect` is compared field by field, never as serialised",
+    "text, because the two build `holds` in different key orders and key order",
+    "is not part of the contract."
+  ],
+  "cases": [
+    {
+      "name": "a trunked system being scanned reports its site",
+      "anchor": "hardware: screen=trunk_scan system='STATE' site='Central Simulcast' stale=[]",
+      "frame": "GSI,<XML>,\r<ScannerInfo Mode=\"Trunk Scan\" V_Screen=\"trunk_scan\"><MonitorList Name=\"County Fire\" Index=\"0\" DB_Counter=\"1\" /><System Name=\"STATE\" Index=\"10\" Hold=\"Off\"/><Department Name=\"Central\" Index=\"20\" Hold=\"Off\"/><Site Name=\"Central Simulcast\" Index=\"7\" Hold=\"Off\"/><TGID Name=\"Dispatch\" Index=\"30\" Hold=\"Off\"/><Property F=\"Off\" VOL=\"5\" SQL=\"3\" Rssi=\"-101\"/></ScannerInfo>\r",
+      "expect": {
+        "state": "scanning",
+        "scanning": true,
+        "in_menu": false,
+        "mode": "Trunk Scan",
+        "screen": "trunk_scan",
+        "favorites_list": "County Fire",
+        "system": "STATE",
+        "department": "Central",
+        "site": "Central Simulcast",
+        "stale": [],
+        "holds": {
+          "system": false,
+          "department": false,
+          "site": false,
+          "channel": false
+        }
+      }
+    },
+    {
+      "name": "the analyze screen drops every context element and the names are carried",
+      "anchor": "hardware: screen=analyze, stale=['favorites_list','system','department','site'], values intact",
+      "before": "GSI,<XML>,\r<ScannerInfo Mode=\"Trunk Scan\" V_Screen=\"trunk_scan\"><MonitorList Name=\"County Fire\" Index=\"0\" DB_Counter=\"1\" /><System Name=\"STATE\" Index=\"10\" Hold=\"Off\"/><Department Name=\"Central\" Index=\"20\" Hold=\"Off\"/><Site Name=\"Central Simulcast\" Index=\"7\" Hold=\"Off\"/><Property F=\"Off\"/></ScannerInfo>\r",
+      "frame": "GSI,<XML>,\r<ScannerInfo Mode=\"Trunk Scan\" V_Screen=\"analyze\"><Property F=\"Off\" VOL=\"5\" SQL=\"3\"/></ScannerInfo>\r",
+      "expect": {
+        "state": "analysis",
+        "scanning": false,
+        "in_menu": false,
+        "screen": "analyze",
+        "favorites_list": "County Fire",
+        "system": "STATE",
+        "department": "Central",
+        "site": "Central Simulcast",
+        "stale": [
+          "department",
+          "favorites_list",
+          "site",
+          "system"
+        ]
+      }
+    },
+    {
+      "name": "a menu open on the radio reads as a menu, not as scanning",
+      "anchor": "hardware: the radio showing '--- M E N U ---' reports Mode='Menu tree' V_Screen='menu_selection'",
+      "frame": "GSI,<XML>,\r<ScannerInfo Mode=\"Menu tree\" V_Screen=\"menu_selection\"><Property F=\"Off\"/></ScannerInfo>\r",
+      "expect": {
+        "state": "menu",
+        "scanning": false,
+        "in_menu": true,
+        "mode": "Menu tree",
+        "screen": "menu_selection"
+      }
+    },
+    {
+      "name": "a trunked channel hold reports a mode the source does not list",
+      "anchor": "hardware: a trunked channel hold reports 'Trunk Scan Hold', absent from the p.19 mode list",
+      "frame": "GSI,<XML>,\r<ScannerInfo Mode=\"Trunk Scan Hold\" V_Screen=\"trunk_scan\"><MonitorList Name=\"County Fire\" Index=\"0\" DB_Counter=\"1\" /><System Name=\"STATE\" Index=\"10\" Hold=\"Off\"/><TGID Name=\"Dispatch\" Index=\"30\" Hold=\"On\"/><Property F=\"Off\"/></ScannerInfo>\r",
+      "expect": {
+        "state": "holding",
+        "scanning": false,
+        "mode": "Trunk Scan Hold",
+        "holds": {
+          "channel": true,
+          "system": false
+        }
+      }
+    },
+    {
+      "name": "a system hold the firmware does not rename the mode for",
+      "anchor": "hardware: an SDS100 goes on reporting 'Scan Mode' with Hold='On' on the system",
+      "frame": "GSI,<XML>,\r<ScannerInfo Mode=\"Scan Mode\" V_Screen=\"conventional_scan\"><MonitorList Name=\"County Fire\" Index=\"0\" DB_Counter=\"1\" /><System Name=\"STATE\" Index=\"10\" Hold=\"On\"/><ConvFrequency Name=\"Dispatch\" Index=\"30\" Hold=\"Off\"/><Property F=\"Off\"/></ScannerInfo>\r",
+      "expect": {
+        "state": "holding",
+        "scanning": false,
+        "mode": "Scan Mode",
+        "holds": {
+          "system": true,
+          "channel": false
+        }
+      }
+    },
+    {
+      "name": "an element reported without a name is not given the last one",
+      "anchor": "contract: stale means the value was carried over, and a name is carried only for an element the scanner has stopped reporting",
+      "before": "GSI,<XML>,\r<ScannerInfo Mode=\"Trunk Scan\" V_Screen=\"trunk_scan\"><MonitorList Name=\"County Fire\" Index=\"0\" DB_Counter=\"1\" /><System Name=\"STATE\" Index=\"10\" Hold=\"Off\"/><Site Name=\"Central Simulcast\" Index=\"7\" Hold=\"Off\"/><Property F=\"Off\"/></ScannerInfo>\r",
+      "frame": "GSI,<XML>,\r<ScannerInfo Mode=\"Trunk Scan\" V_Screen=\"trunk_scan\"><MonitorList Name=\"County Fire\" Index=\"0\" DB_Counter=\"1\" /><System Name=\"STATE\" Index=\"10\" Hold=\"Off\"/><Site Index=\"7\" Hold=\"Off\"/><Property F=\"Off\"/></ScannerInfo>\r",
+      "expect": {
+        "state": "scanning",
+        "site": null,
+        "system": "STATE",
+        "stale": []
+      }
+    },
+    {
+      "name": "an element the scanner stops reporting keeps its name and says so",
+      "anchor": "contract: the retained name is second-hand, so it is listed in stale",
+      "before": "GSI,<XML>,\r<ScannerInfo Mode=\"Trunk Scan\" V_Screen=\"trunk_scan\"><MonitorList Name=\"County Fire\" Index=\"0\" DB_Counter=\"1\" /><System Name=\"STATE\" Index=\"10\" Hold=\"Off\"/><Site Name=\"Central Simulcast\" Index=\"7\" Hold=\"Off\"/><Property F=\"Off\"/></ScannerInfo>\r",
+      "frame": "GSI,<XML>,\r<ScannerInfo Mode=\"Trunk Scan\" V_Screen=\"trunk_scan\"><MonitorList Name=\"County Fire\" Index=\"0\" DB_Counter=\"1\" /><System Name=\"STATE\" Index=\"10\" Hold=\"Off\"/><ConvFrequency Name=\"Dispatch\" Index=\"30\" Hold=\"Off\"/><Property F=\"Off\"/></ScannerInfo>\r",
+      "expect": {
+        "state": "scanning",
+        "site": "Central Simulcast",
+        "stale": [
+          "site"
+        ]
+      }
+    },
+    {
+      "name": "a changed database generation drops names from the one before it",
+      "anchor": "contract: a name from another generation would be a lie",
+      "before": "GSI,<XML>,\r<ScannerInfo Mode=\"Trunk Scan\" V_Screen=\"trunk_scan\"><MonitorList Name=\"County Fire\" Index=\"0\" DB_Counter=\"1\" /><System Name=\"STATE\" Index=\"10\" Hold=\"Off\"/><Site Name=\"Central Simulcast\" Index=\"7\" Hold=\"Off\"/><Property F=\"Off\"/></ScannerInfo>\r",
+      "frame": "GSI,<XML>,\r<ScannerInfo Mode=\"Trunk Scan\" V_Screen=\"trunk_scan\"><MonitorList Name=\"County Fire\" Index=\"0\" DB_Counter=\"2\" /><ConvFrequency Name=\"Dispatch\" Index=\"30\" Hold=\"Off\"/><Property F=\"Off\"/></ScannerInfo>\r",
+      "expect": {
+        "state": "scanning",
+        "site": null,
+        "system": null,
+        "stale": []
+      }
+    }
+  ]
+}

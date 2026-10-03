@@ -23,8 +23,10 @@ const forbiddenPatterns = [
   { re: /ftp\.uniden|uniden.*ftp.*(user|pass)/i, reason: "a vendor FTP reference" },
   // Decompilation artefacts: the decompiler's banner and C# namespaces of the vendor's software.
   { re: /JetBrains decompiler|namespace Uniden|BCDx36HP_Sentinel/i, reason: "an artefact of decompiled vendor software" },
-  // Decimal coordinates that look like a real position (two signed decimals with 4+ places).
-  { re: /-?\d{1,3}\.\d{4,}\s*,\s*-?\d{1,3}\.\d{4,}/, reason: "a coordinate pair; fixtures use coarse synthetic coordinates" },
+  // Decimal coordinates that look like a real position: a latitude and a longitude with 4+ decimal
+  // places, within range. Frequencies in MHz (154.4150) fall outside the latitude range.
+  { re: /(?<![\d.])(-?\d{1,2}\.\d{4,})\s*,\s*(-?\d{1,3}\.\d{4,})(?![\d.])/, reason: "a coordinate pair; fixtures use coarse synthetic coordinates",
+    test: (m) => Math.abs(Number(m[1])) <= 90 && Math.abs(Number(m[2])) <= 180 && !(Math.abs(Number(m[1])) < 1 && Math.abs(Number(m[2])) < 1) },
   // SAME/FIPS county codes in a weather list line.
   { re: /WxSameList\t\d{6}/, reason: "a SAME county code from an owner's profile" },
 ];
@@ -46,9 +48,9 @@ function walk(dir) {
     if (!textExtensions.has(ext)) continue;
     const text = readFileSync(path, "latin1");
     if (rel === "scripts/publish-check.mjs") continue;
-    for (const { re, reason } of forbiddenPatterns) {
+    for (const { re, reason, test } of forbiddenPatterns) {
       const m = re.exec(text);
-      if (m) {
+      if (m && (!test || test(m))) {
         const line = text.slice(0, m.index).split("\n").length;
         failures.push(`${rel}:${line}: ${reason}`);
       }
