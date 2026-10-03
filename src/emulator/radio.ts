@@ -109,6 +109,8 @@ export class EmulatedRadio {
   /** Modulation chosen with Func then soft key 3 (Mod), by site (trunked) or channel (conventional) Index. */
   readonly modulation = new Map<number, string>();
   private readonly serviceNames = new Map<string, string>();
+  /** Select Service: the row MSV marked, which the next E moves the cursor to (measured, SDS100-BEHAVIOR.md 4.7). */
+  private serviceMark: number | null = null;
   /** Lists loading after a monitor toggle: the radio answers nothing until this clears. */
   loadingUntil = 0;
   /** The screen as it was gsiLagMs ago, for GSI's lag. */
@@ -180,6 +182,36 @@ export class EmulatedRadio {
    */
   private monitored(): ScenarioList[] {
     return this.scenario.lists.filter((l) => l.monitor && (l.quickKey === undefined || this.quickKeys.get(l.quickKey) === "on"));
+  }
+
+  /** Whether the menu shows Select Service (S1=Exit), the service filter. */
+  private inServiceScreen(): boolean {
+    return this.menu.level?.node.title === "Select Service (S1=Exit)";
+  }
+
+  /** A service type's slot in SVC's 47 flags, by the name the radio shows (Law Dispatch is PST2, slot 1). */
+  private serviceSlot(name: string): number {
+    const id = [...this.serviceNames].find(([, n]) => n === name)?.[0] ?? "";
+    const n = Number(id.slice(3));
+    if (id.startsWith("PST")) return n - 1;
+    if (id.startsWith("CST")) return 36 + n;
+    return -1;
+  }
+
+  /**
+   * A service type's row as Select Service shows it: `---` when no channel of that type is in the lists
+   * being scanned, otherwise On or Off from the filter (measured: Aircraft :---, Business :On).
+   */
+  private serviceValue(name: string): string {
+    const slot = this.serviceSlot(name);
+    const present = this.monitored().some((l) => l.systems.some((x) => x.departments.some((d) => d.channels.some((c) => this.serviceName(c.serviceType) === name))));
+    if (!present || slot < 0) return "---";
+    return this.services[slot] === "0" ? "Off" : "On";
+  }
+
+  /** Brings Select Service's rows up to date from the filter, before it is drawn or read. */
+  private refreshServiceRows(): void {
+    for (const e of this.menu.level?.entries ?? []) e.value = this.serviceValue(e.name);
   }
 
   /** Select Lists to Monitor: the list's switch; turning it on also turns its own quick key on (measured, SDS100-BEHAVIOR.md 1.2). */
@@ -532,6 +564,7 @@ export class EmulatedRadio {
       if (l && (l.node.type === "info" || l.node.type === "prompt")) {
         return renderSts([{ text: this.menu.title, style: "_".repeat(24), large: true }, ...((l.node.notes ?? []).slice(0, 8).map((n) => ({ text: n, large: true })) as Line[]), { text: "Press Any Key", large: true }].slice(0, 10), STS_TAIL);
       }
+      if (this.inServiceScreen()) this.refreshServiceRows();
       const entries = l?.entries.map((e) => (e.value !== undefined ? onOffRow(e.name, e.value) : e.name)) ?? [];
       return renderSts(menuLines(this.menu.title, entries, l?.cursor ?? 0), STS_TAIL);
     }
@@ -606,6 +639,12 @@ export class EmulatedRadio {
     const l = this.menu.level;
     // a Confirm? screen: an MSI with no name, only its footer (measured); info pages: TypeError
     if (l?.confirm) return xmlReply("MSI", MSI_PROMPT);
+    if (l && this.inServiceScreen()) {
+      this.refreshServiceRows();
+      const row = l.entries[l.cursor];
+      const value = row ? onOffRow(row.name, row.value ?? "---") : "";
+      return xmlReply("MSI", `<MSI Name="${esc(this.menu.title)}" Index="4293037708" MenuType="TypeSelect" Value="${esc(value)}" Selected="${this.serviceMark ?? l.cursor}" >\r  <Footer No="1" EOT="1"/>\r</MSI>`);
+    }
     if (!l || l.node.type === "info" || l.node.type === "prompt") return xmlReply("MSI", MSI_TYPE_ERROR);
     const now = this.clock();
     if (this.timing.msiLagMs > 0 && this.lastMenuSnapshot && now - this.lastMenuSnapshot.at < this.timing.msiLagMs) return this.lastMenuSnapshot.msi;
@@ -880,6 +919,23 @@ export class EmulatedRadio {
       this.menuChanged();
       return;
     }
+    if (this.inServiceScreen() && (key === "E" || key === "^" || key === "A")) {
+      const level = this.menu.level;
+      if (key === "A") {
+        this.serviceMark = null;
+        this.menu.back(); // S1=Exit
+      } else if (level && this.serviceMark !== null) {
+        level.cursor = Math.max(0, Math.min(level.entries.length - 1, this.serviceMark));
+        this.serviceMark = null;
+      } else {
+        const row = this.menu.current();
+        const slot = row ? this.serviceSlot(row.name) : -1;
+        if (row && slot >= 0 && this.serviceValue(row.name) !== "---") this.services[slot] = this.services[slot] === "0" ? "1" : "0";
+      }
+      this.menuChanged();
+      return;
+    }
+    if (this.inServiceScreen()) this.serviceMark = null;
     switch (key) {
       case ">":
         this.menu.turn(1);
@@ -983,6 +1039,11 @@ export class EmulatedRadio {
         if (args.length !== 2) return "ERR";
         if (!inMenu) return "MSV,NG";
         const value = args[1] ?? "";
+        if (this.inServiceScreen() && /^\d+$/.test(value)) {
+          this.serviceMark = Number(value); // measured: MSV marks the row; the next E moves the cursor there
+          this.menuChanged();
+          return "MSV,OK";
+        }
         if (this.menu.level?.input) this.menu.setText(value.replaceAll("\t", ","));
         else if (/^\d+$/.test(value)) {
           const entry = this.menu.level?.entries.find((e) => e.index === Number(value));
