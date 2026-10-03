@@ -169,3 +169,7 @@ Sentinel exports and imports single favorites lists as `.hpe` files. ◔ [MARKS 
 ## What no document covers
 
 The file spec gives no format for the activity logs, and nothing on the SDS200's LAN settings, Auto Shutoff, Charge While On, the weather alert mode or the SAME alert history. ◐ [FS2 p.4] ? [RESEARCH hub/notes/filespec-settings-map.md]
+
+## The card package
+
+`packages/card` (`uniden-card`) reads and writes these files: favorites lists and database state files, the favorites index, the profile, the database index and avoids, discovery sessions and logs, the scanner information file and the resume file. Files round-trip byte for byte and unknown records survive. Every format decision cites a page of FS2 in the code; what the specification leaves open is marked `UNVERIFIED` and listed in the package README. Mass storage is the one access path written so far; the FTP and serial-file adapters are planned. See [the library pages](./library.md) and the package README on GitHub.
