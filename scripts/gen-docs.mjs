@@ -97,6 +97,11 @@ function commandPage(c) {
     for (const m of c.measured) L.push(`| ${m.date} | ${m.model} ${m.firmware} | ${code(m.sent)} | ${code(m.received)} | ${esc(m.note ?? "")} (${cite(m.source)}) |`);
     L.push("");
   }
+  if (c.reported?.length) {
+    L.push("## Reported", "", "Seen by someone else on their hardware, or in notes this project does not treat as a source of truth; not repeated here yet.", "", "| Date | Model / firmware | Sent | Received | Note |", "|---|---|---|---|---|");
+    for (const m of c.reported) L.push(`| ${m.date} | ${m.model} ${m.firmware} | ${code(m.sent)} | ${code(m.received)} | ${esc(m.note ?? "")} (${cite(m.source)}) |`);
+    L.push("");
+  }
   if (c.errata?.length) {
     L.push("## Errata", "");
     for (const e of c.errata) L.push(`- ${esc(e)}`);

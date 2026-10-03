@@ -57,7 +57,14 @@ Reply: `GSI,<XML>, followed by the ScannerInfo document` (XML document ScannerIn
 | 2026-09-28 | SDS100 1.23.15 | `GSI (inside a menu)` | `Mode="Menu tree" V_Screen="menu_selection"; the list, system, department and channel elements are not reported` | A digit key while scanning gives V_Screen="menu_input" (Quick Key Navigation); Property F is absent in a menu. (RESEARCH ../NEXT.md) |
 | 2026-09-28 | SDS100 1.23.15 | `GSI (on an analysis screen)` | `V_Screen="analyze" with no MonitorList, System, Department or Site elements, through the pause as well` | During SYSTEM_STATUS the Mode stayed Trunk Scan with V_Screen analyze_system_status. (RESEARCH ../NEXT.md) |
 | 2026-09-29 | SDS100 1.23.15 | `GSI (in replay, after KEY,Y)` | `Mode="Audio Replay" with ReplayDescription/ReplayMode Mode="INNER_REC"; P25Status went None, P25P2, Data` | Neither Audio Replay nor INNER_REC is in the spec; it prints only USER_REC. A P25 channel hold also reported a UnitID element and a TGID with Index 4294967295 and no name. (RESEARCH consolidation/agent-reports/2026-10-01-old-session-findings.md) |
-| 2026-09-28 | SDS100 1.23.15 | `GSI (after KEY,V and KEY,< / KEY,>)` | `Property Backlight 100 or 0; Property Dir Up or Down about 0.4 s after the knob key` | Property F="On" shows while Func is lit (4 s on the SDS100). Idle is Rssi="-999" Sig="0"; Sig 4-5 at -88 to -96 dBm. (RF docs/live/sds100-behavior.md) |
+
+## Reported
+
+Seen by someone else on their hardware, or in notes this project does not treat as a source of truth; not repeated here yet.
+
+| Date | Model / firmware | Sent | Received | Note |
+|---|---|---|---|---|
+| 2026-09-28 | SDS100 1.23.15 | `GSI (after KEY,V and KEY,< / KEY,>)` | `Property Backlight 100 or 0; Property Dir Up or Down about 0.4 s after the knob key` | Property F="On" shows while Func is lit (4 s on the SDS100). Idle is Rssi="-999" Sig="0"; Sig 4-5 at -88 to -96 dBm. From RadioFreq's notes on the same radio; not a source of truth, so reported until repeated here. (RF docs/live/sds100-behavior.md) |
 
 ## Errata
 

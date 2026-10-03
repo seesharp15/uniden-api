@@ -378,7 +378,7 @@
           {
             "version": "1.06.10",
             "date": "2015-04-10",
-            "change": "Analyze modes; a USB driver lock-up on some packet lengths fixed."
+            "change": "Analyze modes; a USB driver lock-up on some packet lengths fixed. The change log dates this before 1.05.01 (2015-04-28); the dates are as printed."
           },
           {
             "version": "1.08.07",
@@ -1413,8 +1413,8 @@
       "capabilities": {
         "waterfall": {
           "value": "included",
-          "confidence": "documented",
-          "note": "A paid key on the SDS100/200, included on the SDS150 (Uniden staff)."
+          "confidence": "reported",
+          "note": "A paid key on the SDS100/200; said to be included on the SDS150 in a forum statement attributed to Uniden staff. No Uniden document says so; the statement's thread is not on file."
         },
         "chargeStatusCommand": {
           "value": true,

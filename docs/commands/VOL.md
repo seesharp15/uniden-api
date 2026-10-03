@@ -72,7 +72,14 @@ Reply: `VOL`
 | 2026-09-29 | SDS100 1.23.15 | `VOL padded to 257 wire bytes` | `no reply; the link was wedged until reconnect` | The data exactly fills the 256-byte buffer and the CR has nowhere to go. Do not re-test casually. (RESEARCH sources/sds100-observed.json) |
 | 2026-09-29 | SDS100 1.23.15 | `VOL padded to 258 wire bytes` | `ERR` | A data byte overflows, the overflow check fires, and the link survives. (RESEARCH sources/sds100-observed.json) |
 | 2026-09-28 | SDS100 1.23.15 | `VOL in program mode (after PRG)` | `answered unchanged` | Walk health check: VOL, SQL, DTM, URC and GLT,FL kept working while SVC and LCR answered ERR and FQK answered NG. (RESEARCH sources/sds100-observed.json) |
-| 2026-10-03 | SDS100 1.23.15 | `KEY,^,P then knob turns` | `The screen's bottom rows show VOLUME LEVEL with the level, the battery voltage and a 15-cell bar; each turn moves the level by one, here and in the S0 row's VOL: field` | The knob route to the same setting; another push, another key or about 10 s idle ends volume mode. Date is the commit date of RadioFreq's note; the observation was made on the owner's SDS100 (1.23.15) while building its demo radio. (RF docs/live/sds100-behavior.md) |
+
+## Reported
+
+Seen by someone else on their hardware, or in notes this project does not treat as a source of truth; not repeated here yet.
+
+| Date | Model / firmware | Sent | Received | Note |
+|---|---|---|---|---|
+| 2026-10-03 | SDS100 1.23.15 | `KEY,^,P then knob turns` | `The screen's bottom rows show VOLUME LEVEL with the level, the battery voltage and a 15-cell bar; each turn moves the level by one, here and in the S0 row's VOL: field` | The knob route to the same setting; another push, another key or about 10 s idle ends volume mode. Date is the commit date of RadioFreq's note; the observation was made on the owner's SDS100 (1.23.15) while building its demo radio. From RadioFreq's notes on the same radio; not a source of truth, so reported until repeated here. (RF docs/live/sds100-behavior.md) |
 
 ## Errata
 

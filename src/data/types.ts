@@ -142,6 +142,8 @@ export interface CommandRecord {
   denylist?: boolean;
   timing?: { roundTripMs?: { median?: number; max?: number }; notes?: string[] };
   measured?: Measurement[];
+  /** The same shape as `measured`, seen by a third party or in notes that are not a source of truth. */
+  reported?: Measurement[];
   sources: Source[];
   errata?: string[];
   notes: string[];

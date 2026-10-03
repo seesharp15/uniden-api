@@ -64,7 +64,14 @@ Reply: `MSB,OK`
 |---|---|---|---|---|
 | 2026-09-29 | SDS100 1.23.15 | `MSB,,RETURN_PREVOUS_MODE` | `MSB,OK; scanning resumed in 0.22-0.26 s` | From session transcripts (03db7bc2), to re-check; the 0.26 s exit was re-measured through the service on 2026-09-28. (RESEARCH sources/sds100-observed.json) |
 | 2026-09-29 | SDS100 1.23.15 | `MSB,, (during a 'Press Any Key' screen)` | `the radio dropped out of the menu entirely` | Send KEY,.,P first to dismiss the screen, then MSB [RF docs/live/sds100-behavior.md]. (RESEARCH sources/sds100-observed.json) |
-| 2026-09-29 | SDS100 1.23.15 | `MSB,, (inside a submenu)` | `MSB,OK; the parent level with the cursor on the entry it came from` | Same as the Menu key; at the main menu the Menu key goes back to scanning. (RF docs/live/sds100-behavior.md) |
+
+## Reported
+
+Seen by someone else on their hardware, or in notes this project does not treat as a source of truth; not repeated here yet.
+
+| Date | Model / firmware | Sent | Received | Note |
+|---|---|---|---|---|
+| 2026-09-29 | SDS100 1.23.15 | `MSB,, (inside a submenu)` | `MSB,OK; the parent level with the cursor on the entry it came from` | Same as the Menu key; at the main menu the Menu key goes back to scanning. From RadioFreq's notes on the same radio; not a source of truth, so reported until repeated here. (RF docs/live/sds100-behavior.md) |
 
 ## Errata
 

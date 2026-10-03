@@ -65,7 +65,14 @@ Reply: `SQL`
 | Date | Model / firmware | Sent | Received | Note |
 |---|---|---|---|---|
 | 2026-09-28 | SDS100 1.23.15 | `SQL in program mode (after PRG)` | `answered unchanged` | Walk health check; the reply text was not saved. SQL, VOL, DTM, URC and GLT,FL kept working while SVC and LCR answered ERR and FQK answered NG. (RESEARCH sources/sds100-observed.json) |
-| 2026-10-03 | SDS100 1.23.15 | `KEY,F,P then KEY,^,P, then knob turns` | `The screen's bottom rows show SQUELCH LEVEL with the level, the battery voltage and a 15-cell bar; Func goes out at once` | The knob route to the same setting, drawn like the volume bar. Date is the commit date of RadioFreq's note; the observation was made on the owner's SDS100 (1.23.15) while building its demo radio. (RF docs/live/sds100-behavior.md) |
+
+## Reported
+
+Seen by someone else on their hardware, or in notes this project does not treat as a source of truth; not repeated here yet.
+
+| Date | Model / firmware | Sent | Received | Note |
+|---|---|---|---|---|
+| 2026-10-03 | SDS100 1.23.15 | `KEY,F,P then KEY,^,P, then knob turns` | `The screen's bottom rows show SQUELCH LEVEL with the level, the battery voltage and a 15-cell bar; Func goes out at once` | The knob route to the same setting, drawn like the volume bar. Date is the commit date of RadioFreq's note; the observation was made on the owner's SDS100 (1.23.15) while building its demo radio. From RadioFreq's notes on the same radio; not a source of truth, so reported until repeated here. (RF docs/live/sds100-behavior.md) |
 
 ## Errata
 

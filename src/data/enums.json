@@ -1131,7 +1131,7 @@
   ],
   "holdTargetsNotes": [
     "RC2 p.7: HLD holds a system, department or channel; it cannot hold a favorites list or a site frequency. Measured: HLD needs both option fields even when the second is empty.",
-    "A system hold keeps Mode 'Scan Mode' with Hold=\"On\" on the element; a channel hold renames the mode to 'Scan Hold' (conventional) or 'Trunk Scan Hold' (trunked), the latter absent from p.19. Engaging confirms in 0.25 s; releasing a system hold took 2.06 s (SDS100 1.23.15, 2026-09-28)."
+    "A system hold keeps Mode 'Scan Mode' with Hold=\"On\" on the element; a channel hold renames the mode to 'Scan Hold' (conventional) or 'Trunk Scan Hold' (trunked); both are in the p.19 list, which lacks 'Audio Replay' (measured 2026-09-29). Engaging confirms in 0.25 s; releasing a system hold took 2.06 s (SDS100 1.23.15, 2026-09-28)."
   ],
   "navTargets": [
     "BAND_SCOPE",

@@ -65,10 +65,17 @@ Reply: `MSV,OK`
 
 | Date | Model / firmware | Sent | Received | Note |
 |---|---|---|---|---|
-| 2026-09-29 | SDS100 1.23.15 | `MSV,,<text> (in a TypeInput number entry)` | `MSV,OK; the value taken and the menu back on the parent` | Recorded by the RadioFreq demo recorder. (RF docs/live/sds100-behavior.md) |
 | 2026-09-29 | SDS100 1.23.15 | `MSV,,<Index of an On/Off row> (Select Service Types, Select Lists to Monitor)` | `the row flips; MSI shows Value On/Off` | In one session the Select Service screen returned no items, MSV,1 set Selected without moving the cursor, and two KEY,E presses were needed to toggle a row. (RESEARCH consolidation/agent-reports/2026-10-01-old-session-findings.md) |
 | 2026-09-29 | SDS100 1.23.15 | `MSV,,<Index of a favorites list> (Select Lists to Monitor)` | `no reply within 3 s; the menu exit then reported 'MSB timed out after 3s'` | The toggle took effect once the list loaded; the timeout closed the connection in the old client. (RESEARCH sources/sds100-observed.json) |
-| 2026-09-29 | SDS100 1.23.15 | `MSV,,<hidden item Index> (Analyze, Band Defaults and similar entries that MSI omits)` | `MSV,OK; the hidden entry opens` | With the cursor on a hidden entry, MSI reports it in Value and Selected while its MenuItems skip that Index. (RF docs/live/sds100-behavior.md) |
+
+## Reported
+
+Seen by someone else on their hardware, or in notes this project does not treat as a source of truth; not repeated here yet.
+
+| Date | Model / firmware | Sent | Received | Note |
+|---|---|---|---|---|
+| 2026-09-29 | SDS100 1.23.15 | `MSV,,<text> (in a TypeInput number entry)` | `MSV,OK; the value taken and the menu back on the parent` | Recorded by the RadioFreq demo recorder. From RadioFreq's notes on the same radio; not a source of truth, so reported until repeated here. (RF docs/live/sds100-behavior.md) |
+| 2026-09-29 | SDS100 1.23.15 | `MSV,,<hidden item Index> (Analyze, Band Defaults and similar entries that MSI omits)` | `MSV,OK; the hidden entry opens` | With the cursor on a hidden entry, MSI reports it in Value and Selected while its MenuItems skip that Index. From RadioFreq's notes on the same radio; not a source of truth, so reported until repeated here. (RF docs/live/sds100-behavior.md) |
 
 ## Errata
 
