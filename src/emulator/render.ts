@@ -209,15 +209,43 @@ export const MSI_PAGE = 20;
 /** The root Index the radio prints: a firmware pointer, not a menu id. */
 export const MSI_ROOT_INDEX = 4293037708;
 
-export function renderMsiSelect(name: string, value: string, selected: number, items: MsiItem[], page: number): string {
-  const start = page * MSI_PAGE;
-  const shown = items.slice(start, start + MSI_PAGE);
-  const last = start + MSI_PAGE >= items.length;
-  const out = [`<MSI Name="${esc(name)}" Index="${MSI_ROOT_INDEX}" MenuType="TypeSelect" Value="${esc(value)}" Selected="${selected}" >`];
-  for (const it of shown) out.push(`  <MenuItem Name="${esc(it.name)}" Index="${it.index}"${it.value === undefined ? "  />" : ` Value="${esc(it.value)}" />`}`);
-  out.push(`  <Footer No="${page + 1}" EOT="${last ? 1 : 0}"/>`, "</MSI>");
-  return out.join("\r");
+/** The most a single MSI reply carries, in bytes: Select Favorites' pages were 1256, 1257 and 871 (SDS100-BEHAVIOR.md 4.3). */
+export const MSI_PAGE_BYTES = 1257;
+
+/**
+ * A TypeSelect level as the radio pages it: items fill a reply until the next would pass
+ * MSI_PAGE_BYTES; each MSI read returns the next page and the last wraps to the first.
+ */
+export function renderMsiPages(name: string, value: string, selected: number, items: MsiItem[]): string[] {
+  const head = `<MSI Name="${esc(name)}" Index="${MSI_ROOT_INDEX}" MenuType="TypeSelect" Value="${esc(value)}" Selected="${selected}" >`;
+  const lines = items.map((it) => `  <MenuItem Name="${esc(it.name)}" Index="${it.index}"${it.value === undefined ? "  />" : ` Value="${esc(it.value)}" />`}`);
+  const envelope = xmlReply("MSI", [head, '  <Footer No="1" EOT="1"/>', "</MSI>"].join("\r")).length;
+  const pages: string[][] = [[]];
+  let size = envelope;
+  for (const line of lines) {
+    const current = pages[pages.length - 1] ?? [];
+    if (current.length && size + line.length + 1 > MSI_PAGE_BYTES) {
+      pages.push([line]);
+      size = envelope + line.length + 1;
+    } else {
+      current.push(line);
+      size += line.length + 1;
+    }
+  }
+  return pages.map((page, n) => [head, ...page, `  <Footer No="${n + 1}" EOT="${n === pages.length - 1 ? 1 : 0}"/>`, "</MSI>"].join("\r"));
 }
+
+/** Kept for callers that page by count. */
+export function renderMsiSelect(name: string, value: string, selected: number, items: MsiItem[], page: number): string {
+  const pages = renderMsiPages(name, value, selected, items);
+  return pages[Math.min(page, pages.length - 1)] ?? pages[0] ?? "";
+}
+
+/**
+ * MSI on a prompt (Confirm?, Confirm Delete?): no Name, no items, only the footer (measured: the
+ * radio's reply carries no Name; the exact bytes have not been captured).
+ */
+export const MSI_PROMPT = '<MSI >\r  <Footer No="1" EOT="1"/>\r</MSI>';
 
 export function renderMsiInput(name: string, value: string, maxLength: number, enableKeys: string, added?: string): string {
   return [

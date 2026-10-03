@@ -18,12 +18,14 @@ export interface MenuLevel {
   /** The entries as shown, in order, with the tree node behind each (an instance has a synthetic node). */
   entries: { name: string; node: MenuNode; value?: string | undefined; hidden: boolean; index: number; instanceOf?: string | undefined }[];
   cursor: number;
-  /** Unused: MSI lists the 20 entries around the cursor (see `nextPage`). Kept for snapshots. */
+  /** The MSI page the next read returns: each read moves on and wraps; any key starts again at 0. */
   page: number;
   /** The owner's object this level is about (a favorites list, a system, ...), when entered through one. */
   instance?: { kind: string; name: string } | undefined;
-  /** A "Confirm Delete?" screen: E or the knob push runs it, any other key goes back. */
-  confirm?: { name: string; run: () => void } | undefined;
+  /** A `Confirm?` or `Confirm Delete?` screen: E or the knob push runs it (after the screen closes), any other key goes back. */
+  confirm?: { lines: string[]; run: () => void } | undefined;
+  /** A number entry that makes something (Input TGID, Input Frequency): the text taken is handed here. */
+  onTake?: ((text: string) => void) | undefined;
   /** For number entry. */
   input?: { text: string; fresh: boolean } | undefined;
   /** A prompt that is one step of a sequence (Set Date asks the year, then the month, then the day). */
@@ -42,6 +44,23 @@ export interface MenuEngineOptions {
 const INFO_TYPES = new Set(["info", "prompt"]);
 /** The text entries that name the object they sit under. */
 const NAME_ENTRIES = new Set(["Rename", "Edit Name"]);
+/** Edit Name as measured: 64 characters of letters, digits, ASCII punctuation and space (SDS100-BEHAVIOR.md 5). */
+const NAME_INPUT = { maxLength: 64, enableKeys: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz1234567890[\\]^_`{|}~!\"#$%&'()*+,-./:;<=>?@ " };
+/**
+ * The menus of a P25 trunked system's objects as measured on the owner's SDS100 (SDS100-BEHAVIOR.md 5).
+ * The tree merges every system type's entries; for P25 these are what the radio lists, in its order.
+ */
+const P25_MENUS: Record<string, string[]> = {
+  site: ["Edit Name", "Set Site Quick Key", "Edit Band Plan", "Set Frequencies", "Set Attenuator", "Set Filter", "Set Avoid", "Set P25 NAC Option", "Set Location Information", "Delete Site", "New Site"],
+  department: ["Edit Name", "Set Department Quick Key", "Edit Channel", "Set Location Information", "Set Avoid", "Delete Department", "New Department"],
+  channel: ["Edit Name", "Edit TGID", "Set Channel Number Tag", "Set Service Type", "Set Delay Time", "Set Priority", "Set Alert", "Set Avoid", "Volume Offset", "Delete Channel", "New Channel"],
+  "site-frequency": ["Edit Frequency", "Delete Frequency", "New Frequency"],
+};
+/** Entries the radio draws but leaves out of MSI (SDS100-BEHAVIOR.md 4.4). */
+const HIDDEN_FROM_MSI = new Set(["Analyze", "Review Avoids", "Edit Band Plan"]);
+/** A site frequency as the radio names it: ` 851.012500MHz`. */
+export const frequencyName = (mhz: string): string => `${Number(mhz).toFixed(6).padStart(11)}MHz`;
+const action = (name: string): MenuNode => ({ name, type: "action", effect: "destructive", crawlSafe: false, sources: [] });
 
 export class MenuEngine {
   readonly tree: MenuTree;
@@ -116,6 +135,7 @@ export class MenuEngine {
     }
     if (node.type === "number" || node.type === "text") {
       const naming = NAME_ENTRIES.has(node.name) ? this.level?.instance?.name : undefined;
+      if (naming !== undefined) level.node = { ...node, title: "Edit Name", input: NAME_INPUT };
       level.input = { text: naming ?? this.settings.get(key) ?? node.default ?? "", fresh: true };
     }
     this.stack.push(level);
@@ -125,7 +145,7 @@ export class MenuEngine {
     const entries: MenuLevel["entries"] = [];
     let index = 0;
     const add = (name: string, child: MenuNode, value?: string, instanceOf?: string) => {
-      entries.push({ name, node: child, value, hidden: child.hiddenFromMsi === true, index: index++, instanceOf });
+      entries.push({ name, node: child, value, hidden: child.hiddenFromMsi === true || HIDDEN_FROM_MSI.has(name), index: index++, instanceOf });
     };
     const rowValue = (name: string, child: MenuNode, kind?: string) => this.settings.get(`${key} > ${name}`) ?? (kind ? this.instanceValue(kind, name) : undefined) ?? child.default ?? "Off";
     if (node.type === "value-list") {
@@ -143,11 +163,26 @@ export class MenuEngine {
       }
       return entries;
     }
+    const kind = this.level?.instance?.kind;
+    const measured = kind && this.isP25() ? P25_MENUS[kind] : undefined;
+    if (measured) {
+      for (const name of measured) {
+        const c = node.children?.find((x) => x.name === name) ?? action(name);
+        if (c.type === "onoff-row") add(c.name, c, rowValue(c.name, c));
+        else add(c.name, c);
+      }
+      return entries;
+    }
     for (const c of node.children ?? []) {
       if (c.type === "onoff-row") add(c.name, c, rowValue(c.name, c));
       else add(c.name, c);
     }
     return entries;
+  }
+
+  /** Whether the system the menu came through is P25 trunked (the type whose menus were measured). */
+  private isP25(): boolean {
+    return /^P25 (Trunk|X2-TDMA)$/.test(this.resolve().system?.type ?? "");
   }
 
   /** The object of a kind the menu was entered through (the nearest one up the stack), by name. */
@@ -179,6 +214,10 @@ export class MenuEngine {
         return departments.map((d) => d.name);
       case "channel":
         return departments.flatMap((d) => d.channels.map((c) => c.name));
+      case "site-frequency": {
+        const siteName = this.through("site");
+        return systems.flatMap((x) => x.sites ?? []).filter((y) => siteName === undefined || y.name === siteName).flatMap((y) => y.frequencies.map(frequencyName));
+      }
       default:
         return [];
     }
@@ -195,6 +234,7 @@ export class MenuEngine {
     const l = this.level;
     if (!l?.entries.length) return;
     l.cursor = (l.cursor + step + l.entries.length) % l.entries.length;
+    l.page = 0;
   }
 
   /** The entries MSI lists: hidden ones are left out; their index is skipped. */
@@ -209,15 +249,20 @@ export class MenuEngine {
     if (!l || !e) return "nothing";
     if (l.node.type === "value-list") {
       if (l.node.name === "New System") {
-        this.back();
-        this.create("system", e.name);
-        return "entered";
+        const type = e.name;
+        this.prompt(["Confirm?", 'Yes="E" / No="."'], () => {
+          this.stack.pop(); // Select System Type
+          this.refresh();
+          this.create("system", type);
+        });
+        return "info";
       }
       this.settings.set(l.key, e.name);
       this.back();
       return "chosen";
     }
     if (l.node.type === "number" || l.node.type === "text") return this.take();
+    l.page = 0;
     if (e.node.type === "onoff-row") {
       if (/^-+$/.test(e.value ?? "")) return "nothing";
       const next = e.value === "On" ? "Off" : "On";
@@ -275,91 +320,133 @@ export class MenuEngine {
     }
   }
 
-  private freeName(base: string, taken: { name: string }[]): string {
-    if (!taken.some((x) => x.name === base)) return base;
-    for (let n = 2; ; n++) if (!taken.some((x) => x.name === `${base} ${n}`)) return `${base} ${n}`;
+  /** `FAVORITES 2`, `SYSTEM 0`, `SITE 0`, `DEPARTMENT 0`: the base and the lowest number not taken (SDS100-BEHAVIOR.md 5). */
+  private numbered(base: string, taken: { name: string }[]): string {
+    for (let n = 0; ; n++) if (!taken.some((x) => x.name === `${base} ${n}`)) return `${base} ${n}`;
+  }
+
+  /** Puts a new object on its level, points the cursor at it and opens it, as the radio does. */
+  private openNew(kind: string, name: string): void {
+    this.refresh();
+    const l = this.level;
+    if (!l) return;
+    const at = l.entries.findIndex((e) => e.instanceOf === kind && e.name === name);
+    if (at < 0) return;
+    l.cursor = at;
+    const entry = l.entries[at];
+    if (entry && entry.node.type !== "onoff-row") this.push(entry.node, undefined, { kind, name });
   }
 
   /**
-   * A new object in the level it was asked for, as "New Favorites List" does on the radio: it is added
-   * and its editor opens. `type` is the system type New System asked for.
+   * A new object on the current level (a `Select ...` list): a favorites list, a system of `type`, a
+   * site or a department is made and opened at once (SDS100-BEHAVIOR.md 5).
    */
   private create(kind: string, type?: string): void {
     const into = this.siblings(kind);
-    const l = this.level;
-    if (!into || !l) return;
-    const base = { "favorites-list": "New Favorites List", system: "New System", site: "New Site", department: "New Department", channel: "New Channel" }[kind] ?? "New";
-    const name = this.freeName(base, into);
-    const conventional = type === "Conventional" || this.resolve().system?.type === "Conventional";
+    if (!into) return;
+    const base = { "favorites-list": "FAVORITES", system: "SYSTEM", site: "SITE", department: "DEPARTMENT" }[kind];
+    if (!base) return;
+    const name = this.numbered(base, into);
     const made =
       kind === "favorites-list"
-        ? { name, monitor: false, systems: [] }
+        ? { name, monitor: true, systems: [] }
         : kind === "system"
           ? { name, type: type ?? "Conventional", departments: [], ...(type === "Conventional" ? {} : { sites: [] }) }
           : kind === "site"
             ? { name, frequencies: [] }
-            : kind === "department"
-              ? { name, channels: [] }
-              : { name, ...(conventional ? { frequency: "0.0000", modulation: "AUTO" } : { tgid: "0" }) };
+            : { name, channels: [] };
     (into as object[]).push(made);
-    this.refresh();
-    const top = l;
-    const at = top.entries.findIndex((e) => e.instanceOf === kind && e.name === name);
-    if (at < 0) return;
-    top.cursor = at;
-    const entry = top.entries[at];
-    if (entry && entry.node.type !== "onoff-row") this.push(entry.node, undefined, { kind, name });
+    this.openNew(kind, name);
+  }
+
+  /** A screen that asks: `lines` as the radio draws them; E runs `yes` once it has closed, any other key goes back. */
+  private prompt(lines: string[], yes: () => void): void {
+    const l = this.level;
+    this.stack.push({ node: { name: lines[0] ?? "Confirm?", type: "prompt", effect: "destructive", crawlSafe: false, sources: [] }, key: `${l?.key ?? ""} > ${lines[0] ?? ""}`, entries: [], cursor: 0, page: 0, confirm: { lines, run: yes } });
+  }
+
+  /** A number entry that makes the object it names: Input TGID or Input Frequency, then the new object opens. */
+  private entry(title: string, unit: string, enableKeys: string, make: (text: string) => void): void {
+    const l = this.level;
+    this.stack.push({
+      node: { name: title, title, type: "number", effect: "setting", crawlSafe: false, sources: [], input: { maxLength: 11, enableKeys, addedInformation: unit } },
+      key: `${l?.key ?? ""} > ${title}`,
+      entries: [],
+      cursor: 0,
+      page: 0,
+      input: { text: "", fresh: true },
+      onTake: make,
+    });
   }
 
   /** The actions on the owner's objects: New, Delete (after Confirm Delete?), Copy System. */
   private act(l: MenuLevel, e: MenuLevel["entries"][number]): "entered" | "chosen" | "nothing" | "info" {
-    if (l.node.type === "instance-list" && e.name.startsWith("New ") && !e.instanceOf && l.node.instanceOf) {
-      this.create(l.node.instanceOf);
+    // New ... from a `Select ...` list, or from an object's own menu (New Site under a site): both add a sibling
+    const listKind = l.node.type === "instance-list" && !e.instanceOf ? l.node.instanceOf : undefined;
+    const ownKind = l.instance?.kind;
+    const kind = e.name.startsWith("New ") ? (listKind ?? ownKind) : undefined;
+    if (kind) {
+      if (!listKind) this.stack.pop(); // from the object's menu: back to the list it is in
+      if (kind === "channel") {
+        const trunked = this.resolve().system?.type !== "Conventional";
+        this.entry(trunked ? "Input TGID" : "Input Frequency", trunked ? "(HEX)" : "(MHz)", trunked ? "0123456789ABCDEFabcdef" : "0123456789.", (text) => {
+          const channels = this.siblings("channel") as ScenarioDepartment["channels"] | undefined;
+          if (!channels || !text) return;
+          // measured for TGID: 1234 makes a channel named 1234h; the conventional name is a guess
+          const name = trunked ? `${text.toUpperCase()}h` : frequencyName(text).trim();
+          channels.push(trunked ? { name, tgid: String(parseInt(text, 16)) } : { name, frequency: Number(text).toFixed(4), modulation: "AUTO" });
+          this.openNew("channel", name);
+        });
+        return "entered";
+      }
+      if (kind === "site-frequency") {
+        this.entry("Input Frequency", "(MHz)", "0123456789.", (text) => {
+          const site = this.resolve().site;
+          if (!site || !text) return;
+          site.frequencies.push(Number(text).toFixed(6));
+          this.openNew("site-frequency", frequencyName(text));
+        });
+        return "entered";
+      }
+      this.create(kind);
       return "entered";
     }
     const instance = l.instance;
-    if (/^Delete( |$)/.test(e.name) && instance && this.siblings(instance.kind)) {
-      const kind = instance.kind;
-      const name = instance.name;
-      this.stack.push({
-        node: { name: "Confirm Delete?", type: "prompt", effect: "destructive", crawlSafe: false, sources: [] },
-        key: `${l.key} > ${e.name}`,
-        entries: [],
-        cursor: 0,
-        page: 0,
-        confirm: {
-          name,
-          run: () => {
-            const from = this.siblings(kind);
-            const at = from?.findIndex((x) => x.name === name) ?? -1;
-            if (from && at >= 0) from.splice(at, 1);
-          },
-        },
+    if (/^Delete( |$)/.test(e.name) && instance) {
+      const { kind: what, name } = instance;
+      this.prompt(["Confirm Delete?", 'Yes="E" / No="."'], () => {
+        if (what === "site-frequency") {
+          const site = this.resolve().site;
+          const at = site?.frequencies.findIndex((f) => frequencyName(f) === name) ?? -1;
+          if (site && at >= 0) site.frequencies.splice(at, 1);
+        } else {
+          const from = this.siblings(what);
+          const at = from?.findIndex((x) => x.name === name) ?? -1;
+          if (from && at >= 0) from.splice(at, 1);
+        }
+        // measured: back past the deleted object's menu and its Select ... list, onto the entry that opened it
+        this.stack.pop();
+        this.stack.pop();
+        this.refresh();
       });
       return "info";
     }
     if (e.name === "Copy System" && instance?.kind === "system") {
       const from = this.siblings("system") as ScenarioSystem[] | undefined;
       const original = from?.find((x) => x.name === instance.name);
-      if (from && original) from.push({ ...structuredClone(original), name: this.freeName(`${original.name} Copy`, from) });
+      if (from && original) from.push({ ...structuredClone(original), name: this.numbered("SYSTEM", from) });
       this.back();
       return "chosen";
     }
     return "nothing";
   }
 
-  /** On a Confirm Delete? screen: yes deletes and returns to the list the object was in; anything else goes back. */
+  /** On a Confirm? screen: yes closes it and runs its action; anything else goes back to where it was asked. */
   answerConfirm(yes: boolean): void {
     const l = this.level;
     if (!l?.confirm) return;
-    if (!yes) {
-      this.back();
-      return;
-    }
-    l.confirm.run();
-    this.stack.pop(); // the confirm screen
-    this.stack.pop(); // the deleted object's own level
-    this.refresh();
+    this.stack.pop();
+    if (yes) l.confirm.run();
   }
 
   /** Recomputes the current level's entries (objects added, deleted or renamed), keeping the cursor on its entry. */
@@ -431,6 +518,11 @@ export class MenuEngine {
   private take(): "chosen" {
     const l = this.level;
     if (!l) return "chosen";
+    if (l.onTake) {
+      this.stack.pop();
+      l.onTake(l.input?.text ?? "");
+      return "chosen";
+    }
     if (l.input && NAME_ENTRIES.has(l.node.name)) this.rename(l.input.text);
     else if (l.input) this.settings.set(l.key, l.input.text);
     const isInput = (n: MenuNode) => n.type === "number" || n.type === "text";

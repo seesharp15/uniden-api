@@ -133,7 +133,8 @@ export interface Emulator {
 }
 
 export function createEmulator(options: EmulatorOptions = {}): Emulator {
-  const scenario = options.scenario ?? SYNTHETIC_SCENARIO;
+  // the emulator keeps its own copy: lists, systems and switches edited on the radio never reach the caller's scenario
+  const scenario = structuredClone(options.scenario ?? SYNTHETIC_SCENARIO);
   if (options.firmware) scenario.firmware = options.firmware;
   const radioOptions: RadioOptions = {
     scenario,

@@ -5,7 +5,7 @@
  */
 import type { EnumsFile, MenuTree } from "../data/types.js";
 import { MenuEngine } from "./menu.js";
-import { MSI_TYPE_ERROR, STS_TAIL, esc, inputLines, menuLines, popupLines, renderGlt, renderGsi, renderMsiInput, renderMsiSelect, renderSts, scanLines, xmlReply, type GsiContext, type Line } from "./render.js";
+import { MSI_PROMPT, MSI_TYPE_ERROR, STS_TAIL, esc, inputLines, menuLines, popupLines, renderGlt, renderGsi, renderMsiInput, renderMsiPages, renderSts, scanLines, xmlReply, type GsiContext, type Line } from "./render.js";
 import type { Scenario, ScenarioChannel, ScenarioList, ScenarioSystem } from "./scenario.js";
 
 export interface Timing {
@@ -53,6 +53,12 @@ interface Position {
 }
 
 const UNNAMED = 4294967295;
+
+/**
+ * An On/Off row as the radio draws it: a name up to 20 characters padded to 20; a longer one cut to 18
+ * and ended with the radio's two-byte "continues" glyph 0x06 0x07 (SDS100-BEHAVIOR.md 5).
+ */
+const onOffRow = (name: string, value: string): string => `${name.length <= 20 ? name.padEnd(20) : `${name.slice(0, 18)}\x06\x07`}:${value}`;
 const RECEIVE_BUFFER = 256;
 
 /** A deterministic generator for anything random (which channel receives), from a seed. */
@@ -134,7 +140,7 @@ export class EmulatedRadio {
         if (kind !== "favorites-list") return undefined;
         const list = options.scenario.lists.find((l) => l.name === name);
         if (!list) return undefined;
-        return (list.quickKey !== undefined ? this.quickKeys.get(list.quickKey) === "on" : list.monitor) ? "On" : "Off";
+        return list.monitor ? "On" : "Off";
       },
     });
     this.volume = options.scenario.settings.volume;
@@ -142,7 +148,7 @@ export class EmulatedRadio {
     this.backlight = options.scenario.settings.backlight ?? 100;
     this.closeCall = options.scenario.settings.closeCall ?? "Off";
     this.services = options.scenario.settings.services ?? Array.from({ length: 47 }, (_, i) => (i < 25 ? "1" : "0"));
-    for (const l of options.scenario.lists) if (l.quickKey !== undefined) this.quickKeys.set(l.quickKey, l.monitor ? "on" : "off");
+    for (const l of options.scenario.lists) if (l.quickKey !== undefined) this.quickKeys.set(l.quickKey, "on");
     for (const t of options.enums.serviceTypes) if (t.name) this.serviceNames.set(t.id, t.name);
     this.seedQuickKeySettings();
     this.pos = this.firstPosition();
@@ -168,8 +174,41 @@ export class EmulatedRadio {
     }
   }
 
+  /**
+   * The lists loaded for scanning: monitored in Select Lists to Monitor, and their quick key (if any) on.
+   * The two are separate switches on the radio (SDS100-BEHAVIOR.md 1.2).
+   */
   private monitored(): ScenarioList[] {
-    return this.scenario.lists.filter((l) => (l.quickKey !== undefined ? this.quickKeys.get(l.quickKey) === "on" : l.monitor));
+    return this.scenario.lists.filter((l) => l.monitor && (l.quickKey === undefined || this.quickKeys.get(l.quickKey) === "on"));
+  }
+
+  /** Select Lists to Monitor: the list's switch; turning it on also turns its own quick key on (measured, SDS100-BEHAVIOR.md 1.2). */
+  private setMonitor(name: string, on: boolean): void {
+    const list = this.scenario.lists.find((x) => x.name === name);
+    if (!list) return;
+    list.monitor = on;
+    if (on && list.quickKey !== undefined) this.quickKeys.set(list.quickKey, "on");
+  }
+
+  /** A quick key's state as FQK reports it: 0 no monitored list has it, 1 its list is monitored but the key is off, 2 on. */
+  private quickKeyState(key: string): 0 | 1 | 2 {
+    const list = this.scenario.lists.find((l) => l.quickKey === key && l.monitor);
+    if (!list) return 0;
+    return this.quickKeys.get(key) === "on" ? 2 : 1;
+  }
+
+  /** Whether a channel survives the filters: its service type on in Select Service Types, nothing on its path avoided. */
+  private scannable(system: ScenarioSystem, department: ScenarioSystem["departments"][number], channel: ScenarioChannel): boolean {
+    if (system.avoid || department.avoid || channel.avoid) return false;
+    const tag = Number(channel.serviceType ?? "");
+    if (!Number.isFinite(tag) || !channel.serviceType) return true;
+    const slot = tag >= 208 ? 37 + (tag - 208) : tag - 1;
+    return this.services[slot] !== "0";
+  }
+
+  /** Nothing survives the filters: the radio shows Scan Mode / Nothing to Scan (SDS100-BEHAVIOR.md 1.6). */
+  private nothingToScan(): boolean {
+    return !this.monitored().some((l) => l.systems.some((x) => x.departments.some((d) => d.channels.some((c) => this.scannable(x, d, c)))));
   }
 
   private firstPosition(): Position {
@@ -202,7 +241,7 @@ export class EmulatedRadio {
           if (department.avoid) return;
           if (this.holds.department && here && department !== here.department) return;
           department.channels.forEach((channel, ci) => {
-            if (channel.avoid) return;
+            if (!this.scannable(system, department, channel)) return;
             // dispatch talks most; tac and talk channels less
             const busy = ["1", "2", "3", "4"].includes(channel.serviceType ?? "") ? 3 : 1;
             out.push({ list: li, system: si, department: di, channel: ci, weight: busy });
@@ -286,7 +325,7 @@ export class EmulatedRadio {
       this.startCall(now);
       return;
     }
-    if (now - this.lastIdleStepAt < this.timing.dwellMs) return;
+    if (now - this.lastIdleStepAt < Math.min(this.timing.dwellMs, 500)) return; // measured: a site about every 0.5 s
     this.lastIdleStepAt = now;
     this.idleStep();
     this.notify();
@@ -333,15 +372,11 @@ export class EmulatedRadio {
       const chosen = this.settings.get(this.quickKeySettingKey(l.name));
       const wanted = chosen === undefined || chosen === "." || chosen === "Off" ? undefined : String(Number(chosen));
       if (wanted === l.quickKey) continue;
-      const on = l.quickKey !== undefined ? this.quickKeys.get(l.quickKey) === "on" : l.monitor;
       if (l.quickKey !== undefined) this.quickKeys.delete(l.quickKey);
       if (wanted !== undefined) {
         l.quickKey = wanted;
-        this.quickKeys.set(wanted, on ? "on" : "off");
-      } else {
-        delete l.quickKey;
-        l.monitor = on;
-      }
+        this.quickKeys.set(wanted, "on");
+      } else delete l.quickKey;
     }
   }
 
@@ -384,7 +419,15 @@ export class EmulatedRadio {
 
   private fqkRow(): string {
     const here = this.at();
-    return this.qkRow(new Set([...this.quickKeys.keys()].map((k) => String(Number(k) % 10))), here?.list.quickKey === undefined ? undefined : String(Number(here.list.quickKey) % 10));
+    const current = here?.list.quickKey;
+    const blinkOff = Math.floor(this.clock() / 500) % 2 === 1;
+    return Array.from({ length: 10 }, (_, i) => {
+      const k = String(i);
+      const state = this.quickKeyState(k);
+      if (state === 0) return "-";
+      if (state === 1) return "*";
+      return k === current && blinkOff ? " " : k;
+    }).join("");
   }
 
   private sqkRow(): string {
@@ -435,6 +478,32 @@ export class EmulatedRadio {
     return lines;
   }
 
+  /**
+   * Scan Mode / Nothing to Scan, byte for byte as the radio sends it: some of its text sits in the
+   * style fields (SDS100-BEHAVIOR.md 1.6, captures/2026-10-03-menu-edits/08-load-on-exit.json).
+   */
+  private nothingToScanSts(): string {
+    const lines = this.scanScreenLines().slice(0, 4).map((l) => ({ text: l.text, style: l.style ?? "" }));
+    const blank = (n = 30) => " ".repeat(n);
+    const rows: [string, string][] = [
+      ...lines.map((l): [string, string] => [l.text.padEnd(30).slice(0, 30), (l.style || blank()).padEnd(30)]),
+      [blank(24), blank(24)],
+      [blank(), blank()],
+      [blank(24), blank(24)],
+      [blank(), blank()],
+      ["Scan Mode", " Nothing to   "],
+      [blank(24), "Scan" + " ".repeat(26)],
+      [blank(), blank()],
+      [blank(), "Sys ID: ---     TGID: ---     "],
+      [blank(), "RFSS ID: ---    Site ID: ---  "],
+      [blank(), `WACN: ---       NOISE:${String(12000 + Math.floor(this.random() * 20000)).padEnd(8)}`],
+      [blank(), "Unknown         RSSI: ---     "],
+      [blank(), blank()],
+      [blank(), " SYSTEM      DEPT     CHANNEL "],
+    ];
+    return ["STS", "00001010100000000", ...rows.flat(), ...STS_TAIL].join(",");
+  }
+
   /** Whether the screen shows a channel: during a call and its delay, and always under a channel hold. */
   private showsChannel(): boolean {
     return this.call !== null || this.holds.channel;
@@ -457,23 +526,36 @@ export class EmulatedRadio {
         return renderSts(inputLines(this.menu.title, value, l.input.fresh ? 0 : value.length, added), STS_TAIL);
       }
       if (l?.confirm) {
-        return renderSts([{ text: this.menu.title, style: "_".repeat(24), large: true }, { text: l.confirm.name, large: true }, { text: "", large: true }, { text: 'Yes="E" / No="."', large: true }, ...Array.from({ length: 6 }, () => ({ text: "", large: true }))], STS_TAIL);
+        // measured: ten large rows, the question and Yes="E" / No="." and nothing else
+        return renderSts([...l.confirm.lines.map((text) => ({ text, large: true })), ...Array.from({ length: 10 - l.confirm.lines.length }, () => ({ text: "", large: true }))], STS_TAIL);
       }
       if (l && (l.node.type === "info" || l.node.type === "prompt")) {
         return renderSts([{ text: this.menu.title, style: "_".repeat(24), large: true }, ...((l.node.notes ?? []).slice(0, 8).map((n) => ({ text: n, large: true })) as Line[]), { text: "Press Any Key", large: true }].slice(0, 10), STS_TAIL);
       }
-      const entries = l?.entries.map((e) => (e.value !== undefined ? `${e.name.padEnd(20).slice(0, 20)}:${e.value}` : e.name)) ?? [];
+      const entries = l?.entries.map((e) => (e.value !== undefined ? onOffRow(e.name, e.value) : e.name)) ?? [];
       return renderSts(menuLines(this.menu.title, entries, l?.cursor ?? 0), STS_TAIL);
     }
     if (this.quickKeyNav) {
-      return renderSts([{ text: "Quick Key Navigation", style: "_".repeat(24), large: true }, { text: this.quickKeyNav.digits, style: " ".repeat(this.quickKeyNav.digits.length) + "*", large: true }, ...Array.from({ length: 8 }, () => ({ text: "", large: true }))], STS_TAIL);
+      // measured: the typed digits, then the favorites keys of the first digit's decade, S- and D- rows
+      const digits = this.quickKeyNav.digits;
+      const decade = Number(digits[0] ?? 0);
+      const keys = Array.from({ length: 10 }, (_, i) => {
+        const k = String(decade * 10 + i);
+        const state = this.quickKeyState(k);
+        return state === 0 ? "-" : state === 1 ? "*" : String(i);
+      }).join("");
+      const blank = (): Line => ({ text: "", large: true });
+      return renderSts([{ text: "Quick Key Navigation", style: "_".repeat(24), large: true }, { text: digits, style: " ".repeat(digits.length) + "*", large: true }, blank(), blank(), { text: `F${decade}:${keys}`, large: true }, { text: "S-:----------", large: true }, { text: "D-:----------", large: true }, blank(), blank(), blank()], STS_TAIL);
     }
     if (this.popup) return renderSts(popupLines(this.popup[0] ?? "", this.popup[1] ?? ""), ["1", "1", "0", "0", "", "", "0", "OFF", "3"]);
+    if (this.nothingToScan()) return this.nothingToScanSts();
     return renderSts(this.scanScreenLines(), STS_TAIL);
   }
 
   private gsiContext(): GsiContext {
-    if (this.menu.open) return { mode: "Menu tree", screen: this.menu.level?.input ? "menu_input" : "menu_selection", dualWatch: { pri: "Off", cc: "Off", wx: "Off" }, property: this.property(), menuIndex: this.menu.depth };
+    if (this.menu.open) return { mode: "Menu tree", screen: this.menu.level?.confirm ? "plain_text" : this.menu.level?.input ? "menu_input" : "menu_selection", dualWatch: { pri: "Off", cc: "Off", wx: "Off" }, property: this.property(), menuIndex: this.menu.depth };
+    if (this.quickKeyNav) return { mode: "Menu tree", screen: "menu_input", dualWatch: { pri: "Off", cc: "Off", wx: "Off" }, property: this.property() };
+    if (this.nothingToScan()) return { mode: "Scan Mode", screen: "conventional_scan", dualWatch: { pri: "Off", cc: "Off", wx: "Off" }, property: this.property() };
     const here = this.at();
     const trunk = here?.system.type !== "Conventional";
     const held = this.holds.channel;
@@ -522,7 +604,8 @@ export class EmulatedRadio {
   msi(): string {
     if (!this.menu.open || this.quickKeyNav) return xmlReply("MSI", MSI_TYPE_ERROR);
     const l = this.menu.level;
-    // Information pages and prompts ("Press Any Key") are screens MSI cannot describe.
+    // a Confirm? screen: an MSI with no name, only its footer (measured); info pages: TypeError
+    if (l?.confirm) return xmlReply("MSI", MSI_PROMPT);
     if (!l || l.node.type === "info" || l.node.type === "prompt") return xmlReply("MSI", MSI_TYPE_ERROR);
     const now = this.clock();
     if (this.timing.msiLagMs > 0 && this.lastMenuSnapshot && now - this.lastMenuSnapshot.at < this.timing.msiLagMs) return this.lastMenuSnapshot.msi;
@@ -531,9 +614,12 @@ export class EmulatedRadio {
     else {
       const current = this.menu.current();
       const items = this.menu.listed().map((e) => ({ name: e.name, index: e.index, value: e.value }));
-      const { page } = this.menu.nextPage();
       const value = current ? (current.value !== undefined ? `${current.name.padEnd(20).slice(0, 20)}:${current.value}` : current.name) : "";
-      document = renderMsiSelect(this.menu.title, value, current?.index ?? 0, items, page);
+      const pages = renderMsiPages(this.menu.title, value, current?.index ?? 0, items);
+      // measured: each read hands out the next page and wraps; a key starts again at page 1
+      const page = l.page % pages.length;
+      l.page = (page + 1) % pages.length;
+      return xmlReply("MSI", pages[page] ?? "");
     }
     return xmlReply("MSI", document);
   }
@@ -754,15 +840,15 @@ export class EmulatedRadio {
       return;
     }
     if (key === "E") {
+      // measured: a key whose list is monitored toggles and scanning resumes at once (no popup seen at 0.5 s);
+      // any other number is refused and the screen stays
       const qk = String(Number(nav.digits));
-      const state = this.quickKeys.get(qk);
-      if (state !== undefined) {
-        const next = state === "on" ? "off" : "on";
-        this.quickKeys.set(qk, next);
+      const state = this.quickKeyState(qk);
+      if (state !== 0) {
+        this.quickKeys.set(qk, state === 2 ? "off" : "on");
         this.quickKeyNav = null;
         this.pos = this.firstPosition();
-        this.loadingUntil = this.clock() + this.timing.listLoadMs;
-        this.flash(["Quick Key", `${qk.padStart(2, "0")}=${next.toUpperCase()}`]);
+        this.touch();
       }
       return;
     }
@@ -783,7 +869,7 @@ export class EmulatedRadio {
       return;
     }
     if (l?.confirm) {
-      // Confirm Delete?: E (or the knob push) deletes, any other key goes back
+      // Confirm? / Confirm Delete?: E (or the knob push) goes ahead, any other key goes back
       this.menu.answerConfirm(key === "E" || key === "^");
       this.menuChanged();
       return;
@@ -822,15 +908,7 @@ export class EmulatedRadio {
     const l = this.menu.level;
     const entry = this.menu.current();
     const result = this.menu.enter();
-    if (result === "flipped" && l?.node.type === "instance-list" && l.node.instanceOf === "favorites-list" && entry) {
-      const list = this.scenario.lists.find((x) => x.name === entry.name);
-      if (list) {
-        const on = entry.value === "On";
-        if (list.quickKey !== undefined) this.quickKeys.set(list.quickKey, on ? "on" : "off");
-        else list.monitor = on;
-        this.loadingUntil = this.clock() + this.timing.listLoadMs;
-      }
-    }
+    if (result === "flipped" && l?.node.type === "instance-list" && l.node.instanceOf === "favorites-list" && entry) this.setMonitor(entry.name, entry.value === "On");
   }
 
   private menuChanged(): void {
@@ -910,17 +988,11 @@ export class EmulatedRadio {
           const entry = this.menu.level?.entries.find((e) => e.index === Number(value));
           if (entry) {
             const l = this.menu.level;
-            this.menu.chooseIndex(Number(value));
-            if (l?.node.type === "instance-list" && l.node.instanceOf === "favorites-list" && entry.node.type === "onoff-row") {
-              const list = this.scenario.lists.find((x) => x.name === entry.name);
-              if (list) {
-                const on = entry.value === "On";
-                if (list.quickKey !== undefined) this.quickKeys.set(list.quickKey, on ? "on" : "off");
-                else list.monitor = on;
-                this.loadingUntil = this.clock() + this.timing.listLoadMs;
-                this.menuChanged();
-                return null; // answered only when the load finishes
-              }
+            const cursor = l?.cursor ?? 0;
+            const result = this.menu.chooseIndex(Number(value));
+            if (result === "flipped" && l) {
+              l.cursor = cursor; // measured: MSV flips an On/Off row and leaves the cursor where it was
+              if (l.node.type === "instance-list" && l.node.instanceOf === "favorites-list") this.setMonitor(entry.name, entry.value === "On");
             }
           }
         }
@@ -949,11 +1021,7 @@ export class EmulatedRadio {
         if (inMenu) return `${name},NG`;
         const prefix = name === "FQK" ? 0 : name === "SQK" ? 1 : 2;
         if (args.length === prefix) {
-          const states = Array.from({ length: 100 }, (_, i) => {
-            if (name !== "FQK") return "0";
-            const s = this.quickKeys.get(String(i));
-            return s === undefined ? "0" : s === "on" ? "2" : "1";
-          });
+          const states = Array.from({ length: 100 }, (_, i) => (name === "FQK" ? String(this.quickKeyState(String(i))) : "0"));
           return [name, ...states].join(",");
         }
         if (args.length === prefix + 100) {

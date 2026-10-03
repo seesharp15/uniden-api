@@ -327,15 +327,24 @@ describe("the emulated SDS100, through the real library", () => {
     again.stop();
   });
 
-  it("a number key while scanning opens Quick Key Navigation; E toggles that list's quick key", async () => {
+  it("a number key while scanning opens Quick Key Navigation; E toggles a monitored list's quick key, as measured", async () => {
     const { emu } = await connect();
     const r = emu.radio;
+    // list 2 is not monitored: its quick key cannot turn it on (the manual; FQK reports 0), so E is refused
     r.reply("KEY,2,P");
     expect(emu.screen()).toBe("quick-key-nav");
     expect(r.reply("MSI")).toContain("TypeError");
     r.reply("KEY,E,P");
-    expect(r.quickKeys.get("2")).toBe("on");
-    expect(r.popup).toEqual(["Quick Key", "02=ON"]);
+    expect(emu.screen()).toBe("quick-key-nav");
+    r.reply("KEY,M,P");
+    // list 1 is monitored: 1, E turns its quick key off and scanning resumes at once, no popup (SDS100-BEHAVIOR.md 3)
+    expect(r.reply("FQK")?.split(",")[2]).toBe("2");
+    r.reply("KEY,1,P");
+    r.reply("KEY,E,P");
+    expect(r.quickKeys.get("1")).toBe("off");
+    expect(r.reply("FQK")?.split(",")[2]).toBe("1");
+    expect(r.popup).toBeNull();
+    expect(emu.screen()).not.toBe("quick-key-nav");
   });
 
   it("PRG enters program mode with no exit but a reopen; the data package says the same", async () => {
