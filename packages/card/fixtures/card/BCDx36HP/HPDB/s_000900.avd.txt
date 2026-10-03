@@ -1,0 +1,6 @@
+TargetModel	BCDx36HP
+FormatVersion	1.00
+Avoid	StateId=900	TrunkId=990001
+Avoid	StateId=900	TrunkId=990001	SiteId=990011
+Avoid	StateId=900	CountyId=9100	CGroupId=990101
+Avoid	StateId=900	CountyId=9100	CGroupId=990101	CFreqId=990202

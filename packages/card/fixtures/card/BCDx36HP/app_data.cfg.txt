@@ -1,0 +1,9 @@
+TargetModel	BCDx36HP
+FormatVersion	1.00
+ModeInfo	ScanHold	On	Off
+ScanListType	FavoritesList	Lakeside Trunked
+ScanTrunkSystem	On	Trunk			Lakeside Regional Trunk	Off		Motorola	Off	Off	Auto	Ignore	Srch	1	None	0	Off	Off	Analog	Off	Off	On	NEXEDGE
+ScanSite	Off	Site			Lakeside North	Off	45.500000	-100.250000	15.0	AUTO	Custom	Wide	Rectangles	Off	400	Auto	8	None	Srch	
+ScanT-Group	Off	T-Group			Public Safety	Off	45.500000	-100.250000	15.0	Circle	0
+ScanTGID	TGID			Fire Dispatch	Off	2000	ALL	3	2	0	Off	Auto	Off	On	None	Off	Any
+QuickSearch	01540000

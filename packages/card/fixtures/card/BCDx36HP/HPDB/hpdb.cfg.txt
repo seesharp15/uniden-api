@@ -1,0 +1,11 @@
+TargetModel	BCDx36HP
+FormatVersion	1.00
+DateModified	01/15/2026 17:00:00
+StateInfo	StateId=0	CountryId=0	_MultipleStates	
+StateInfo	StateId=900	CountryId=1	Test Province	TP
+StateInfo	StateId=901	CountryId=1	Sample Territory	ST
+CountyInfo	CountyId=9100	StateId=900	North Pine
+CountyInfo	CountyId=9101	StateId=900	Cedar Grove
+CountyInfo	CountyId=9200	StateId=901	Elm Valley
+LM	StateId=900	CountyId=9100	TrunkId=990001	SiteId=990011	1A2	1	45.500000	-100.250000
+LM_Frequency	851012500		010

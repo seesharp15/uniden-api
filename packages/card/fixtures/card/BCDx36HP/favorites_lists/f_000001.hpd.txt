@@ -1,0 +1,29 @@
+TargetModel	BCDx36HP
+FormatVersion	1.00
+Trunk			Lakeside Regional Trunk	Off		Motorola	Off	Off	Auto	Ignore	Srch	1	None	0	Off	Off	Analog	Off	Off	On	NEXEDGE
+FleetMap		0	0	0	0	0	0	0	0
+UnitIds			Unit Alpha	1001	Off	Auto	Off	On
+AvoidTgids		2032	2048
+DQKs_Status		On	On	On	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off
+Site			Lakeside North	Off	45.500000	-100.250000	15.0	AUTO	Custom	Wide	Rectangles	Off	400	Auto	8	None	Srch	
+Rectangle		45.750000	-100.500000	45.250000	-100.000000
+BandPlan_Mot		136000000	174000000	12500	0	0	0	25000	0	0	0	25000	0	0	0	25000	0	0	0	25000	0	0	0	25000	0
+T-Freq				Off	851012500	1	Srch
+T-Freq				Off	851262500	2	Srch
+T-Freq				Off	851512500	3	Srch
+Site			Lakeside South	Off	45.000000	-100.250000	10.0	AUTO	Standard	Wide	Circle	Off	400	Auto	8	None	Srch	
+T-Freq				Off	852037500	1	Srch
+T-Freq				Off	852287500	2	Srch
+T-Group			Public Safety	Off	45.500000	-100.250000	15.0	Circle	0
+TGID			Fire Dispatch	Off	2000	ALL	3	2	0	Off	Auto	Off	On	None	Off	Any
+TGID			Law Dispatch	Off	2016	ALL	2	2	0	Off	Auto	Off	On	None	Off	Any
+TGID			Car to Car	Off	i1001	ALL	23	2	0	Off	Auto	Off	On	None	Off	Any
+T-Group			Public Works	Off	45.500000	-100.250000	15.0	Circle	None
+TGID			Streets	Off	3008	ANALOG	14	2	0	Off	Auto	Off	On	None	Off	Any
+Trunk			Lakeside Utility DMR	Off		MotoTrbo	Off	Off	Auto	Ignore	Srch	None	None	0	Off	Off	Analog	Off	Off	On	NEXEDGE
+DQKs_Status		Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off
+Site			Utility Hill	Off	45.250000	-100.000000	20.0	AUTO	Standard	Wide	Circle	Off	400	Auto	8	None	Srch	
+T-Freq				Off	452100000	1	1
+T-Freq				Off	452600000	2	Srch
+T-Group			Operations	Off	45.250000	-100.000000	20.0	Circle	None
+TGID			Line Crews	Off	9001	DIGITAL	34	2	0	Off	Auto	Off	On	None	Off	1

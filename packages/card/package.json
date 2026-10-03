@@ -1,0 +1,50 @@
+{
+  "name": "uniden-card",
+  "version": "0.0.0",
+  "description": "Read and write the SD-card files of Uniden HomePatrol-family scanners (SDS100, SDS150, SDS200, BCD436HP, BCD536HP): favorites lists, profile, database, discovery, in the order the scanner needs",
+  "license": "MIT",
+  "author": "seesharp15",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/seesharp15/uniden-api.git",
+    "directory": "packages/card"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "default": "./dist/node.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "clean": "rm -rf dist",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --root ../.. packages/card",
+    "fixtures": "tsx scripts/make-fixtures.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@types/node": "^24.0.0",
+    "eslint": "^9.0.0",
+    "globals": "^17.13.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^3.2.0"
+  }
+}

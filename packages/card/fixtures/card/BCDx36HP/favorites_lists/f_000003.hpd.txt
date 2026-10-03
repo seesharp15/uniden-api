@@ -1,0 +1,13 @@
+TargetModel	BCDx36HP
+FormatVersion	1.00
+Conventional			Hilltop Township	Off		Conventional	None	None	0	Off	Off	400	Auto	8
+DQKs_Status		Off	Off	Off	Off	Off	On	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off	Off
+C-Group			Fire	Off	44.750000	-99.500000	8.0	Circle	5	Global
+C-Freq			Fire Dispatch	Off	154130000	FM	TONE=C100.0	3	Off	2	0	Off	Auto	Off	On	None	Off
+C-Freq			Fire Ground	Off	154280000	NFM	TONE=D023	8	Off	2	0	Off	Auto	Off	On	None	Off
+C-Freq			Mutual Aid	Off	154265000	NFM	TONE=C127.3,L/O	11	Off	2	0	Off	Auto	Off	On	None	Off
+C-Group			Roads	Off	44.750000	-99.500000	0.0	Rectangles	None	
+Rectangle		45.000000	-100.000000	44.500000	-99.000000
+C-Freq			Road Crew	Off	155100000	NFM		14	Off	2	0	Off	Auto	Off	On	None	Off
+C-Freq			Digital Ops	Off	155400000	NFM	NAC=293	14	Off	2	0	Off	Auto	Off	On	None	Off
+C-Freq			Yard	Off	461137500	NFM	ColorCode=1	17	Off	2	0	Off	Auto	Off	On	None	Off

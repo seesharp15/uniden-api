@@ -1,0 +1,4 @@
+TargetModel	BCDx36HP
+FormatVersion	1.00
+ConvDiscovery		Marine	156000000	162000000	AUTO	Auto	2	All	On	30	0	Off
+TrunkDiscovery		Lakeside	2	All	Off	60	Lakeside Trunked	Lakeside Regional Trunk		Motorola		Lakeside North	10	On

@@ -1,0 +1,5 @@
+TargetModel	BCDx36HP
+FormatVersion	1.00
+RunInfo_C	45.500000	-100.250000	2.5	156000000	162000000	AUTO	Auto	2	All	On	30	0	Off	Marine
+Summary_C_Log	156800000	None	FM	12	3		C	0	0
+Summary_C_Log	157100000	TONE=C100.0	FM	4	1		C	0	0

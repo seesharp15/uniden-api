@@ -1,0 +1,19 @@
+TargetModel	BCDx36HP
+FormatVersion	1.00
+Conventional	CountyId=9100	StateId=900	North Pine	Off		Conventional								
+AreaState	CountyId=9100	StateId=900
+AreaCounty	CountyId=9100	CountyId=9100
+C-Group	CGroupId=990101	CountyId=9100	County Fire	Off	45.500000	-100.250000	20.0	Circle		Global
+C-Freq	CFreqId=990201	CGroupId=990101	Fire Dispatch	Off	154130000	FM	TONE=C100.0	3									
+C-Freq	CFreqId=990202	CGroupId=990101	Fire Tac	Off	154280000	NFM		8									
+Trunk	TrunkId=990001	StateId=900	Test Province Interop	Off		P25Standard															NEXEDGE
+AreaState	TrunkId=990001	StateId=900
+AreaCounty	TrunkId=990001	CountyId=9100
+AreaCounty	TrunkId=990001	CountyId=9101
+Site	SiteId=990011	TrunkId=990001	Pine Falls	Off	45.500000	-100.250000	25.0	AUTO	Standard	Wide	Circle						3A1	Global
+BandPlan_P25	SiteId=990011	851006250	6250																														
+T-Freq	TFreqId=0	SiteId=990011		Off	851012500		Srch
+T-Freq	TFreqId=0	SiteId=990011		Off	851262500		Srch
+T-Group	TGroupId=990301	TrunkId=990001	Interop	Off	45.500000	-100.250000	50.0	Circle	
+TGID	Tid=990401	TGroupId=990301	Interop Call 1	Off	100	ALL	11									
+TGID	Tid=990402	TGroupId=990301	Interop Call 2	Off	101	ALL	11									

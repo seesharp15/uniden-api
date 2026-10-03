@@ -1,0 +1,7 @@
+TargetModel	BCDx36HP
+FormatVersion	1.00
+Conventional	CountyId=9200	StateId=901	Elm Valley	Off		Conventional								
+AreaState	CountyId=9200	StateId=901
+AreaCounty	CountyId=9200	CountyId=9200
+C-Group	CGroupId=990102	CountyId=9200	Sheriff	Off	0.000000	0.000000	0.0	Circle		Global
+C-Freq	CFreqId=990203	CGroupId=990102	Sheriff Dispatch	Off	155010000	FM	TONE=C141.3	2									
