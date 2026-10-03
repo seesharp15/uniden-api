@@ -43,3 +43,5 @@ export type { FoldOptions, ScanRule, ScanRules, ScanState } from "./scan-state.j
 export { ScanContext, isParked, movedFrom, readScanState } from "./scan-state.js";
 export type { ChargeStatus, ClockStatus, Confirmation, Identity, LevelKind, Location, QuickKeyScope, ScannerData, ScannerOptions, Target } from "./scanner.js";
 export { Scanner, classifierFrom, integer } from "./scanner.js";
+export type { HoldKind, HoldResult, MonitorItem, MonitorOutcome, ResumeResult } from "./routines.js";
+export { applyHold, leaveMenu, monitorItem, monitorLists, reconcileMonitor, resumeScan, setListMonitor, switchOnOffRow, waitForSnapshot } from "./routines.js";

@@ -104,6 +104,16 @@ describe("Connection", () => {
     expect(port.written).toEqual(["MSV,,3", "MDL"]);
   });
 
+  it("an abandoned request that is never answered does not eat the next reply", async () => {
+    let silent = true;
+    const { conn } = await connect((line) => (line === "MSI" && silent ? undefined : "MSI,<XML>,\r<MSI MenuType=\"TypeSelect\"><Footer No=\"1\" EOT=\"1\"/></MSI>\r"));
+    await expect(conn.request("MSI", [], { timeout: 30, onTimeout: "abandon" })).rejects.toBeInstanceOf(CommandTimeout);
+    silent = false;
+    const reply = await conn.request("MSI");
+    expect(reply?.xml?.tag).toBe("MSI");
+    expect(conn.abandonedReplies).toBe(0);
+  });
+
   it("joins the pages of a GLT reply into one document", async () => {
     const { conn } = await connect((line) =>
       line.startsWith("GLT")

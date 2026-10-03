@@ -481,13 +481,18 @@ export class Scanner {
    * Footer EOT="0" when more exist, and each call returns the next page, wrapping after the last.
    * Returns null when the radio does not answer and `onTimeout` is `abandon` (a list is loading).
    */
-  async menu(options: { onTimeout?: "fail" | "abandon"; timeout?: number } = {}): Promise<XmlNode | null> {
+  menu(options: { onTimeout?: "fail" | "abandon"; timeout?: number } = {}): Promise<XmlNode | null> {
+    return this.transaction(() => this.menuNow(options));
+  }
+
+  /** As `menu`, inside a transaction the caller holds. */
+  async menuNow(options: { onTimeout?: "fail" | "abandon"; timeout?: number } = {}): Promise<XmlNode | null> {
     const pages = new Map<number, XmlNode>();
     let end: number | null = null;
     for (let i = 0; i < 64; i++) {
       let reply: Frame | null;
       try {
-        reply = await this.connection.request("MSI", [], { onTimeout: options.onTimeout ?? "fail", ...(options.timeout ? { timeout: options.timeout } : {}) });
+        reply = await this.connection.send("MSI", [], { onTimeout: options.onTimeout ?? "fail", ...(options.timeout ? { timeout: options.timeout } : {}) });
       } catch (e) {
         if (e instanceof CommandTimeout && options.onTimeout === "abandon") return null;
         throw e;

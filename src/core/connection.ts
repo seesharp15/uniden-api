@@ -306,11 +306,15 @@ export class Connection {
   private deliver(frames: Frame[]): void {
     for (const frame of frames) {
       const pending = this.pending;
-      if (this.owed.length && this.discard(frame)) {
+      const matches = pending && !pending.settled && (pending.expected.includes(frame.command) || frame.command === "ERR" || frame.command === "NG");
+      // A reply owed to an abandoned request is discarded only when nothing waits for that
+      // command now: an abandoned request may never be answered at all (a silent radio), and
+      // eating the next request's reply would fail every request after it. When one is
+      // pending, the reply answers it; the owed entry stays for a late one that comes alone.
+      if (this.owed.length && !matches && this.discard(frame)) {
         for (const l of this.frameListeners) l(frame);
         continue;
       }
-      const matches = pending && !pending.settled && (pending.expected.includes(frame.command) || frame.command === "ERR" || frame.command === "NG");
       if (pending && matches) {
         if (PAGED.has(frame.command) && frame.xml) {
           (pending.pages ??= []).push(frame);
