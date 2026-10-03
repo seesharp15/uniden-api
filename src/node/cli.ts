@@ -100,6 +100,28 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
       await current.scanner.connection.close();
       return 0;
     }
+    case "emulate": {
+      // The SDS100 emulator on a TCP socket: `uniden-api emulate --tcp-port 5000`, then any client with --tcp 127.0.0.1:5000.
+      const { createEmulator } = await import("../emulator/index.js");
+      const { serveEmulator } = await import("./emulate.js");
+      const emu = createEmulator();
+      const served = await serveEmulator({
+        emulator: emu,
+        host: flag(args, "--host") ?? "127.0.0.1",
+        port: Number(flag(args, "--tcp-port") ?? 5000),
+        log: (line) => {
+          console.log(line);
+        },
+      });
+      console.log(`SDS100 emulator listening on ${served.address.host}:${served.address.port} (one client at a time; Ctrl-C stops it)`);
+      await new Promise<void>((resolve) => {
+        process.once("SIGINT", resolve);
+        process.once("SIGTERM", resolve);
+      });
+      await served.close();
+      emu.stop();
+      return 0;
+    }
     case "crawl": {
       // Read-only menu crawl: against the emulator (--emulator) first, then a radio (--port/--tcp).
       let scanner: Scanner;
@@ -137,7 +159,7 @@ crawl: ${report.levels.length} levels read, ${diffs.length} with differences, ${
       }
     }
     default:
-      console.log("usage: uniden-api ports [--all] | identify <device> | serve [--port <device> | --tcp host:port] [--http-port 8000] [--host 127.0.0.1] [--api-key ...] [--read-only] | crawl (--emulator | --port <device>) [--out report.json] [--minutes 15]");
+      console.log("usage: uniden-api ports [--all] | identify <device> | serve [--port <device> | --tcp host:port] [--http-port 8000] [--host 127.0.0.1] [--api-key ...] [--read-only] | crawl (--emulator | --port <device>) [--out report.json] [--minutes 15] | emulate [--tcp-port 5000] [--host 127.0.0.1]");
       return command === "help" ? 0 : 2;
   }
 }

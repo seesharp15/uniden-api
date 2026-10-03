@@ -10,3 +10,5 @@ export { TcpPort } from "./ports/tcp.js";
 export type { ServeOptions } from "./server.js";
 export { createHttpServer } from "./server.js";
 export { main as cli } from "./cli.js";
+export { serveEmulator, type EmulatorServer, type EmulatorServerOptions } from "./emulate.js";
+export { crawlMenus, type CrawlLevel, type CrawlOptions, type CrawlReport } from "./crawl.js";
