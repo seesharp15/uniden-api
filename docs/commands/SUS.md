@@ -1,53 +1,64 @@
-# `SUS` — Returns NOTHING; possibly suspend
+# `SUS` — Search Uniden Scanner: network discovery
 
-Network discovery: broadcast `SUS,UNIDEN,SCANNER` and networked scanners reply with model, name, ESN and IP. Silent over USB on the SDS100.
+Network discovery: a controller broadcasts SUS,UNIDEN,SCANNER and networked scanners reply with model, name, ESN and IP. Silent over USB on the SDS100, which has no network.
 
 | | |
 |---|---|
 | Protocol | remote |
-| Status | preliminary (seed record, not yet reviewed) |
-| Confidence | conflicting |
+| Status | preliminary |
+| Confidence | reported |
 | Documented in | PLAN017 0.17 |
-| Effect (worst form) | destructive |
+| Effect (worst form) | read-only |
 | Deny list | yes: the library refuses it unless the caller opts in |
 | Reply | none expected |
+| Reply classes seen | `data`, `none` |
 
 ## Models
 
 | Model | Availability | Firmware | Note |
 |---|---|---|---|
-| SDS100 | ● measured | 1.23.15 | answers on the owner's radio (2026-09-28 walk or later session); answered on fw 1.03.01 (rbn's sieve, 2018) |
-| SDS150 | · unknown |  | Silent |
-| SDS200 | · unknown |  | Discovery on the LAN (implied by UDP 50536 compatibility) |
+| SDS100 | ● measured | 1.23.15 | no reply over USB; it is a UDP discovery broadcast and the SDS100 has no network |
+| SDS150 | ◔ reported |  | radiocli: silent over USB, like KAL |
+| SDS200 | ◔ reported |  | answers on the LAN; Uniden's remote head broadcasts it to 255.255.255.255:50536 and waits 5 s |
 
 ## Forms
 
-### `SUS` (main)
+### `SUS,UNIDEN,SCANNER` (discover)
 
-Effect: **destructive**
+Effect: **read-only**. Requires: network
 
-Reply: `(no reply at all)`
+Reply: `SUS,<model>,<name>,<esn>,<ip>`
+
+| Field | Shape | | Meaning |
+|---|---|---|---|
+| `model` | string | required |  |
+| `name` | string | required | the ScannerName the user set, up to 32 bytes |
+| `esn` | string | required | masked |
+| `ip` | string | required |  |
+
+Reply: `(no reply over USB)`
+
+- Sent as a UDP broadcast to port 50536; replies arrive within about 5 seconds.
+- Over USB on the SDS100 there is no reply at all.
 
 ## History
 
-- **RC Plan v0.17 (2015)**: Planned for the BCDx36HP and marked 'Delete' in the plan's index; absent from every published spec.
+- **RC Plan v0.17 (2015)**: Documented as Search Uniden Scanner; marked 'Delete' in the plan's index.
 
 ## Errata
 
-- Local catalog: 'possibly SUSpend; treat as hostile'; Uniden's plan and client: discovery.
+- The local catalog read SUS as 'possibly suspend, hostile'; the plan and Uniden's own client show it is network discovery. Over USB the silence is simply the absence of a network to reply on.
 
 ## Notes
 
-- undocumented catalog: Accepted and answered nothing. Silence i… (248 characters; display dump reduced to its shape)
-- rbn: NO RETURN DATA
-- open: Does the SDS200 also answer SUS over its USB serial port? Is there a ScannerName setting?
-- No reply over USB; it is the SDS200/x36 network discovery broadcast.
+- Kept on the deny list because over USB it returns nothing, so its effect cannot be read back.
 
 ## Sources
 
 - RESEARCH undocumented-commands.md
 - WEB radioreference-forums/sds100-protocol-docs-373083-p1.html (rbn's command sieve, fw 1.03.01)
-- WEB p.11
-- WEB uniden-info/RH-536HP_mkII_code_src/RH-536HP_mkII_code_v0_02_12/RH-x36HP/SearchUnidenScanner.cs
+- PLAN017 p.11
+- RH536 RH-x36HP/SearchUnidenScanner.cs
 - RESEARCH rosetta.md#sus
 - WEB github/readmes/albeebe_radiocli_research_protocol.md
+- RESEARCH hub/notes/web-serial-and-hidden.md

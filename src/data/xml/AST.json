@@ -1,0 +1,2987 @@
+{
+  "document": "AST",
+  "title": "Analysis streams (AST) and the activity-log dictionary",
+  "commands": [
+    "AST",
+    "APR"
+  ],
+  "confidence": "measured",
+  "summary": "AST,<mode>,<parameters> switches the radio onto a push channel. Three modes stream <AST> XML documents, two stream flat text lines, one streams binary samples and two only acknowledge and fill ScannerInfo elements. Band Scope, Raw Data Output and RF Power Plot are marked removed in the SDS100 in every SDS spec that reaches them.",
+  "envelope": {
+    "xmlHeader": "AST,<XML>,",
+    "prolog": "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
+    "root": "AST",
+    "notes": [
+      "The XML streams carry no mode token: only the record element name (CurrentActivity, LcnMonitor, LcnFinder) says which analysis produced a document [RESEARCH docs/analysis.md]",
+      "ACTIVITY_LOG and BAND_SCOPE echo their mode token in every line"
+    ]
+  },
+  "sources": [
+    {
+      "ref": "RC2",
+      "pages": [
+        9,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ]
+    },
+    {
+      "ref": "RC200",
+      "pages": [
+        9,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ]
+    },
+    {
+      "ref": "RC001",
+      "pages": [
+        10,
+        29,
+        31,
+        32,
+        33,
+        34
+      ]
+    },
+    {
+      "ref": "X36",
+      "pages": [
+        9,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ]
+    },
+    {
+      "ref": "PLAN017",
+      "pages": [
+        10,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ]
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "spec/activity-log.md"
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "NEXT.md"
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "consolidation/agent-reports/2026-10-01-old-session-findings.md"
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "sources/sds100-observed.json"
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "docs/analysis.md"
+    },
+    {
+      "ref": "WEB",
+      "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "hub/notes/rc-version-diffs.md"
+    }
+  ],
+  "root": {
+    "element": "AST",
+    "attributes": []
+  },
+  "elements": [
+    {
+      "name": "CurrentActivity",
+      "parent": "AST",
+      "mode": "CURRENT_ACTIVITY",
+      "attributes": [
+        {
+          "name": "LCN",
+          "type": "int",
+          "notes": [
+            "Logical channel number, decimal"
+          ]
+        },
+        {
+          "name": "Freq",
+          "type": "decimal",
+          "format": "MHz without unit, e.g. 851.0125"
+        },
+        {
+          "name": "SystemID",
+          "type": "string",
+          "format": "hex with h suffix, e.g. 0001h"
+        },
+        {
+          "name": "SiteID",
+          "type": "int"
+        },
+        {
+          "name": "TGID",
+          "type": "int"
+        },
+        {
+          "name": "UnitID",
+          "type": "int"
+        },
+        {
+          "name": "MOD",
+          "type": "enum",
+          "values": [
+            "Analog",
+            "Digital",
+            "Encrypted"
+          ]
+        },
+        {
+          "name": "TgidType",
+          "type": "enum",
+          "values": [
+            "Control Channel",
+            "Encrypted",
+            "Patch",
+            "Unknown",
+            "TGID",
+            "I-CALL"
+          ],
+          "notes": [
+            "The last example row misspells it Tgidype; accept both [RC2 p.28]"
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "CURRENT_ACTIVITY"
+        ]
+      },
+      "versions": {
+        "PLAN017": "present (a 'No' column 1-32 was deleted in 0.17)",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [
+        {
+          "date": "2026-09-29",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Streams about 5 documents per second; a real run kept frames=11, snapshots=11, stream_frames=12",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "sources/sds100-observed.json"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 28
+        },
+        {
+          "ref": "X36",
+          "page": 28
+        },
+        {
+          "ref": "PLAN017",
+          "page": 28
+        }
+      ],
+      "notes": [
+        "Control-channel rows and voice rows carry different attribute sets (see modes)"
+      ]
+    },
+    {
+      "name": "LcnMonitor",
+      "parent": "AST",
+      "mode": "LCN_MONITOR",
+      "attributes": [
+        {
+          "name": "LCN",
+          "type": "int"
+        },
+        {
+          "name": "Freq",
+          "type": "decimal",
+          "format": "MHz without unit"
+        },
+        {
+          "name": "ReceiveStaus",
+          "type": "enum",
+          "values": [
+            "1",
+            "0"
+          ],
+          "notes": [
+            "Misspelling of ReceiveStatus, as printed in every version; keep it"
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "LCN_MONITOR"
+        ]
+      },
+      "versions": {
+        "PLAN017": "present ('No' column deleted in 0.17)",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 28
+        },
+        {
+          "ref": "X36",
+          "page": 28
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            28,
+            29
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "LcnFinder",
+      "parent": "AST",
+      "mode": "LCN_FINDER",
+      "attributes": [
+        {
+          "name": "Freq",
+          "type": "decimal",
+          "format": "MHz without unit"
+        },
+        {
+          "name": "AccuracyStatus",
+          "type": "flags",
+          "length": 30,
+          "values": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "notes": [
+            "'Accuracy Level (Total 30 status)': 0 Unknown, 1-4 Level 1-4, 5 Found, 6 Disable [RC2 p.32]",
+            "Reading of the example: digit i is this frequency's standing as LCN i+1, so the stream is a frequency-by-LCN grid that converges (interpretation) [RESEARCH docs/analysis.md]"
+          ]
+        },
+        {
+          "name": "Condition",
+          "type": "enum",
+          "values": [
+            "Searching",
+            "All Lcn Found"
+          ],
+          "notes": [
+            "Carried by a separate trailing record with no Freq"
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "LCN_FINDER"
+        ]
+      },
+      "versions": {
+        "PLAN017": "present, titled 'EDACS,LTR LCN Finder'",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [
+        {
+          "date": "2026-09-28",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Refused with AST,ERR on a site whose LCNs the radio already had; the conditions are not documented. The front panel offers LCN Finder (owner report)",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "NEXT.md"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 32
+        },
+        {
+          "ref": "X36",
+          "page": 32
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            31,
+            32
+          ]
+        }
+      ],
+      "notes": [
+        "Frequency rows carry Freq and AccuracyStatus; a trailing row carries only Condition"
+      ]
+    }
+  ],
+  "modes": [
+    {
+      "mode": "CURRENT_ACTIVITY",
+      "title": "Current Activity",
+      "request": "AST,CURRENT_ACTIVITY,<site_index>",
+      "parameters": [
+        {
+          "name": "site_index",
+          "type": "index",
+          "notes": [
+            "A site Index from GLT,SITE or GSI; go to Scan Mode first so the HPDB data is loaded [RC2 p.28]"
+          ]
+        }
+      ],
+      "output": {
+        "kind": "xml",
+        "header": "AST,<XML>,",
+        "root": "AST",
+        "record": "CurrentActivity",
+        "rows": {
+          "control channel": [
+            "LCN",
+            "Freq",
+            "SystemID",
+            "SiteID",
+            "TgidType"
+          ],
+          "voice channel": [
+            "LCN",
+            "Freq",
+            "TGID",
+            "UnitID",
+            "MOD",
+            "TgidType"
+          ]
+        },
+        "fields": [
+          {
+            "name": "LCN",
+            "type": "int",
+            "notes": [
+              "Logical channel number, decimal"
+            ]
+          },
+          {
+            "name": "Freq",
+            "type": "decimal",
+            "format": "MHz without unit, e.g. 851.0125"
+          },
+          {
+            "name": "SystemID",
+            "type": "string",
+            "format": "hex with h suffix, e.g. 0001h"
+          },
+          {
+            "name": "SiteID",
+            "type": "int"
+          },
+          {
+            "name": "TGID",
+            "type": "int"
+          },
+          {
+            "name": "UnitID",
+            "type": "int"
+          },
+          {
+            "name": "MOD",
+            "type": "enum",
+            "values": [
+              "Analog",
+              "Digital",
+              "Encrypted"
+            ]
+          },
+          {
+            "name": "TgidType",
+            "type": "enum",
+            "values": [
+              "Control Channel",
+              "Encrypted",
+              "Patch",
+              "Unknown",
+              "TGID",
+              "I-CALL"
+            ],
+            "notes": [
+              "The last example row misspells it Tgidype; accept both [RC2 p.28]"
+            ]
+          }
+        ],
+        "example": "<CurrentActivity LCN=\"1\" Freq=\"851.0125\" SystemID=\"0001h\" SiteID=\"0\" TgidType=\"Control Channel\" />"
+      },
+      "cadence": {
+        "documented": "200 ms",
+        "measured": "about 5 documents per second (SDS100, 2026-09-29)"
+      },
+      "pausable": true,
+      "removedInSds100": false,
+      "status": {
+        "SDS100": "documented",
+        "SDS150": "documented",
+        "SDS200": "documented",
+        "BCD436HP": "documented",
+        "BCD536HP": "documented"
+      },
+      "versions": {
+        "PLAN017": "present (a 'No' column 1-32 was deleted in 0.17)",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [
+        {
+          "date": "2026-09-29",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Streams about 5 documents per second; a real run kept frames=11, snapshots=11, stream_frames=12",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "sources/sds100-observed.json"
+          }
+        }
+      ],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            9,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            9,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            10,
+            29,
+            31,
+            32,
+            33,
+            34
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            9,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            10,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        }
+      ],
+      "notes": [
+        "Up to 32 rows (LCN 1-32 in the example); no row count is guaranteed",
+        "A document of 32 rows is about 2.9 KB every 200 ms, above a 115200 baud UART's 11.5 KB/s; USB CDC does not enforce the baud [RESEARCH docs/analysis.md]"
+      ]
+    },
+    {
+      "mode": "LCN_MONITOR",
+      "title": "LCN Monitor",
+      "request": "AST,LCN_MONITOR,<site_index>",
+      "parameters": [
+        {
+          "name": "site_index",
+          "type": "index",
+          "notes": [
+            "A site Index from GLT,SITE or GSI; go to Scan Mode first so the HPDB data is loaded [RC2 p.28]"
+          ]
+        }
+      ],
+      "output": {
+        "kind": "xml",
+        "header": "AST,<XML>,",
+        "root": "AST",
+        "record": "LcnMonitor",
+        "fields": [
+          {
+            "name": "LCN",
+            "type": "int"
+          },
+          {
+            "name": "Freq",
+            "type": "decimal",
+            "format": "MHz without unit"
+          },
+          {
+            "name": "ReceiveStaus",
+            "type": "enum",
+            "values": [
+              "1",
+              "0"
+            ],
+            "notes": [
+              "Misspelling of ReceiveStatus, as printed in every version; keep it"
+            ]
+          }
+        ],
+        "example": "<LcnMonitor LCN=\"1\" Freq = \"851.0125\" ReceiveStaus=\"1\" />"
+      },
+      "cadence": {
+        "documented": "1 s"
+      },
+      "pausable": true,
+      "removedInSds100": false,
+      "status": {
+        "SDS100": "documented",
+        "SDS150": "documented",
+        "SDS200": "documented",
+        "BCD436HP": "documented",
+        "BCD536HP": "documented"
+      },
+      "versions": {
+        "PLAN017": "present ('No' column deleted in 0.17)",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            9,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            9,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            10,
+            29,
+            31,
+            32,
+            33,
+            34
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            9,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            10,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        }
+      ],
+      "notes": [
+        "The example prints spaces around the equals sign of Freq (valid XML) [RC2 p.28]"
+      ]
+    },
+    {
+      "mode": "ACTIVITY_LOG",
+      "title": "Activity Log",
+      "request": "AST,ACTIVITY_LOG,<site_index>",
+      "parameters": [
+        {
+          "name": "site_index",
+          "type": "index",
+          "notes": [
+            "A site Index from GLT,SITE or GSI; go to Scan Mode first so the HPDB data is loaded [RC2 p.28]"
+          ]
+        }
+      ],
+      "output": {
+        "kind": "text",
+        "line": "AST,ACTIVITY_LOG,<time>,<data>,<message>,<description1>,...,<description5>",
+        "fields": [
+          {
+            "name": "time",
+            "type": "string",
+            "format": "MM/DD/YYYY hh:mm:ss"
+          },
+          {
+            "name": "data",
+            "type": "string",
+            "notes": [
+              "Received raw data; format depends on the trunking family (see activityLog)"
+            ]
+          },
+          {
+            "name": "message",
+            "type": "string",
+            "notes": [
+              "Message type; vocabulary per family"
+            ]
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "notes": [
+              "Up to five description fields; count depends on the message"
+            ]
+          }
+        ]
+      },
+      "cadence": {
+        "documented": "per received message"
+      },
+      "pausable": true,
+      "removedInSds100": false,
+      "status": {
+        "SDS100": "documented",
+        "SDS150": "documented",
+        "SDS200": "documented",
+        "BCD436HP": "documented",
+        "BCD536HP": "documented"
+      },
+      "versions": {
+        "PLAN017": "present (Motorola, P25, EDACS, LTR only)",
+        "X36": "present (DMR/MotoTRBO added in 1.04, NXDN in 1.05)",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            9,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            9,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            10,
+            29,
+            31,
+            32,
+            33,
+            34
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            9,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            10,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        }
+      ],
+      "notes": [
+        "Refused with NG while a temporary clock is set [RC2 p.29]",
+        "The printed line has no terminator; the CR framing of every other reply is assumed [RC2 p.29]",
+        "Split the line on commas first; only the data field uses slashes [RESEARCH spec/activity-log.md]"
+      ]
+    },
+    {
+      "mode": "LCN_FINDER",
+      "title": "LCN Finder",
+      "request": "AST,LCN_FINDER,<site_index>",
+      "parameters": [
+        {
+          "name": "site_index",
+          "type": "index",
+          "notes": [
+            "A site Index from GLT,SITE or GSI; go to Scan Mode first so the HPDB data is loaded [RC2 p.28]"
+          ]
+        }
+      ],
+      "output": {
+        "kind": "xml",
+        "header": "AST,<XML>,",
+        "root": "AST",
+        "record": "LcnFinder",
+        "fields": [
+          {
+            "name": "Freq",
+            "type": "decimal",
+            "format": "MHz without unit"
+          },
+          {
+            "name": "AccuracyStatus",
+            "type": "flags",
+            "length": 30,
+            "values": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6"
+            ],
+            "notes": [
+              "'Accuracy Level (Total 30 status)': 0 Unknown, 1-4 Level 1-4, 5 Found, 6 Disable [RC2 p.32]",
+              "Reading of the example: digit i is this frequency's standing as LCN i+1, so the stream is a frequency-by-LCN grid that converges (interpretation) [RESEARCH docs/analysis.md]"
+            ]
+          },
+          {
+            "name": "Condition",
+            "type": "enum",
+            "values": [
+              "Searching",
+              "All Lcn Found"
+            ],
+            "notes": [
+              "Carried by a separate trailing record with no Freq"
+            ]
+          }
+        ],
+        "example": "<LcnFinder Freq=\"851.0125\" AccuracyStatus=\"566666666666666666666666666666\" ... <LcnFinder Condition=\"Searching\"/>"
+      },
+      "cadence": {
+        "documented": "500 ms"
+      },
+      "pausable": false,
+      "removedInSds100": false,
+      "status": {
+        "SDS100": "documented",
+        "SDS150": "documented",
+        "SDS200": "documented",
+        "BCD436HP": "documented",
+        "BCD536HP": "documented"
+      },
+      "versions": {
+        "PLAN017": "present, titled 'EDACS,LTR LCN Finder'",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [
+        {
+          "date": "2026-09-28",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Refused with AST,ERR on a site whose LCNs the radio already had; the conditions are not documented. The front panel offers LCN Finder (owner report)",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "NEXT.md"
+          }
+        }
+      ],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            9,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            9,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            10,
+            29,
+            31,
+            32,
+            33,
+            34
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            9,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            10,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        }
+      ],
+      "notes": [
+        "Not in APR's mode list: no documented pause [RC2 p.34]",
+        "The example rows lack their closing /> [RC2 p.32]",
+        "PLAN017's heading says it is for EDACS and LTR systems, the families whose LCNs are not broadcast [PLAN017 p.31]"
+      ]
+    },
+    {
+      "mode": "BAND_SCOPE",
+      "title": "Band Scope",
+      "request": "AST,BAND_SCOPE,<center>,<span>,<step>,<modulation>",
+      "parameters": [
+        {
+          "name": "center",
+          "type": "int",
+          "range": [
+            250000,
+            13000000
+          ],
+          "notes": [
+            "25-1300 MHz in 100 Hz units (inferred from the AVD example 4060000 = 406.0 MHz) [RC2 p.14]"
+          ]
+        },
+        {
+          "name": "span",
+          "type": "enum",
+          "values": [
+            "200",
+            "400",
+            "600",
+            "800",
+            "1000",
+            "2000",
+            "4000",
+            "6000",
+            "8000",
+            "10000",
+            "20000",
+            "40000",
+            "60000",
+            "80000",
+            "100000",
+            "200000"
+          ],
+          "notes": [
+            "kHz: the series maps one to one onto BandScope.Span 0.2MHz...200MHz (inferred) [RC001 p.24]"
+          ]
+        },
+        {
+          "name": "step",
+          "type": "enum",
+          "values": [
+            "500",
+            "625",
+            "750",
+            "833",
+            "1000",
+            "1500",
+            "2000",
+            "2500",
+            "5000",
+            "10000"
+          ],
+          "notes": [
+            "10 Hz units: 833 = 8.33 kHz, matching BandScopeRange.Step (inferred) [RC001 p.24]",
+            "PLAN017 also listed 'Auto', deleted in 0.17 [PLAN017 p.32]"
+          ]
+        },
+        {
+          "name": "modulation",
+          "type": "enum",
+          "values": [
+            "Auto",
+            "AM",
+            "NFM",
+            "FM",
+            "WFM",
+            "FMB"
+          ]
+        }
+      ],
+      "output": {
+        "kind": "text",
+        "line": "AST,BAND_SCOPE,<frequency>,<rssi_level>",
+        "fields": [
+          {
+            "name": "frequency",
+            "type": "int"
+          },
+          {
+            "name": "rssi_level",
+            "type": "int",
+            "range": [
+              0,
+              100
+            ],
+            "notes": [
+              "Not calibrated dBm"
+            ]
+          }
+        ]
+      },
+      "cadence": {
+        "documented": "10 ms, 'every time the frequency is changed'"
+      },
+      "pausable": false,
+      "removedInSds100": true,
+      "status": {
+        "SDS100": "removed ('Removed in SDS100' overlay in RC001, RC200 and RC2)",
+        "SDS150": "unknown (no statement)",
+        "SDS200": "unknown (no statement)",
+        "BCD436HP": "documented",
+        "BCD536HP": "documented"
+      },
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present (plus the BFH Band Scope Frequency Hold command, p.10)",
+        "RC001": "present, overlay 'Removed in SDS100' (p.34, the last page)",
+        "RC200": "present, overlay",
+        "RC2": "present, overlay"
+      },
+      "measured": [],
+      "reported": [
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "An SDS150 note lists span 200-8000 and step 500-10000 and says the SDS200 accepts wider spans; not reconciled with the removal overlay",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            9,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            9,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            10,
+            29,
+            31,
+            32,
+            33,
+            34
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            9,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            10,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        }
+      ],
+      "notes": [
+        "BAND_SCOPE is also a struck HLD/NXT/PRV target in every version [RC2 p.14]",
+        "Not in APR's list",
+        "The ScannerInfo BandScope/BandScopeRange elements carried its state on the x36 line"
+      ]
+    },
+    {
+      "mode": "RAW_DATA_OUTPUT",
+      "title": "Raw Data Output",
+      "request": "AST,RAW_DATA_OUTPUT,<frequency>,<modulation>,<filter>,<global_attenuator>",
+      "parameters": [
+        {
+          "name": "frequency",
+          "type": "int",
+          "range": [
+            250000,
+            13000000
+          ]
+        },
+        {
+          "name": "modulation",
+          "type": "enum",
+          "values": [
+            "Auto",
+            "AM",
+            "NFM",
+            "FM",
+            "WFM",
+            "FMB"
+          ]
+        },
+        {
+          "name": "filter",
+          "type": "enum",
+          "values": [
+            "0",
+            "1"
+          ],
+          "notes": [
+            "1 On, 0 Off"
+          ]
+        },
+        {
+          "name": "global_attenuator",
+          "type": "enum",
+          "values": [
+            "0",
+            "1"
+          ],
+          "notes": [
+            "1 On, 0 Off"
+          ]
+        }
+      ],
+      "output": {
+        "kind": "binary",
+        "sample": "10-bit signed discriminator A/D sample in two bytes: high 1 0 0 b9 b8 b7 b6 b5, low 0 0 0 b4 b3 b2 b1 b0",
+        "decode": "((high & 31) << 5) | (low & 31), minus 1024 if bit 9 is set; range -512..511 [RESEARCH docs/analysis.md]"
+      },
+      "cadence": {
+        "documented": "continuous; no sample rate given"
+      },
+      "pausable": true,
+      "removedInSds100": true,
+      "status": {
+        "SDS100": "removed ('Removed in SDS100' overlay in RC001, RC200 and RC2)",
+        "SDS150": "unknown (no statement)",
+        "SDS200": "unknown (no statement)",
+        "BCD436HP": "documented",
+        "BCD536HP": "documented"
+      },
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            9,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            9,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            10,
+            29,
+            31,
+            32,
+            33,
+            34
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            9,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            10,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        }
+      ],
+      "notes": [
+        "'Interface of raw data output mode is the only USB port. If you want to use the other remote command, please send after pause command' [RC2 p.33]",
+        "Low bytes can equal CR or LF, so a line reader cannot carry this stream [RESEARCH docs/analysis.md]"
+      ]
+    },
+    {
+      "mode": "SYSTEM_STATUS",
+      "title": "System Status",
+      "request": "AST,SYSTEM_STATUS,<site_index>",
+      "parameters": [
+        {
+          "name": "site_index",
+          "type": "index",
+          "notes": [
+            "A site Index from GLT,SITE or GSI; go to Scan Mode first so the HPDB data is loaded [RC2 p.28]"
+          ]
+        }
+      ],
+      "output": {
+        "kind": "ack",
+        "reply": "AST,OK",
+        "data": "ScannerInfo/SystemStatus via GSI or PSI"
+      },
+      "cadence": {
+        "documented": "none; read GSI/PSI"
+      },
+      "pausable": true,
+      "removedInSds100": false,
+      "status": {
+        "SDS100": "documented",
+        "SDS150": "documented",
+        "SDS200": "documented",
+        "BCD436HP": "documented",
+        "BCD536HP": "documented"
+      },
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [
+        {
+          "date": "2026-09-29",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Pushed nothing: 0 frames in 299 samples whether started from the front panel or over serial; GSI Mode stayed 'Trunk Scan' with V_Screen analyze_system_status. The front panel offers System Status (owner report)",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "consolidation/agent-reports/2026-10-01-old-session-findings.md"
+          }
+        }
+      ],
+      "reported": [
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "SystemStatus never appears in a GSI reply on the SDS150",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            9,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            9,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            10,
+            29,
+            31,
+            32,
+            33,
+            34
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            9,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            10,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        }
+      ],
+      "notes": [
+        "A start issued while another analysis streams can be answered by the next stream frame instead of AST,OK, since replies are matched by command name only [RESEARCH docs/analysis.md]"
+      ]
+    },
+    {
+      "mode": "RF_POWER_PLOT",
+      "title": "RF Power Plot",
+      "request": "AST,RF_POWER_PLOT,<frequency>,<modulation>,<sampling_rate>",
+      "parameters": [
+        {
+          "name": "frequency",
+          "type": "int",
+          "range": [
+            250000,
+            13000000
+          ]
+        },
+        {
+          "name": "modulation",
+          "type": "enum",
+          "values": [
+            "Auto",
+            "AM",
+            "NFM",
+            "FM",
+            "WFM",
+            "FMB"
+          ]
+        },
+        {
+          "name": "sampling_rate",
+          "type": "enum",
+          "values": [
+            "100",
+            "200",
+            "400",
+            "800"
+          ],
+          "notes": [
+            "ms; ScannerInfo's RfPowerPlot.SampleRate repeats them as 100ms...800ms"
+          ]
+        }
+      ],
+      "output": {
+        "kind": "ack",
+        "reply": "AST,OK",
+        "data": "ScannerInfo/RfPowerPlot (B01-B34, 0-100) via GSI or PSI"
+      },
+      "cadence": {
+        "documented": "none; read GSI/PSI"
+      },
+      "pausable": true,
+      "removedInSds100": true,
+      "status": {
+        "SDS100": "removed ('Removed in SDS100' overlay in RC001, RC200 and RC2)",
+        "SDS150": "unknown (no statement)",
+        "SDS200": "unknown (no statement)",
+        "BCD436HP": "documented",
+        "BCD536HP": "documented"
+      },
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            9,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            9,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            10,
+            29,
+            31,
+            32,
+            33,
+            34
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            9,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            10,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        }
+      ],
+      "notes": [
+        "Still in APR's mode list in V2.00 [RC2 p.34]",
+        "Cheap to test on the SDS100: expect NG/ERR [RESEARCH hub/notes/rc-version-diffs.md]"
+      ]
+    }
+  ],
+  "apr": {
+    "request": "APR,<mode>",
+    "reply": "APR,OK",
+    "modes": [
+      "SYSTEM_STATUS",
+      "RF_POWER_PLOT",
+      "CURRENT_ACTIVITY",
+      "LCN_MONITOR",
+      "ACTIVITY_LOG",
+      "RAW_DATA_OUTPUT"
+    ],
+    "notes": [
+      "Pause/Resume with no state parameter: a toggle, and no way to read the paused state [RC2 p.34]",
+      "LCN_FINDER and BAND_SCOPE are absent; leave them by changing mode or pressing a key",
+      "V0.01's APR page is lost (PDF truncated) [RC001 p.34]"
+    ],
+    "sources": [
+      {
+        "ref": "RC2",
+        "pages": [
+          9,
+          34
+        ]
+      },
+      {
+        "ref": "RC200",
+        "pages": [
+          9,
+          32
+        ]
+      },
+      {
+        "ref": "X36",
+        "pages": [
+          9,
+          33
+        ]
+      },
+      {
+        "ref": "PLAN017",
+        "pages": [
+          10,
+          33
+        ]
+      }
+    ]
+  },
+  "activityLog": {
+    "line": "AST,ACTIVITY_LOG,<time>,<data>,<message>,<description1>,...,<description5>",
+    "time": "MM/DD/YYYY hh:mm:ss",
+    "positional": "Description fields are positional (Description1-5 columns in the table); null below marks a column the table leaves empty for that message, as read from the page layout [RESEARCH spec/activity-log.md]. The text extraction prints only the labels",
+    "sources": [
+      {
+        "ref": "RC2",
+        "pages": [
+          29,
+          30,
+          31,
+          32
+        ]
+      },
+      {
+        "ref": "RC200",
+        "pages": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      {
+        "ref": "RC001",
+        "pages": [
+          31,
+          32,
+          33
+        ]
+      },
+      {
+        "ref": "X36",
+        "pages": [
+          29,
+          30,
+          31,
+          32
+        ]
+      },
+      {
+        "ref": "PLAN017",
+        "pages": [
+          29,
+          30,
+          31
+        ]
+      },
+      {
+        "ref": "RESEARCH",
+        "file": "spec/activity-log.md"
+      }
+    ],
+    "families": [
+      {
+        "family": "Motorola",
+        "data": "<cmd>/<prv>/<id>",
+        "dataFields": [
+          {
+            "name": "cmd",
+            "type": "int",
+            "range": [
+              0,
+              1023
+            ]
+          },
+          {
+            "name": "prv",
+            "type": "enum",
+            "values": [
+              "0",
+              "1"
+            ],
+            "notes": [
+              "private bit"
+            ]
+          },
+          {
+            "name": "id",
+            "type": "int",
+            "range": [
+              0,
+              65535
+            ]
+          }
+        ],
+        "messages": [
+          {
+            "message": "System ID",
+            "descriptions": [
+              "Sid"
+            ]
+          },
+          {
+            "message": "Site ID",
+            "descriptions": [
+              "Site"
+            ]
+          },
+          {
+            "message": "Talkgroup Voice Channel Grant",
+            "descriptions": [
+              "Tid",
+              "Uid",
+              "Lcn",
+              "Sts",
+              "Mod"
+            ]
+          },
+          {
+            "message": "Talkgroup Voice Channel Grant Update",
+            "descriptions": [
+              "Tid",
+              null,
+              "Lcn",
+              "Sts"
+            ]
+          },
+          {
+            "message": "I-Call Voice Channel Grant Update",
+            "descriptions": [
+              "Uid",
+              null,
+              "Lcn"
+            ]
+          },
+          {
+            "message": "Individual Call",
+            "descriptions": [
+              "Uid",
+              "Uid",
+              "Lcn"
+            ]
+          },
+          {
+            "message": "Patch/MultiSelect Voice Channel Grant",
+            "descriptions": [
+              "Pid",
+              "Uid",
+              "Lcn",
+              "Sts",
+              "Mod"
+            ]
+          },
+          {
+            "message": "Patch/Multiselect Voice Channel Grant Update",
+            "descriptions": [
+              "Pid",
+              null,
+              "Lcn",
+              "Sts"
+            ]
+          },
+          {
+            "message": "Patch List",
+            "descriptions": [
+              "Pid",
+              "Mid"
+            ]
+          },
+          {
+            "message": "Patch Cancel",
+            "descriptions": [
+              "Pid"
+            ]
+          },
+          {
+            "message": "Control",
+            "descriptions": []
+          },
+          {
+            "message": "First OSW",
+            "descriptions": []
+          },
+          {
+            "message": "Receive Error",
+            "descriptions": []
+          }
+        ],
+        "descriptionDictionary": {
+          "Sid": "System ID (hex)",
+          "Site": "Site ID (decimal)",
+          "Tid": "Talk Group ID (decimal)",
+          "Uid": "Unit ID (decimal)",
+          "Pid": "Patch ID (decimal)",
+          "Mid": "Patch Member ID (decimal)",
+          "Lcn": "LCN (decimal)",
+          "Sts": "status bit (see sts)",
+          "Mod": "Analog or Digital"
+        },
+        "sts": [
+          "Normal Talkgroup",
+          "All Talkgroup",
+          "Emergency",
+          "Talkgroup Patch",
+          "Emergency Patch",
+          "Emergency Multi-Group",
+          "Multi-Select",
+          "DES Encryption Talkgroup",
+          "DES All Talkgroup",
+          "DES Emergency",
+          "DES Talkgroup Patch",
+          "DES Emergency Patch",
+          "DES Emergency Multi-Group",
+          "Multi-Select DES TG"
+        ],
+        "versions": {
+          "PLAN017": "present",
+          "X36": "present",
+          "RC001": "present",
+          "RC200": "present",
+          "RC2": "present"
+        },
+        "sources": [
+          {
+            "ref": "RC2",
+            "page": 29
+          },
+          {
+            "ref": "X36",
+            "page": 29
+          },
+          {
+            "ref": "PLAN017",
+            "page": 29
+          }
+        ]
+      },
+      {
+        "family": "P25 Standard",
+        "data": "<opecode>/<data>",
+        "dataFields": [
+          {
+            "name": "opecode",
+            "type": "string",
+            "format": "1 byte hex 00-FF",
+            "notes": [
+              "Spelled 'opecode' in every version"
+            ]
+          },
+          {
+            "name": "data",
+            "type": "string",
+            "format": "TSBK, 12 bytes = 24 hex digits"
+          }
+        ],
+        "messages": [
+          {
+            "message": "Group Voice Channel Grant",
+            "descriptions": [
+              "Lcn",
+              "Gad",
+              "Sad"
+            ]
+          },
+          {
+            "message": "Group Voice Channel Grant Explicit",
+            "descriptions": [
+              "LcnT",
+              "Gad",
+              "Sad",
+              "LcnR"
+            ]
+          },
+          {
+            "message": "Group Voice Channel Grant Update",
+            "descriptions": [
+              "Lcn",
+              "Gad",
+              "Lcn",
+              "Gad"
+            ]
+          },
+          {
+            "message": "Group Voice Channel Grant Update Explicit",
+            "descriptions": [
+              "LcnT",
+              "LcnR",
+              "Gad"
+            ]
+          },
+          {
+            "message": "Unit To Unit Voice Channel Grant",
+            "descriptions": [
+              "Lcn",
+              "Tad",
+              "Sad"
+            ]
+          },
+          {
+            "message": "Unit To Unit Voice Channel Grant Extended",
+            "descriptions": [
+              "LcnT",
+              "Tad",
+              "Sad",
+              "LcnR"
+            ]
+          },
+          {
+            "message": "Unit To Unit Answer Request",
+            "descriptions": [
+              "Tad",
+              "Src"
+            ]
+          },
+          {
+            "message": "Unit To Unit Answer Request Extended",
+            "descriptions": [
+              "Tad",
+              "Src"
+            ]
+          },
+          {
+            "message": "Unit To Unit Voice Channel Grant Update",
+            "descriptions": [
+              "Lcn",
+              "Tad",
+              "Sad"
+            ]
+          },
+          {
+            "message": "Unit To Unit Voice Channel Grant Update Extended",
+            "descriptions": [
+              "LcnT",
+              "Tad",
+              "Sad",
+              "LcnR"
+            ]
+          },
+          {
+            "message": "Telephone Voice Channel Grant",
+            "descriptions": []
+          },
+          {
+            "message": "Telephone Interconnect Answer Request",
+            "descriptions": []
+          },
+          {
+            "message": "Identifier Update for X2TDMA",
+            "descriptions": []
+          },
+          {
+            "message": "Individual Data Channel Grant",
+            "descriptions": []
+          },
+          {
+            "message": "Group Data Channel Grant",
+            "descriptions": []
+          },
+          {
+            "message": "Group Data Channel Announcement",
+            "descriptions": []
+          },
+          {
+            "message": "Group Data Channel Announcement Explicit",
+            "descriptions": []
+          },
+          {
+            "message": "SNDCP Data Channel Grant",
+            "descriptions": []
+          },
+          {
+            "message": "SNDCP Data Page Request",
+            "descriptions": []
+          },
+          {
+            "message": "SNDCP Data Channel Announcement Explicit",
+            "descriptions": []
+          },
+          {
+            "message": "Status Update",
+            "descriptions": []
+          },
+          {
+            "message": "Status Query",
+            "descriptions": []
+          },
+          {
+            "message": "Message Update",
+            "descriptions": []
+          },
+          {
+            "message": "Radio Unit Monitor Command",
+            "descriptions": []
+          },
+          {
+            "message": "Call Alert",
+            "descriptions": []
+          },
+          {
+            "message": "Acknowledge Response FNE",
+            "descriptions": []
+          },
+          {
+            "message": "Queued Response",
+            "descriptions": []
+          },
+          {
+            "message": "Extended Function Command",
+            "descriptions": []
+          },
+          {
+            "message": "Deny Response",
+            "descriptions": []
+          },
+          {
+            "message": "Group Affiliation Response",
+            "descriptions": []
+          },
+          {
+            "message": "Secondary Control Channel Broadcast Explicit",
+            "descriptions": []
+          },
+          {
+            "message": "Group Affiliation Query",
+            "descriptions": []
+          },
+          {
+            "message": "Location Registration Response",
+            "descriptions": []
+          },
+          {
+            "message": "Unit Registration Response",
+            "descriptions": []
+          },
+          {
+            "message": "Unit Registration Command",
+            "descriptions": []
+          },
+          {
+            "message": "Authentication Command",
+            "descriptions": []
+          },
+          {
+            "message": "De-Registration Acknowledge",
+            "descriptions": []
+          },
+          {
+            "message": "Identifier Update for TDMA",
+            "descriptions": [
+              "Iden",
+              "Type",
+              "Tofs",
+              "Csp",
+              "Bfrq"
+            ]
+          },
+          {
+            "message": "Identifier Update for VHF/UHF Bands",
+            "descriptions": []
+          },
+          {
+            "message": "Time and Date Announcement",
+            "descriptions": [
+              "Iden",
+              "Bw",
+              "Tofs",
+              "Csp",
+              "Bfrq"
+            ]
+          },
+          {
+            "message": "Roaming Address Command",
+            "descriptions": []
+          },
+          {
+            "message": "Roaming Address Update",
+            "descriptions": []
+          },
+          {
+            "message": "System Service Broadcast",
+            "descriptions": []
+          },
+          {
+            "message": "Secondary Control Channel Broadcast",
+            "descriptions": []
+          },
+          {
+            "message": "RFSS Status Broadcast",
+            "descriptions": [
+              "Sid",
+              "Sub",
+              "Site",
+              "Lcn"
+            ]
+          },
+          {
+            "message": "RFSS Status Broadcast Extended",
+            "descriptions": [
+              "Sid",
+              "Sub",
+              "Site",
+              "LcnT",
+              "LcnR"
+            ]
+          },
+          {
+            "message": "Network Status Broadcast",
+            "descriptions": [
+              "Wacn",
+              "Sid",
+              "Lcn"
+            ]
+          },
+          {
+            "message": "Network Status Broadcast Extended",
+            "descriptions": [
+              "Wacn",
+              "Sid",
+              "LcnT",
+              "LcnR"
+            ]
+          },
+          {
+            "message": "Adjacent Status Broadcast",
+            "descriptions": []
+          },
+          {
+            "message": "Identifier Update for non-VHF/UHF Bands",
+            "descriptions": [
+              "Iden",
+              "Bw",
+              "Tofs",
+              "Csp",
+              "Bfrq"
+            ]
+          },
+          {
+            "message": "Protection Parameter Broadcast",
+            "descriptions": []
+          },
+          {
+            "message": "Protection Parameter Update",
+            "descriptions": []
+          },
+          {
+            "message": "Receive Error",
+            "descriptions": []
+          }
+        ],
+        "descriptionDictionary": {
+          "Lcn": "LCN (decimal)",
+          "LcnT": "transmit channel LCN (decimal)",
+          "LcnR": "receive channel LCN (decimal)",
+          "Gad": "group address (decimal)",
+          "Sad": "source address (decimal)",
+          "Tad": "target address (decimal)",
+          "Src": "source ID (decimal)",
+          "Iden": "identifier (decimal)",
+          "Bw": "bandwidth (decimal, unit omitted)",
+          "Tofs": "transmit offset (decimal, unit omitted)",
+          "Csp": "channel spacing (decimal, unit omitted)",
+          "Bfrq": "base frequency (decimal, unit omitted)",
+          "Sid": "system ID (hex)",
+          "Sub": "RF sub-system ID (decimal)",
+          "Site": "site ID (decimal)",
+          "Wacn": "WACN ID (hex)",
+          "Type": "channel type (decimal)"
+        },
+        "versions": {
+          "PLAN017": "present",
+          "X36": "present",
+          "RC001": "present",
+          "RC200": "present",
+          "RC2": "present"
+        },
+        "sources": [
+          {
+            "ref": "RC2",
+            "pages": [
+              29,
+              30
+            ]
+          },
+          {
+            "ref": "X36",
+            "pages": [
+              29,
+              30
+            ]
+          },
+          {
+            "ref": "PLAN017",
+            "pages": [
+              29,
+              30
+            ]
+          }
+        ],
+        "errata": [
+          "The Iden/Bw/Tofs/Csp/Bfrq labels printed against 'Time and Date Announcement' almost certainly belong to 'Identifier Update for VHF/UHF Bands', the row above, which is printed with no fields [RC2 p.30]"
+        ]
+      },
+      {
+        "family": "EDACS",
+        "data": "<data>",
+        "dataFields": [
+          {
+            "name": "data",
+            "type": "string",
+            "format": "28-bit hex 0000000-FFFFFFF"
+          }
+        ],
+        "messages": [
+          {
+            "message": "Site ID",
+            "descriptions": [
+              "Site",
+              null,
+              "Lcn"
+            ]
+          },
+          {
+            "message": "Talkgroup Voice Channel Grant",
+            "descriptions": [
+              "Tid",
+              "Uid",
+              "Lcn",
+              "Sts"
+            ]
+          },
+          {
+            "message": "Talkgroup Voice Channel Grant Update",
+            "descriptions": [
+              "Tid",
+              null,
+              "Lcn",
+              "Sts"
+            ]
+          },
+          {
+            "message": "I-Call Voice Channel Grant Update",
+            "descriptions": [
+              "Uid",
+              null,
+              "Lcn",
+              "Sts"
+            ]
+          },
+          {
+            "message": "Patch Voice Channel Grant",
+            "descriptions": [
+              "Pid",
+              "Uid",
+              "Lcn",
+              "Sts"
+            ]
+          },
+          {
+            "message": "Patch Voice Channel Grant Update",
+            "descriptions": [
+              "Pid",
+              null,
+              "Lcn",
+              "Sts"
+            ]
+          },
+          {
+            "message": "Patch List",
+            "descriptions": [
+              "Pid",
+              "Mid"
+            ]
+          },
+          {
+            "message": "First OSW",
+            "descriptions": []
+          },
+          {
+            "message": "Receive Error",
+            "descriptions": []
+          }
+        ],
+        "descriptionDictionary": {
+          "Site": "site ID (decimal)",
+          "Tid": "talk group ID: 1-2047 AFS, 2048-65535 decimal (x36 1.03 changed the EDACS TGID format; PLAN017 says AFS only)",
+          "Uid": "unit ID (decimal)",
+          "Pid": "patch ID (decimal)",
+          "Mid": "patch member ID (decimal)",
+          "Lcn": "LCN (decimal)",
+          "Sts": "status bit (see sts)"
+        },
+        "sts": [
+          "Normal Talkgroup",
+          "Talkgroup Patch",
+          "Emergency",
+          "Emergency Patch",
+          "Digital Talkgroup",
+          "Digital Patch",
+          "Digital Emergency",
+          "Digital Emergency Patch",
+          "I-Call",
+          "Digital I-Call"
+        ],
+        "versions": {
+          "PLAN017": "present",
+          "X36": "present",
+          "RC001": "present",
+          "RC200": "present",
+          "RC2": "present"
+        },
+        "sources": [
+          {
+            "ref": "RC2",
+            "pages": [
+              30,
+              31
+            ]
+          },
+          {
+            "ref": "X36",
+            "page": 30
+          },
+          {
+            "ref": "PLAN017",
+            "page": 31
+          }
+        ]
+      },
+      {
+        "family": "LTR",
+        "data": "<area_code>/<goto>/<home>/<id>/<free>",
+        "dataFields": [
+          {
+            "name": "area_code",
+            "type": "enum",
+            "values": [
+              "0",
+              "1"
+            ]
+          },
+          {
+            "name": "goto",
+            "type": "int",
+            "range": [
+              0,
+              31
+            ]
+          },
+          {
+            "name": "home",
+            "type": "int",
+            "range": [
+              0,
+              31
+            ]
+          },
+          {
+            "name": "id",
+            "type": "int",
+            "range": [
+              0,
+              255
+            ]
+          },
+          {
+            "name": "free",
+            "type": "int",
+            "range": [
+              0,
+              31
+            ]
+          }
+        ],
+        "messages": [
+          {
+            "message": "Repeater Idle",
+            "descriptions": [
+              "Tid",
+              "Rpt",
+              "Goto",
+              "Free"
+            ]
+          },
+          {
+            "message": "Talkgroup Voice Channel Grant Update",
+            "descriptions": [
+              "Tid",
+              "Rpt",
+              "Goto",
+              "Free"
+            ]
+          },
+          {
+            "message": "Turn-off Code",
+            "descriptions": [
+              "Tid",
+              "Rpt",
+              "Goto",
+              "Free"
+            ]
+          }
+        ],
+        "descriptionDictionary": {
+          "Tid": "talk group ID in Area-Home-Id form",
+          "Rpt": "transmitting repeater",
+          "Goto": "goto repeater",
+          "Free": "free repeater"
+        },
+        "versions": {
+          "PLAN017": "present",
+          "X36": "present",
+          "RC001": "present",
+          "RC200": "present",
+          "RC2": "present"
+        },
+        "sources": [
+          {
+            "ref": "RC2",
+            "page": 31
+          },
+          {
+            "ref": "X36",
+            "pages": [
+              30,
+              31
+            ]
+          },
+          {
+            "ref": "PLAN017",
+            "page": 31
+          }
+        ]
+      },
+      {
+        "family": "DMR/MotoTRBO",
+        "data": "<opcode>/<fid>/<id>/<ch>/<slot>/<prv>/<emergency>",
+        "dataFields": [
+          {
+            "name": "opcode",
+            "type": "string",
+            "format": "hex 00-3F",
+            "notes": [
+              "Full/Short Link Control or CSBK opcode"
+            ]
+          },
+          {
+            "name": "fid",
+            "type": "enum",
+            "values": [
+              "00",
+              "06",
+              "10"
+            ],
+            "notes": [
+              "Feature ID: 00 DMR, 06 Connect Plus, 10 Capacity Plus (hex)"
+            ]
+          },
+          {
+            "name": "id",
+            "type": "int",
+            "range": [
+              0,
+              16777215
+            ],
+            "notes": [
+              "TGID"
+            ]
+          },
+          {
+            "name": "ch",
+            "type": "int",
+            "range": [
+              0,
+              4095
+            ],
+            "notes": [
+              "LCN"
+            ]
+          },
+          {
+            "name": "slot",
+            "type": "enum",
+            "values": [
+              "1",
+              "2",
+              "15"
+            ],
+            "notes": [
+              "TDMA slot; 15 = None"
+            ]
+          },
+          {
+            "name": "prv",
+            "type": "enum",
+            "values": [
+              "0",
+              "1"
+            ]
+          },
+          {
+            "name": "emergency",
+            "type": "enum",
+            "values": [
+              "0",
+              "1"
+            ]
+          }
+        ],
+        "messages": [
+          {
+            "message": "Talkgroup Voice Channel Grant",
+            "descriptions": [
+              "Tid",
+              "Uid",
+              "Color Code",
+              "Lcn",
+              "Slot"
+            ]
+          },
+          {
+            "message": "Talkgroup Voice Channel Link Control",
+            "descriptions": [
+              "Tid",
+              "Uid",
+              "Color Code",
+              "Lcn",
+              "Slot"
+            ]
+          },
+          {
+            "message": "Unit to Unit Voice Channel Grant",
+            "descriptions": [
+              "Uid Src",
+              "Uid Dst",
+              "Color Code",
+              "Lcn",
+              "Slot"
+            ]
+          },
+          {
+            "message": "Unit to Unit Voice Channel Link Control",
+            "descriptions": [
+              "Uid Src",
+              "Uid Dst",
+              "Color Code",
+              "Lcn",
+              "Slot"
+            ]
+          },
+          {
+            "message": "Broadcast Talkgroup Voice Channel Grant",
+            "descriptions": [
+              "Tid",
+              "Uid",
+              "Color Code",
+              "Lcn",
+              "Slot"
+            ]
+          },
+          {
+            "message": "Capacity Plus Voice Channel Grant",
+            "descriptions": [
+              "Tid",
+              "Uid",
+              "Color Code",
+              "Lcn",
+              "Slot"
+            ]
+          },
+          {
+            "message": "Capacity Plus Update",
+            "descriptions": [
+              "Sid",
+              "Site",
+              "Color Code",
+              "Lcn",
+              "Slot"
+            ]
+          },
+          {
+            "message": "Capacity Plus Site ID",
+            "descriptions": [
+              "Sid",
+              "Site",
+              "Color Code",
+              "Lcn",
+              "Slot"
+            ]
+          },
+          {
+            "message": "Linked Capacity Plus Site ID",
+            "descriptions": [
+              "Sid",
+              "Site",
+              "Color Code",
+              "Lcn",
+              "Slot"
+            ]
+          },
+          {
+            "message": "Connect Plus Voice Channel Grant",
+            "descriptions": [
+              "Tid",
+              "Uid",
+              "Color Code",
+              "Lcn",
+              "Slot"
+            ]
+          },
+          {
+            "message": "Connect Plus Update",
+            "descriptions": []
+          },
+          {
+            "message": "Connect Plus Network ID",
+            "descriptions": [
+              "Sid",
+              "Site",
+              "Color Code",
+              "Lcn",
+              "Slot"
+            ]
+          },
+          {
+            "message": "DMR Network ID",
+            "descriptions": [
+              "Sid",
+              "Site",
+              "Color Code",
+              "Lcn",
+              "Slot"
+            ]
+          },
+          {
+            "message": "Idle",
+            "descriptions": []
+          }
+        ],
+        "descriptionDictionary": {
+          "Sid": "network ID (hex)",
+          "Site": "site ID (decimal)",
+          "Tid": "talk group ID (decimal)",
+          "Uid": "unit ID (decimal)",
+          "Uid Src": "source unit ID (decimal)",
+          "Uid Dst": "destination unit ID (decimal)",
+          "Color Code": "colour code (decimal)",
+          "Lcn": "LCN (decimal)",
+          "Slot": "TDMA slot (decimal)"
+        },
+        "versions": {
+          "PLAN017": "absent",
+          "X36": "present (added in 1.04, 2016-07-13)",
+          "RC001": "present",
+          "RC200": "present",
+          "RC2": "present"
+        },
+        "sources": [
+          {
+            "ref": "RC2",
+            "page": 31
+          },
+          {
+            "ref": "X36",
+            "pages": [
+              2,
+              31
+            ]
+          }
+        ]
+      },
+      {
+        "family": "NXDN",
+        "data": "<call_type>/<home_ch>/<id>/<ch>/<prv>/<emergency>",
+        "dataFields": [
+          {
+            "name": "call_type",
+            "type": "int",
+            "range": [
+              0,
+              7
+            ]
+          },
+          {
+            "name": "home_ch",
+            "type": "int",
+            "range": [
+              0,
+              31
+            ],
+            "notes": [
+              "IDAS only"
+            ]
+          },
+          {
+            "name": "id",
+            "type": "int",
+            "notes": [
+              "TGID: NEXEDGE 0-65535, IDAS 0-2047"
+            ]
+          },
+          {
+            "name": "ch",
+            "type": "int",
+            "range": [
+              0,
+              1023
+            ],
+            "notes": [
+              "LCN"
+            ]
+          },
+          {
+            "name": "prv",
+            "type": "enum",
+            "values": [
+              "0",
+              "1"
+            ]
+          },
+          {
+            "name": "emergency",
+            "type": "enum",
+            "values": [
+              "0",
+              "1"
+            ]
+          }
+        ],
+        "messages": [
+          {
+            "message": "Replying to requesting communication",
+            "group": [
+              "Tid",
+              "Uid",
+              "Area Code",
+              "Home Ch"
+            ],
+            "individual": [
+              "Uid Src",
+              "Uid Dst",
+              "Area Code",
+              "Home Ch"
+            ]
+          },
+          {
+            "message": "Performing voice communication",
+            "group": [
+              "Tid",
+              "Uid",
+              "RAN or Area Code"
+            ],
+            "individual": [
+              "Uid Src",
+              "Uid Dst",
+              "RAN or Area Code"
+            ]
+          },
+          {
+            "message": "Sending Encryption init vector",
+            "descriptions": []
+          },
+          {
+            "message": "Assignment of traffic channel to VC",
+            "group": [
+              "Tid",
+              "Uid",
+              "RAN or Area Code",
+              "LCN or Home Ch"
+            ],
+            "individual": [
+              "Uid Src",
+              "Uid Dst",
+              "RAN or Area Code",
+              "LCN or Home Ch"
+            ]
+          },
+          {
+            "message": "Existence of assigned traffic channel to VC",
+            "group": [
+              "Tid",
+              "Uid",
+              "RAN or Area Code",
+              "LCN or Home Ch"
+            ],
+            "individual": [
+              "Uid Src",
+              "Uid Dst",
+              "RAN or Area Code",
+              "LCN or Home Ch"
+            ]
+          },
+          {
+            "message": "Transmission released",
+            "descriptions": []
+          },
+          {
+            "message": "Idle",
+            "descriptions": []
+          },
+          {
+            "message": "Disconnecting",
+            "descriptions": []
+          },
+          {
+            "message": "Site configuration information",
+            "descriptions": [
+              "Sys",
+              "Site",
+              "RAN",
+              "Cch LCN or DFA"
+            ]
+          },
+          {
+            "message": "Service information which site provides",
+            "descriptions": [
+              "Sys",
+              "Site",
+              "RAN"
+            ]
+          },
+          {
+            "message": "Information of site's control channel",
+            "descriptions": [
+              "Sys",
+              "Site",
+              "RAN",
+              "Cch LCN or DFA"
+            ]
+          },
+          {
+            "message": "IDAS go to Repeater",
+            "group": [
+              "Tid",
+              "Uid",
+              "Area Code",
+              "Go to Repeater"
+            ],
+            "individual": [
+              "Uid Src",
+              "Uid Dst",
+              "Area Code",
+              "Go to Repeater"
+            ]
+          }
+        ],
+        "descriptionDictionary": {
+          "Sys": "system ID (decimal)",
+          "Site": "site ID (decimal)",
+          "Tid": "talk group ID (decimal)",
+          "Uid": "unit ID (decimal)",
+          "Uid Src": "individual-call source unit ID",
+          "Uid Dst": "individual-call destination unit ID",
+          "RAN": "NEXEDGE RAN (decimal)",
+          "Area Code": "IDAS area code (decimal)",
+          "LCN": "NEXEDGE LCN (decimal)",
+          "Go to Repeater": "IDAS repeater channel (decimal)",
+          "Home Ch": "IDAS home channel (decimal)",
+          "Cch LCN": "NEXEDGE control channel (decimal)",
+          "DFA": "NEXEDGE Direct Frequency Assignment (encoding not given)"
+        },
+        "versions": {
+          "PLAN017": "absent",
+          "X36": "present (added in 1.05, 2017-11-13)",
+          "RC001": "present",
+          "RC200": "present",
+          "RC2": "present"
+        },
+        "sources": [
+          {
+            "ref": "RC2",
+            "pages": [
+              31,
+              32
+            ]
+          },
+          {
+            "ref": "X36",
+            "pages": [
+              2,
+              31,
+              32
+            ]
+          }
+        ],
+        "notes": [
+          "Group-call and individual-call rows share a message name; the alternatives are kept apart here"
+        ]
+      }
+    ]
+  },
+  "prerequisites": [
+    "Go to Scan Mode before any site-based AST so the HPDB data is loaded [RC2 pp.28, 31, 32]",
+    "Pause or leave an analysis before starting another: a running stream's next frame satisfies a wait for AST,OK [RESEARCH docs/analysis.md]"
+  ],
+  "measured": [
+    {
+      "date": "2026-09-28",
+      "model": "SDS100",
+      "firmware": "1.23.15",
+      "note": "An analysis screen (V_Screen analyze) stops naming the favorites list, system, department and site, through a pause as well",
+      "source": {
+        "ref": "RESEARCH",
+        "file": "NEXT.md"
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "model": "SDS100",
+      "firmware": "1.23.15",
+      "note": "Leaving a paused analysis took 0.10 s; the service presses soft key 1 (KEY,A,P), an observed exit the source does not describe and the only one for LCN_FINDER and BAND_SCOPE",
+      "source": {
+        "ref": "RESEARCH",
+        "file": "docs/analysis.md"
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "model": "SDS100",
+      "firmware": "1.23.15",
+      "note": "The front panel offers only LCN Finder and System Status (owner report)",
+      "source": {
+        "ref": "RESEARCH",
+        "file": "sources/sds100-observed.json"
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "model": "SDS100",
+      "firmware": "1.23.15",
+      "note": "Analyses record themselves: a real run kept frames=77, snapshots=78, stream_frames=78 from a session the service did not start",
+      "source": {
+        "ref": "RESEARCH",
+        "file": "NEXT.md"
+      }
+    }
+  ],
+  "cadenceAgainstLink": {
+    "CURRENT_ACTIVITY": "~2.9 KB per 200 ms (~14.7 KB/s) for 32 rows, above a 115200 8N1 line",
+    "LCN_MONITOR": "~1.9 KB/s",
+    "LCN_FINDER": "~4.8 KB/s",
+    "BAND_SCOPE": "~27 bytes per 10 ms",
+    "RAW_DATA_OUTPUT": "2 bytes per sample, continuous",
+    "notes": [
+      "Computed from the printed samples, not measured [RESEARCH docs/analysis.md]"
+    ]
+  },
+  "versions": {
+    "PLAN017": "pp.28-33 (0.17): all eight modes; 'No' column deleted; Band Scope step 'Auto' deleted; LCN Finder titled 'EDACS,LTR LCN Finder'; Motorola/P25/EDACS/LTR only",
+    "X36": "pp.28-33 (1.05): all eight modes live; DMR (1.04) and NXDN (1.05) families; BFH Band Scope Frequency Hold command on p.10",
+    "RC001": "pp.29-34: truncated after Band Scope, which already carries the 'Removed in SDS100' overlay; p.30 blank",
+    "RC200": "pp.26-32: overlays on Band Scope, Raw Data Output and RF Power Plot",
+    "RC2": "pp.28-34: identical to V1.02"
+  },
+  "errata": [
+    "Tgidype (CurrentActivity example) and ReceiveStaus (LcnMonitor) are misspellings printed in every version; accept both spellings and preserve what the radio sends",
+    "The LcnFinder example rows lack their closing /> [RC2 p.32]",
+    "The activity-log line has no printed terminator [RC2 p.29]",
+    "P25 'Time and Date Announcement' is printed with the Identifier Update fields [RC2 p.30]",
+    "'opecode' is the printed spelling of opcode in the P25 data format",
+    "Span and step units are not labelled; V0.01's BandScope/BandScopeRange attributes label the same series in MHz and kHz, giving span kHz and step 10 Hz [RC001 p.24; RESEARCH hub/notes/rc-vs-existing-docs.md]",
+    "'Removed in SDS100' says nothing about the SDS200 or SDS150; the removal dates from V0.01 (2018) [RESEARCH hub/notes/rc-vs-existing-docs.md]",
+    "RF_POWER_PLOT is removed yet still listed under APR [RC2 p.34]"
+  ],
+  "notes": [
+    "AST is a mode switch, not a request with a reply; nothing in the protocol stops a stream except APR (six modes) or a mode change / key press [RESEARCH docs/analysis.md]",
+    "Refusals arrive as AST,ERR or NG frames rather than replies; LCN_FINDER's refusal conditions are undocumented [RESEARCH NEXT.md]"
+  ],
+  "openQuestions": [
+    "Do SYSTEM_STATUS and the Analyze/SystemStatus elements ever appear in GSI on the SDS100? (0 pushed frames measured; element presence unrecorded)",
+    "Test AST,RF_POWER_PLOT and AST,BAND_SCOPE on the SDS100 for NG/ERR, and on an SDS200/SDS150 for support",
+    "Under what conditions is LCN_FINDER accepted (system type, unresolved LCNs)?"
+  ]
+}

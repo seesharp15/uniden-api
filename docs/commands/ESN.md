@@ -1,11 +1,11 @@
 # `ESN` — Electronic serial number
 
-Returns the radio's 14-digit serial number, its suffix and a trailing field.
+Returns the radio's electronic serial number, a short suffix and a trailing flag field.
 
 | | |
 |---|---|
 | Protocol | remote |
-| Status | undocumented (seed record, not yet reviewed) |
+| Status | undocumented |
 | Confidence | measured |
 | Effect (worst form) | read-only |
 | Reply classes seen | `data` |
@@ -14,24 +14,37 @@ Returns the radio's 14-digit serial number, its suffix and a trailing field.
 
 | Model | Availability | Firmware | Note |
 |---|---|---|---|
-| SDS100 | ● measured | 1.23.15 | answers on the owner's radio (2026-09-28 walk or later session); answered on fw 1.03.01 (rbn's sieve, 2018); Suffix 113 on the owner's radio, 107 on rbn's; the Firmware Version screen shows `SN:<14 digits>-113`, so the suffix is part of the serial |
-| SDS150 | · unknown |  | `ESN,<14 digits>,<3 chars>,1`; matches the identity file on the card |
+| SDS100 | ● measured | 1.23.15 | The Firmware Version screen shows the same serial with the suffix appended, so the suffix is part of the serial |
+| SDS150 | ◔ reported |  | radiocli: matches the identity file on the card |
 
 ## Forms
 
-### `ESN` (main)
+### `ESN` (get)
 
 Effect: **read-only**
 
-Reply: `ESN,<esn>,113,1`
+Reply: `ESN,<esn>,<suffix>,<flag>`
+
+| Field | Shape | | Meaning |
+|---|---|---|---|
+| `esn` | string | required | the serial, masked here |
+| `suffix` | string | required | a 3-digit code; 107 reported on rbn's 2018 radio |
+| `flag` | int | required | trailing field; meaning unknown |
+
+- Answers identically to the bare and comma forms.
+
+## Measured
+
+| Date | Model / firmware | Sent | Received | Note |
+|---|---|---|---|---|
+| 2026-09-28 | SDS100 1.23.15 | `ESN` | `ESN,<esn>,<suffix>,1` | Serial, a 3-digit suffix and a trailing 1; the suffix also appears on the Firmware Version screen. (RESEARCH sources/sds100-observed.json) |
 
 ## Notes
 
-- undocumented catalog: Fourteen-digit serial number. The trailing 113 and 1 are unidentified; 113 may be a region or model code. Answers identically bare and with a comma.
-- pitfalls: Treat the value as personal data; do not publish it
-- interactions: SUS replies carry the ESN on networked models
-- interactions: The TST,1 screen shows the ESN without the suffix
-- open: Meaning of the trailing `1`.
+- Treat the value as personal data and never publish it.
+- SUS discovery replies carry the ESN on networked models.
+- The TST,1 test screen shows the serial without the suffix.
+- The lower-case esn is a separate command with a shorter reply.
 
 ## Sources
 

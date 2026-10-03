@@ -1,12 +1,12 @@
-# `MSM` — Mass storage mode: REBOOTS the radio
+# `MSM` — Mass storage mode: reboots the radio
 
-Switches the radio from Serial Port to USB Mass Storage over the wire; the serial port disappears and the card mounts. On the BCDx36HP, `MSM,nnn` returns to serial after nnn seconds.
+Switches the radio from Serial Port to USB Mass Storage over the wire; the serial port disappears and the card mounts. On the BCDx36HP, MSM,nnn stays in mass storage for nnn seconds then reboots to serial.
 
 | | |
 |---|---|
 | Protocol | remote |
-| Status | undocumented (seed record, not yet reviewed) |
-| Confidence | inferred |
+| Status | undocumented |
+| Confidence | measured |
 | Effect (worst form) | hazardous |
 | Hazard | reboots |
 | Deny list | yes: the library refuses it unless the caller opts in |
@@ -16,10 +16,10 @@ Switches the radio from Serial Port to USB Mass Storage over the wire; the seria
 
 | Model | Availability | Firmware | Note |
 |---|---|---|---|
-| SDS100 | ● measured | 1.23.15 | answers on the owner's radio (2026-09-28 walk or later session); answered on fw 1.03.01 (rbn's sieve, 2018); Confirmed on 1.03.01 and 1.23.15 |
-| SDS150 | · unknown |  | Confirmed; one-way until power cycle |
-| BCD436HP | · unknown |  | Added in 1.15.00 with the timed form (Uniden staff) |
-| BCD536HP | · unknown |  | Added in 1.15.00 with the timed form (Uniden staff) |
+| SDS100 | ● measured | 1.23.15 | confirmed on 1.03.01 and 1.23.15; the bare and comma forms both reboot |
+| SDS150 | ◔ reported |  | radiocli: MSM,OK then the port disappears and the card mounts; one-way until a power cycle |
+| BCD436HP | ◐ documented |  | added in firmware 1.15.00 as MSM,nnn (Uniden staff) |
+| BCD536HP | ◐ documented |  | added in firmware 1.15.00 as MSM,nnn (Uniden staff) |
 
 ## Forms
 
@@ -29,14 +29,29 @@ Effect: **hazardous**
 
 Reply: `MSM,OK`
 
+- Answers OK, then a few seconds later the serial link drops and the card mounts as USB storage.
+
+### `MSM,<seconds>` (timed)
+
+Effect: **hazardous**
+
+| Field | Shape | | Meaning |
+|---|---|---|---|
+| `seconds` | int | required | mass storage for this many seconds, then reboot to serial (x36) |
+
+Reply: `MSM,OK`
+
+- Documented on the x36; whether the SDS returns to serial by itself is untested.
+
+## Measured
+
+| Date | Model / firmware | Sent | Received | Note |
+|---|---|---|---|---|
+| 2026-09-28 | SDS100 1.23.15 | `MSM,` | `MSM,OK` | The comma form also rebooted into mass storage. (RESEARCH sources/sds100-observed.json) |
+
 ## Notes
 
-- undocumented catalog: CONFIRMED BY OBSERVATION, not inference:… (229 characters; display dump reduced to its shape)
-- pitfalls: Recovery on the SDS: eject the volume and power cycle
-- pitfalls: Whether `MSM,nnn` returns to serial on the SDS is untested
-- interactions: The nearest thing to a remote power-off before POF
-- open: Does `MSM,<seconds>` bring the SDS100 back to Serial Port mode by itself?
-- Switches to USB mass storage; the serial link ends until the radio reboots to serial.
+- The nearest thing to a remote power-off before the documented POF; recover by ejecting the volume and power cycling.
 
 ## Sources
 

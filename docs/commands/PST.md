@@ -1,45 +1,46 @@
-# `PST` — Push status, the push-mode twin of STS
+# `PST` — Push status: an STS-shaped display dump
 
-Returns an STS/GST-shaped display dump; despite the P prefix it does not stream.
+Returns a status display dump in the shape of STS; despite the P prefix it has not been seen to stream.
 
 | | |
 |---|---|
 | Protocol | remote |
-| Status | undocumented (seed record, not yet reviewed) |
+| Status | undocumented |
 | Confidence | conflicting |
 | Effect (worst form) | read-only |
-| Reply classes seen | `data` |
+| Reply classes seen | `data`, `ERR` |
 
 ## Models
 
 | Model | Availability | Firmware | Note |
 |---|---|---|---|
-| SDS100 | ● measured | 1.23.15 | answers on the owner's radio (2026-09-28 walk or later session) |
+| SDS100 | ● measured | 1.23.15 | 17-char form bitfield, 17 text/style pairs, a 12-field tail; new since 1.03.01 |
+| SDS150 | ◔ reported |  | radiocli: byte-identical to GST, nothing streamed in 5 s |
 
 ## Forms
 
-### `PST` (main)
+### `PST` (get)
 
 Effect: **read-only**
 
-Reply: `PST,00001010100000000,              Sep2… (504 characters; display dump reduced to its shape)`
+Reply: `PST,<form-bits>,<17 text/style pairs>,<12 tail fields>`
+
+- The form bitfield marks the large-font lines; the tail is exposed as reserved fields, as STS is.
+- The comma form PST, answers PST,ERR.
 
 ## Measured
 
 | Date | Model / firmware | Sent | Received | Note |
 |---|---|---|---|---|
-| 2026-09-29 | SDS100 1.23.15 | `PST` | `PST,00001010100000000,<17 text/style pairs>,1,OFF,3,,,,,,,,,` | An STS-shaped display dump. Whether it pushes frames unprompted is untested. (RESEARCH sources/sds100-observed.json) |
+| 2026-09-29 | SDS100 1.23.15 | `PST` | `PST,00001010100000000,<17 text/style pairs>,1,OFF,3,,,,,,,,,` | An STS-shaped display dump; the 12-field tail begins 1,OFF,3. Whether it pushes frames unprompted is untested. (RESEARCH sources/sds100-observed.json) |
 
 ## Errata
 
-- Local reading: the push twin of STS, untested as a push. SDS150: byte-for-byte the same 29 fields as GST, and nothing streamed in 5 s. On the SDS100 the 12-field tail (`1,OFF,3,…`) is STS-shaped, not GST-shaped.
+- Local reading: a push twin of STS, untested as a push. radiocli: byte-for-byte identical to GST with no streaming. The SDS100 12-field tail is STS-shaped, not GST-shaped.
 
 ## Notes
 
-- undocumented catalog: Captured from the physical SDS100 on 29 … (584 characters; display dump reduced to its shape)
-- interactions: The form bitfield marks the three large-font lines (system, channel, scan state); line 16 holds the reversed soft-key labels
-- firmware: New since 1.03.01 (absent from rbn's sieve)
-- open: Send PST and keep reading without sending while changing something on the radio.
+- To settle the push question: send PST, keep reading without sending, then change something on the radio.
 
 ## Sources
 

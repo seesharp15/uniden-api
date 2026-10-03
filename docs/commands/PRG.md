@@ -1,50 +1,60 @@
 # `PRG` — Enter program mode
 
-Enter program mode.
+Enters program mode: the screen shows 'Remote Mode' / 'Keypad Lock' and the keypad locks. There is no working exit on the SDS; a power cycle is the only way out.
 
 | | |
 |---|---|
 | Protocol | remote |
-| Status | undocumented (seed record, not yet reviewed) |
+| Status | undocumented |
 | Confidence | measured |
 | Documented in | BCD396T 7.13 |
 | Effect (worst form) | hazardous |
 | Hazard | power-cycle-to-exit |
 | Deny list | yes: the library refuses it unless the caller opts in |
-| Reply classes seen | `CMD,ERR`, `CMD,NG`, `CMD,OK`, `ERR`, `data`, `none` |
+| Reply classes seen | `CMD,OK`, `CMD,NG`, `ERR` |
 
 ## Models
 
 | Model | Availability | Firmware | Note |
 |---|---|---|---|
-| SDS100 | ● measured | 1.23.15 | answers on the owner's radio (2026-09-28 walk or later session); answered on fw 1.03.01 (rbn's sieve, 2018) |
+| SDS100 | ● measured | 1.23.15 | PRG,OK from scan mode, PRG,NG inside a menu; active on 1.03.01 and 1.23.15 |
+| SDS150 | ◔ reported |  | radiocli: PRG,OK; Remote Mode screen; no working exit; power cycle leaves it clean |
+| BCD436HP | ◔ reported |  | the remote EPG exit was fixed in x36 firmware 1.10.02, so PRG/EPG existed there |
+| BCD536HP | ◔ reported |  | the remote EPG exit was fixed in x36 firmware 1.10.02, so PRG/EPG existed there |
 
 ## Forms
 
 ### `PRG` (main)
 
-Effect: **hazardous**
+Effect: **hazardous**. Requires: scan-mode
 
 Reply: `PRG,OK`
+
+Reply: `PRG,NG`
+
+- PRG,OK from scan mode; PRG,NG inside a menu, during direct entry or quick save.
+- Locks the keypad; only POWER and Function keys work (BCD396T).
+- Inside program mode on the SDS: VOL, SQL, DTM, URC and GLT,FL still answer; SVC and LCR answer ERR; FQK answers NG; DCH, CLR and RST answer bare ERR (gone, not gated).
+- No working exit: EPG answers bare ERR; a power cycle is the only way out.
 
 ## Measured
 
 | Date | Model / firmware | Sent | Received | Note |
 |---|---|---|---|---|
-| 2026-09-28 | SDS100 1.23.15 | `PRG` | `PRG,OK` | PRG enters program mode. EPG, the BCD396T exit, answers bare ERR, and the catalog records a power cycle as the only way out. The BCD396T spec says program mode shows 'Remote Mode' / 'Keypad Lock' and leaves only POWER and Function keys working; not yet checked on the SDS100 screen. (RESEARCH sources/sds100-observed.json) |
-| 2026-09-28 | SDS100 1.23.15 | `EPG` | `ERR` | PRG enters program mode. EPG, the BCD396T exit, answers bare ERR, and the catalog records a power cycle as the only way out. The BCD396T spec says program mode shows 'Remote Mode' / 'Keypad Lock' and leaves only POWER and Function keys working; not yet checked on the SDS100 screen. (RESEARCH sources/sds100-observed.json) |
-| 2026-09-28 | SDS100 1.23.15 | `PRG` | `PRG,OK` | PRG enters program mode. EPG, the BCD396T exit, answers bare ERR, and the catalog records a power cycle as the only way out. The BCD396T spec says program mode shows 'Remote Mode' / 'Keypad Lock' and leaves only POWER and Function keys working; not yet checked on the SDS100 screen. (RESEARCH sources/sds100-observed.json) |
+| 2026-09-28 | SDS100 1.23.15 | `PRG` | `PRG,OK` | Enters program mode and locks the keypad. (RESEARCH sources/sds100-observed.json) |
+| 2026-10-01 | SDS100 1.23.15 | `PRG (inside a menu)` | `PRG,NG` | Refused in a menu, exactly the BCD396T rule; NG means invalid at this time. (RESEARCH sources/sds100-observed.json) |
+| 2026-09-28 | SDS100 1.23.15 | `EPG` | `ERR` | The family's exit does not work; power cycle to leave. (RESEARCH sources/sds100-observed.json) |
 
 ## Notes
 
-- undocumented catalog: Documented in BCD996XT as program-mode e… (246 characters; display dump reduced to its shape)
-- rbn: Screen shows 'Remote Mode' / 'Keypad Lock', exactly as the BCD396T spec describes.
-- BCD396T: NG in Menu Mode, during Direct Entry or Quick Save. The display shows 'Remote Mode' on line 1 and 'Keypad Lock' on line 2; only the POWER and Function keys work.
-- Program mode has no working exit on the SDS100; EPG answers bare ERR.
-- BCD396T category: Programming Mode Control
+- Gates the file commands DIR, FPR, FRX and FTX, which answer NG outside it.
 
 ## Sources
 
 - RESEARCH undocumented-commands.md
 - WEB radioreference-forums/sds100-protocol-docs-373083-p1.html (rbn's command sieve, fw 1.03.01)
 - BCD396T p.15
+- RESEARCH legacy/bcd396t.md
+- WEB github/readmes/albeebe_radiocli_research_protocol.md
+- RESEARCH sources/rbn-sieve-fw10301.json
+- WEB uniden-info/BCD436HPFirmwareUpdate.html

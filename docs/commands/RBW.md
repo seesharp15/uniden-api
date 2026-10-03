@@ -1,19 +1,20 @@
-# `RBW` — unknown (undocumented, gone)
+# `RBW` — Unknown; gone by 1.23.15
 
-Active on 1.03.01, bare ERR on 1.23.15; purpose unknown.
+Active on firmware 1.03.01 and absent by 1.23.15; its purpose was never established.
 
 | | |
 |---|---|
 | Protocol | remote |
-| Status | undocumented (seed record, not yet reviewed) |
-| Confidence | measured |
+| Status | undocumented |
+| Confidence | reported |
 | Effect (worst form) | read-only |
+| Reply classes seen | `ERR` |
 
 ## Models
 
 | Model | Availability | Firmware | Note |
 |---|---|---|---|
-| SDS100 | ◔ reported |  | answered on fw 1.03.01 (rbn's sieve, 2018) |
+| SDS100 | ◔ reported |  | answered on 1.03.01 (rbn's sieve); bare ERR on 1.23.15 |
 
 ## Forms
 
@@ -21,9 +22,11 @@ Active on 1.03.01, bare ERR on 1.23.15; purpose unknown.
 
 Effect: **read-only**
 
+Reply: `(answered on 1.03.01; bare ERR on 1.23.15)`
+
 ## Notes
 
-- interactions: Disappeared together with SDR, consistent with the band scope giving way to the waterfall (inferred)
+- Disappeared together with SDR, consistent with the band scope giving way to the waterfall; the name may be Raw/Band Width, untested.
 
 ## Sources
 

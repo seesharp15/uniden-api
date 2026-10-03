@@ -1,0 +1,6129 @@
+{
+  "document": "ScannerInfo",
+  "title": "Scanner information (GSI once, PSI periodically)",
+  "commands": [
+    "GSI",
+    "PSI"
+  ],
+  "confidence": "measured",
+  "summary": "The XML document the radio sends for GSI and PSI: root ScannerInfo with Mode and V_Screen, always-present Property, and per-mode elements for the scan hierarchy, search, close call, tone-out, weather, discovery, analysis, waterfall, view overrides and replay.",
+  "envelope": {
+    "header": "GSI,<XML>,",
+    "prolog": "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
+    "notes": [
+      "Neither command's request or reply line is printed; both say 'format will be XML' [RC2 p.7]. The GSI,<XML>, header is measured (SDS100, 2026-09-26) [RESEARCH captures/live-gsi.bin]",
+      "PSI 'outputs information periodically' and 'User can change interval by parameter', never defined [RC2 p.17]. Community use: PSI,1000 about every second, PSI,0 stops; Uniden's remote head sends PSI,150 [RESEARCH hub/catalog/serial.md]",
+      "No closing </ScannerInfo> is printed in the example; the radio does send it (measured)"
+    ]
+  },
+  "sources": [
+    {
+      "ref": "RC2",
+      "pages": [
+        7,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "ref": "RC200",
+      "pages": [
+        7,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ]
+    },
+    {
+      "ref": "RC001",
+      "pages": [
+        7,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ]
+    },
+    {
+      "ref": "X36",
+      "pages": [
+        7,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "ref": "PLAN017",
+      "pages": [
+        6,
+        7,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "hub/notes/rc-commands.md"
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "hub/notes/rc-version-diffs.md"
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "hub/notes/rc-vs-existing-docs.md"
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "NEXT.md"
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "consolidation/agent-reports/2026-10-01-old-session-findings.md"
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "sources/sds100-observed.json"
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "captures/live-gsi.bin"
+    },
+    {
+      "ref": "WEB",
+      "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+    },
+    {
+      "ref": "WEB",
+      "path": "github/readmes/albeebe_radiocli_research_oddities.md"
+    }
+  ],
+  "root": {
+    "element": "ScannerInfo",
+    "attributes": [
+      {
+        "name": "Mode",
+        "type": "enum",
+        "values": [
+          "Scan Mode",
+          "Scan Hold",
+          "Tone-Out",
+          "Custom Search",
+          "Custom Search Hold",
+          "Quick Search",
+          "Quick Search Hold",
+          "Service Scan",
+          "Service Scan Hold",
+          "Trunk Scan",
+          "Trunk Scan Hold",
+          "Close Call Only",
+          "Close Call",
+          "Menu tree"
+        ],
+        "open": true,
+        "notes": [
+          "Human-readable mode text; the list is not exhaustive (see modes)"
+        ]
+      },
+      {
+        "name": "V_Screen",
+        "type": "enum",
+        "values": [
+          "plain_text",
+          "conventional_scan",
+          "trunk_scan",
+          "custom_with_scan",
+          "cchits_with_scan",
+          "custom_search",
+          "quick_search",
+          "close_call",
+          "cc_searching",
+          "tone_out",
+          "wx_alert",
+          "discovery_conventional",
+          "discovery_trunking",
+          "reverse_frequency",
+          "repeater_find",
+          "direct_entry",
+          "menu_selection",
+          "menu_input",
+          "analyze_system_status",
+          "analyze",
+          "rf_power_plot",
+          "waterfall",
+          "band_scope"
+        ],
+        "open": true,
+        "notes": [
+          "Machine-oriented view name; the p.19 list omits the matrix's rf_power_plot and waterfall (and band_scope in the older specs)"
+        ]
+      }
+    ]
+  },
+  "elements": [
+    {
+      "name": "Property",
+      "attributes": [
+        {
+          "name": "F",
+          "type": "bool-onoff",
+          "values": [
+            "Off",
+            "On"
+          ],
+          "notes": [
+            "Function key state",
+            "Absent from the document while the radio is in a menu (SDS100, 2026-09-28) [RESEARCH sources/sds100-observed.json]",
+            "Func expires after 4 s [RESEARCH sources/sds100-observed.json]"
+          ]
+        },
+        {
+          "name": "VOL",
+          "type": "int",
+          "range": {
+            "byModel": {
+              "SDS100": [
+                0,
+                15
+              ],
+              "SDS150": [
+                0,
+                15
+              ],
+              "SDS200": [
+                0,
+                29
+              ],
+              "BCD436HP": [
+                0,
+                15
+              ],
+              "BCD536HP": [
+                0,
+                29
+              ]
+            }
+          },
+          "notes": [
+            "Printed '0-29 or 0-15' since 2015 without saying which model is which [PLAN017 p.18; RC001 p.20]; VOL on RC2 p.12 assigns 0-29 to the SDS200 and 0-15 to the SDS100/SDS150. The BCD436HP/BCD536HP split is inferred from the same two ranges"
+          ]
+        },
+        {
+          "name": "SQL",
+          "type": "int",
+          "range": {
+            "byModel": {
+              "SDS100": [
+                0,
+                15
+              ],
+              "SDS150": [
+                0,
+                15
+              ],
+              "SDS200": [
+                0,
+                19
+              ],
+              "BCD436HP": [
+                0,
+                15
+              ],
+              "BCD536HP": [
+                0,
+                19
+              ]
+            }
+          },
+          "notes": [
+            "Printed '0-19 or 0-15' [RC2 p.19]; SQL on RC2 p.13 assigns 0-19 to the SDS200"
+          ]
+        },
+        {
+          "name": "Sig",
+          "type": "int",
+          "range": [
+            0,
+            4
+          ],
+          "notes": [
+            "Documented 0-4 in every version, but the radio sends 5: measured Sig=\"5\" (SDS100, 2026-09-26) and reported 5 bars at -82 to -96 dBm (SDS150)",
+            "Lags the carrier by about 170 ms in both directions on the SDS150 (reported); Mute is the receive indicator, Sig the strength"
+          ]
+        },
+        {
+          "name": "WiFi",
+          "type": "enum",
+          "values": [
+            "Off",
+            "0",
+            "1",
+            "2",
+            "3",
+            "AP"
+          ],
+          "versions": {
+            "PLAN017": "present",
+            "X36": "present",
+            "RC001": "present",
+            "RC200": "present",
+            "RC2": "present"
+          },
+          "notes": [
+            "BCD536HP heritage (the only WiFi model in the family); carried unchanged into the SDS specs [RC2 p.19]",
+            "Absent (not Off) from the measured SDS100 document (2026-09-26) and from SDS150 documents (reported)"
+          ]
+        },
+        {
+          "name": "Battery",
+          "type": "decimal",
+          "range": [
+            0.0,
+            3.3
+          ],
+          "notes": [
+            "No unit is given in any version; do not read it as volts",
+            "Absent from the measured SDS100 document (2026-09-26); GCS is the documented charge query where supported [RC2 p.12]"
+          ]
+        },
+        {
+          "name": "Att",
+          "type": "enum",
+          "values": [
+            "Off",
+            "On",
+            "G-Att"
+          ]
+        },
+        {
+          "name": "Rec",
+          "type": "bool-onoff",
+          "values": [
+            "Off",
+            "On"
+          ],
+          "notes": [
+            "State of the radio's own recorder"
+          ]
+        },
+        {
+          "name": "KeyLock",
+          "type": "bool-onoff",
+          "values": [
+            "Off",
+            "On"
+          ]
+        },
+        {
+          "name": "P25Status",
+          "type": "enum",
+          "values": [
+            "None",
+            "Data",
+            "P25",
+            "DMR",
+            "CAP",
+            "CON",
+            "DT3",
+            "XPT",
+            "NX9",
+            "NX4",
+            "ND9",
+            "ND4",
+            "IDS",
+            "NXD"
+          ],
+          "notes": [
+            "PLAN017 (2015) listed only None/Data/P25; DMR values arrived with X36 1.04 and NXDN values with X36 1.05 [PLAN017 p.18; X36 p.2]",
+            "Undocumented values seen: 'P25P2' during replay on the SDS100 (None -> P25P2 -> Data) [RESEARCH consolidation/agent-reports/2026-10-01-old-session-findings.md]; 'Link' on a P25 conventional channel on the SDS150, sustained across a transmission (reported)",
+            "Describes the transmission being received, not the channel's programming (reported)"
+          ]
+        },
+        {
+          "name": "Mute",
+          "type": "enum",
+          "values": [
+            "Unmute",
+            "Mute"
+          ],
+          "notes": [
+            "Follows the carrier: the closest thing to a key-up signal; flips together with Rssi (reported, SDS150)"
+          ]
+        },
+        {
+          "name": "A_Led",
+          "type": "enum",
+          "values": [
+            "Off",
+            "Blue",
+            "Red",
+            "Magenta",
+            "Green",
+            "Cyan",
+            "Yellow",
+            "White"
+          ],
+          "notes": [
+            "Alert LED colour; reported to follow the channel's own alert colour rather than reception (SDS150)"
+          ]
+        },
+        {
+          "name": "Dir",
+          "type": "enum",
+          "values": [
+            "Up",
+            "Down"
+          ],
+          "notes": [
+            "PLAN017 adds 'This parameter is valid in Scan mode and Search modes' [PLAN017 p.18]; the note was dropped from X36 and the SDS specs",
+            "The knob keys < and > flip Dir about 0.4 s later (SDS100, 2026-09-28) [RESEARCH sources/sds100-observed.json]"
+          ]
+        },
+        {
+          "name": "Rssi",
+          "type": "decimal",
+          "range": "0-",
+          "notes": [
+            "Documented only as '0-' with the example 0.377 [RC2 pp.17, 19]; the radio sends dBm-like negative integers: -84 (SDS100, 2026-09-26), -88 to -96 while receiving, and -999 when idle [RESEARCH consolidation/agent-reports/2026-10-01-old-session-findings.md]"
+          ]
+        },
+        {
+          "name": "Backlight",
+          "type": "int",
+          "documented": false,
+          "notes": [
+            "Not in any attribute table; present as Backlight=\"100\" in the example of every version and in every measured document (SDS100 2026-09-26; SDS150 reported). Read it as a percentage (reported)"
+          ]
+        }
+      ],
+      "presence": {
+        "always": true
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [
+        {
+          "date": "2026-09-26",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Attribute order F VOL SQL Sig Att Rec KeyLock P25Status Mute Backlight A_Led Dir Rssi; WiFi and Battery absent; Sig=\"5\", Rssi=\"-84\", P25Status=\"Data\", Mute=\"Mute\" on a trunk_scan screen",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "captures/live-gsi.bin"
+          }
+        },
+        {
+          "date": "2026-09-28",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "F is absent while in a menu; Func expires after 4 s; < and > flip Dir about 0.4 s later",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "sources/sds100-observed.json"
+          }
+        },
+        {
+          "date": "2026-09-29",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Idle Rssi=\"-999\" with Sig 0; Sig 4-5 at -88 to -96 dBm; replay drives P25Status None -> P25P2 -> Data",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "consolidation/agent-reports/2026-10-01-old-session-findings.md"
+          }
+        }
+      ],
+      "reported": [
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "WiFi is absent, not Off, and the card holds no network configuration",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_oddities.md"
+          }
+        },
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "Mute opens before Sig catches up; Sig stays at 5 for about 170 ms after the carrier drops; Rssi flips with Mute; -999 when idle; 81 GSI documents per second sustained",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+          }
+        },
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "P25Status 'Link' seen on a P25 conventional channel, sustained rather than transient; meaning unknown",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            17,
+            19
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            16,
+            18
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            16,
+            20
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            15,
+            19
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            16,
+            18
+          ]
+        }
+      ],
+      "notes": [
+        "Present in every mode [RC2 p.18]"
+      ]
+    },
+    {
+      "name": "AGC",
+      "attributes": [
+        {
+          "name": "A_AGC",
+          "type": "bool-onoff",
+          "values": [
+            "Off",
+            "On"
+          ],
+          "notes": [
+            "Analog AGC"
+          ]
+        },
+        {
+          "name": "D_AGC",
+          "type": "bool-onoff",
+          "values": [
+            "Off",
+            "On"
+          ],
+          "notes": [
+            "Digital AGC"
+          ]
+        }
+      ],
+      "presence": {
+        "always": true
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [
+        {
+          "date": "2026-09-26",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Listed as an all-mode element, but absent from the measured trunk_scan document",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "captures/live-gsi.bin"
+          }
+        }
+      ],
+      "reported": [
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "Absent from SDS150 documents in conventional and trunk scan",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            17,
+            18,
+            19
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            15,
+            16,
+            19
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            16,
+            17,
+            18
+          ]
+        }
+      ],
+      "notes": [
+        "Documented as present in every mode and shown in the example; not seen on the wire by either radio"
+      ]
+    },
+    {
+      "name": "DispFormat",
+      "attributes": [],
+      "presence": {
+        "always": true
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [
+        {
+          "date": "2026-09-26",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Absent from the measured document",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "captures/live-gsi.bin"
+          }
+        }
+      ],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 18
+        },
+        {
+          "ref": "RC200",
+          "page": 17
+        },
+        {
+          "ref": "RC001",
+          "page": 18
+        },
+        {
+          "ref": "X36",
+          "page": 16
+        },
+        {
+          "ref": "PLAN017",
+          "page": 17
+        }
+      ],
+      "notes": [
+        "Listed under 'All mode Elements' in every version with no attribute table anywhere; never seen on the wire"
+      ]
+    },
+    {
+      "name": "DualWatch",
+      "attributes": [
+        {
+          "name": "PRI",
+          "type": "enum",
+          "values": [
+            "Off",
+            "DND",
+            "Priority"
+          ]
+        },
+        {
+          "name": "CC",
+          "type": "enum",
+          "values": [
+            "Off",
+            "DND",
+            "Priority"
+          ]
+        },
+        {
+          "name": "WX",
+          "type": "enum",
+          "values": [
+            "Off",
+            "Priority"
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "conventional_scan",
+          "trunk_scan",
+          "custom_with_scan",
+          "cchits_with_scan",
+          "custom_search",
+          "quick_search",
+          "close_call",
+          "cc_searching",
+          "reverse_frequency",
+          "repeater_find"
+        ]
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [
+        {
+          "date": "2026-09-26",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Present on a trunk_scan screen with PRI, CC and WX all Off, placed after SiteFrequency and before Property",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "captures/live-gsi.bin"
+          }
+        }
+      ],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            18,
+            19
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            17,
+            19
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            17,
+            18
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "MonitorList",
+      "attributes": [
+        {
+          "name": "Name",
+          "type": "text",
+          "maxLength": 64,
+          "notes": [
+            "ASCII 0x20-0x7E, at most 64 characters [RC2 p.27]"
+          ]
+        },
+        {
+          "name": "Index",
+          "type": "index",
+          "range": "0-",
+          "notes": [
+            "A RAM handle assigned when data is loaded into memory; invalid once DB_Counter changes [RC2 p.27]",
+            "4294967295 (all ones) is the sentinel for an entry that is not one of the numbered ones: the Full Database list, and an unnamed Department or TGID [RC2 p.17; RESEARCH NEXT.md; RESEARCH captures/live-gsi.bin]"
+          ]
+        },
+        {
+          "name": "ListType",
+          "type": "enum",
+          "values": [
+            "FullDb",
+            "FL",
+            "SWS"
+          ],
+          "notes": [
+            "FullDb = the Full Database, FL = a favorites list, SWS = Search with Scan (inferred expansion)"
+          ]
+        },
+        {
+          "name": "Q_Key",
+          "type": "string",
+          "format": "0-99 or None"
+        },
+        {
+          "name": "N_Tag",
+          "type": "string",
+          "format": "0-99 or None"
+        },
+        {
+          "name": "DB_Counter",
+          "type": "int",
+          "range": [
+            0,
+            65535
+          ],
+          "notes": [
+            "Wraps to 0 after 65535; a change invalidates every Index [RC2 pp.19, 27]"
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "conventional_scan",
+          "trunk_scan",
+          "custom_with_scan",
+          "cchits_with_scan"
+        ]
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [
+        {
+          "date": "2026-09-26",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "ListType=\"FL\", Q_Key=\"0\", DB_Counter=\"0\" on a trunk_scan screen",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "captures/live-gsi.bin"
+          }
+        },
+        {
+          "date": "2026-09-28",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Named in all 60 reads; the element disappears entirely on a menu screen and on V_Screen analyze",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "NEXT.md"
+          }
+        }
+      ],
+      "reported": [
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "Full Database reports Index=\"4294967295\" ListType=\"FullDb\"; matches the spec example and the VSN example",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            17,
+            19
+          ]
+        },
+        {
+          "ref": "VSN",
+          "page": 3
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            15,
+            19
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            16,
+            18,
+            19
+          ]
+        }
+      ],
+      "notes": [
+        "The Full Database list has Index 4294967295 in the spec example [RC2 p.17] and in the VSN GLT example [VSN p.3]; Search with Scan has Index 4261412864 (0xFE000000) in GLT,FL on the SDS100 (see GLT.json)"
+      ]
+    },
+    {
+      "name": "System",
+      "attributes": [
+        {
+          "name": "Name",
+          "type": "text",
+          "maxLength": 64,
+          "notes": [
+            "ASCII 0x20-0x7E, at most 64 characters [RC2 p.27]"
+          ]
+        },
+        {
+          "name": "Index",
+          "type": "index",
+          "range": "0-",
+          "notes": [
+            "A RAM handle assigned when data is loaded into memory; invalid once DB_Counter changes [RC2 p.27]",
+            "4294967295 (all ones) is the sentinel for an entry that is not one of the numbered ones: the Full Database list, and an unnamed Department or TGID [RC2 p.17; RESEARCH NEXT.md; RESEARCH captures/live-gsi.bin]"
+          ]
+        },
+        {
+          "name": "Avoid",
+          "type": "enum",
+          "values": [
+            "Off",
+            "T-Avoid",
+            "Avoid"
+          ]
+        },
+        {
+          "name": "SystemType",
+          "type": "enum",
+          "values": [
+            "Conventional",
+            "Motorola",
+            "EDACS",
+            "LTR",
+            "P25 Trunk",
+            "P25 One Frequency",
+            "MotoTRBO Trunk",
+            "DMR One Frequency",
+            "NXDN Trunk",
+            "NXDN One Frequency"
+          ],
+          "notes": [
+            "PLAN017 listed only the first six [PLAN017 p.19]; MotoTRBO/DMR came with X36 1.04 and NXDN with X36 1.05 [X36 p.2]"
+          ]
+        },
+        {
+          "name": "Q_Key",
+          "type": "string",
+          "format": "0-99 or None"
+        },
+        {
+          "name": "N_Tag",
+          "type": "string",
+          "format": "0-99 or None"
+        },
+        {
+          "name": "Hold",
+          "type": "bool-onoff",
+          "values": [
+            "Off",
+            "On"
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "conventional_scan",
+          "trunk_scan",
+          "custom_with_scan",
+          "cchits_with_scan"
+        ]
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [
+        {
+          "date": "2026-09-26",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "SystemType=\"P25 Trunk\", Hold=\"Off\" on a trunk_scan screen",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "captures/live-gsi.bin"
+          }
+        },
+        {
+          "date": "2026-09-28",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "A system hold leaves Mode=\"Scan Mode\" and sets Hold=\"On\" on this element; releasing the hold took 2.06 s; named in all 60 reads",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "NEXT.md"
+          }
+        }
+      ],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            17,
+            19,
+            20
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            15,
+            19
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            16,
+            19
+          ]
+        }
+      ],
+      "notes": [
+        "A hold has to be read from this element's Hold attribute; the mode string does not change for a system hold [RESEARCH NEXT.md]"
+      ]
+    },
+    {
+      "name": "Department",
+      "attributes": [
+        {
+          "name": "Name",
+          "type": "text",
+          "maxLength": 64,
+          "notes": [
+            "ASCII 0x20-0x7E, at most 64 characters [RC2 p.27]"
+          ]
+        },
+        {
+          "name": "Index",
+          "type": "index",
+          "range": "0-",
+          "notes": [
+            "A RAM handle assigned when data is loaded into memory; invalid once DB_Counter changes [RC2 p.27]",
+            "4294967295 (all ones) is the sentinel for an entry that is not one of the numbered ones: the Full Database list, and an unnamed Department or TGID [RC2 p.17; RESEARCH NEXT.md; RESEARCH captures/live-gsi.bin]"
+          ]
+        },
+        {
+          "name": "Avoid",
+          "type": "enum",
+          "values": [
+            "Off",
+            "T-Avoid",
+            "Avoid"
+          ]
+        },
+        {
+          "name": "Q_Key",
+          "type": "string",
+          "format": "0-99 or None"
+        },
+        {
+          "name": "Hold",
+          "type": "bool-onoff",
+          "values": [
+            "Off",
+            "On"
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "conventional_scan",
+          "trunk_scan",
+          "custom_with_scan",
+          "cchits_with_scan"
+        ]
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [
+        {
+          "date": "2026-09-26",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Hold=\"On\" on a trunk_scan screen",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "captures/live-gsi.bin"
+          }
+        },
+        {
+          "date": "2026-09-28",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Reported without a Name and with Index=\"4294967295\" in 14 of 60 reads: the radio is on a department it is not naming (the virtual 'Unknown' department of ID Search is the likely case)",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "NEXT.md"
+          }
+        },
+        {
+          "date": "2026-09-29",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Releasing a department hold with KEY,B,P left Hold=\"On\"",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "consolidation/agent-reports/2026-10-01-old-session-findings.md"
+          }
+        }
+      ],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            14,
+            17,
+            20
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            14,
+            15,
+            20
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            14,
+            16,
+            19
+          ]
+        }
+      ],
+      "notes": [
+        "The 'Unknown' department in ID Search is virtual: it can be held and navigated but not avoided, and needs the parent system index [RC2 p.14 note 3]",
+        "A department hold narrows the sweep without stopping it, so the current channel keeps changing underneath [RESEARCH NEXT.md]"
+      ]
+    },
+    {
+      "name": "Site",
+      "attributes": [
+        {
+          "name": "Name",
+          "type": "text",
+          "maxLength": 64,
+          "notes": [
+            "ASCII 0x20-0x7E, at most 64 characters [RC2 p.27]"
+          ]
+        },
+        {
+          "name": "Index",
+          "type": "index",
+          "range": "0-",
+          "notes": [
+            "A RAM handle assigned when data is loaded into memory; invalid once DB_Counter changes [RC2 p.27]",
+            "4294967295 (all ones) is the sentinel for an entry that is not one of the numbered ones: the Full Database list, and an unnamed Department or TGID [RC2 p.17; RESEARCH NEXT.md; RESEARCH captures/live-gsi.bin]"
+          ]
+        },
+        {
+          "name": "Avoid",
+          "type": "enum",
+          "values": [
+            "Off",
+            "T-Avoid",
+            "Avoid"
+          ]
+        },
+        {
+          "name": "Q_Key",
+          "type": "string",
+          "format": "0-99 or None"
+        },
+        {
+          "name": "Hold",
+          "type": "bool-onoff",
+          "values": [
+            "Off",
+            "On"
+          ]
+        },
+        {
+          "name": "Mod",
+          "type": "enum",
+          "values": [
+            "Auto",
+            "NFM",
+            "FM"
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "trunk_scan"
+        ]
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [
+        {
+          "date": "2026-09-26",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Mod=\"NFM\", Hold=\"On\", Q_Key=\"None\"; placed after TGID and UnitID, before SiteFrequency",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "captures/live-gsi.bin"
+          }
+        },
+        {
+          "date": "2026-09-28",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Present in 34 of 60 reads and never unnamed; absent on conventional systems",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "NEXT.md"
+          }
+        }
+      ],
+      "reported": [
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "A trunked document carries its modulation here, since it has no ConvFrequency",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 20
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            19,
+            20
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "page": 19
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "ConvFrequency",
+      "attributes": [
+        {
+          "name": "Name",
+          "type": "text",
+          "maxLength": 64,
+          "notes": [
+            "ASCII 0x20-0x7E, at most 64 characters [RC2 p.27]"
+          ]
+        },
+        {
+          "name": "Index",
+          "type": "index",
+          "range": "0-",
+          "notes": [
+            "A RAM handle assigned when data is loaded into memory; invalid once DB_Counter changes [RC2 p.27]",
+            "4294967295 (all ones) is the sentinel for an entry that is not one of the numbered ones: the Full Database list, and an unnamed Department or TGID [RC2 p.17; RESEARCH NEXT.md; RESEARCH captures/live-gsi.bin]"
+          ]
+        },
+        {
+          "name": "Avoid",
+          "type": "enum",
+          "values": [
+            "Off",
+            "T-Avoid",
+            "Avoid"
+          ]
+        },
+        {
+          "name": "Freq",
+          "type": "freq-mhz",
+          "format": "xxxx.xxxxMHz",
+          "notes": [
+            "Documented as xxxx.xxxxMHz; the radio sends six decimals with a leading space, e.g. ' 853.750000MHz' on the SDS100 (2026-09-26) and ' 155.550000MHz' on the SDS150 (reported)"
+          ]
+        },
+        {
+          "name": "Mod",
+          "type": "enum",
+          "values": [
+            "Auto",
+            "AM",
+            "NFM",
+            "FM",
+            "WFM",
+            "FMB"
+          ]
+        },
+        {
+          "name": "N_Tag",
+          "type": "string",
+          "format": "0-999 or None"
+        },
+        {
+          "name": "Hold",
+          "type": "bool-onoff",
+          "values": [
+            "Off",
+            "On"
+          ]
+        },
+        {
+          "name": "SvcType",
+          "type": "string",
+          "sheet": "Service type",
+          "notes": [
+            "A service-type name from the sheet: PST1-PST37 names or the custom names (Custom 1-8, Racing Officials, Racing Teams) [RC2 p.36]"
+          ]
+        },
+        {
+          "name": "P_Ch",
+          "type": "bool-onoff",
+          "values": [
+            "Off",
+            "On"
+          ],
+          "notes": [
+            "Priority channel"
+          ]
+        },
+        {
+          "name": "SAS",
+          "type": "string",
+          "sheet": "Sub Audio",
+          "notes": [
+            "Sub Audio Setting. Values: All, Tone Search, 'CTCSS nnn.nHz' (50 tones), 'DCS nnn' (112 codes), NAC Search, 'NAC xxxh', 'Color Code n' (0-15), 'RAN n' (0-63), 'Area n' (0-1) [RC200 pp.36-38; X36 pp.37-38]",
+            "The sheet is missing from RC2 and RC001 although both still point to it [RC2 pp.20-22; RC001 pp.21-23]",
+            "Measured 'NAC Search' on a P25 site frequency (SDS100, 2026-09-26); reported 'NAC 8A1h' (SDS150)"
+          ]
+        },
+        {
+          "name": "SAL",
+          "type": "bool-onoff",
+          "values": [
+            "Off",
+            "On"
+          ],
+          "notes": [
+            "Sub Audio Lockout (Tone L/O) per the X36 and PLAN017 GLT sheets [X36 p.12; PLAN017 p.12]; the SDS specs print only Off/On"
+          ]
+        },
+        {
+          "name": "SAD",
+          "type": "string",
+          "sheet": "Sub Audio",
+          "notes": [
+            "Sub Audio Detected: None, or one CTCSS/DCS/NAC/Color Code/RAN/Area value as for SAS [RC200 pp.36-38]",
+            "Digital codes map to hex: 0x0000-0x0FFF NAC, 0x1000-0x100F Color Code, 0x2000-0x203F RAN, 0x3000-0x3001 Area [RC200 pp.36-38]",
+            "Measured 'NAC 3A0h' (SDS100, 2026-09-26)"
+          ]
+        },
+        {
+          "name": "RecSlot",
+          "type": "enum",
+          "values": [
+            "Slot 1",
+            "Slot 2",
+            "None"
+          ],
+          "notes": [
+            "Printed 'Slot 1/2/None'. The radio sends 'Slot None' (SDS100 2026-09-26; SDS150 reported), so the word Slot precedes every value and 'Slot None' is the real absent form"
+          ]
+        },
+        {
+          "name": "LVL",
+          "type": "enum",
+          "values": [
+            "-3",
+            "-2",
+            "-1",
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "notes": [
+            "Printed '-3/-2-/-1/0/1/2/3' (stray dash) in every version"
+          ]
+        },
+        {
+          "name": "IFX",
+          "type": "bool-onoff",
+          "values": [
+            "Off",
+            "On"
+          ],
+          "notes": [
+            "IF exchange"
+          ]
+        },
+        {
+          "name": "TGID",
+          "type": "string",
+          "format": "TGID xxxx or None",
+          "notes": [
+            "Every value carries the field name in front: 'TGID xxxx' with a space here, 'TGID:xxxx' on the TGID element",
+            "Reported 'TGID None' on a conventional channel with nothing decoded (SDS150)"
+          ]
+        },
+        {
+          "name": "U_Id",
+          "type": "string",
+          "format": "UID xxxx or None",
+          "notes": [
+            "Reported 'UID None' when nothing is decoded (SDS150, conventional channel)"
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "conventional_scan"
+        ]
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present (no RecSlot, TGID, U_Id)",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [
+        {
+          "date": "2026-10-01",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "HLD,CFREQ,<index>, (both option fields, the second empty) parks the radio: Mode \"Scan Hold\" with Hold=\"On\" on this element",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "sources/sds100-observed.json"
+          }
+        }
+      ],
+      "reported": [
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "Full attribute set on the wire: RecSlot=\"Slot None\" LVL=\"0\" IFX=\"Off\" TGID=\"TGID None\" U_Id=\"UID None\" after SAD",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+          }
+        },
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "Mod reports the demodulator, not the programming: an Auto channel reports NFM",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_oddities.md"
+          }
+        },
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "There is no Channel element: a conventional channel arrives as ConvFrequency, a talkgroup as TGID",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            17,
+            20
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            16,
+            19
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            16,
+            21
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            15,
+            20
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            16,
+            19
+          ]
+        }
+      ],
+      "notes": [
+        "The spec example (every version) omits RecSlot, TGID and U_Id although the table lists them [RC2 p.17]",
+        "PLAN017 names the sub-audio sheet 'CTCSS,DCS,P25NAC'; X36 1.04 renamed it and 1.05 called it 'Sub Audio' [X36 p.2]"
+      ]
+    },
+    {
+      "name": "TGID",
+      "attributes": [
+        {
+          "name": "Name",
+          "type": "text",
+          "maxLength": 64,
+          "notes": [
+            "ASCII 0x20-0x7E, at most 64 characters [RC2 p.27]"
+          ]
+        },
+        {
+          "name": "Index",
+          "type": "index",
+          "range": "0-",
+          "notes": [
+            "A RAM handle assigned when data is loaded into memory; invalid once DB_Counter changes [RC2 p.27]",
+            "4294967295 (all ones) is the sentinel for an entry that is not one of the numbered ones: the Full Database list, and an unnamed Department or TGID [RC2 p.17; RESEARCH NEXT.md; RESEARCH captures/live-gsi.bin]"
+          ]
+        },
+        {
+          "name": "Avoid",
+          "type": "enum",
+          "values": [
+            "Off",
+            "T-Avoid",
+            "Avoid"
+          ]
+        },
+        {
+          "name": "TGID",
+          "type": "string",
+          "format": "TGID:xxxx",
+          "notes": [
+            "Every value carries the field name in front: 'TGID xxxx' with a space here, 'TGID:xxxx' on the TGID element",
+            "Measured 'TGID: ---' while waiting on a trunked system (SDS100 2026-09-26; SDS150 reported) and reported 'TGID:10003' while receiving"
+          ]
+        },
+        {
+          "name": "SetSlot",
+          "type": "enum",
+          "values": [
+            "Slot 1",
+            "Slot 2",
+            "Any"
+          ],
+          "notes": [
+            "Printed 'Slot 1/2/Any'; measured 'Slot Any' (SDS100 2026-09-26; SDS150 reported)"
+          ]
+        },
+        {
+          "name": "RecSlot",
+          "type": "enum",
+          "values": [
+            "Slot 1",
+            "Slot 2",
+            "None"
+          ],
+          "notes": [
+            "Printed 'Slot 1/2/None'. The radio sends 'Slot None' (SDS100 2026-09-26; SDS150 reported), so the word Slot precedes every value and 'Slot None' is the real absent form"
+          ]
+        },
+        {
+          "name": "N_Tag",
+          "type": "string",
+          "format": "0-999 or None"
+        },
+        {
+          "name": "Hold",
+          "type": "bool-onoff",
+          "values": [
+            "Off",
+            "On"
+          ]
+        },
+        {
+          "name": "SvcType",
+          "type": "string",
+          "sheet": "Service type",
+          "notes": [
+            "A service-type name from the sheet: PST1-PST37 names or the custom names (Custom 1-8, Racing Officials, Racing Teams) [RC2 p.36]"
+          ]
+        },
+        {
+          "name": "P_Ch",
+          "type": "bool-onoff",
+          "values": [
+            "Off",
+            "On"
+          ],
+          "notes": [
+            "Priority channel"
+          ]
+        },
+        {
+          "name": "LVL",
+          "type": "enum",
+          "values": [
+            "-3",
+            "-2",
+            "-1",
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "notes": [
+            "Printed '-3/-2-/-1/0/1/2/3' (stray dash) in every version"
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "trunk_scan"
+        ]
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present (had IFX, deleted in 0.17 and moved to SiteFrequency; no SetSlot or RecSlot)",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [
+        {
+          "date": "2026-09-26",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Unnamed while waiting: <TGID Index=\"4294967295\" Avoid=\"Off\" TGID=\"TGID: ---\" SetSlot=\"Slot Any\" RecSlot=\"Slot None\" N_Tag=\"None\" Hold=\"Off\" P_Ch=\"Off\" LVL=\"0\" />, no Name and no SvcType",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "captures/live-gsi.bin"
+          }
+        },
+        {
+          "date": "2026-09-28",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "A P25 channel hold reports Mode \"Trunk Scan Hold\" with Hold=\"On\" here and a UnitID element; the TGID element is also seen unnamed with Index 4294967295",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "consolidation/agent-reports/2026-10-01-old-session-findings.md"
+          }
+        },
+        {
+          "date": "2026-09-28",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "A channel hold on a trunked system goes Trunk Scan -> Trunk Scan Hold -> Trunk Scan; engaged in 0.03 s, released in 0.25 s",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "NEXT.md"
+          }
+        }
+      ],
+      "reported": [
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "Gains Name and SvcType once the scanner stops on a talkgroup; the unit id is the separate UnitID element, not an attribute here",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 20
+        },
+        {
+          "ref": "RC200",
+          "page": 19
+        },
+        {
+          "ref": "RC001",
+          "page": 21
+        },
+        {
+          "ref": "X36",
+          "page": 20
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            19,
+            20
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "UnitID",
+      "attributes": [
+        {
+          "name": "Name",
+          "type": "text",
+          "format": "UID:nnn",
+          "documented": false
+        },
+        {
+          "name": "U_Id",
+          "type": "string",
+          "format": "UID:nnn",
+          "documented": false
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "trunk_scan"
+        ],
+        "condition": "trunked documents; bare <UnitID /> between calls"
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "absent",
+        "X36": "absent",
+        "RC001": "absent",
+        "RC200": "absent",
+        "RC2": "absent"
+      },
+      "measured": [
+        {
+          "date": "2026-09-26",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Bare <UnitID /> between TGID and Site while waiting on a P25 trunked system",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "captures/live-gsi.bin"
+          }
+        },
+        {
+          "date": "2026-09-28",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "A P25 channel hold showed a UnitID",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "consolidation/agent-reports/2026-10-01-old-session-findings.md"
+          }
+        }
+      ],
+      "reported": [
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "<UnitID Name=\"UID:101\" U_Id=\"UID:101\" /> during a live P25 call, between TGID and Site; bare <UnitID /> between calls; never present in conventional documents, which carry U_Id on ConvFrequency instead",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_oddities.md"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "RESEARCH",
+          "file": "captures/live-gsi.bin"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "consolidation/agent-reports/2026-10-01-old-session-findings.md"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/readmes/albeebe_radiocli_research_oddities.md"
+        }
+      ],
+      "notes": [
+        "Undocumented element: not in the element list or matrix of any version [RC2 p.18]",
+        "Absence is spelled two ways in one document: the bare element here, 'UID None' on ConvFrequency (reported)"
+      ]
+    },
+    {
+      "name": "SiteFrequency",
+      "attributes": [
+        {
+          "name": "Freq",
+          "type": "freq-mhz",
+          "format": "xxxx.xxxxMHz",
+          "notes": [
+            "Documented as xxxx.xxxxMHz; the radio sends six decimals with a leading space, e.g. ' 853.750000MHz' on the SDS100 (2026-09-26) and ' 155.550000MHz' on the SDS150 (reported)"
+          ]
+        },
+        {
+          "name": "SAS",
+          "type": "string",
+          "sheet": "Sub Audio",
+          "notes": [
+            "Sub Audio Setting. Values: All, Tone Search, 'CTCSS nnn.nHz' (50 tones), 'DCS nnn' (112 codes), NAC Search, 'NAC xxxh', 'Color Code n' (0-15), 'RAN n' (0-63), 'Area n' (0-1) [RC200 pp.36-38; X36 pp.37-38]",
+            "The sheet is missing from RC2 and RC001 although both still point to it [RC2 pp.20-22; RC001 pp.21-23]",
+            "Measured 'NAC Search' on a P25 site frequency (SDS100, 2026-09-26); reported 'NAC 8A1h' (SDS150)"
+          ]
+        },
+        {
+          "name": "SAD",
+          "type": "string",
+          "sheet": "Sub Audio",
+          "notes": [
+            "Sub Audio Detected: None, or one CTCSS/DCS/NAC/Color Code/RAN/Area value as for SAS [RC200 pp.36-38]",
+            "Digital codes map to hex: 0x0000-0x0FFF NAC, 0x1000-0x100F Color Code, 0x2000-0x203F RAN, 0x3000-0x3001 Area [RC200 pp.36-38]",
+            "Measured 'NAC 3A0h' (SDS100, 2026-09-26)"
+          ]
+        },
+        {
+          "name": "IFX",
+          "type": "bool-onoff",
+          "values": [
+            "Off",
+            "On"
+          ],
+          "notes": [
+            "IF exchange"
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "trunk_scan"
+        ]
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present (added in 0.17 with Freq and IFX only)",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [
+        {
+          "date": "2026-09-26",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "<SiteFrequency Freq=\" 853.750000MHz\" IFX=\"Off\" SAS=\"NAC Search\" SAD=\"NAC 3A0h\" />: attribute order Freq IFX SAS SAD, six decimals, leading space",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "captures/live-gsi.bin"
+          }
+        }
+      ],
+      "reported": [
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "During a call it carries the voice channel the site handed out, not the control channel; the NAC arrives in SAS/SAD",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 20
+        },
+        {
+          "ref": "X36",
+          "page": 20
+        },
+        {
+          "ref": "PLAN017",
+          "page": 20
+        }
+      ],
+      "notes": [
+        "No Index: site frequencies cannot be held or avoided (SFREQ is GLT-only on the target sheet) [RC2 pp.7, 14]"
+      ]
+    },
+    {
+      "name": "SrchFrequency",
+      "attributes": [
+        {
+          "name": "Avoid",
+          "type": "enum",
+          "values": [
+            "Off",
+            "T-Avoid",
+            "Avoid"
+          ]
+        },
+        {
+          "name": "Freq",
+          "type": "freq-mhz",
+          "format": "xxxx.xxxxMHz",
+          "notes": [
+            "Documented as xxxx.xxxxMHz; the radio sends six decimals with a leading space, e.g. ' 853.750000MHz' on the SDS100 (2026-09-26) and ' 155.550000MHz' on the SDS150 (reported)"
+          ]
+        },
+        {
+          "name": "Mod",
+          "type": "enum",
+          "values": [
+            "Auto",
+            "AM",
+            "NFM",
+            "FM",
+            "WFM",
+            "FMB"
+          ],
+          "notes": [
+            "Measured Mod=\"WFMB\" after QSH in the airband (SDS100, 2026-10-01): a value outside the documented six [RESEARCH sources/sds100-observed.json]"
+          ]
+        },
+        {
+          "name": "Hold",
+          "type": "bool-onoff",
+          "values": [
+            "Off",
+            "On"
+          ]
+        },
+        {
+          "name": "SAD",
+          "type": "string",
+          "sheet": "Sub Audio",
+          "notes": [
+            "Sub Audio Detected: None, or one CTCSS/DCS/NAC/Color Code/RAN/Area value as for SAS [RC200 pp.36-38]",
+            "Digital codes map to hex: 0x0000-0x0FFF NAC, 0x1000-0x100F Color Code, 0x2000-0x203F RAN, 0x3000-0x3001 Area [RC200 pp.36-38]",
+            "Measured 'NAC 3A0h' (SDS100, 2026-09-26)"
+          ]
+        },
+        {
+          "name": "RecSlot",
+          "type": "enum",
+          "values": [
+            "Slot 1",
+            "Slot 2",
+            "None"
+          ],
+          "notes": [
+            "Printed 'Slot 1/2/None'. The radio sends 'Slot None' (SDS100 2026-09-26; SDS150 reported), so the word Slot precedes every value and 'Slot None' is the real absent form"
+          ]
+        },
+        {
+          "name": "TGID",
+          "type": "string",
+          "format": "TGID xxxx or None",
+          "notes": [
+            "Every value carries the field name in front: 'TGID xxxx' with a space here, 'TGID:xxxx' on the TGID element"
+          ]
+        },
+        {
+          "name": "U_Id",
+          "type": "string",
+          "format": "UID xxxx or None",
+          "notes": [
+            "Reported 'UID None' when nothing is decoded (SDS150, conventional channel)"
+          ]
+        },
+        {
+          "name": "IFX",
+          "type": "bool-onoff",
+          "values": [
+            "Off",
+            "On"
+          ],
+          "notes": [
+            "IF exchange"
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "custom_with_scan",
+          "custom_search",
+          "quick_search",
+          "close_call",
+          "wx_alert",
+          "reverse_frequency",
+          "repeater_find"
+        ]
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present (no RecSlot, TGID, U_Id)",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [
+        {
+          "date": "2026-10-01",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "QSH,1315500 -> Mode \"Quick Search Hold\", Freq 131.550000MHz, Mod=\"WFMB\"; QSH takes no modulation and the radio picked WFMB, not AM",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "sources/sds100-observed.json"
+          }
+        }
+      ],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            18,
+            21
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            17,
+            20,
+            21
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            17,
+            20
+          ]
+        }
+      ],
+      "notes": [
+        "Marked under wx_alert in the matrix of every version, as printed [RC2 p.18]"
+      ]
+    },
+    {
+      "name": "CcHitsChannel",
+      "attributes": [
+        {
+          "name": "Name",
+          "type": "text",
+          "maxLength": 64,
+          "notes": [
+            "ASCII 0x20-0x7E, at most 64 characters [RC2 p.27]"
+          ]
+        },
+        {
+          "name": "Index",
+          "type": "index",
+          "range": "0-",
+          "notes": [
+            "A RAM handle assigned when data is loaded into memory; invalid once DB_Counter changes [RC2 p.27]",
+            "4294967295 (all ones) is the sentinel for an entry that is not one of the numbered ones: the Full Database list, and an unnamed Department or TGID [RC2 p.17; RESEARCH NEXT.md; RESEARCH captures/live-gsi.bin]"
+          ]
+        },
+        {
+          "name": "Avoid",
+          "type": "enum",
+          "values": [
+            "Off",
+            "T-Avoid",
+            "Avoid"
+          ]
+        },
+        {
+          "name": "CH_No",
+          "type": "int",
+          "range": [
+            0,
+            9
+          ]
+        },
+        {
+          "name": "Freq",
+          "type": "freq-mhz",
+          "format": "xxxx.xxxxMHz",
+          "notes": [
+            "Documented as xxxx.xxxxMHz; the radio sends six decimals with a leading space, e.g. ' 853.750000MHz' on the SDS100 (2026-09-26) and ' 155.550000MHz' on the SDS150 (reported)"
+          ]
+        },
+        {
+          "name": "Mod",
+          "type": "enum",
+          "values": [
+            "Auto",
+            "AM",
+            "NFM",
+            "FM",
+            "WFM",
+            "FMB"
+          ]
+        },
+        {
+          "name": "Hold",
+          "type": "bool-onoff",
+          "values": [
+            "Off",
+            "On"
+          ]
+        },
+        {
+          "name": "SAD",
+          "type": "string",
+          "sheet": "Sub Audio",
+          "notes": [
+            "Sub Audio Detected: None, or one CTCSS/DCS/NAC/Color Code/RAN/Area value as for SAS [RC200 pp.36-38]",
+            "Digital codes map to hex: 0x0000-0x0FFF NAC, 0x1000-0x100F Color Code, 0x2000-0x203F RAN, 0x3000-0x3001 Area [RC200 pp.36-38]",
+            "Measured 'NAC 3A0h' (SDS100, 2026-09-26)"
+          ]
+        },
+        {
+          "name": "LVL",
+          "type": "enum",
+          "values": [
+            "-3",
+            "-2",
+            "-1",
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "notes": [
+            "Printed '-3/-2-/-1/0/1/2/3' (stray dash) in every version"
+          ]
+        },
+        {
+          "name": "IFX",
+          "type": "bool-onoff",
+          "values": [
+            "Off",
+            "On"
+          ],
+          "notes": [
+            "IF exchange"
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "cchits_with_scan"
+        ]
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 21
+        },
+        {
+          "ref": "X36",
+          "page": 21
+        },
+        {
+          "ref": "PLAN017",
+          "page": 20
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "SearchRange",
+      "attributes": [
+        {
+          "name": "Lower",
+          "type": "freq-mhz",
+          "format": "xxxx.xxxxMHz",
+          "notes": [
+            "Documented as xxxx.xxxxMHz; the radio sends six decimals with a leading space, e.g. ' 853.750000MHz' on the SDS100 (2026-09-26) and ' 155.550000MHz' on the SDS150 (reported)"
+          ]
+        },
+        {
+          "name": "Upper",
+          "type": "freq-mhz",
+          "format": "xxxx.xxxxMHz",
+          "notes": [
+            "Documented as xxxx.xxxxMHz; the radio sends six decimals with a leading space, e.g. ' 853.750000MHz' on the SDS100 (2026-09-26) and ' 155.550000MHz' on the SDS150 (reported)"
+          ]
+        },
+        {
+          "name": "Mod",
+          "type": "enum",
+          "values": [
+            "Auto",
+            "AM",
+            "NFM",
+            "FM",
+            "WFM",
+            "FMB"
+          ]
+        },
+        {
+          "name": "Step",
+          "type": "string",
+          "notes": [
+            "No values given in any version"
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "custom_with_scan",
+          "custom_search",
+          "quick_search"
+        ]
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 21
+        },
+        {
+          "ref": "X36",
+          "page": 21
+        },
+        {
+          "ref": "PLAN017",
+          "page": 21
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "SearchBanks",
+      "attributes": [
+        {
+          "name": "Index",
+          "type": "int",
+          "range": [
+            0,
+            9
+          ]
+        },
+        {
+          "name": "BankStatus",
+          "type": "flags",
+          "length": 10,
+          "notes": [
+            "One digit per bank in order 0123456789: 0 = Off, 1 = On"
+          ]
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "maxLength": 64,
+          "notes": [
+            "ASCII 0x20-0x7E, at most 64 characters [RC2 p.27]"
+          ]
+        },
+        {
+          "name": "BankNo",
+          "type": "int",
+          "range": [
+            0,
+            9
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "custom_search"
+        ]
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 20
+        },
+        {
+          "ref": "X36",
+          "page": 20
+        },
+        {
+          "ref": "PLAN017",
+          "page": 20
+        }
+      ],
+      "notes": [
+        "Index here is 0-9, not a RAM handle"
+      ]
+    },
+    {
+      "name": "CC_Bands",
+      "attributes": [
+        {
+          "name": "BandStatus",
+          "type": "flags",
+          "length": 7,
+          "notes": [
+            "One digit per Close Call band in order 0123456: 0 = Off, 1 = On; band names are not given (the BCD396T's CLC listed VHF Low1, Low2, Air, VHF High1, High2, UHF, 800+) [RESEARCH rosetta.md]"
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "cc_searching"
+        ]
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 21
+        },
+        {
+          "ref": "X36",
+          "page": 20
+        },
+        {
+          "ref": "PLAN017",
+          "page": 20
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "CC_Counters",
+      "attributes": [],
+      "presence": {
+        "always": false,
+        "modes": [
+          "cc_searching"
+        ]
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 18
+        },
+        {
+          "ref": "X36",
+          "page": 17
+        },
+        {
+          "ref": "PLAN017",
+          "page": 17
+        }
+      ],
+      "notes": [
+        "In the matrix of every version; no attribute table anywhere"
+      ]
+    },
+    {
+      "name": "ToneOutChannel",
+      "attributes": [
+        {
+          "name": "Name",
+          "type": "text",
+          "maxLength": 64,
+          "notes": [
+            "ASCII 0x20-0x7E, at most 64 characters [RC2 p.27]"
+          ]
+        },
+        {
+          "name": "Index",
+          "type": "index",
+          "range": "1-",
+          "notes": [
+            "A RAM handle assigned when data is loaded into memory; invalid once DB_Counter changes [RC2 p.27]",
+            "4294967295 (all ones) is the sentinel for an entry that is not one of the numbered ones: the Full Database list, and an unnamed Department or TGID [RC2 p.17; RESEARCH NEXT.md; RESEARCH captures/live-gsi.bin]"
+          ]
+        },
+        {
+          "name": "CH_No",
+          "type": "int",
+          "range": [
+            0,
+            31
+          ]
+        },
+        {
+          "name": "Freq",
+          "type": "freq-mhz",
+          "format": "xxxx.xxxxMHz",
+          "notes": [
+            "Documented as xxxx.xxxxMHz; the radio sends six decimals with a leading space, e.g. ' 853.750000MHz' on the SDS100 (2026-09-26) and ' 155.550000MHz' on the SDS150 (reported)"
+          ]
+        },
+        {
+          "name": "Mod",
+          "type": "enum",
+          "values": [
+            "Auto",
+            "AM",
+            "NFM",
+            "FM",
+            "WFM",
+            "FMB"
+          ]
+        },
+        {
+          "name": "Hold",
+          "type": "bool-onoff",
+          "values": [
+            "Off",
+            "On"
+          ]
+        },
+        {
+          "name": "LVL",
+          "type": "enum",
+          "values": [
+            "-3",
+            "-2",
+            "-1",
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "notes": [
+            "Printed '-3/-2-/-1/0/1/2/3' (stray dash) in every version"
+          ]
+        },
+        {
+          "name": "IFX",
+          "type": "bool-onoff",
+          "values": [
+            "Off",
+            "On"
+          ],
+          "notes": [
+            "IF exchange"
+          ]
+        },
+        {
+          "name": "ToneA",
+          "type": "string",
+          "format": "xxxxHz"
+        },
+        {
+          "name": "ToneB",
+          "type": "string",
+          "format": "xxxxHz"
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "tone_out"
+        ]
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 21
+        },
+        {
+          "ref": "X36",
+          "page": 21
+        },
+        {
+          "ref": "PLAN017",
+          "page": 21
+        }
+      ],
+      "notes": [
+        "CH_No starts at 0 while Index starts at 1; do not confuse them"
+      ]
+    },
+    {
+      "name": "WxMode",
+      "attributes": [
+        {
+          "name": "Mode",
+          "type": "enum",
+          "values": [
+            "Monitor Weather",
+            "Weather Alert"
+          ]
+        },
+        {
+          "name": "SAME",
+          "type": "string",
+          "notes": [
+            "'Alert Only' or a SAME group name"
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "wx_alert"
+        ]
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 21
+        },
+        {
+          "ref": "X36",
+          "page": 21
+        },
+        {
+          "ref": "PLAN017",
+          "page": 21
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "WxChannel",
+      "attributes": [
+        {
+          "name": "Name",
+          "type": "text",
+          "maxLength": 64,
+          "notes": [
+            "ASCII 0x20-0x7E, at most 64 characters [RC2 p.27]"
+          ]
+        },
+        {
+          "name": "Index",
+          "type": "index",
+          "range": "0-",
+          "notes": [
+            "A RAM handle assigned when data is loaded into memory; invalid once DB_Counter changes [RC2 p.27]",
+            "4294967295 (all ones) is the sentinel for an entry that is not one of the numbered ones: the Full Database list, and an unnamed Department or TGID [RC2 p.17; RESEARCH NEXT.md; RESEARCH captures/live-gsi.bin]"
+          ]
+        },
+        {
+          "name": "CH_No",
+          "type": "int",
+          "range": [
+            1,
+            7
+          ]
+        },
+        {
+          "name": "Freq",
+          "type": "freq-mhz",
+          "format": "xxxx.xxxxMHz",
+          "notes": [
+            "Documented as xxxx.xxxxMHz; the radio sends six decimals with a leading space, e.g. ' 853.750000MHz' on the SDS100 (2026-09-26) and ' 155.550000MHz' on the SDS150 (reported)"
+          ]
+        },
+        {
+          "name": "Mod",
+          "type": "enum",
+          "values": [
+            "FM"
+          ]
+        },
+        {
+          "name": "Hold",
+          "type": "bool-onoff",
+          "values": [
+            "Off",
+            "On"
+          ]
+        },
+        {
+          "name": "LVL",
+          "type": "enum",
+          "values": [
+            "-3",
+            "-2",
+            "-1",
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "notes": [
+            "Printed '-3/-2-/-1/0/1/2/3' (stray dash) in every version"
+          ]
+        },
+        {
+          "name": "IFX",
+          "type": "bool-onoff",
+          "values": [
+            "Off",
+            "On"
+          ],
+          "notes": [
+            "IF exchange"
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "wx_alert"
+        ]
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 21
+        },
+        {
+          "ref": "X36",
+          "page": 21
+        },
+        {
+          "ref": "PLAN017",
+          "page": 21
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "ConventionalDiscovery",
+      "attributes": [
+        {
+          "name": "Lower",
+          "type": "freq-mhz",
+          "format": "xxxx.xxxxMHz",
+          "notes": [
+            "Documented as xxxx.xxxxMHz; the radio sends six decimals with a leading space, e.g. ' 853.750000MHz' on the SDS100 (2026-09-26) and ' 155.550000MHz' on the SDS150 (reported)"
+          ]
+        },
+        {
+          "name": "Upper",
+          "type": "freq-mhz",
+          "format": "xxxx.xxxxMHz",
+          "notes": [
+            "Documented as xxxx.xxxxMHz; the radio sends six decimals with a leading space, e.g. ' 853.750000MHz' on the SDS100 (2026-09-26) and ' 155.550000MHz' on the SDS150 (reported)"
+          ]
+        },
+        {
+          "name": "Mod",
+          "type": "enum",
+          "values": [
+            "Auto",
+            "AM",
+            "NFM",
+            "FM",
+            "WFM",
+            "FMB"
+          ]
+        },
+        {
+          "name": "Step",
+          "type": "string"
+        },
+        {
+          "name": "Freq",
+          "type": "freq-mhz",
+          "format": "xxxx.xxxxMHz",
+          "notes": [
+            "Documented as xxxx.xxxxMHz; the radio sends six decimals with a leading space, e.g. ' 853.750000MHz' on the SDS100 (2026-09-26) and ' 155.550000MHz' on the SDS150 (reported)"
+          ]
+        },
+        {
+          "name": "SAD",
+          "type": "string",
+          "sheet": "Sub Audio",
+          "notes": [
+            "Sub Audio Detected: None, or one CTCSS/DCS/NAC/Color Code/RAN/Area value as for SAS [RC200 pp.36-38]",
+            "Digital codes map to hex: 0x0000-0x0FFF NAC, 0x1000-0x100F Color Code, 0x2000-0x203F RAN, 0x3000-0x3001 Area [RC200 pp.36-38]",
+            "Measured 'NAC 3A0h' (SDS100, 2026-09-26)"
+          ]
+        },
+        {
+          "name": "RecSlot",
+          "type": "enum",
+          "values": [
+            "Slot 1",
+            "Slot 2",
+            "None"
+          ],
+          "notes": [
+            "Printed 'Slot 1/2/None'. The radio sends 'Slot None' (SDS100 2026-09-26; SDS150 reported), so the word Slot precedes every value and 'Slot None' is the real absent form"
+          ]
+        },
+        {
+          "name": "PastTime",
+          "type": "string",
+          "notes": [
+            "Units and format not given"
+          ]
+        },
+        {
+          "name": "HitCount",
+          "type": "int",
+          "notes": [
+            "Bounds not given"
+          ]
+        },
+        {
+          "name": "TGID",
+          "type": "string",
+          "format": "TGID xxxx or None",
+          "notes": [
+            "Every value carries the field name in front: 'TGID xxxx' with a space here, 'TGID:xxxx' on the TGID element"
+          ]
+        },
+        {
+          "name": "U_Id",
+          "type": "string",
+          "format": "UID xxxx or None",
+          "notes": [
+            "Reported 'UID None' when nothing is decoded (SDS150, conventional channel)"
+          ]
+        },
+        {
+          "name": "IFX",
+          "type": "bool-onoff",
+          "values": [
+            "Off",
+            "On"
+          ],
+          "notes": [
+            "IF exchange"
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "discovery_conventional"
+        ]
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present (added in 0.17: Lower, Upper, Mod, Step, PastTime, HitCount, Freq, SAD, IFX)",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 22
+        },
+        {
+          "ref": "X36",
+          "page": 21
+        },
+        {
+          "ref": "PLAN017",
+          "page": 21
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "TrunkingDiscovery",
+      "attributes": [
+        {
+          "name": "SystemName",
+          "type": "text",
+          "maxLength": 64
+        },
+        {
+          "name": "SiteName",
+          "type": "text",
+          "maxLength": 64
+        },
+        {
+          "name": "TGID",
+          "type": "string",
+          "notes": [
+            "Encoding not given"
+          ]
+        },
+        {
+          "name": "TgidName",
+          "type": "text"
+        },
+        {
+          "name": "SAD",
+          "type": "string",
+          "sheet": "Sub Audio",
+          "notes": [
+            "Sub Audio Detected: None, or one CTCSS/DCS/NAC/Color Code/RAN/Area value as for SAS [RC200 pp.36-38]",
+            "Digital codes map to hex: 0x0000-0x0FFF NAC, 0x1000-0x100F Color Code, 0x2000-0x203F RAN, 0x3000-0x3001 Area [RC200 pp.36-38]",
+            "Measured 'NAC 3A0h' (SDS100, 2026-09-26)"
+          ]
+        },
+        {
+          "name": "RecSlot",
+          "type": "enum",
+          "values": [
+            "Slot 1",
+            "Slot 2",
+            "None"
+          ],
+          "notes": [
+            "Printed 'Slot 1/2/None'. The radio sends 'Slot None' (SDS100 2026-09-26; SDS150 reported), so the word Slot precedes every value and 'Slot None' is the real absent form"
+          ]
+        },
+        {
+          "name": "PastTime",
+          "type": "string"
+        },
+        {
+          "name": "HitCount",
+          "type": "int"
+        },
+        {
+          "name": "U_Id",
+          "type": "string",
+          "format": "UID xxxx or None",
+          "notes": [
+            "Reported 'UID None' when nothing is decoded (SDS150, conventional channel)"
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "discovery_trunking"
+        ]
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present (added in 0.17: SystemName, SiteName, PastTime, HitCount, TGID, TgidName)",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 22
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            21,
+            22
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            21,
+            22
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "SystemStatus",
+      "attributes": [
+        {
+          "name": "SystemName",
+          "type": "text",
+          "maxLength": 64
+        },
+        {
+          "name": "SiteName",
+          "type": "text",
+          "maxLength": 64
+        },
+        {
+          "name": "Signal",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "Quality",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "Activity",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "SystemID",
+          "type": "string",
+          "format": "hex 0-0x1FFFF",
+          "notes": [
+            "PLAN017: 0-0xFFFF [PLAN017 p.22]"
+          ]
+        },
+        {
+          "name": "SystemSubID",
+          "type": "int",
+          "range": [
+            0,
+            99
+          ]
+        },
+        {
+          "name": "SiteID",
+          "type": "int",
+          "range": [
+            0,
+            4095
+          ],
+          "notes": [
+            "PLAN017: 0-99 [PLAN017 p.22]"
+          ]
+        },
+        {
+          "name": "WacnID",
+          "type": "string",
+          "format": "hex 0-0xFFFFF"
+        },
+        {
+          "name": "NAC",
+          "type": "string",
+          "format": "hex 0-0xFFF"
+        },
+        {
+          "name": "Color",
+          "type": "int",
+          "range": [
+            0,
+            15
+          ],
+          "versions": {
+            "PLAN017": "absent"
+          }
+        },
+        {
+          "name": "RAN",
+          "type": "int",
+          "range": [
+            0,
+            63
+          ],
+          "versions": {
+            "PLAN017": "absent"
+          }
+        },
+        {
+          "name": "Area",
+          "type": "int",
+          "range": [
+            0,
+            1
+          ],
+          "versions": {
+            "PLAN017": "absent"
+          }
+        },
+        {
+          "name": "Att",
+          "type": "enum",
+          "values": [
+            "Off",
+            "G-Att"
+          ]
+        },
+        {
+          "name": "Freqs",
+          "type": "int",
+          "range": [
+            0,
+            16
+          ],
+          "versions": {
+            "PLAN017": "absent"
+          },
+          "notes": [
+            "Meaning beyond the label not stated"
+          ]
+        },
+        {
+          "name": "P25Status",
+          "type": "enum",
+          "values": [
+            "None",
+            "Data",
+            "P25",
+            "DMR",
+            "CAP",
+            "CON",
+            "DT3",
+            "XPT",
+            "NX9",
+            "NX4",
+            "ND9",
+            "ND4",
+            "IDS",
+            "NXD"
+          ],
+          "versions": {
+            "PLAN017": "absent"
+          }
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "analyze_system_status"
+        ]
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [
+        {
+          "date": "2026-09-29",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "AST,SYSTEM_STATUS answered but pushed nothing (0 frames in 299 samples) whether started from the front panel or over serial; Mode stayed \"Trunk Scan\" with V_Screen \"analyze_system_status\". Whether this element then appeared in GSI was not recorded",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "consolidation/agent-reports/2026-10-01-old-session-findings.md"
+          }
+        }
+      ],
+      "reported": [
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "SystemStatus never appears in a GSI reply on the SDS150, in either mode",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            18,
+            22
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            17,
+            22
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            17,
+            22
+          ]
+        }
+      ],
+      "notes": [
+        "Filled by AST,SYSTEM_STATUS; read through GSI/PSI [RC2 p.33]"
+      ]
+    },
+    {
+      "name": "RfPowerPlot",
+      "attributes": [
+        {
+          "name": "Frequency",
+          "type": "freq-mhz",
+          "format": "xxxx.xxxxMHz",
+          "notes": [
+            "Documented as xxxx.xxxxMHz; the radio sends six decimals with a leading space, e.g. ' 853.750000MHz' on the SDS100 (2026-09-26) and ' 155.550000MHz' on the SDS150 (reported)"
+          ]
+        },
+        {
+          "name": "Modulation",
+          "type": "enum",
+          "values": [
+            "Auto",
+            "AM",
+            "NFM",
+            "FM",
+            "WFM",
+            "FMB"
+          ]
+        },
+        {
+          "name": "SampleRate",
+          "type": "enum",
+          "values": [
+            "100ms",
+            "200ms",
+            "400ms",
+            "800ms"
+          ],
+          "notes": [
+            "AST,RF_POWER_PLOT takes 100/200/400/800 [RC2 p.34]"
+          ]
+        },
+        {
+          "name": "Att",
+          "type": "enum",
+          "values": [
+            "Off",
+            "G-Att"
+          ]
+        },
+        {
+          "name": "B01",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B02",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B03",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B04",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B05",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B06",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B07",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B08",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B09",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B10",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B11",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B12",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B13",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B14",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B15",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B16",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B17",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B18",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B19",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B20",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B21",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B22",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B23",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B24",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B25",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B26",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B27",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B28",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B29",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B30",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B31",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B32",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B33",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        },
+        {
+          "name": "B34",
+          "type": "int",
+          "range": [
+            0,
+            100
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "rf_power_plot"
+        ]
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "struck (matrix row struck through and shaded; attribute table kept)",
+        "RC200": "table only (matrix row deleted, attribute table kept)",
+        "RC2": "table only (matrix row deleted, attribute table kept)"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            22,
+            23
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            17,
+            21,
+            22
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            18,
+            23,
+            24
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            17,
+            22
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            17,
+            22,
+            23
+          ]
+        }
+      ],
+      "notes": [
+        "The AST mode RF_POWER_PLOT is marked 'Removed in SDS100' [RC2 pp.33-34]; V0.01 struck the matrix row, V1.02 deleted it and kept the attribute table, which explains the apparent inconsistency in V2.00 [RESEARCH hub/notes/rc-vs-existing-docs.md]"
+      ]
+    },
+    {
+      "name": "Analyze",
+      "attributes": [
+        {
+          "name": "Msg1",
+          "type": "text",
+          "maxLength": 64
+        },
+        {
+          "name": "Msg2",
+          "type": "text",
+          "maxLength": 64
+        },
+        {
+          "name": "SystemName",
+          "type": "text",
+          "maxLength": 64
+        },
+        {
+          "name": "SiteName",
+          "type": "text",
+          "maxLength": 64
+        },
+        {
+          "name": "Att",
+          "type": "enum",
+          "values": [
+            "Off",
+            "G-Att"
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "analyze"
+        ],
+        "condition": "used by LCN Finder, Current Activity, LCN Monitor and Activity Log"
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [
+        {
+          "date": "2026-09-28",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "On V_Screen \"analyze\" the radio stops reporting MonitorList, System, Department and Site entirely, through a pause as well; the Analyze element's own content was not recorded",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "NEXT.md"
+          }
+        }
+      ],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 23
+        },
+        {
+          "ref": "X36",
+          "page": 23
+        },
+        {
+          "ref": "PLAN017",
+          "page": 23
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "BandScope",
+      "attributes": [
+        {
+          "name": "Msg1",
+          "type": "text",
+          "maxLength": 64
+        },
+        {
+          "name": "Msg2",
+          "type": "text",
+          "maxLength": 64
+        },
+        {
+          "name": "Span",
+          "type": "enum",
+          "values": [
+            "0.2MHz",
+            "0.4MHz",
+            "0.6MHz",
+            "0.8MHz",
+            "1MHz",
+            "2MHz",
+            "4MHz",
+            "6MHz",
+            "8MHz",
+            "10MHz",
+            "20MHz",
+            "40MHz",
+            "60MHz",
+            "80MHz",
+            "100MHz",
+            "200MHz"
+          ],
+          "notes": [
+            "Maps one to one onto AST BAND_SCOPE span 200...200000, so that parameter is in kHz (inferred) [RC001 p.24; RC2 p.33]"
+          ]
+        },
+        {
+          "name": "Hold",
+          "type": "bool-onoff",
+          "values": [
+            "On",
+            "Off"
+          ]
+        },
+        {
+          "name": "Att",
+          "type": "enum",
+          "values": [
+            "Off",
+            "G-Att"
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "band_scope"
+        ]
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "struck (matrix row and band_scope column struck through)",
+        "RC200": "absent",
+        "RC2": "absent"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC001",
+          "pages": [
+            18,
+            24
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            17,
+            23
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            17,
+            23
+          ]
+        }
+      ],
+      "notes": [
+        "x36-only in practice: the SDS line struck it in 2018 and replaced the column with waterfall in 2023 [RESEARCH hub/notes/rc-version-diffs.md]"
+      ]
+    },
+    {
+      "name": "BandScopeRange",
+      "attributes": [
+        {
+          "name": "Lower",
+          "type": "freq-mhz",
+          "format": "xxxx.xxxxMHz",
+          "notes": [
+            "Documented as xxxx.xxxxMHz; the radio sends six decimals with a leading space, e.g. ' 853.750000MHz' on the SDS100 (2026-09-26) and ' 155.550000MHz' on the SDS150 (reported)"
+          ]
+        },
+        {
+          "name": "Upper",
+          "type": "freq-mhz",
+          "format": "xxxx.xxxxMHz",
+          "notes": [
+            "Documented as xxxx.xxxxMHz; the radio sends six decimals with a leading space, e.g. ' 853.750000MHz' on the SDS100 (2026-09-26) and ' 155.550000MHz' on the SDS150 (reported)"
+          ]
+        },
+        {
+          "name": "Mod",
+          "type": "enum",
+          "values": [
+            "Auto",
+            "AM",
+            "NFM",
+            "FM",
+            "WFM",
+            "FMB"
+          ]
+        },
+        {
+          "name": "Step",
+          "type": "enum",
+          "values": [
+            "5kHz",
+            "6.25kHz",
+            "7.5kHz",
+            "833kHz",
+            "10kHz",
+            "12.5kHz",
+            "15kHz",
+            "20kHz",
+            "25kHz",
+            "50kHz",
+            "100kHz"
+          ],
+          "notes": [
+            "'833kHz' is printed in every version; the same series is 500...10000 in 10 Hz units on the AST Band Scope page, so 833 = 8.33 kHz and the manual lists 8.33 kHz steps [RC2 pp.23, 33; RC001 p.24; MAN pp.13-14]. Keep the firmware string on the wire"
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "band_scope"
+        ]
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "struck",
+        "RC200": "absent",
+        "RC2": "absent"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC001",
+          "pages": [
+            18,
+            24
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            17,
+            23
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            17,
+            23
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "WaterfallBand",
+      "attributes": [
+        {
+          "name": "Lower",
+          "type": "freq-mhz",
+          "format": "xxxx.xxxxMHz",
+          "notes": [
+            "Documented as xxxx.xxxxMHz; the radio sends six decimals with a leading space, e.g. ' 853.750000MHz' on the SDS100 (2026-09-26) and ' 155.550000MHz' on the SDS150 (reported)"
+          ]
+        },
+        {
+          "name": "Center",
+          "type": "freq-mhz",
+          "format": "xxxx.xxxxMHz",
+          "notes": [
+            "Documented as xxxx.xxxxMHz; the radio sends six decimals with a leading space, e.g. ' 853.750000MHz' on the SDS100 (2026-09-26) and ' 155.550000MHz' on the SDS150 (reported)"
+          ]
+        },
+        {
+          "name": "Upper",
+          "type": "freq-mhz",
+          "format": "xxxx.xxxxMHz",
+          "notes": [
+            "Documented as xxxx.xxxxMHz; the radio sends six decimals with a leading space, e.g. ' 853.750000MHz' on the SDS100 (2026-09-26) and ' 155.550000MHz' on the SDS150 (reported)"
+          ]
+        },
+        {
+          "name": "Mod",
+          "type": "enum",
+          "values": [
+            "Auto",
+            "AM",
+            "NFM",
+            "FM",
+            "WFM",
+            "FMB"
+          ]
+        },
+        {
+          "name": "Step",
+          "type": "enum",
+          "values": [
+            "5kHz",
+            "6.25kHz",
+            "7.5kHz",
+            "833kHz",
+            "10kHz",
+            "12.5kHz",
+            "15kHz",
+            "20kHz",
+            "25kHz",
+            "50kHz",
+            "100kHz"
+          ],
+          "notes": [
+            "'833kHz' is printed in every version; the same series is 500...10000 in 10 Hz units on the AST Band Scope page, so 833 = 8.33 kHz and the manual lists 8.33 kHz steps [RC2 pp.23, 33; RC001 p.24; MAN pp.13-14]. Keep the firmware string on the wire"
+          ]
+        },
+        {
+          "name": "Span",
+          "type": "enum",
+          "values": [
+            "360kHz",
+            "720kHz",
+            "1.44MHz",
+            "2.88MHz",
+            "5.76MHz",
+            "8.64MHz",
+            "17.28MHz"
+          ],
+          "notes": [
+            "Printed with a trailing slash after 17.28MHz"
+          ]
+        },
+        {
+          "name": "Limit",
+          "type": "enum",
+          "values": [
+            "0",
+            "1"
+          ],
+          "notes": [
+            "Semantics not given"
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "waterfall"
+        ]
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "absent",
+        "X36": "absent",
+        "RC001": "absent",
+        "RC200": "present (added with the waterfall in 1.01)",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            18,
+            23
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            17,
+            22
+          ]
+        }
+      ],
+      "notes": [
+        "SDS-only: appended with the waterfall in V1.01 (2023-12-11) [RC2 p.2]"
+      ]
+    },
+    {
+      "name": "WaterfallSettings",
+      "attributes": [
+        {
+          "name": "MF",
+          "type": "freq-mhz",
+          "format": "xxxx.xxxxMHz",
+          "notes": [
+            "Documented as xxxx.xxxxMHz; the radio sends six decimals with a leading space, e.g. ' 853.750000MHz' on the SDS100 (2026-09-26) and ' 155.550000MHz' on the SDS150 (reported)",
+            "Marker frequency"
+          ]
+        },
+        {
+          "name": "Gain",
+          "type": "string",
+          "format": "Auto or 0-15"
+        }
+      ],
+      "presence": {
+        "always": false,
+        "modes": [
+          "waterfall"
+        ]
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "absent",
+        "X36": "absent",
+        "RC001": "absent",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            18,
+            23
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            17,
+            22
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "ViewDescription",
+      "attributes": [],
+      "children": [
+        "InfoArea1",
+        "InfoArea2",
+        "OverWrite",
+        "PopupScreen",
+        "PlainText"
+      ],
+      "presence": {
+        "always": false,
+        "condition": "when the radio is viewing an override area (any mode)"
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [
+        {
+          "date": "2026-09-26",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Present on a trunk_scan screen with InfoArea1 and OverWrite children (no InfoArea2)",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "captures/live-gsi.bin"
+          }
+        },
+        {
+          "date": "2026-09-29",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Popup text carries bare CR characters inside the XML; MSI is empty while a PopupScreen is up",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "consolidation/agent-reports/2026-10-01-old-session-findings.md"
+          }
+        }
+      ],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            18,
+            24,
+            25
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            17,
+            23,
+            24
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            18,
+            25,
+            26
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            18,
+            24,
+            25
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            17,
+            24,
+            25
+          ]
+        }
+      ],
+      "notes": [
+        "The layout drawings on the page are BCD536HP and BCD436HP screens [RC2 p.24]"
+      ]
+    },
+    {
+      "name": "InfoArea1",
+      "attributes": [
+        {
+          "name": "Text",
+          "type": "text"
+        }
+      ],
+      "presence": {
+        "always": false,
+        "condition": "scan mode (favorites quick-key status) or custom search (bank status)"
+      },
+      "parent": "ViewDescription",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [
+        {
+          "date": "2026-09-26",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Present with a 9-character Text",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "captures/live-gsi.bin"
+          }
+        }
+      ],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            18,
+            24,
+            25
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            17,
+            23,
+            24
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            18,
+            25,
+            26
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            18,
+            24,
+            25
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            17,
+            24,
+            25
+          ]
+        }
+      ],
+      "notes": [
+        "Example 'F0:01234-6*789': digit = quick key present, '-' = none, '*' = the current one (reading of the example; no legend is printed)"
+      ]
+    },
+    {
+      "name": "InfoArea2",
+      "attributes": [
+        {
+          "name": "Text",
+          "type": "text"
+        }
+      ],
+      "presence": {
+        "always": false,
+        "condition": "scan mode (system quick-key status) or custom search (bank status)"
+      },
+      "parent": "ViewDescription",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            18,
+            24,
+            25
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            17,
+            23,
+            24
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            18,
+            25,
+            26
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            18,
+            24,
+            25
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            17,
+            24,
+            25
+          ]
+        }
+      ],
+      "notes": [
+        "Example 'S3:01234-6*---'"
+      ]
+    },
+    {
+      "name": "OverWrite",
+      "attributes": [
+        {
+          "name": "Text",
+          "type": "text"
+        }
+      ],
+      "presence": {
+        "always": false,
+        "condition": "an error or scanning message shown over the channel-name area"
+      },
+      "parent": "ViewDescription",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [
+        {
+          "date": "2026-09-26",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Present with a 15-character Text",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "captures/live-gsi.bin"
+          }
+        }
+      ],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            18,
+            24,
+            25
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            17,
+            23,
+            24
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            18,
+            25,
+            26
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            18,
+            24,
+            25
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            17,
+            24,
+            25
+          ]
+        }
+      ],
+      "notes": [
+        "Example 'No thing to scan'; the printed example is not closed (<OverWrite Text=\"...\"> with no />) [RC2 p.24]"
+      ]
+    },
+    {
+      "name": "PopupScreen",
+      "attributes": [
+        {
+          "name": "Text",
+          "type": "text",
+          "notes": [
+            "Examples use both a literal \\n and XML &#xD; entities for line breaks; the radio sends bare CR characters (measured)"
+          ]
+        }
+      ],
+      "children": [
+        "Button"
+      ],
+      "presence": {
+        "always": false,
+        "condition": "a transient popup (1-2 s, 'like toaster in Android OS') or a dialog with buttons that waits for the user"
+      },
+      "parent": "ViewDescription",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "A duplicate-frequency prompt (Frequency Exists / Accept?) is the button kind and waits forever; MSI reports nothing to walk",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_oddities.md"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            18,
+            24,
+            25
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            17,
+            23,
+            24
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            18,
+            25,
+            26
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            18,
+            24,
+            25
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            17,
+            24,
+            25
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Button",
+      "attributes": [
+        {
+          "name": "Text",
+          "type": "text"
+        },
+        {
+          "name": "KeyCode",
+          "type": "string",
+          "format": "one KEY code, e.g. E or .",
+          "notes": [
+            "Press it with KEY,<KeyCode>,P, e.g. KEY,E,P [RC2 p.25]"
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "condition": "inside a PopupScreen that waits for the user"
+      },
+      "parent": "PopupScreen",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            18,
+            24,
+            25
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            17,
+            23,
+            24
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            18,
+            25,
+            26
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            18,
+            24,
+            25
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            17,
+            24,
+            25
+          ]
+        }
+      ],
+      "notes": [
+        "Example: the USB cable prompt offers Mass Storage=\"E\" and Serial Port=\".\" [RC2 p.25]"
+      ]
+    },
+    {
+      "name": "PlainText",
+      "attributes": [
+        {
+          "name": "Text",
+          "type": "text"
+        }
+      ],
+      "presence": {
+        "always": false,
+        "condition": "a plain-text view of the main screen; repeated once per line, empty lines included"
+      },
+      "parent": "ViewDescription",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "V_Screen reads plain_text transiently right after a command moves the radio; let it settle (about 3 s)",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_oddities.md"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            18,
+            24,
+            25
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            17,
+            23,
+            24
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            18,
+            25,
+            26
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            18,
+            24,
+            25
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            17,
+            24,
+            25
+          ]
+        }
+      ],
+      "notes": [
+        "Example lines are a 2014 copyright notice, a BCDx36HP leftover [RC2 p.25]"
+      ]
+    },
+    {
+      "name": "ReplayDescription",
+      "attributes": [],
+      "children": [
+        "File",
+        "ReplayMode"
+      ],
+      "presence": {
+        "always": false,
+        "condition": "when the radio is in REPLAY mode"
+      },
+      "parent": "ScannerInfo",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [
+        {
+          "date": "2026-09-29",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "KEY,Y (Replay) gives Mode \"Audio Replay\" with ReplayMode Mode=\"INNER_REC\"; P25Status went None -> P25P2 -> Data",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "consolidation/agent-reports/2026-10-01-old-session-findings.md"
+          }
+        }
+      ],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            18,
+            26
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            17,
+            24
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            18,
+            27
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            18,
+            26
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            17,
+            26
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "File",
+      "attributes": [
+        {
+          "name": "Index",
+          "type": "index",
+          "notes": [
+            "A replay file index (example 2), separate from channel indexes"
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "condition": "in replay"
+      },
+      "parent": "ReplayDescription",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            18,
+            26
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            17,
+            24
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            18,
+            27
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            18,
+            26
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            17,
+            26
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "ReplayMode",
+      "attributes": [
+        {
+          "name": "Mode",
+          "type": "enum",
+          "values": [
+            "USER_REC"
+          ],
+          "notes": [
+            "Only USER_REC is printed; INNER_REC measured on the SDS100 (replay of the internal recording) [RESEARCH consolidation/agent-reports/2026-10-01-old-session-findings.md]"
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "condition": "in replay"
+      },
+      "parent": "ReplayDescription",
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            18,
+            26
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            17,
+            24
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            18,
+            27
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            18,
+            26
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            17,
+            26
+          ]
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "matrix": {
+    "columns": {
+      "Scan mode": [
+        "conventional_scan",
+        "trunk_scan",
+        "custom_with_scan",
+        "cchits_with_scan"
+      ],
+      "Search": [
+        "custom_search",
+        "quick_search",
+        "close_call",
+        "cc_searching"
+      ],
+      "Signal": [
+        "tone_out",
+        "wx_alert"
+      ],
+      "Temporary": [
+        "reverse_frequency",
+        "repeater_find"
+      ],
+      "discovery": [
+        "discovery_conventional",
+        "discovery_trunking"
+      ],
+      "Analyze": [
+        "analyze_system_status",
+        "rf_power_plot",
+        "analyze"
+      ],
+      "WF": [
+        "waterfall"
+      ]
+    },
+    "columnsByVersion": {
+      "PLAN017": "last column band_scope",
+      "X36": "last column band_scope",
+      "RC001": "last column band_scope (struck)",
+      "RC200": "last column waterfall",
+      "RC2": "last column waterfall"
+    },
+    "always": [
+      "ScannerInfo",
+      "Property",
+      "AGC",
+      "DispFormat"
+    ],
+    "conditional": {
+      "ViewDescription": "when the radio is viewing an override area",
+      "ReplayDescription": "when the radio is in REPLAY mode"
+    },
+    "sources": [
+      {
+        "ref": "RC2",
+        "page": 18
+      },
+      {
+        "ref": "RC200",
+        "page": 17
+      },
+      {
+        "ref": "RC001",
+        "page": 18
+      },
+      {
+        "ref": "X36",
+        "page": 17
+      },
+      {
+        "ref": "PLAN017",
+        "page": 17
+      }
+    ],
+    "notes": [
+      "A guide, not a schema: render what arrives and never reject a document for a missing element [RESEARCH NEXT.md]",
+      "Measured departures: AGC and DispFormat never arrive; UnitID arrives undocumented; menus and analyses drop the scan hierarchy"
+    ]
+  },
+  "modes": [
+    {
+      "value": "Scan Mode",
+      "documented": true,
+      "measured": true,
+      "reported": true,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "RC200",
+          "page": 18
+        },
+        {
+          "ref": "RC001",
+          "page": 20
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [
+        {
+          "date": "2026-09-28",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Stays 'Scan Mode' through a system or department hold (Hold=\"On\" on the element)",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "NEXT.md"
+          }
+        }
+      ],
+      "reports": [
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "Scan Mode with conventional_scan on an SDS150",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "value": "Scan Hold",
+      "documented": true,
+      "measured": true,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "RC200",
+          "page": 18
+        },
+        {
+          "ref": "RC001",
+          "page": 20
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [
+        {
+          "date": "2026-10-01",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "A conventional channel hold (HLD,CFREQ) reports 'Scan Hold'",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "sources/sds100-observed.json"
+          }
+        }
+      ],
+      "reports": [],
+      "notes": [
+        "Every hold mode ends in 'Hold'; match the substring ' hold' case-insensitively rather than the list [RESEARCH NEXT.md]"
+      ]
+    },
+    {
+      "value": "Tone-Out",
+      "documented": true,
+      "measured": false,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "RC200",
+          "page": 18
+        },
+        {
+          "ref": "RC001",
+          "page": 20
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [],
+      "reports": [],
+      "notes": []
+    },
+    {
+      "value": "Custom Search",
+      "documented": true,
+      "measured": false,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "RC200",
+          "page": 18
+        },
+        {
+          "ref": "RC001",
+          "page": 20
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [],
+      "reports": [],
+      "notes": []
+    },
+    {
+      "value": "Custom Search Hold",
+      "documented": true,
+      "measured": false,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "RC200",
+          "page": 18
+        },
+        {
+          "ref": "RC001",
+          "page": 20
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [],
+      "reports": [],
+      "notes": [
+        "Every hold mode ends in 'Hold'; match the substring ' hold' case-insensitively rather than the list [RESEARCH NEXT.md]"
+      ]
+    },
+    {
+      "value": "Quick Search",
+      "documented": true,
+      "measured": false,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "RC200",
+          "page": 18
+        },
+        {
+          "ref": "RC001",
+          "page": 20
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [],
+      "reports": [],
+      "notes": []
+    },
+    {
+      "value": "Quick Search Hold",
+      "documented": true,
+      "measured": true,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "RC200",
+          "page": 18
+        },
+        {
+          "ref": "RC001",
+          "page": 20
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [
+        {
+          "date": "2026-10-01",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "After QSH",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "sources/sds100-observed.json"
+          }
+        }
+      ],
+      "reports": [],
+      "notes": [
+        "Every hold mode ends in 'Hold'; match the substring ' hold' case-insensitively rather than the list [RESEARCH NEXT.md]"
+      ]
+    },
+    {
+      "value": "Service Scan",
+      "documented": true,
+      "measured": false,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "RC200",
+          "page": 18
+        },
+        {
+          "ref": "RC001",
+          "page": 20
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [],
+      "reports": [],
+      "notes": []
+    },
+    {
+      "value": "Service Scan Hold",
+      "documented": true,
+      "measured": false,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "RC200",
+          "page": 18
+        },
+        {
+          "ref": "RC001",
+          "page": 20
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [],
+      "reports": [],
+      "notes": [
+        "Every hold mode ends in 'Hold'; match the substring ' hold' case-insensitively rather than the list [RESEARCH NEXT.md]"
+      ]
+    },
+    {
+      "value": "Trunk Scan",
+      "documented": true,
+      "measured": true,
+      "reported": true,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "RC200",
+          "page": 18
+        },
+        {
+          "ref": "RC001",
+          "page": 20
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [
+        {
+          "date": "2026-09-26",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Trunk Scan with V_Screen trunk_scan on a P25 trunked system",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "captures/live-gsi.bin"
+          }
+        }
+      ],
+      "reports": [
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "Trunk Scan with trunk_scan on an SDS150",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "value": "Trunk Scan Hold",
+      "documented": true,
+      "measured": true,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "RC200",
+          "page": 18
+        },
+        {
+          "ref": "RC001",
+          "page": 20
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [
+        {
+          "date": "2026-09-28",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "A channel hold on a trunked system reports 'Trunk Scan Hold'",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "NEXT.md"
+          }
+        }
+      ],
+      "reports": [],
+      "notes": [
+        "Listed on the mode page of every version and used in the p.17 example; NEXT.md and docs/scanner-information.md wrongly say it appears nowhere in the source (see errata)",
+        "Every hold mode ends in 'Hold'; match the substring ' hold' case-insensitively rather than the list [RESEARCH NEXT.md]"
+      ]
+    },
+    {
+      "value": "Close Call Only",
+      "documented": true,
+      "measured": false,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "RC200",
+          "page": 18
+        },
+        {
+          "ref": "RC001",
+          "page": 20
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [],
+      "reports": [],
+      "notes": []
+    },
+    {
+      "value": "Close Call",
+      "documented": true,
+      "measured": false,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "RC200",
+          "page": 18
+        },
+        {
+          "ref": "RC001",
+          "page": 20
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [],
+      "reports": [],
+      "notes": []
+    },
+    {
+      "value": "Menu tree",
+      "documented": true,
+      "measured": true,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "RC200",
+          "page": 18
+        },
+        {
+          "ref": "RC001",
+          "page": 20
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [
+        {
+          "date": "2026-09-28",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "A menu open on the radio reports Mode 'Menu tree' with V_Screen menu_selection",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "NEXT.md"
+          }
+        }
+      ],
+      "reports": [],
+      "notes": []
+    },
+    {
+      "value": "Audio Replay",
+      "documented": false,
+      "measured": true,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RESEARCH",
+          "file": "consolidation/agent-reports/2026-10-01-old-session-findings.md"
+        }
+      ],
+      "measurements": [
+        {
+          "date": "2026-09-29",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "After KEY,Y (Replay), with ReplayMode INNER_REC",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "consolidation/agent-reports/2026-10-01-old-session-findings.md"
+          }
+        }
+      ],
+      "reports": [],
+      "notes": [
+        "Undocumented"
+      ]
+    },
+    {
+      "value": "Remote Mode",
+      "documented": false,
+      "measured": false,
+      "reported": true,
+      "sources": [
+        {
+          "ref": "WEB",
+          "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+        }
+      ],
+      "measurements": [],
+      "reports": [
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "Reported after PRG (program mode) on an SDS150; the BCD396T shows the same words on its screen in program mode",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+          }
+        }
+      ],
+      "notes": [
+        "Undocumented; not yet read on the SDS100 after PRG"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "value": "plain_text",
+      "documented": true,
+      "matrixColumn": false,
+      "measured": false,
+      "reported": true,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [],
+      "reports": [
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "Appears briefly right after a command moves the radio, before the real screen is reported",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_oddities.md"
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "value": "conventional_scan",
+      "documented": true,
+      "matrixColumn": true,
+      "measured": false,
+      "reported": true,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [],
+      "reports": [
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "Scan Mode / conventional_scan document captured on an SDS150",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "value": "trunk_scan",
+      "documented": true,
+      "matrixColumn": true,
+      "measured": true,
+      "reported": true,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [
+        {
+          "date": "2026-09-26",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "V_Screen trunk_scan with Mode Trunk Scan",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "captures/live-gsi.bin"
+          }
+        }
+      ],
+      "reports": [
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "Trunk Scan / trunk_scan document captured on an SDS150",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "value": "custom_with_scan",
+      "documented": true,
+      "matrixColumn": true,
+      "measured": false,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [],
+      "reports": [],
+      "notes": []
+    },
+    {
+      "value": "cchits_with_scan",
+      "documented": true,
+      "matrixColumn": true,
+      "measured": false,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [],
+      "reports": [],
+      "notes": []
+    },
+    {
+      "value": "custom_search",
+      "documented": true,
+      "matrixColumn": true,
+      "measured": false,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [],
+      "reports": [],
+      "notes": []
+    },
+    {
+      "value": "quick_search",
+      "documented": true,
+      "matrixColumn": true,
+      "measured": false,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [],
+      "reports": [],
+      "notes": []
+    },
+    {
+      "value": "close_call",
+      "documented": true,
+      "matrixColumn": true,
+      "measured": false,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [],
+      "reports": [],
+      "notes": []
+    },
+    {
+      "value": "cc_searching",
+      "documented": true,
+      "matrixColumn": true,
+      "measured": false,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [],
+      "reports": [],
+      "notes": []
+    },
+    {
+      "value": "tone_out",
+      "documented": true,
+      "matrixColumn": true,
+      "measured": false,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [],
+      "reports": [],
+      "notes": []
+    },
+    {
+      "value": "wx_alert",
+      "documented": true,
+      "matrixColumn": true,
+      "measured": false,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [],
+      "reports": [],
+      "notes": []
+    },
+    {
+      "value": "discovery_conventional",
+      "documented": true,
+      "matrixColumn": true,
+      "measured": false,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [],
+      "reports": [],
+      "notes": []
+    },
+    {
+      "value": "discovery_trunking",
+      "documented": true,
+      "matrixColumn": true,
+      "measured": false,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [],
+      "reports": [],
+      "notes": []
+    },
+    {
+      "value": "reverse_frequency",
+      "documented": true,
+      "matrixColumn": true,
+      "measured": false,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [],
+      "reports": [],
+      "notes": []
+    },
+    {
+      "value": "repeater_find",
+      "documented": true,
+      "matrixColumn": true,
+      "measured": false,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [],
+      "reports": [],
+      "notes": []
+    },
+    {
+      "value": "direct_entry",
+      "documented": true,
+      "matrixColumn": false,
+      "measured": false,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [],
+      "reports": [],
+      "notes": []
+    },
+    {
+      "value": "menu_selection",
+      "documented": true,
+      "matrixColumn": false,
+      "measured": true,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [
+        {
+          "date": "2026-09-28",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "A menu open on the radio: Mode 'Menu tree', V_Screen 'menu_selection'; MonitorList, System, Department and Site are dropped",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "NEXT.md"
+          }
+        }
+      ],
+      "reports": [],
+      "notes": []
+    },
+    {
+      "value": "menu_input",
+      "documented": true,
+      "matrixColumn": false,
+      "measured": true,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [
+        {
+          "date": "2026-09-29",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "A digit key while scanning gives V_Screen menu_input",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "consolidation/agent-reports/2026-10-01-old-session-findings.md"
+          }
+        }
+      ],
+      "reports": [],
+      "notes": []
+    },
+    {
+      "value": "analyze_system_status",
+      "documented": true,
+      "matrixColumn": true,
+      "measured": true,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [
+        {
+          "date": "2026-09-29",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "After AST,SYSTEM_STATUS the Mode stays 'Trunk Scan' with V_Screen analyze_system_status",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "consolidation/agent-reports/2026-10-01-old-session-findings.md"
+          }
+        }
+      ],
+      "reports": [],
+      "notes": []
+    },
+    {
+      "value": "analyze",
+      "documented": true,
+      "matrixColumn": true,
+      "measured": true,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "X36",
+          "page": 19
+        },
+        {
+          "ref": "PLAN017",
+          "page": 18
+        }
+      ],
+      "measurements": [
+        {
+          "date": "2026-09-28",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "A running analysis: V_Screen 'analyze'; the scanning elements are not reported, through a pause as well",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "NEXT.md"
+          }
+        }
+      ],
+      "reports": [],
+      "notes": []
+    },
+    {
+      "value": "rf_power_plot",
+      "documented": true,
+      "matrixColumn": true,
+      "measured": false,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 18
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            17,
+            19
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            17,
+            18
+          ]
+        }
+      ],
+      "measurements": [],
+      "reports": [],
+      "notes": [
+        "In the matrix of every version and in the x36 and PLAN017 V_Screen lists, but missing from the SDS V_Screen list [RC2 p.19]"
+      ]
+    },
+    {
+      "value": "waterfall",
+      "documented": true,
+      "matrixColumn": true,
+      "measured": false,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 18
+        },
+        {
+          "ref": "RC200",
+          "page": 17
+        }
+      ],
+      "measurements": [],
+      "reports": [],
+      "notes": [
+        "Matrix only, SDS specs from V1.02; never in the V_Screen list"
+      ]
+    },
+    {
+      "value": "band_scope",
+      "documented": true,
+      "matrixColumn": true,
+      "measured": false,
+      "reported": false,
+      "sources": [
+        {
+          "ref": "RC001",
+          "page": 18
+        },
+        {
+          "ref": "X36",
+          "page": 17
+        },
+        {
+          "ref": "PLAN017",
+          "page": 17
+        }
+      ],
+      "measurements": [],
+      "reports": [],
+      "notes": [
+        "Matrix column of PLAN017, X36 and RC001 (struck there); replaced by waterfall in RC200"
+      ]
+    }
+  ],
+  "versions": {
+    "PLAN017": "pp.16-27 (2015-01-26, preliminary): six system types; P25Status None/Data/P25; TGID carried IFX (deleted in 0.17); SiteFrequency and the discovery elements added in 0.17; SystemStatus without Color/RAN/Area/Freqs/P25Status; sub-audio sheet 'CTCSS,DCS,P25NAC'",
+    "X36": "pp.15-27 (V1.05, 2017-11-13): same dictionary as the SDS specs plus live RfPowerPlot, BandScope and BandScopeRange rows and a band_scope column; no waterfall elements",
+    "RC001": "pp.16-28 (V0.01, 2018-04-13): X36 dictionary with the RfPowerPlot, BandScope and BandScopeRange rows struck through and shaded; band_scope column struck",
+    "RC200": "pp.16-25 (V1.02, 2023-12-22): struck rows deleted; waterfall column with WaterfallBand and WaterfallSettings added; Sub Audio sheet pp.36-38",
+    "RC2": "pp.17-27 (V2.00, 2025-07-07): identical to V1.02; Sub Audio sheet gone"
+  },
+  "errata": [
+    "The example Mode=\"Trunk Scan Hold\" pairs with SystemType=\"Conventional\" and a ConvFrequency, which cannot occur together; and it has no closing </ScannerInfo> [RC2 p.17]",
+    "NEXT.md (2026-09-28) and docs/scanner-information.md say 'Trunk Scan Hold' appears nowhere in the source; it is on the mode page of every version (RC2 p.19, RC001 p.20, X36 p.19, PLAN017 p.18) and in the p.17 example. The measurement stands; the claim of being undocumented does not. The general point (the lists are not exhaustive) is still right: 'Audio Replay' and 'Remote Mode' are not listed",
+    "Backlight is in every example and every measured document but in no attribute table [RC2 pp.17, 19]",
+    "Sig is documented 0-4 but the radio sends 5 (SDS100 2026-09-26; SDS150 reported)",
+    "Rssi is documented '0-' with example 0.377; the radio sends negative dBm-like integers and -999 when idle",
+    "Battery has no unit; WiFi is BCD536HP heritage; neither appears in measured SDS100 or reported SDS150 documents",
+    "AGC and DispFormat are listed as all-mode elements but never arrive (SDS100 2026-09-26; SDS150 reported); DispFormat and CC_Counters have no attribute table in any version",
+    "SrchFrequency is marked under wx_alert in the matrix of every version, as printed [RC2 p.18]",
+    "RfPowerPlot has an attribute table but no matrix row in V1.02/V2.00 because V0.01 struck the row ('Removed in SDS100') and V1.02 deleted it [RC001 p.18; RC200 p.17]",
+    "WaterfallBand/BandScopeRange Step prints '833kHz' for 8.33 kHz in every version [RC2 p.23; RC001 p.24]",
+    "RecSlot/SetSlot print 'Slot 1/2/None' and 'Slot 1/2/Any'; the radio sends 'Slot None' and 'Slot Any' (the word Slot precedes every value)",
+    "Freq prints xxxx.xxxxMHz; the radio sends six decimals with a leading space",
+    "The TGID attribute is 'TGID xxxx' on ConvFrequency/SrchFrequency and 'TGID:xxxx' on TGID; measured absent forms are 'TGID: ---' (trunked, waiting) and 'TGID None' (conventional, reported)",
+    "SAS/SAD say 'See Sheet: Sub Audio' but the sheet exists only in RC200 pp.36-38 and X36 pp.37-38 [RESEARCH hub/notes/rc-vs-existing-docs.md]",
+    "The OverWrite example is not closed; PopupScreen examples mix \\n and &#xD; [RC2 pp.24-25]",
+    "Mod reports the demodulator's current state, not the channel's programmed modulation (SDS150, reported); 'WFMB' is an undocumented Mod value (SDS100, 2026-10-01)",
+    "The UnitID element is undocumented in every version",
+    "LVL prints '-3/-2-/-1/0/1/2/3' with a stray dash"
+  ],
+  "notes": [
+    "Missing data is unknown, not false or zero; preserve unknown attributes and elements when forwarding [RESEARCH docs/scanner-information.md]",
+    "An element reported without a Name (Index 4294967295) must not be given the last known name; a name may be carried only for an element the radio has stopped reporting, and only within the same DB_Counter generation [RESEARCH NEXT.md]",
+    "GSI round trip median 22.8 ms on the SDS100 [RESEARCH NEXT.md]; the SDS150 sustained 81 documents per second (reported)",
+    "After PSI,0, already-queued documents keep arriving; read until the closing tag [RESEARCH hub/catalog/serial.md]"
+  ]
+}

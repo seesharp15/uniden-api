@@ -5,10 +5,11 @@ Get Battery Voltage.
 | | |
 |---|---|
 | Protocol | bcd396t |
-| Status | legacy (seed record, not yet reviewed) |
+| Status | legacy |
 | Confidence | documented |
 | Documented in | BCD396T 7.13 |
 | Effect (worst form) | read-only |
+| Reply classes seen | `ERR`, `NG`, `data` |
 
 ## Models
 
@@ -18,17 +19,27 @@ Get Battery Voltage.
 
 ## Forms
 
-### `BAV` (main)
+### `BAV` (get)
 
 Effect: **read-only**
 
-Reply: `BAV,####`
+Reply: `BAV,<ad>`
+
+| Field | Shape | | Meaning |
+|---|---|---|---|
+| `ad` | int 0–1023 | required | volts = 3.2 x ad x 2 / 1023 |
 
 ## Notes
 
 - BCD396T: A/D 0-1023; volts = 3.2 x #### x 2 / 1023. Marked as a test-mode command.
 - BCD396T category: Test
+- Marked as a test-mode command in the spec.
+- Family rule: one command at a time; wait for the reply before sending the next.
+- Family rule (BCD396T pp. 7-8): bare ERR means a command format or value error; NG means the command exists but is not allowed in the current state; FER and ORER are framing and overrun errors on the link. The per-command pages omit these.
+- Lineage only: the SDS line does not answer this command (see models); recorded for the family's design, not as a target.
 
 ## Sources
 
 - BCD396T p.36
+- RESEARCH sources/bcd396t.json
+- RESEARCH legacy/bcd396t.md (digest of the BCD396T spec: general rules, program mode, value tables)

@@ -1,11 +1,11 @@
-# `cdb` — HomePatrol checksum check on/off
+# `cdb` — HomePatrol checksum switch and debug modes (lower case)
 
-Turns the checksum check for the tab-separated HomePatrol commands (AUF, RMT) on or off.
+Lower-case cdb either toggles the checksum check for the tab HomePatrol commands (cdb,M,0/1) or enters a debug mode (cdb,1 power down to exit, cdb,2 RDB to exit).
 
 | | |
 |---|---|
 | Protocol | remote |
-| Status | undocumented (seed record, not yet reviewed) |
+| Status | undocumented |
 | Confidence | measured |
 | Effect (worst form) | hazardous |
 | Hazard | power-cycle-to-exit |
@@ -16,25 +16,42 @@ Turns the checksum check for the tab-separated HomePatrol commands (AUF, RMT) on
 
 | Model | Availability | Firmware | Note |
 |---|---|---|---|
-| SDS100 | ◔ reported |  | answered on fw 1.03.01 (rbn's sieve, 2018) |
+| SDS100 | ● measured | 1.23.15 | owner, 2026-10-01; the upper-case CDB answered bare ERR in the walk, so case matters |
 
 ## Forms
 
-### `cdb` (main)
+### `cdb,M,<0|1>` (checksum)
+
+Effect: **setting**
+
+| Field | Shape | | Meaning |
+|---|---|---|---|
+| `flag` | enum {0, 1} | required | 1 enables, 0 disables the checksum check for AUF and RMT |
+
+Reply: `(reply not captured)`
+
+- cdb,M,0 is the way to send HomePatrol (RMT, AUF) frames without a checksum field.
+
+### `cdb,1` (debug1)
 
 Effect: **hazardous**
 
+Reply: `(enters debug mode 1)`
+
+- Debug mode 1; only a power-down exits.
+
+### `cdb,2` (debug2)
+
+Effect: **hazardous**
+
+Reply: `(enters debug mode 2)`
+
+- Debug mode 2; RDB exits it. A debug stream of PLL retunes, dibits and SP/SC events was captured in one of these modes.
+
 ## Notes
 
-- rbn: lower case
-- interactions: The checksum is the decimal byte sum described in serial.hp-tab-protocol
-- open: Exact replies not captured; does `cdb,M,0` let `RMT⇥MODEL` work without a checksum field?
-- reported by the owner (2026-10-01): cdb,M,1: enables the checksum check for HP commands (AUF, RMT)
-- reported by the owner (2026-10-01): cdb,M,0: disables it
-- reported by the owner (2026-10-01): cdb,1: debug mode 1; power down to exit
-- reported by the owner (2026-10-01): cdb,2: debug mode 2; RDB to exit
-- reported by the owner: Lower case. The walk's upper-case CDB answered bare ERR to both forms, so case matters to the parser and the walk could not have found this.
-- Debug mode 1 needs a power-down to exit; mode 2 exits with RDB.
+- The checksum is the decimal byte sum used by the HomePatrol tab layer (RMT, AUF).
+- Exact replies for the cdb,M forms were not captured.
 
 ## Sources
 

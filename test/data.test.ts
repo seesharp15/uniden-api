@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COMMANDS, COMMANDS_FILE, commandByName, commandsForModel, isDenied, worstEffect } from "../src/data/index.js";
+import { COMMANDS, COMMANDS_FILE, commandByName, commandsForModel, isDenied } from "../src/data/index.js";
 
 describe("the data package", () => {
   it("holds every command exactly once, sorted by wire name", () => {
@@ -23,7 +23,8 @@ describe("the data package", () => {
   it("a hazardous form always puts the command on the deny list", () => {
     for (const c of COMMANDS) {
       if (c.forms.some((f) => f.effect === "hazardous")) expect(c.denylist, c.name).toBe(true);
-      if (c.denylist) expect(worstEffect(c), c.name).toMatch(/destructive|hazardous/);
+      // The reverse does not hold: a command can be denied for what it does to the link (no reply,
+      // a mode with no exit) while every form of it reads as harmless on paper.
     }
   });
 

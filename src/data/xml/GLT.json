@@ -1,0 +1,2121 @@
+{
+  "document": "GLT",
+  "title": "Lists loaded in the radio (GLT)",
+  "commands": [
+    "GLT"
+  ],
+  "confidence": "measured",
+  "summary": "GLT,<kind>[,<parent index>] returns a <GLT> document with one record element per entry and a paging Footer. Sixteen kinds have a documented record layout; WX, CCHIT and the UREC_FOLDER alias exist only on the target sheet.",
+  "envelope": {
+    "header": "GLT,<XML>,",
+    "prolog": "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
+    "root": "GLT",
+    "notes": [
+      "Printed with a CR after every line in the example [RC2 p.16]",
+      "Each page of a long reply is a complete document with its own header (measured)"
+    ]
+  },
+  "sources": [
+    {
+      "ref": "RC2",
+      "pages": [
+        15,
+        16
+      ]
+    },
+    {
+      "ref": "RC200",
+      "pages": [
+        14,
+        15
+      ]
+    },
+    {
+      "ref": "RC001",
+      "pages": [
+        14,
+        15
+      ]
+    },
+    {
+      "ref": "X36",
+      "pages": [
+        12,
+        13
+      ]
+    },
+    {
+      "ref": "PLAN017",
+      "pages": [
+        12,
+        13
+      ]
+    },
+    {
+      "ref": "RC2",
+      "page": 14
+    },
+    {
+      "ref": "RC200",
+      "page": 13
+    },
+    {
+      "ref": "RC001",
+      "page": 13
+    },
+    {
+      "ref": "X36",
+      "page": 14
+    },
+    {
+      "ref": "PLAN017",
+      "page": 14
+    },
+    {
+      "ref": "RC2",
+      "page": 7
+    },
+    {
+      "ref": "VSN",
+      "pages": [
+        3,
+        4
+      ]
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "consolidation/MANIFEST.md"
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "sources/sds100-observed.json"
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "consolidation/agent-reports/2026-10-01-old-session-findings.md"
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "NEXT.md"
+    },
+    {
+      "ref": "WEB",
+      "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+    },
+    {
+      "ref": "WEB",
+      "path": "github/readmes/albeebe_radiocli_research_oddities.md"
+    }
+  ],
+  "root": {
+    "element": "GLT",
+    "attributes": []
+  },
+  "lists": [
+    {
+      "kind": "FL",
+      "title": "Favorites Lists",
+      "request": "GLT,FL",
+      "parent": null,
+      "record": {
+        "element": "FL",
+        "elementConfidence": "documented",
+        "fields": [
+          {
+            "name": "Index",
+            "type": "index",
+            "notes": [
+              "'The Index is kind of handle. PC uses index to Hold and Avoid' [RC2 p.15]; invalid once DB_Counter changes [RC2 p.27]"
+            ]
+          },
+          {
+            "name": "Name",
+            "type": "text",
+            "maxLength": 64
+          },
+          {
+            "name": "Monitor",
+            "type": "bool-onoff",
+            "values": [
+              "On",
+              "Off"
+            ]
+          },
+          {
+            "name": "Q_Key",
+            "type": "string",
+            "format": "0-99 or None"
+          },
+          {
+            "name": "N_Tag",
+            "type": "string",
+            "format": "0-99 or None"
+          }
+        ]
+      },
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [
+        {
+          "date": "2026-10-01",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "53 lists came back as 5 pages: 11, 12, 12, 11 and 7 FL records of 1136, 1141, 1084, 1081 and 666 bytes (header included), Footer No 1-5 with EOT=\"1\" only on the last. The record count per page varies with name length, so the page boundary looks byte-bounded near 1.1 KB (inferred)",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "consolidation/MANIFEST.md"
+          }
+        },
+        {
+          "date": "2026-10-01",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "The whole reply was longer than the library read at the time; its tail arrived as the next command's reply. Reading until quiet works",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "sources/sds100-observed.json"
+          }
+        },
+        {
+          "date": "2026-09-28",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Two synthetic entries lead the list: Full Database with Index 4294967295 and Search with Scan with Index 4261412864 (0xFE000000); the Footer said EOT=\"0\" on a complete one-frame reply (from session transcripts, re-check)",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "sources/sds100-observed.json"
+          }
+        },
+        {
+          "date": "2026-10-01",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "A newly created favorites list does not appear until scanning loads it; GLT,FL enumerates what is loaded into memory",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "sources/sds100-observed.json"
+          }
+        },
+        {
+          "date": "2026-09-28",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Still answers in program mode (after PRG); median round trip 11.3 ms",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "consolidation/agent-reports/2026-10-01-old-session-findings.md"
+          }
+        },
+        {
+          "date": "2026-09-28",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "GLT,NOPE (unknown kind) returns the favorites list with no error",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "sources/sds100-observed.json"
+          }
+        }
+      ],
+      "reported": [
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "GLT with an unknown keyword answers with the favorites list document for any index (SDS150)",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_oddities.md"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            15,
+            16
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            12,
+            13
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            12,
+            13
+          ]
+        },
+        {
+          "ref": "VSN",
+          "pages": [
+            3,
+            4
+          ]
+        }
+      ],
+      "notes": [
+        "The example prints N_Tag=\"999\", outside the 0-99 favorites tag range [RC2 pp.5, 16]",
+        "The VSN example also starts with Full Database at Index 4294967295 [VSN p.3]"
+      ]
+    },
+    {
+      "kind": "SYS",
+      "title": "Systems in a favorites list",
+      "request": "GLT,SYS,<fl_index>",
+      "parent": {
+        "kind": "FL",
+        "parameter": "fl_index"
+      },
+      "record": {
+        "element": "SYS",
+        "elementConfidence": "inferred",
+        "fields": [
+          {
+            "name": "Index",
+            "type": "index",
+            "notes": [
+              "'The Index is kind of handle. PC uses index to Hold and Avoid' [RC2 p.15]; invalid once DB_Counter changes [RC2 p.27]"
+            ]
+          },
+          {
+            "name": "MyId",
+            "type": "string",
+            "notes": [
+              "'MyId is like RRDB ID' [RC2 p.15]: present for Full Database objects and copies of them, absent for user-created ones [RC2 p.27]"
+            ]
+          },
+          {
+            "name": "Name",
+            "type": "text",
+            "maxLength": 64
+          },
+          {
+            "name": "Avoid",
+            "type": "enum",
+            "values": [
+              "Off",
+              "T-Avoid",
+              "Avoid"
+            ],
+            "notes": [
+              "The GLT sheet's legend prints only Off and T-Avoid; ScannerInfo documents Off/T-Avoid/Avoid [RC2 pp.15, 19]"
+            ]
+          },
+          {
+            "name": "Type",
+            "type": "string",
+            "notes": [
+              "Presumably the SystemType vocabulary of ScannerInfo (Conventional, Motorola, EDACS, LTR, P25 Trunk, ...); not stated here"
+            ]
+          },
+          {
+            "name": "Q_Key",
+            "type": "string",
+            "format": "0-99 or None"
+          },
+          {
+            "name": "N_Tag",
+            "type": "string",
+            "format": "0-99 or None"
+          }
+        ]
+      },
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "GLT on Full Database systems locked an SDS150 until a power cycle",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            15,
+            16
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            12,
+            13
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            12,
+            13
+          ]
+        }
+      ],
+      "notes": [],
+      "hazard": "reported: a GLT on Full Database systems locked an SDS150 until a power cycle (SDS100 not tested)"
+    },
+    {
+      "kind": "DEPT",
+      "title": "Departments of a system",
+      "request": "GLT,DEPT,<system_index>",
+      "parent": {
+        "kind": "SYS",
+        "parameter": "system_index"
+      },
+      "record": {
+        "element": "DEPT",
+        "elementConfidence": "inferred",
+        "fields": [
+          {
+            "name": "Index",
+            "type": "index",
+            "notes": [
+              "'The Index is kind of handle. PC uses index to Hold and Avoid' [RC2 p.15]; invalid once DB_Counter changes [RC2 p.27]"
+            ]
+          },
+          {
+            "name": "MyId",
+            "type": "string",
+            "notes": [
+              "'MyId is like RRDB ID' [RC2 p.15]: present for Full Database objects and copies of them, absent for user-created ones [RC2 p.27]"
+            ]
+          },
+          {
+            "name": "Name",
+            "type": "text",
+            "maxLength": 64
+          },
+          {
+            "name": "Avoid",
+            "type": "enum",
+            "values": [
+              "Off",
+              "T-Avoid",
+              "Avoid"
+            ],
+            "notes": [
+              "The GLT sheet's legend prints only Off and T-Avoid; ScannerInfo documents Off/T-Avoid/Avoid [RC2 pp.15, 19]"
+            ]
+          },
+          {
+            "name": "Q_Key",
+            "type": "string",
+            "format": "0-99 or None"
+          }
+        ]
+      },
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            15,
+            16
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            12,
+            13
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            12,
+            13
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "kind": "SITE",
+      "title": "Sites of a system",
+      "request": "GLT,SITE,<system_index>",
+      "parent": {
+        "kind": "SYS",
+        "parameter": "system_index"
+      },
+      "record": {
+        "element": "SITE",
+        "elementConfidence": "inferred",
+        "fields": [
+          {
+            "name": "Index",
+            "type": "index",
+            "notes": [
+              "'The Index is kind of handle. PC uses index to Hold and Avoid' [RC2 p.15]; invalid once DB_Counter changes [RC2 p.27]"
+            ]
+          },
+          {
+            "name": "MyId",
+            "type": "string",
+            "notes": [
+              "'MyId is like RRDB ID' [RC2 p.15]: present for Full Database objects and copies of them, absent for user-created ones [RC2 p.27]"
+            ]
+          },
+          {
+            "name": "Name",
+            "type": "text",
+            "maxLength": 64
+          },
+          {
+            "name": "Avoid",
+            "type": "enum",
+            "values": [
+              "Off",
+              "T-Avoid",
+              "Avoid"
+            ],
+            "notes": [
+              "The GLT sheet's legend prints only Off and T-Avoid; ScannerInfo documents Off/T-Avoid/Avoid [RC2 pp.15, 19]"
+            ]
+          },
+          {
+            "name": "Q_Key",
+            "type": "string",
+            "format": "0-99 or None"
+          }
+        ]
+      },
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [
+        {
+          "date": "2026-09-28",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Sites are enumerated per system; a site under another system of the same favorites list is only found by walking every system (open item in NEXT.md)",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "NEXT.md"
+          }
+        }
+      ],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            15,
+            16
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            12,
+            13
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            12,
+            13
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "kind": "CFREQ",
+      "title": "Conventional frequencies of a department",
+      "request": "GLT,CFREQ,<dept_index>",
+      "parent": {
+        "kind": "DEPT",
+        "parameter": "dept_index"
+      },
+      "record": {
+        "element": "CFREQ",
+        "elementConfidence": "inferred",
+        "fields": [
+          {
+            "name": "Index",
+            "type": "index",
+            "notes": [
+              "'The Index is kind of handle. PC uses index to Hold and Avoid' [RC2 p.15]; invalid once DB_Counter changes [RC2 p.27]"
+            ]
+          },
+          {
+            "name": "MyId",
+            "type": "string",
+            "notes": [
+              "'MyId is like RRDB ID' [RC2 p.15]: present for Full Database objects and copies of them, absent for user-created ones [RC2 p.27]"
+            ]
+          },
+          {
+            "name": "Name",
+            "type": "text",
+            "maxLength": 64
+          },
+          {
+            "name": "Avoid",
+            "type": "enum",
+            "values": [
+              "Off",
+              "T-Avoid",
+              "Avoid"
+            ],
+            "notes": [
+              "The GLT sheet's legend prints only Off and T-Avoid; ScannerInfo documents Off/T-Avoid/Avoid [RC2 pp.15, 19]"
+            ]
+          },
+          {
+            "name": "Freq",
+            "type": "freq-mhz",
+            "format": "xxxx.xxxxMHz",
+            "notes": [
+              "Format not printed on the GLT sheet; assumed as in ScannerInfo (six decimals and a leading space measured there)"
+            ]
+          },
+          {
+            "name": "Mod",
+            "type": "enum",
+            "values": [
+              "Auto",
+              "AM",
+              "NFM",
+              "FM",
+              "WFM",
+              "FMB"
+            ]
+          },
+          {
+            "name": "SAS",
+            "type": "string",
+            "sheet": "Sub Audio",
+            "notes": [
+              "Sub Audio Setting (CTCSS/DCS/P25 NAC/Color Code/RAN, Area) [RC2 p.15]; values on the Sub Audio sheet [RC200 pp.36-38]"
+            ]
+          },
+          {
+            "name": "SAL",
+            "type": "bool-onoff",
+            "values": [
+              "Off",
+              "On"
+            ],
+            "notes": [
+              "'Sub Audio Lockout (Tone L/O)' on the x36 and PLAN017 sheets [X36 p.12; PLAN017 p.12]; the SDS sheets print only the abbreviation"
+            ]
+          },
+          {
+            "name": "SvcType",
+            "type": "string",
+            "sheet": "Service type"
+          },
+          {
+            "name": "N_Tag",
+            "type": "string",
+            "format": "0-999 or None"
+          }
+        ]
+      },
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "Works on SDS150 1.00.37; a department of 40 channels returned 7 rows under the ~1 KB cap",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+          }
+        },
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "A department answers on CFREQ or TGID depending on its system; asking a conventional department for TGID returns an empty document",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_oddities.md"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            15,
+            16
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            12,
+            13
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            12,
+            13
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "kind": "TGID",
+      "title": "Talkgroups of a department (ID Scan)",
+      "request": "GLT,TGID,<dept_index>",
+      "parent": {
+        "kind": "DEPT",
+        "parameter": "dept_index"
+      },
+      "record": {
+        "element": "TGID",
+        "elementConfidence": "inferred",
+        "fields": [
+          {
+            "name": "Index",
+            "type": "index",
+            "notes": [
+              "'The Index is kind of handle. PC uses index to Hold and Avoid' [RC2 p.15]; invalid once DB_Counter changes [RC2 p.27]"
+            ]
+          },
+          {
+            "name": "MyId",
+            "type": "string",
+            "notes": [
+              "'MyId is like RRDB ID' [RC2 p.15]: present for Full Database objects and copies of them, absent for user-created ones [RC2 p.27]"
+            ]
+          },
+          {
+            "name": "Name",
+            "type": "text",
+            "maxLength": 64
+          },
+          {
+            "name": "Avoid",
+            "type": "enum",
+            "values": [
+              "Off",
+              "T-Avoid",
+              "Avoid"
+            ],
+            "notes": [
+              "The GLT sheet's legend prints only Off and T-Avoid; ScannerInfo documents Off/T-Avoid/Avoid [RC2 pp.15, 19]"
+            ]
+          },
+          {
+            "name": "TGID",
+            "type": "string"
+          },
+          {
+            "name": "Audio Type",
+            "type": "string",
+            "notes": [
+              "Printed with a space as a table heading; the real attribute name is not confirmed (AudioType?)"
+            ]
+          },
+          {
+            "name": "SvcType",
+            "type": "string",
+            "sheet": "Service type"
+          },
+          {
+            "name": "N_Tag",
+            "type": "string",
+            "format": "0-999 or None"
+          }
+        ]
+      },
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            15,
+            16
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            12,
+            13
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            12,
+            13
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "kind": "SFREQ",
+      "title": "Site frequencies",
+      "request": "GLT,SFREQ,<site_index>",
+      "parent": {
+        "kind": "SITE",
+        "parameter": "site_index"
+      },
+      "record": {
+        "element": "SFREQ",
+        "elementConfidence": "inferred",
+        "fields": [
+          {
+            "name": "Index",
+            "type": "index",
+            "notes": [
+              "'The Index is kind of handle. PC uses index to Hold and Avoid' [RC2 p.15]; invalid once DB_Counter changes [RC2 p.27]"
+            ]
+          },
+          {
+            "name": "Freq",
+            "type": "freq-mhz",
+            "format": "xxxx.xxxxMHz",
+            "notes": [
+              "Format not printed on the GLT sheet; assumed as in ScannerInfo (six decimals and a leading space measured there)"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "Works on SDS150 1.00.37",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_oddities.md"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            15,
+            16
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            12,
+            13
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            12,
+            13
+          ]
+        }
+      ],
+      "notes": [
+        "Printed '[Parent Sit Index]' on the target sheet [RC2 p.14]",
+        "SFREQ is GLT-only: no NXT/PRV, HLD or AVD [RC2 p.14]"
+      ]
+    },
+    {
+      "kind": "AFREQ",
+      "title": "Search avoiding frequencies",
+      "request": "GLT,AFREQ",
+      "parent": null,
+      "record": {
+        "element": "AFREQ",
+        "elementConfidence": "inferred",
+        "fields": [
+          {
+            "name": "Freq",
+            "type": "freq-mhz",
+            "format": "xxxx.xxxxMHz",
+            "notes": [
+              "Format not printed on the GLT sheet; assumed as in ScannerInfo (six decimals and a leading space measured there)"
+            ]
+          },
+          {
+            "name": "Avoid",
+            "type": "enum",
+            "values": [
+              "Off",
+              "T-Avoid",
+              "Avoid"
+            ],
+            "notes": [
+              "The GLT sheet's legend prints only Off and T-Avoid; ScannerInfo documents Off/T-Avoid/Avoid [RC2 pp.15, 19]"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            15,
+            16
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            12,
+            13
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            12,
+            13
+          ]
+        }
+      ],
+      "notes": [
+        "Avoid a search frequency with AVD,AFREQ,<freq in 100 Hz units>,,<status>; AVD,QS_FREQ is a bad command [RC2 p.14 note 1]"
+      ]
+    },
+    {
+      "kind": "ATGID",
+      "title": "Search avoiding TGIDs (ID Search)",
+      "request": "GLT,ATGID,<system_index>",
+      "parent": {
+        "kind": "SYS",
+        "parameter": "system_index"
+      },
+      "record": {
+        "element": "ATGID",
+        "elementConfidence": "inferred",
+        "fields": [
+          {
+            "name": "TGID",
+            "type": "string"
+          },
+          {
+            "name": "Avoid",
+            "type": "enum",
+            "values": [
+              "Off",
+              "T-Avoid",
+              "Avoid"
+            ],
+            "notes": [
+              "The GLT sheet's legend prints only Off and T-Avoid; ScannerInfo documents Off/T-Avoid/Avoid [RC2 pp.15, 19]"
+            ]
+          },
+          {
+            "name": "index",
+            "type": "index",
+            "notes": [
+              "Lower case as printed"
+            ]
+          },
+          {
+            "name": "Name",
+            "type": "text",
+            "maxLength": 64
+          },
+          {
+            "name": "DeptName",
+            "type": "text"
+          },
+          {
+            "name": "DeptIndex",
+            "type": "index"
+          }
+        ]
+      },
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            15,
+            16
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            12,
+            13
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            12,
+            13
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "kind": "FTO",
+      "title": "Fire Tone-Out channels",
+      "request": "GLT,FTO",
+      "parent": null,
+      "record": {
+        "element": "FTO",
+        "elementConfidence": "inferred",
+        "fields": [
+          {
+            "name": "Index",
+            "type": "index",
+            "notes": [
+              "'The Index is kind of handle. PC uses index to Hold and Avoid' [RC2 p.15]; invalid once DB_Counter changes [RC2 p.27]"
+            ]
+          },
+          {
+            "name": "Freq",
+            "type": "freq-mhz",
+            "format": "xxxx.xxxxMHz",
+            "notes": [
+              "Format not printed on the GLT sheet; assumed as in ScannerInfo (six decimals and a leading space measured there)"
+            ]
+          },
+          {
+            "name": "Mod",
+            "type": "enum",
+            "values": [
+              "Auto",
+              "AM",
+              "NFM",
+              "FM",
+              "WFM",
+              "FMB"
+            ]
+          },
+          {
+            "name": "Name",
+            "type": "text",
+            "maxLength": 64
+          },
+          {
+            "name": "ToneA",
+            "type": "string",
+            "format": "xxxxHz"
+          },
+          {
+            "name": "ToneB",
+            "type": "string",
+            "format": "xxxxHz"
+          }
+        ]
+      },
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            15,
+            16
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            12,
+            13
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            12,
+            13
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "kind": "CS_BANK",
+      "title": "Custom Search banks",
+      "request": "GLT,CS_BANK",
+      "parent": null,
+      "record": {
+        "element": "CS_BANK",
+        "elementConfidence": "inferred",
+        "fields": [
+          {
+            "name": "Index",
+            "type": "index",
+            "notes": [
+              "'The Index is kind of handle. PC uses index to Hold and Avoid' [RC2 p.15]; invalid once DB_Counter changes [RC2 p.27]"
+            ]
+          },
+          {
+            "name": "Name",
+            "type": "text",
+            "maxLength": 64
+          },
+          {
+            "name": "Lower",
+            "type": "freq-mhz"
+          },
+          {
+            "name": "Upper",
+            "type": "freq-mhz"
+          },
+          {
+            "name": "Mod",
+            "type": "enum",
+            "values": [
+              "Auto",
+              "AM",
+              "NFM",
+              "FM",
+              "WFM",
+              "FMB"
+            ]
+          },
+          {
+            "name": "Step",
+            "type": "string"
+          }
+        ]
+      },
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "Ten banks of about 108 bytes each: nine come back under the cap; GLT,CS_BANK,2 is ignored and answers the first part again",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            15,
+            16
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            12,
+            13
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            12,
+            13
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "kind": "UREC",
+      "title": "User Record folders",
+      "request": "GLT,UREC",
+      "parent": null,
+      "record": {
+        "element": "UREC",
+        "elementConfidence": "inferred",
+        "fields": [
+          {
+            "name": "Index",
+            "type": "index",
+            "notes": [
+              "'The Index is kind of handle. PC uses index to Hold and Avoid' [RC2 p.15]; invalid once DB_Counter changes [RC2 p.27]"
+            ]
+          },
+          {
+            "name": "Name",
+            "type": "text",
+            "notes": [
+              "Name = folder name"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            15,
+            16
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            12,
+            13
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            12,
+            13
+          ]
+        }
+      ],
+      "notes": [
+        "The target sheet calls the same kind UREC_FOLDER (GLT 1st [none]); the detail sheet says UREC [RC2 pp.14-15]"
+      ]
+    },
+    {
+      "kind": "IREC_FILE",
+      "title": "Inner Record files (internal recordings)",
+      "request": "GLT,IREC_FILE",
+      "parent": null,
+      "record": {
+        "element": "IREC_FILE",
+        "elementConfidence": "inferred",
+        "fields": [
+          {
+            "name": "Index",
+            "type": "index",
+            "notes": [
+              "'The Index is kind of handle. PC uses index to Hold and Avoid' [RC2 p.15]; invalid once DB_Counter changes [RC2 p.27]"
+            ]
+          },
+          {
+            "name": "Name",
+            "type": "text",
+            "notes": [
+              "Name = file name"
+            ]
+          },
+          {
+            "name": "Time",
+            "type": "string",
+            "notes": [
+              "Units and format not given"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            15,
+            16
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            12,
+            13
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            12,
+            13
+          ]
+        }
+      ],
+      "notes": [
+        "The NXT/PRV 1st cell for IREC_FILE is blank in every version (probably File Index) [RC2 p.14]"
+      ]
+    },
+    {
+      "kind": "UREC_FILE",
+      "title": "User Record files in a folder",
+      "request": "GLT,UREC_FILE,<folder_index>",
+      "parent": {
+        "kind": "UREC",
+        "parameter": "folder_index"
+      },
+      "record": {
+        "element": "UREC_FILE",
+        "elementConfidence": "inferred",
+        "fields": [
+          {
+            "name": "Index",
+            "type": "index",
+            "notes": [
+              "'The Index is kind of handle. PC uses index to Hold and Avoid' [RC2 p.15]; invalid once DB_Counter changes [RC2 p.27]"
+            ]
+          },
+          {
+            "name": "Name",
+            "type": "text",
+            "notes": [
+              "Name = file name"
+            ]
+          },
+          {
+            "name": "Time",
+            "type": "string"
+          }
+        ]
+      },
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            15,
+            16
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            12,
+            13
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            12,
+            13
+          ]
+        }
+      ],
+      "notes": [
+        "Enumerates metadata only; no file transfer is documented for the SDS line"
+      ]
+    },
+    {
+      "kind": "TRN_DISCOV",
+      "title": "Trunk Discovery sessions",
+      "request": "GLT,TRN_DISCOV",
+      "parent": null,
+      "record": {
+        "element": "TRN_DISCOV",
+        "elementConfidence": "inferred",
+        "fields": [
+          {
+            "name": "Name",
+            "type": "text",
+            "notes": [
+              "Name = session name"
+            ]
+          },
+          {
+            "name": "Delay",
+            "type": "string"
+          },
+          {
+            "name": "Logging",
+            "type": "string"
+          },
+          {
+            "name": "Duration",
+            "type": "string"
+          },
+          {
+            "name": "CompareDB",
+            "type": "string"
+          },
+          {
+            "name": "SystemName",
+            "type": "text"
+          },
+          {
+            "name": "SystemType",
+            "type": "string"
+          },
+          {
+            "name": "SiteName",
+            "type": "text"
+          },
+          {
+            "name": "TimeOutTimer",
+            "type": "string"
+          },
+          {
+            "name": "AutoStore",
+            "type": "string"
+          }
+        ]
+      },
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            15,
+            16
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            12,
+            13
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            12,
+            13
+          ]
+        }
+      ],
+      "notes": [
+        "No field has a value set printed; JPM,TDIS_MODE,<session name> starts one [RC2 p.8]"
+      ]
+    },
+    {
+      "kind": "CNV_DISCOV",
+      "title": "Conventional Discovery sessions",
+      "request": "GLT,CNV_DISCOV",
+      "parent": null,
+      "record": {
+        "element": "CNV_DISCOV",
+        "elementConfidence": "inferred",
+        "fields": [
+          {
+            "name": "Name",
+            "type": "text",
+            "notes": [
+              "Name = session name"
+            ]
+          },
+          {
+            "name": "Lower",
+            "type": "freq-mhz"
+          },
+          {
+            "name": "Upper",
+            "type": "freq-mhz"
+          },
+          {
+            "name": "Mod",
+            "type": "enum",
+            "values": [
+              "Auto",
+              "AM",
+              "NFM",
+              "FM",
+              "WFM",
+              "FMB"
+            ]
+          },
+          {
+            "name": "Step",
+            "type": "string"
+          },
+          {
+            "name": "Delay",
+            "type": "string"
+          },
+          {
+            "name": "Logginig",
+            "type": "string",
+            "notes": [
+              "Misspelling of Logging, as printed in every version; keep it until the radio's spelling is read"
+            ]
+          },
+          {
+            "name": "CompareDB",
+            "type": "string"
+          },
+          {
+            "name": "Duration",
+            "type": "string"
+          },
+          {
+            "name": "TimeOutTimer",
+            "type": "string"
+          },
+          {
+            "name": "AutoStore",
+            "type": "string"
+          }
+        ]
+      },
+      "versions": {
+        "PLAN017": "present",
+        "X36": "present",
+        "RC001": "present",
+        "RC200": "present",
+        "RC2": "present"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "pages": [
+            15,
+            16
+          ]
+        },
+        {
+          "ref": "RC200",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "RC001",
+          "pages": [
+            14,
+            15
+          ]
+        },
+        {
+          "ref": "X36",
+          "pages": [
+            12,
+            13
+          ]
+        },
+        {
+          "ref": "PLAN017",
+          "pages": [
+            12,
+            13
+          ]
+        }
+      ],
+      "notes": [
+        "JPM,CDIS_MODE,<session name> starts one [RC2 p.8]"
+      ]
+    },
+    {
+      "kind": "WX",
+      "title": "Weather channels",
+      "request": "GLT,WX",
+      "parent": null,
+      "record": {
+        "element": "WX",
+        "elementConfidence": "inferred",
+        "fields": []
+      },
+      "versions": {
+        "PLAN017": "target sheet only",
+        "X36": "target sheet only",
+        "RC001": "target sheet only",
+        "RC200": "target sheet only",
+        "RC2": "target sheet only"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 14
+        },
+        {
+          "ref": "RC200",
+          "page": 13
+        },
+        {
+          "ref": "RC001",
+          "page": 13
+        },
+        {
+          "ref": "X36",
+          "page": 14
+        },
+        {
+          "ref": "PLAN017",
+          "page": 14
+        }
+      ],
+      "notes": [
+        "Allowed by the target sheet (GLT 1st [none]); no record layout on the detail sheet of any version"
+      ]
+    },
+    {
+      "kind": "CCHIT",
+      "title": "Close Call hits channels",
+      "request": "GLT,CCHIT,<dept_index>",
+      "parent": {
+        "kind": "DEPT",
+        "parameter": "dept_index"
+      },
+      "record": {
+        "element": "CCHIT",
+        "elementConfidence": "inferred",
+        "fields": []
+      },
+      "versions": {
+        "PLAN017": "target sheet only",
+        "X36": "target sheet only",
+        "RC001": "target sheet only",
+        "RC200": "target sheet only",
+        "RC2": "target sheet only"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 14
+        },
+        {
+          "ref": "RC200",
+          "page": 13
+        },
+        {
+          "ref": "RC001",
+          "page": 13
+        },
+        {
+          "ref": "X36",
+          "page": 14
+        },
+        {
+          "ref": "PLAN017",
+          "page": 14
+        }
+      ],
+      "notes": [
+        "Allowed by the target sheet (GLT 1st [Parent Dept Index]); no record layout anywhere. ScannerInfo's CcHitsChannel attributes are the nearest guide"
+      ]
+    },
+    {
+      "kind": "UREC_FOLDER",
+      "title": "User Record folders (target-sheet alias of UREC)",
+      "request": "GLT,UREC_FOLDER",
+      "parent": null,
+      "record": {
+        "element": "UREC",
+        "elementConfidence": "inferred",
+        "fields": []
+      },
+      "versions": {
+        "PLAN017": "target sheet only",
+        "X36": "target sheet only",
+        "RC001": "target sheet only",
+        "RC200": "target sheet only",
+        "RC2": "target sheet only"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 14
+        },
+        {
+          "ref": "RC200",
+          "page": 13
+        },
+        {
+          "ref": "RC001",
+          "page": 13
+        },
+        {
+          "ref": "X36",
+          "page": 14
+        },
+        {
+          "ref": "PLAN017",
+          "page": 14
+        }
+      ],
+      "notes": [
+        "Alias: the target sheet names the kind UREC_FOLDER, the detail sheet UREC; which token the firmware accepts is untested"
+      ]
+    }
+  ],
+  "footer": {
+    "element": "Footer",
+    "parent": "GLT",
+    "attributes": [
+      {
+        "name": "No",
+        "type": "int",
+        "notes": [
+          "Page number from 1; 'watch No attribute of Foot node to check lost packet' [VSN p.3]"
+        ]
+      },
+      {
+        "name": "EOT",
+        "type": "enum",
+        "values": [
+          "0",
+          "1"
+        ],
+        "notes": [
+          "End of transmission: \"1\" on the last page [VSN pp.3-4]"
+        ]
+      }
+    ],
+    "documented": {
+      "VSN": "pp.3-4, for XML replies split across UDP datagrams on the SDS200",
+      "RC2": "absent",
+      "RC200": "absent",
+      "RC001": "absent",
+      "X36": "absent",
+      "PLAN017": "absent"
+    },
+    "measured": [
+      {
+        "date": "2026-10-01",
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "note": "USB serial, SDS100: a 53-list GLT,FL arrived as 5 documents each ending in <Footer No=\"n\" EOT=\"0\"/>, the last EOT=\"1\"; each page is a complete GLT,<XML>, document",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "consolidation/MANIFEST.md"
+        }
+      },
+      {
+        "date": "2026-09-28",
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "note": "EOT=\"0\" seen on a complete one-frame GLT,FL (from session transcripts; re-check)",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    ],
+    "reported": [
+      {
+        "model": "SDS150",
+        "firmware": "1.00.37",
+        "note": "SDS150: the reply is capped near 1 KB and ends with <Footer No=\"1\" EOT=\"0\"/>; re-sending the request returns the same first part (6 of 6 tries), and a request suffix is ignored. Once a second document with No=\"2\" EOT=\"1\" arrived late. Some complete documents carry no footer",
+        "source": {
+          "ref": "WEB",
+          "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "ref": "VSN",
+        "pages": [
+          3,
+          4
+        ]
+      },
+      {
+        "ref": "RESEARCH",
+        "file": "consolidation/MANIFEST.md"
+      },
+      {
+        "ref": "RESEARCH",
+        "file": "sources/sds100-observed.json"
+      },
+      {
+        "ref": "WEB",
+        "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+      }
+    ],
+    "notes": [
+      "Over UDP the client re-requests on a lost datagram [VSN p.3]; over serial the SDS100 sends every page back to back, so a reader must keep reading past the first document until EOT=\"1\"",
+      "Conflict: the SDS100 streams all pages (measured 2026-10-01) while the SDS150 stops after the first (reported); and one SDS100 one-frame reply said EOT=\"0\" (2026-09-28, unverified). Treat EOT as the stop signal and a quiet line as the fallback",
+      "The page boundary is not a record count: 11-12 FL records of 1081-1141 bytes per page on the SDS100, 9 of 10 banks or 7 of 40 channels on the SDS150"
+    ]
+  },
+  "synthetic": [
+    {
+      "kind": "FL",
+      "name": "Full Database",
+      "index": "4294967295",
+      "listType": "FullDb",
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 17
+        },
+        {
+          "ref": "VSN",
+          "page": 3
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "notes": [
+        "Leads GLT,FL; the same Index ScannerInfo's MonitorList reports for it"
+      ]
+    },
+    {
+      "kind": "FL",
+      "name": "Search with Scan",
+      "index": "4261412864",
+      "listType": "SWS (inferred)",
+      "sources": [
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "notes": [
+        "0xFE000000; has no MyId [RC2 p.27]"
+      ]
+    }
+  ],
+  "versions": {
+    "PLAN017": "pp.12-13 (0.17): same requests and fields; note 'V0.17 Separate to sheet GLT command'; SAS sheet named CTCSS,DCS,P25NAC",
+    "X36": "pp.12-13 (1.05): identical fields; SAS covers Color Code/RAN/Area; SAL expanded as Sub Audio Lockout",
+    "RC001": "pp.14-15: identical",
+    "RC200": "pp.14-15: identical",
+    "RC2": "pp.15-16: identical; the record fields never changed between 2015 and 2025"
+  },
+  "errata": [
+    "Record element names other than FL are inferred from the FL example; the detail sheet lists fields under the kind token without an element name",
+    "'Audio Type' (with a space), lower-case 'index' under ATGID and 'Logginig' under CNV_DISCOV are the printed spellings; the radio's own attribute names for these are unread",
+    "The GLT legend gives Avoid only Off and T-Avoid; the ScannerInfo vocabulary has Avoid too [RC2 pp.15, 19]",
+    "The example's N_Tag=\"999\" exceeds the 0-99 favorites tag range [RC2 p.16]",
+    "UREC (detail sheet) vs UREC_FOLDER (target sheet) name the same kind",
+    "The Footer element and the paging it implies are documented only in the VSN spec for UDP, never in the remote command specs",
+    "GLT accepts an unknown kind and answers with the favorites list (SDS100 measured, SDS150 reported): check the record element names, not the absence of an error"
+  ],
+  "notes": [
+    "Only lists loaded into memory have an Index, so GLT,FL can be shorter than the set of lists that exist; the Select Lists to Monitor menu (MNU,MONITOR_LIST then MSI) has every list [RESEARCH docs/lists.md; RESEARCH sources/sds100-observed.json]",
+    "No pagination request, sort guarantee, empty-list error, maximum size or recording-time unit is documented",
+    "Target-sheet parents: FL none; SYS parent FL index; DEPT/SITE/ATGID parent system index; CFREQ/TGID/CCHIT parent department index; SFREQ parent site index; UREC_FILE folder index; the rest none [RC2 p.14]"
+  ],
+  "openQuestions": [
+    "Does the SDS100 ever truncate a GLT reply like the SDS150, or always stream every page?",
+    "Which attribute names does the radio really send for 'Audio Type', ATGID 'index' and 'Logginig'?",
+    "Record layouts for GLT,WX and GLT,CCHIT; whether GLT,UREC_FOLDER is accepted"
+  ]
+}

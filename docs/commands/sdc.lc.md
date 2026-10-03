@@ -1,22 +1,23 @@
-# `sdc` — silent; port may go deaf
+# `sdc` — Silent; the port may go deaf (lower case)
 
-Accepted with no reply; on 1.03.01 the interface stopped responding afterwards.
+Accepted with no reply; on firmware 1.03.01 the interface stopped responding afterwards.
 
 | | |
 |---|---|
 | Protocol | remote |
-| Status | undocumented (seed record, not yet reviewed) |
+| Status | undocumented |
 | Confidence | measured |
 | Effect (worst form) | hazardous |
 | Hazard | silences-port |
 | Deny list | yes: the library refuses it unless the caller opts in |
+| Reply | none expected |
 | Reply classes seen | `none` |
 
 ## Models
 
 | Model | Availability | Firmware | Note |
 |---|---|---|---|
-| SDS100 | ◔ reported |  | answered on fw 1.03.01 (rbn's sieve, 2018) |
+| SDS100 | ● measured | 1.23.15 | owner, 2026-10-01: no reply and no visible change; rbn (1.03.01) reported the interface 'goes deaf' afterwards |
 
 ## Forms
 
@@ -24,12 +25,13 @@ Accepted with no reply; on 1.03.01 the interface stopped responding afterwards.
 
 Effect: **hazardous**
 
+Reply: `(no reply)`
+
+- No reply and no visible change on the owner's radio; whether the next command still answers on 1.23.15 was not checked.
+
 ## Notes
 
-- rbn: Lower case. NO RETURN DATA: the interface 'goes deaf' after this command.
-- pitfalls: Treat as hostile; leave until last in any experiment
-- open: Does the next command still answer on 1.23.15?
-- The port goes deaf (reported on fw 1.03.01).
+- Treat as hostile; leave it until last in any experiment.
 
 ## Sources
 

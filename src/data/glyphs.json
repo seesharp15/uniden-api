@@ -1,0 +1,4299 @@
+{
+  "generated": "2026-10-03",
+  "note": "Byte-to-glyph map for STS/GST/PST display text. The SDS200 Font Data Specification V1.00 (UB384Z, 2018-08-02) prints two tables: pages 2-6 and pages 7-12; the extracted text does not say which font size each is, and the second differs only above 0x7F ('secondTable' here). The bytes measured on the owner's SDS100 (1.23.15) match the first table. Drawable characters are RadioFreq's current choices, cited as RF; they are rendering decisions, not Uniden's. Display text is Latin-1 bytes: browsers that decode 0x80-0x9F as windows-1252 mangle these glyphs.",
+  "glyphs": [
+    {
+      "byte": "0x00",
+      "description": "---",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "byte": "0x01",
+      "description": "filled block (■)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        },
+        {
+          "ref": "RF",
+          "file": "apps/web/src/live/model/replica.ts (GLYPHS, SIGNAL_PAIR)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/web/app.js (GLYPHS, SIGNAL_PAIR; identical to RF's map)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "char": "█",
+      "charSource": "RF",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "replay bar (filled cell)",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0x02",
+      "description": "FUNC1",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        },
+        {
+          "ref": "RF",
+          "file": "apps/web/src/live/model/replica.ts (GLYPHS, SIGNAL_PAIR)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/web/app.js (GLYPHS, SIGNAL_PAIR; identical to RF's map)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "char": "F",
+      "charSource": "RF",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "Func mark",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0x03",
+      "description": "FUNC2",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        },
+        {
+          "ref": "RF",
+          "file": "apps/web/src/live/model/replica.ts (GLYPHS, SIGNAL_PAIR)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/web/app.js (GLYPHS, SIGNAL_PAIR; identical to RF's map)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "char": " ",
+      "charSource": "RF",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "Func mark",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0x04",
+      "description": "---",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "byte": "0x05",
+      "description": "degree sign",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "byte": "0x06",
+      "description": "ellipsis (…)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "byte": "0x07",
+      "description": "ellipsis (...)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "byte": "0x08",
+      "description": "AM",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "byte": "0x09",
+      "description": "(TAB)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "byte": "0x0A",
+      "description": "(LF)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "byte": "0x0B",
+      "description": "AM",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "byte": "0x0C",
+      "description": "FM",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "byte": "0x0D",
+      "description": "(CR)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "byte": "0x0E",
+      "description": "FM",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "byte": "0x0F",
+      "description": "NFM",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "byte": "0x10",
+      "description": "---",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "byte": "0x11",
+      "description": "---",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "byte": "0x12",
+      "description": "---",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "byte": "0x13",
+      "description": "---",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "byte": "0x14",
+      "description": "F(NFM)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        },
+        {
+          "ref": "RF",
+          "file": "apps/web/src/live/model/replica.ts (GLYPHS, SIGNAL_PAIR)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/web/app.js (GLYPHS, SIGNAL_PAIR; identical to RF's map)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "char": "F",
+      "charSource": "RF",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "narrow FM 'F' (14 15 = NFM pair)",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0x15",
+      "description": "M(NFM)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        },
+        {
+          "ref": "RF",
+          "file": "apps/web/src/live/model/replica.ts (GLYPHS, SIGNAL_PAIR)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/web/app.js (GLYPHS, SIGNAL_PAIR; identical to RF's map)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "char": "M",
+      "charSource": "RF",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "narrow FM 'M'",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0x16",
+      "description": "B(FMB)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "byte": "0x17",
+      "description": "Volume/Squelch mark 1",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "byte": "0x18",
+      "description": "Volume/Squelch mark 2",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        },
+        {
+          "ref": "RF",
+          "file": "apps/web/src/live/model/replica.ts (GLYPHS, SIGNAL_PAIR)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/web/app.js (GLYPHS, SIGNAL_PAIR; identical to RF's map)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "char": "░",
+      "charSource": "RF",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "replay bar (empty cell)",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0x19",
+      "description": "Volume/Squelch mark 3",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        },
+        {
+          "ref": "RF",
+          "file": "apps/web/src/live/model/replica.ts (GLYPHS, SIGNAL_PAIR)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/web/app.js (GLYPHS, SIGNAL_PAIR; identical to RF's map)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "char": "░",
+      "charSource": "RF",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "replay bar (last empty cell)",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0x1A",
+      "description": "up arrow (↑)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        },
+        {
+          "ref": "RF",
+          "file": "apps/web/src/live/model/replica.ts (GLYPHS, SIGNAL_PAIR)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/web/app.js (GLYPHS, SIGNAL_PAIR; identical to RF's map)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "char": "▲",
+      "charSource": "RF",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "scan direction up",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0x1B",
+      "description": "up arrow (↑)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        },
+        {
+          "ref": "RF",
+          "file": "apps/web/src/live/model/replica.ts (GLYPHS, SIGNAL_PAIR)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/web/app.js (GLYPHS, SIGNAL_PAIR; identical to RF's map)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "char": " ",
+      "charSource": "RF",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "scan direction up",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0x1C",
+      "description": "down arrow (↓)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        },
+        {
+          "ref": "RF",
+          "file": "apps/web/src/live/model/replica.ts (GLYPHS, SIGNAL_PAIR)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/web/app.js (GLYPHS, SIGNAL_PAIR; identical to RF's map)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "char": "▼",
+      "charSource": "RF",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "scan direction down",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0x1D",
+      "description": "down arrow (↓)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        },
+        {
+          "ref": "RF",
+          "file": "apps/web/src/live/model/replica.ts (GLYPHS, SIGNAL_PAIR)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/web/app.js (GLYPHS, SIGNAL_PAIR; identical to RF's map)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "char": " ",
+      "charSource": "RF",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "scan direction down",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0x1E",
+      "description": "T-1",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "byte": "0x1F",
+      "description": "T-2",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "byte": "0x20",
+      "description": " ",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": " ",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x21",
+      "description": "!",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": "!",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x22",
+      "description": "\"",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": "\"",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x23",
+      "description": "#",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": "#",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x24",
+      "description": "$",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": "$",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x25",
+      "description": "%",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": "%",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x26",
+      "description": "&",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": "&",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x27",
+      "description": "'",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": "'",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x28",
+      "description": "(",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": "(",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x29",
+      "description": ")",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": ")",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x2A",
+      "description": "*",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": "*",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x2B",
+      "description": "+",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": "+",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x2C",
+      "description": ",",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": ",",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x2D",
+      "description": "-",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": "-",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x2E",
+      "description": ".",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": ".",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x2F",
+      "description": "/",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": "/",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x30",
+      "description": "0",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": "0",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x31",
+      "description": "1",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": "1",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x32",
+      "description": "2",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": "2",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x33",
+      "description": "3",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": "3",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x34",
+      "description": "4",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": "4",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x35",
+      "description": "5",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": "5",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x36",
+      "description": "6",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": "6",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x37",
+      "description": "7",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": "7",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x38",
+      "description": "8",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": "8",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x39",
+      "description": "9",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": "9",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x3A",
+      "description": ":",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": ":",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x3B",
+      "description": ";",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": ";",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x3C",
+      "description": "<",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": "<",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x3D",
+      "description": "=",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": "=",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x3E",
+      "description": ">",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": ">",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x3F",
+      "description": "?",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        }
+      ],
+      "char": "?",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x40",
+      "description": "@",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "@",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x41",
+      "description": "A",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "A",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x42",
+      "description": "B",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "B",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x43",
+      "description": "C",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "C",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x44",
+      "description": "D",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "D",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x45",
+      "description": "E",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "E",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x46",
+      "description": "F",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "F",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x47",
+      "description": "G",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "G",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x48",
+      "description": "H",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "H",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x49",
+      "description": "I",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "I",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x4A",
+      "description": "J",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "J",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x4B",
+      "description": "K",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "K",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x4C",
+      "description": "L",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "L",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x4D",
+      "description": "M",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "M",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x4E",
+      "description": "N",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "N",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x4F",
+      "description": "O",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "O",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x50",
+      "description": "P",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "P",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x51",
+      "description": "Q",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "Q",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x52",
+      "description": "R",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "R",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x53",
+      "description": "S",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "S",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x54",
+      "description": "T",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "T",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x55",
+      "description": "U",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "U",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x56",
+      "description": "V",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "V",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x57",
+      "description": "W",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "W",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x58",
+      "description": "X",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "X",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x59",
+      "description": "Y",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "Y",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x5A",
+      "description": "Z",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "Z",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x5B",
+      "description": "[",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "[",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x5C",
+      "description": "\\",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "\\",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x5D",
+      "description": "]",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "]",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x5E",
+      "description": "^",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "^",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x5F",
+      "description": "_",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "_",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x60",
+      "description": "`",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "`",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x61",
+      "description": "a",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "a",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x62",
+      "description": "b",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "b",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x63",
+      "description": "c",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "c",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x64",
+      "description": "d",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "d",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x65",
+      "description": "e",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "e",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x66",
+      "description": "f",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "f",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x67",
+      "description": "g",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "g",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x68",
+      "description": "h",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "h",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x69",
+      "description": "i",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "i",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x6A",
+      "description": "j",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "j",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x6B",
+      "description": "k",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "k",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x6C",
+      "description": "l",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "l",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x6D",
+      "description": "m",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "m",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x6E",
+      "description": "n",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "n",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x6F",
+      "description": "o",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "o",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x70",
+      "description": "p",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "p",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x71",
+      "description": "q",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "q",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x72",
+      "description": "r",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "r",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x73",
+      "description": "s",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "s",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x74",
+      "description": "t",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "t",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x75",
+      "description": "u",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "u",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x76",
+      "description": "v",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "v",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x77",
+      "description": "w",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 3
+        }
+      ],
+      "char": "w",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x78",
+      "description": "x",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        }
+      ],
+      "char": "x",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x79",
+      "description": "y",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        }
+      ],
+      "char": "y",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x7A",
+      "description": "z",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        }
+      ],
+      "char": "z",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x7B",
+      "description": "{",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        }
+      ],
+      "char": "{",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x7C",
+      "description": "|",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        }
+      ],
+      "char": "|",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x7D",
+      "description": "}",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        }
+      ],
+      "char": "}",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x7E",
+      "description": "~",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        }
+      ],
+      "char": "~",
+      "kind": "ascii"
+    },
+    {
+      "byte": "0x7F",
+      "description": "(blank in the spec)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "byte": "0x80",
+      "description": "(blank)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "CC-Meter"
+    },
+    {
+      "byte": "0x81",
+      "description": "Close Call",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "CC-Meter"
+    },
+    {
+      "byte": "0x82",
+      "description": "Close Call",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "CC-Meter"
+    },
+    {
+      "byte": "0x83",
+      "description": "Battery Low",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "CC-Meter"
+    },
+    {
+      "byte": "0x84",
+      "description": "Battery Low",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "CC-Meter"
+    },
+    {
+      "byte": "0x85",
+      "description": "Key Pad Lock",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "CC-Meter"
+    },
+    {
+      "byte": "0x86",
+      "description": "Key Pad Lock",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "CC-Meter"
+    },
+    {
+      "byte": "0x87",
+      "description": "(blank)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "CC-Meter"
+    },
+    {
+      "byte": "0x88",
+      "description": "(blank)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "byte": "0x89",
+      "description": "CC DND icon",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0x8A",
+      "description": "CC DND icon",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0x8B",
+      "description": "REC",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "secondTable": "(blank)",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "REC, seen on line 16 of STS",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0x8C",
+      "description": "REC",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "secondTable": "(blank)",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "REC, seen on line 16",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0x8D",
+      "description": "REC",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "secondTable": "(blank)",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "REC, seen on line 16",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0x8E",
+      "description": "REC",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0x8F",
+      "description": "REC",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0x90",
+      "description": "REC",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0x91",
+      "description": "(blank)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "byte": "0x92",
+      "description": "Priority Channel",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        },
+        {
+          "ref": "RF",
+          "file": "apps/web/src/live/model/replica.ts (GLYPHS, SIGNAL_PAIR)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/web/app.js (GLYPHS, SIGNAL_PAIR; identical to RF's map)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "secondTable": "(blank)",
+      "char": "▲",
+      "charSource": "RF",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "Priority Channel glyph: the reverse-video P of the P-Channel display item, seen after NFM while receiving (corrected 2026-10-02 from an earlier 'list arrows' reading)",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      },
+      "erratum": "RadioFreq's replica.ts (and the mirrored app.js) still draw 0x92 as ▲ and 0x94 as ▼ from the stale 'list arrows' reading; FONT p.4 says Priority Channel (0x92-0x93) and AVOID (0x94-0x97)."
+    },
+    {
+      "byte": "0x93",
+      "description": "Priority Channel",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        },
+        {
+          "ref": "RF",
+          "file": "apps/web/src/live/model/replica.ts (GLYPHS, SIGNAL_PAIR)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/web/app.js (GLYPHS, SIGNAL_PAIR; identical to RF's map)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "secondTable": "(blank)",
+      "char": " ",
+      "charSource": "RF",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "Priority Channel glyph, second cell",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      },
+      "erratum": "RadioFreq's replica.ts (and the mirrored app.js) still draw 0x92 as ▲ and 0x94 as ▼ from the stale 'list arrows' reading; FONT p.4 says Priority Channel (0x92-0x93) and AVOID (0x94-0x97)."
+    },
+    {
+      "byte": "0x94",
+      "description": "AVOID",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        },
+        {
+          "ref": "RF",
+          "file": "apps/web/src/live/model/replica.ts (GLYPHS, SIGNAL_PAIR)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/web/app.js (GLYPHS, SIGNAL_PAIR; identical to RF's map)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "secondTable": "(blank)",
+      "char": "▼",
+      "charSource": "RF",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "AVOID glyph (94-97)",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      },
+      "erratum": "RadioFreq's replica.ts (and the mirrored app.js) still draw 0x92 as ▲ and 0x94 as ▼ from the stale 'list arrows' reading; FONT p.4 says Priority Channel (0x92-0x93) and AVOID (0x94-0x97)."
+    },
+    {
+      "byte": "0x95",
+      "description": "AVOID",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        },
+        {
+          "ref": "RF",
+          "file": "apps/web/src/live/model/replica.ts (GLYPHS, SIGNAL_PAIR)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/web/app.js (GLYPHS, SIGNAL_PAIR; identical to RF's map)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "secondTable": "(blank)",
+      "char": " ",
+      "charSource": "RF",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "AVOID glyph",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      },
+      "erratum": "RadioFreq's replica.ts (and the mirrored app.js) still draw 0x92 as ▲ and 0x94 as ▼ from the stale 'list arrows' reading; FONT p.4 says Priority Channel (0x92-0x93) and AVOID (0x94-0x97)."
+    },
+    {
+      "byte": "0x96",
+      "description": "AVOID",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "secondTable": "(blank)",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "AVOID glyph",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0x97",
+      "description": "AVOID",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "secondTable": "(blank)",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "AVOID glyph",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0x98",
+      "description": "T-Avoid",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0x99",
+      "description": "T-Avoid",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0x9A",
+      "description": "T-Avoid",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0x9B",
+      "description": "T-Avoid",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0x9C",
+      "description": "HOLD",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "FRAME"
+    },
+    {
+      "byte": "0x9D",
+      "description": "HOLD",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0x9E",
+      "description": "HOLD",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0x9F",
+      "description": "HOLD",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xA0",
+      "description": "Priority Mode",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "CC-LongMeter"
+    },
+    {
+      "byte": "0xA1",
+      "description": "Priority Mode",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "CC-LongMeter"
+    },
+    {
+      "byte": "0xA2",
+      "description": "Priority Mode",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "CC-LongMeter"
+    },
+    {
+      "byte": "0xA3",
+      "description": "Priority DND",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "CC-LongMeter"
+    },
+    {
+      "byte": "0xA4",
+      "description": "Priority DND",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "CC-LongMeter"
+    },
+    {
+      "byte": "0xA5",
+      "description": "Priority DND",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "CC-LongMeter"
+    },
+    {
+      "byte": "0xA6",
+      "description": "Signal Level 1",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "CC-LongMeter"
+    },
+    {
+      "byte": "0xA7",
+      "description": "Signal Level 2",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 10
+        }
+      ],
+      "secondTable": "CC-LongMeter"
+    },
+    {
+      "byte": "0xA8",
+      "description": "Signal Level 3",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        },
+        {
+          "ref": "RF",
+          "file": "apps/web/src/live/model/replica.ts (GLYPHS, SIGNAL_PAIR)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/web/app.js (GLYPHS, SIGNAL_PAIR; identical to RF's map)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "secondTable": "(blank)",
+      "char": "▁",
+      "charSource": "RF",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "signal bar, seen on line 1 of STS",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0xA9",
+      "description": "Signal Level 3",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        },
+        {
+          "ref": "RF",
+          "file": "apps/web/src/live/model/replica.ts (GLYPHS, SIGNAL_PAIR)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/web/app.js (GLYPHS, SIGNAL_PAIR; identical to RF's map)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "secondTable": "(blank)",
+      "char": "▂",
+      "charSource": "RF",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "signal bar, seen on line 1 of STS",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0xAA",
+      "description": "Signal Level 4",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        },
+        {
+          "ref": "RF",
+          "file": "apps/web/src/live/model/replica.ts (GLYPHS, SIGNAL_PAIR)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/web/app.js (GLYPHS, SIGNAL_PAIR; identical to RF's map)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "secondTable": "(blank)",
+      "char": "▃",
+      "charSource": "RF",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "signal bars A8-AF",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0xAB",
+      "description": "Signal Level 4",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        },
+        {
+          "ref": "RF",
+          "file": "apps/web/src/live/model/replica.ts (GLYPHS, SIGNAL_PAIR)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/web/app.js (GLYPHS, SIGNAL_PAIR; identical to RF's map)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "secondTable": "(blank)",
+      "char": "▅",
+      "charSource": "RF",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "signal bars A8-AF",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0xAC",
+      "description": "Signal Level 5",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        },
+        {
+          "ref": "RF",
+          "file": "apps/web/src/live/model/replica.ts (GLYPHS, SIGNAL_PAIR)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/web/app.js (GLYPHS, SIGNAL_PAIR; identical to RF's map)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "secondTable": "(blank)",
+      "char": "▆",
+      "charSource": "RF",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "signal bars A8-AF",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0xAD",
+      "description": "Signal Level 5",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        },
+        {
+          "ref": "RF",
+          "file": "apps/web/src/live/model/replica.ts (GLYPHS, SIGNAL_PAIR)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/web/app.js (GLYPHS, SIGNAL_PAIR; identical to RF's map)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "secondTable": "(blank)",
+      "char": "█",
+      "charSource": "RF",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "signal bars A8-AF",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0xAE",
+      "description": "Active CH Indicator",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        },
+        {
+          "ref": "RF",
+          "file": "apps/web/src/live/model/replica.ts (GLYPHS, SIGNAL_PAIR)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/web/app.js (GLYPHS, SIGNAL_PAIR; identical to RF's map)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "secondTable": "(blank)",
+      "char": "█",
+      "charSource": "RF",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "signal bars A8-AF",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0xAF",
+      "description": "Active CH Indicator",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        },
+        {
+          "ref": "RF",
+          "file": "apps/web/src/live/model/replica.ts (GLYPHS, SIGNAL_PAIR)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/web/app.js (GLYPHS, SIGNAL_PAIR; identical to RF's map)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "secondTable": "(blank)",
+      "char": "█",
+      "charSource": "RF",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "signal bars A8-AF",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0xB0",
+      "description": "Active CH Indicator",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xB1",
+      "description": "IFX",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xB2",
+      "description": "IFX",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xB3",
+      "description": "IFX",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xB4",
+      "description": "Active CH Indicator",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xB5",
+      "description": "GPS",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xB6",
+      "description": "GPS",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xB7",
+      "description": "GPS",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xB8",
+      "description": "(blank)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "byte": "0xB9",
+      "description": "MUTE",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xBA",
+      "description": "MUTE",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xBB",
+      "description": "NAC:",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xBC",
+      "description": "NAC:",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xBD",
+      "description": "NAC:",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xBE",
+      "description": "(blank)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "byte": "0xBF",
+      "description": "(blank)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "byte": "0xC0",
+      "description": "WiFi X",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xC1",
+      "description": "WiFi X",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xC2",
+      "description": "WiFi-1",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xC3",
+      "description": "WiFi-1",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xC4",
+      "description": "WiFi-2",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "double right arrow (⇒)"
+    },
+    {
+      "byte": "0xC5",
+      "description": "WiFi-2",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "double right arrow (⇒)"
+    },
+    {
+      "byte": "0xC6",
+      "description": "WiFi-3",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "left arrow (←)"
+    },
+    {
+      "byte": "0xC7",
+      "description": "WiFi-3",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "left arrow (←)"
+    },
+    {
+      "byte": "0xC8",
+      "description": "SCR",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "<"
+    },
+    {
+      "byte": "0xC9",
+      "description": "SCR",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "<"
+    },
+    {
+      "byte": "0xCA",
+      "description": "SCR",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "<"
+    },
+    {
+      "byte": "0xCB",
+      "description": "(blank)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "<"
+    },
+    {
+      "byte": "0xCC",
+      "description": "(blank)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "<"
+    },
+    {
+      "byte": "0xCD",
+      "description": "REP",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "<"
+    },
+    {
+      "byte": "0xCE",
+      "description": "REP",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "<"
+    },
+    {
+      "byte": "0xCF",
+      "description": "REP",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xD0",
+      "description": "Close Call ('Call Call' in the extraction)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "secondTable": ">",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "Func soft-key labels (D0-D8) while Func is active",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0xD1",
+      "description": "Close Call ('Call Call' in the extraction)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "secondTable": ">",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "Func soft-key labels (D0-D8) while Func is active",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0xD2",
+      "description": "Close Call ('Call Call' in the extraction)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "secondTable": ">",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "Func soft-key labels (D0-D8) while Func is active",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0xD3",
+      "description": "Close Call ('Call Call' in the extraction)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "secondTable": ">",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "Func soft-key labels (D0-D8) while Func is active",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0xD4",
+      "description": "Close Call ('Call Call' in the extraction)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "secondTable": ">",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "Func soft-key labels (D0-D8) while Func is active",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0xD5",
+      "description": "Close Call ('Call Call' in the extraction)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "secondTable": ">",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "Func soft-key labels (D0-D8) while Func is active",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0xD6",
+      "description": "Close Call ('Call Call' in the extraction)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "secondTable": ">",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "Func soft-key labels (D0-D8) while Func is active",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0xD7",
+      "description": "Close Call ('Call Call' in the extraction)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 11
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "secondTable": "(blank)",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "Func soft-key labels (D0-D8) while Func is active",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0xD8",
+      "description": "Close Call ('Call Call' in the extraction)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "secondTable": "to Scan",
+      "measured": {
+        "model": "SDS100",
+        "firmware": "1.23.15",
+        "date": "2026-09-29",
+        "note": "Func soft-key labels (D0-D8) while Func is active",
+        "source": {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      }
+    },
+    {
+      "byte": "0xD9",
+      "description": "Close Call Bar L (printed as a second 0xD8 entry)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "to Scan"
+    },
+    {
+      "byte": "0xDA",
+      "description": "Close Call Bar R (printed as a third 0xD8 entry)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "to Scan"
+    },
+    {
+      "byte": "0xDB",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "to Scan"
+    },
+    {
+      "byte": "0xDC",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "to Scan"
+    },
+    {
+      "byte": "0xDD",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "to Scan"
+    },
+    {
+      "byte": "0xDE",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "to Scan"
+    },
+    {
+      "byte": "0xDF",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "to Scan"
+    },
+    {
+      "byte": "0xE0",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xE1",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xE2",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xE3",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xE4",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xE5",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xE6",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xE7",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xE8",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xE9",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xEA",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xEB",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xEC",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xED",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xEE",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xEF",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xF0",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xF1",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xF2",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xF3",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xF4",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xF5",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xF6",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xF7",
+      "description": "(blank; the spec prints only 0xE0, 0xE8 and 0xF0 as empty rows)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xF8",
+      "description": "BAR L4",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xF9",
+      "description": "BAR L4R1",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xFA",
+      "description": "BAR L4R2",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xFB",
+      "description": "BAR L4R3",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xFC",
+      "description": "BAR L4R4",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        },
+        {
+          "ref": "FONT",
+          "page": 12
+        }
+      ],
+      "secondTable": "(blank)"
+    },
+    {
+      "byte": "0xFD",
+      "description": "(blank)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "byte": "0xFE",
+      "description": "(blank)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "byte": "0xFF",
+      "description": "(blank)",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 6
+        }
+      ]
+    }
+  ],
+  "signalMeter": {
+    "fontLevels": {
+      "0xA6": "Signal Level 1",
+      "0xA7": "Signal Level 2",
+      "0xA8 0xA9": "Signal Level 3",
+      "0xAA 0xAB": "Signal Level 4",
+      "0xAC 0xAD": "Signal Level 5",
+      "0xAE 0xAF 0xB0 0xB4": "Active CH Indicator"
+    },
+    "rfPairs": "SIGNAL_PAIR matches [A8|AA|AC|AE][A9|AB|AD|AF]: four two-byte cells read as the bar meter, drawn ▁▂ ▃▅ ▆█ ██",
+    "measured": "0xa8 0xa9 appear together on STS line 1 (31 reads, never splitting a frame); A8-AF read as signal bars in the 2026-09-29 session",
+    "openQuestion": "FONT names 0xAE/0xAF 'Active CH Indicator' and 0xA6/0xA7 single-cell levels 1 and 2, while RF treats AE/AF as the top pair of the meter and ignores A6/A7. Which reading matches the screen is unverified.",
+    "sources": [
+      {
+        "ref": "FONT",
+        "page": 4
+      },
+      {
+        "ref": "RF",
+        "file": "apps/web/src/live/model/replica.ts (GLYPHS, SIGNAL_PAIR)"
+      },
+      {
+        "ref": "RESEARCH",
+        "file": "../src/uniden_sds/web/app.js (GLYPHS, SIGNAL_PAIR; identical to RF's map)"
+      },
+      {
+        "ref": "RESEARCH",
+        "file": "../NEXT.md"
+      },
+      {
+        "ref": "RESEARCH",
+        "file": "sources/sds100-observed.json"
+      }
+    ]
+  },
+  "volumeSquelchBar": {
+    "cells": {
+      "0x01": "filled cell (FONT: ■)",
+      "0x18": "empty cell (FONT: Volume/Squelch mark 2)",
+      "0x19": "last empty cell (FONT: Volume/Squelch mark 3)",
+      "0x17": "Volume/Squelch mark 1 (FONT); not in RF's map"
+    },
+    "measured": "01 / 18 19 observed as the replay bar on the SDS100 (2026-09-29); RF draws 0x01 █ and 0x18/0x19 ░",
+    "sources": [
+      {
+        "ref": "FONT",
+        "page": 2
+      },
+      {
+        "ref": "RF",
+        "file": "apps/web/src/live/model/replica.ts (GLYPHS, SIGNAL_PAIR)"
+      },
+      {
+        "ref": "RESEARCH",
+        "file": "sources/sds100-observed.json"
+      }
+    ]
+  },
+  "priorityAndAvoid": {
+    "0x92 0x93": "Priority Channel (two cells); the owner saw a 'P' after NFM while receiving",
+    "0x94-0x97": "AVOID (four cells)",
+    "0x98-0x9B": "T-Avoid",
+    "0x9C-0x9F": "HOLD",
+    "sources": [
+      {
+        "ref": "FONT",
+        "page": 4
+      },
+      {
+        "ref": "RESEARCH",
+        "file": "sources/sds100-observed.json"
+      }
+    ]
+  },
+  "errata": [
+    {
+      "where": "scripts/test_serial.mjs line 39",
+      "text": "the comment says '0x92 0x93 is a list arrow'; FONT p.4 names 0x92-0x93 Priority Channel and 0x94-0x97 AVOID (corrected in the observations 2026-10-02). The test's point, that 0x80-0x9F must decode as latin-1, stands.",
+      "sources": [
+        {
+          "ref": "RESEARCH",
+          "file": "../scripts/test_serial.mjs"
+        },
+        {
+          "ref": "FONT",
+          "page": 4
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ]
+    },
+    {
+      "where": "RadioFreq replica.ts and app.js GLYPHS",
+      "text": "0x92 drawn as ▲ and 0x94 as ▼ (the same stale reading).",
+      "sources": [
+        {
+          "ref": "RF",
+          "file": "apps/web/src/live/model/replica.ts (GLYPHS, SIGNAL_PAIR)"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/web/app.js (GLYPHS, SIGNAL_PAIR; identical to RF's map)"
+        }
+      ]
+    },
+    {
+      "where": "FONT p.5",
+      "text": "three consecutive entries are printed as 0xD8 (Close Call, Close Call Bar L, Close Call Bar R); read here as 0xD8, 0xD9, 0xDA.",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "where": "FONT p.2 and p.7",
+      "text": "0x06 and 0x07 are both an ellipsis; 0x08/0x0B are both AM and 0x0C/0x0E both FM, presumably the two halves of a two-cell glyph.",
+      "sources": [
+        {
+          "ref": "FONT",
+          "page": 2
+        },
+        {
+          "ref": "FONT",
+          "page": 7
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "ref": "FONT",
+      "page": 2
+    },
+    {
+      "ref": "FONT",
+      "page": 3
+    },
+    {
+      "ref": "FONT",
+      "page": 4
+    },
+    {
+      "ref": "FONT",
+      "page": 5
+    },
+    {
+      "ref": "FONT",
+      "page": 6
+    },
+    {
+      "ref": "FONT",
+      "page": 10
+    },
+    {
+      "ref": "FONT",
+      "page": 11
+    },
+    {
+      "ref": "FONT",
+      "page": 12
+    },
+    {
+      "ref": "RF",
+      "file": "apps/web/src/live/model/replica.ts (GLYPHS, SIGNAL_PAIR)"
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "../src/uniden_sds/web/app.js (GLYPHS, SIGNAL_PAIR; identical to RF's map)"
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "sources/sds100-observed.json"
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "../NEXT.md"
+    },
+    {
+      "ref": "RADIO",
+      "date": "2026-09-29",
+      "firmware": "1.23.15"
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "../scripts/test_serial.mjs"
+    }
+  ]
+}

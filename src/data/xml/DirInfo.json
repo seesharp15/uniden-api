@@ -1,0 +1,208 @@
+{
+  "document": "DirInfo",
+  "title": "SD card directory listing (DIR, preliminary)",
+  "commands": [
+    "DIR"
+  ],
+  "relatedCommands": {
+    "FTX": "File transmit (write a file to the card), PLAN017 pp.8-9, marked Delete",
+    "FPR": "File Prepare Reception, PLAN017 p.9, marked Delete",
+    "FRX": "File Receive, PLAN017 p.9, marked Delete"
+  },
+  "confidence": "inferred",
+  "status": "preliminary",
+  "summary": "The XML document the 2015 BCDx36HP command plan defined for DIR: a <DirInfo> root with <DIR> and <FILE> children for one path of the SD card. The plan marks the command for deletion, no released specification carries it, and the SDS100 refuses it with NG.",
+  "request": {
+    "pattern": "DIR,<path>",
+    "fields": [
+      {
+        "name": "path",
+        "type": "path",
+        "maxLength": 260,
+        "notes": [
+          "'Up to 260 characters. (/BCDx36HP/XXX/XXX...)' [PLAN017 p.9]"
+        ]
+      }
+    ],
+    "requires": [
+      "program-mode"
+    ],
+    "notes": [
+      "'This command is valid only in PRG Mode' [PLAN017 p.10]"
+    ]
+  },
+  "envelope": {
+    "header": "DIR,<XML>,",
+    "prolog": "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
+    "root": "DirInfo",
+    "example": "<DirInfo>\n<DIR Name=\"favorites_lists\"  Date=\"2013/07/22_19:03:00\"/>\n  <DIR Name=\"HPDB\" Date=\"2013/12/16_13:54:00\"/>\n  <FILE Name=\"scanner.inf\" Date=\"2013/07/22_19:03:00\" Size=\"83\"/>\n</DirInfo>",
+    "notes": [
+      "Each line ends in CR in the example [PLAN017 p.10]"
+    ]
+  },
+  "sources": [
+    {
+      "ref": "PLAN017",
+      "pages": [
+        3,
+        9,
+        10
+      ]
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "rosetta.md"
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "undocumented-commands.md"
+    }
+  ],
+  "root": {
+    "element": "DirInfo",
+    "attributes": []
+  },
+  "elements": [
+    {
+      "name": "DIR",
+      "title": "A sub-directory",
+      "attributes": [
+        {
+          "name": "Name",
+          "type": "text",
+          "notes": [
+            "Directory name, e.g. favorites_lists, HPDB"
+          ]
+        },
+        {
+          "name": "Date",
+          "type": "string",
+          "format": "YYYY/MM/DD_hh:mm:ss"
+        }
+      ],
+      "presence": {
+        "always": false,
+        "condition": "one per directory in the listed path"
+      },
+      "parent": "DirInfo",
+      "versions": {
+        "PLAN017": "preliminary: listed as command 22 and defined on pp.9-10, but the row and the section are marked 'Delete' together with FTX, FPR, FRX and SUS",
+        "X36": "absent (not in the 27-command list of V1.05)",
+        "RC001": "absent",
+        "RC200": "absent",
+        "RC2": "absent"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "PLAN017",
+          "page": 10
+        }
+      ],
+      "notes": [
+        "Example: <DIR Name=\"favorites_lists\" Date=\"2013/07/22_19:03:00\"/>"
+      ]
+    },
+    {
+      "name": "FILE",
+      "title": "A file",
+      "attributes": [
+        {
+          "name": "Name",
+          "type": "text",
+          "notes": [
+            "File name, e.g. scanner.inf"
+          ]
+        },
+        {
+          "name": "Date",
+          "type": "string",
+          "format": "YYYY/MM/DD_hh:mm:ss"
+        },
+        {
+          "name": "Size",
+          "type": "int",
+          "notes": [
+            "Bytes (example 83)"
+          ]
+        }
+      ],
+      "presence": {
+        "always": false,
+        "condition": "one per file in the listed path"
+      },
+      "parent": "DirInfo",
+      "versions": {
+        "PLAN017": "preliminary: listed as command 22 and defined on pp.9-10, but the row and the section are marked 'Delete' together with FTX, FPR, FRX and SUS",
+        "X36": "absent (not in the 27-command list of V1.05)",
+        "RC001": "absent",
+        "RC200": "absent",
+        "RC2": "absent"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "PLAN017",
+          "page": 10
+        }
+      ],
+      "notes": [
+        "Example: <FILE Name=\"scanner.inf\" Date=\"2013/07/22_19:03:00\" Size=\"83\"/>"
+      ]
+    }
+  ],
+  "versions": {
+    "PLAN017": "preliminary: listed as command 22 and defined on pp.9-10, but the row and the section are marked 'Delete' together with FTX, FPR, FRX and SUS",
+    "X36": "absent (not in the 27-command list of V1.05)",
+    "RC001": "absent",
+    "RC200": "absent",
+    "RC2": "absent"
+  },
+  "models": {
+    "SDS100": {
+      "status": "absent",
+      "note": "DIR and DIR, both answer DIR,NG outside program mode on 1.23.15 (refused, not unrecognised); not yet tried inside program mode (after PRG) or with a path"
+    },
+    "SDS150": {
+      "status": "unknown"
+    },
+    "SDS200": {
+      "status": "unknown"
+    },
+    "BCD436HP": {
+      "status": "unknown",
+      "note": "defined in the 2015 plan, dropped before V1.00 (2015-03-09) or by V1.05"
+    },
+    "BCD536HP": {
+      "status": "unknown"
+    }
+  },
+  "measured": [
+    {
+      "date": "2026-09-28",
+      "model": "SDS100",
+      "firmware": "1.23.15",
+      "note": "DIR -> DIR,NG and DIR, -> DIR,NG on the SDS100 (walk); NG means understood and refused. DIR refuses alongside FPR, FRX and FTX, suggesting a shared precondition (the plan's PRG-mode requirement fits)",
+      "source": {
+        "ref": "RESEARCH",
+        "file": "rosetta.md"
+      }
+    }
+  ],
+  "reported": [],
+  "errata": [
+    "The plan's command list marks DIR, FTX, FPR, FRX (and SUS) 'Delete' [PLAN017 pp.3, 8-11]; the file-transfer group never reached a released spec, and the SDS line transfers files by mass-storage mode (MSM) instead",
+    "The example's first DIR line has two spaces before Date, the second is indented: layout, not grammar [PLAN017 p.10]"
+  ],
+  "notes": [
+    "Confidence is inferred/preliminary: the document shape comes from a draft for a different model line; nothing confirms the SDS firmware implements it",
+    "FTX writes to the card and is the hazardous direction; FPR/FRX read a file out after a checksum handshake [PLAN017 pp.8-9]. Do not probe FTX blind [RESEARCH rosetta.md]",
+    "If DIR can be unlocked it would give SD card read access over serial without the mass-storage reboot [RESEARCH undocumented-commands.md]"
+  ],
+  "openQuestions": [
+    "Does DIR,/ (or DIR with a path) answer inside program mode on the SDS100, as the plan requires?",
+    "Does any BCDx36HP firmware still answer DIR?"
+  ]
+}

@@ -1,21 +1,22 @@
-# `rbt` — rbt
+# `rbt` — Possibly reboot (lower case); untried
 
-rbt.
+Lower-case command reported active on firmware 1.03.01; the name suggests a reboot, but it has not been tried.
 
 | | |
 |---|---|
 | Protocol | remote |
-| Status | undocumented (seed record, not yet reviewed) |
+| Status | undocumented |
 | Confidence | reported |
 | Effect (worst form) | hazardous |
 | Hazard | reboots |
 | Deny list | yes: the library refuses it unless the caller opts in |
+| Reply classes seen | `data` |
 
 ## Models
 
 | Model | Availability | Firmware | Note |
 |---|---|---|---|
-| SDS100 | ◔ reported |  | answered on fw 1.03.01 (rbn's sieve, 2018) |
+| SDS100 | ◔ reported |  | active on 1.03.01 (rbn's 2018 sieve); not retried on 1.23.15 |
 
 ## Forms
 
@@ -23,11 +24,15 @@ rbt.
 
 Effect: **hazardous**
 
+Reply: `(active; reply not recorded)`
+
+- The name reads as reboot; treated as a reboot by default until shown otherwise.
+
 ## Notes
 
-- rbn: lower case
-- Possibly reboot (rbn, fw 1.03.01); untried.
+- Lower case; purpose inferred from the name. Kept on the deny list as a precaution; untried on either firmware here.
 
 ## Sources
 
 - WEB radioreference-forums/sds100-protocol-docs-373083-p1.html (rbn's command sieve, fw 1.03.01)
+- RESEARCH sources/rbn-sieve-fw10301.json

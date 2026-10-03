@@ -1,4 +1,23 @@
 {
   "generated": "2026-10-03",
-  "trees": []
+  "trees": [
+    {
+      "file": "menus/BCD536HP-MT107.json",
+      "model": "BCD536HP",
+      "firmware": "doc-1.07",
+      "nodes": 495
+    },
+    {
+      "file": "menus/SDS100-1.23.15.json",
+      "model": "SDS100",
+      "firmware": "1.23.15",
+      "nodes": 470
+    },
+    {
+      "file": "menus/SDS150-1.00.37.json",
+      "model": "SDS150",
+      "firmware": "1.00.37",
+      "nodes": 271
+    }
+  ]
 }

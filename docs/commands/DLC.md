@@ -1,33 +1,39 @@
 # `DLC` — A counter or flag, possibly download progress
 
-Returns a single value, 0 at rest; purpose unknown.
+Returns a single value, 0 at rest; its purpose is not established.
 
 | | |
 |---|---|
 | Protocol | remote |
-| Status | undocumented (seed record, not yet reviewed) |
+| Status | undocumented |
 | Confidence | inferred |
 | Effect (worst form) | read-only |
+| Reply classes seen | `data`, `ERR` |
 
 ## Models
 
 | Model | Availability | Firmware | Note |
 |---|---|---|---|
-| SDS100 | ● measured | 1.23.15 | answers on the owner's radio (2026-09-28 walk or later session); answered on fw 1.03.01 (rbn's sieve, 2018) |
-| SDS150 | · unknown |  | `DLC,0` while scanning |
+| SDS100 | ● measured | 1.23.15 | DLC,0 at rest; active on 1.03.01 and 1.23.15 |
+| SDS150 | ◔ reported |  | radiocli: DLC,0 while scanning, the first swept name to answer with data |
 
 ## Forms
 
-### `DLC` (main)
+### `DLC` (get)
 
 Effect: **read-only**
 
-Reply: `DLC,0`
+Reply: `DLC,<n>`
+
+| Field | Shape | | Meaning |
+|---|---|---|---|
+| `n` | int | required |  |
+
+- The comma form DLC, answers DLC,ERR.
 
 ## Notes
 
-- undocumented catalog: Returns 0 at rest.… (217 characters; display dump reduced to its shape)
-- open: Read before and after file or firmware operations to see whether it moves (guess: download count) [RESEARCH undocumented-commands.md].
+- The name suggests download complete or count; read it before and after a file command to see whether it moves. Untested.
 
 ## Sources
 

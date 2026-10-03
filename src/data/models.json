@@ -1,4 +1,1886 @@
 {
   "generated": "2026-10-03",
-  "models": []
+  "models": [
+    {
+      "id": "BCD436HP",
+      "name": "Uniden BCD436HP",
+      "family": "x36hp",
+      "unidenNo": "UB376Z",
+      "mdl": [
+        "BCD436HP"
+      ],
+      "mdlNotes": [
+        "X36 p.4 lists BCD536HP and BCD436HP as the MODEL_NAME values. Not measured here."
+      ],
+      "usb": {
+        "vendorId": "unknown",
+        "productId": "unknown",
+        "class": "CDC-ACM",
+        "confidence": "inferred",
+        "note": "Same Windows driver (uniden_usbser.inf, 'Uniden Serial Port (COMx)') as the SDS line; the IDs have not been read from a BCD436HP."
+      },
+      "ports": [
+        {
+          "name": "mini-USB (lower jack under the right-side flap)",
+          "role": "PC connectivity: Mass Storage or Serial Port at the USB prompt; USB power can run the radio without batteries in Serial Port mode only",
+          "confidence": "documented"
+        },
+        {
+          "name": "GPS (4-pin mini plug under the flap)",
+          "role": "NMEA-0183 v3.01 GGA/RMC at 4800 bps from a BC-GPSK or compatible receiver",
+          "confidence": "documented"
+        }
+      ],
+      "transports": [
+        "usb-serial"
+      ],
+      "transportNotes": [
+        "No Wi-Fi: the Wi-Fi dongle and Siren app are BCD536HP features.",
+        "Serial mode is chosen automatically if USB is connected at boot and no key is pressed within 15 s (firmware 1.10.02)."
+      ],
+      "baudRate": 115200,
+      "baudNotes": [
+        "Inferred: Uniden's RH-536HP client opens a COM port for the x36 family and the Set Serial Port menu offers Off, 4800 (GPS default), 9600, 19200, 38400, 57600, 115200 bps. No measured rate for this model."
+      ],
+      "display": {
+        "lines": "unknown",
+        "largeWidth": "unknown",
+        "smallWidth": "unknown",
+        "stsTailFields": 9,
+        "stsTail": [
+          "RSV",
+          "RSV",
+          "RSV",
+          "RSV",
+          "RSV",
+          "RSV",
+          "RSV",
+          "BK_COLOR",
+          "BK_DIMMER"
+        ],
+        "pixels": "192x160 (height x width)",
+        "type": "monochrome dot-matrix with convex lens; one backlight colour",
+        "confidence": "documented",
+        "note": "X36 p.5 gives the STS tail as seven RSV then BK_COLOR and BK_DIMMER, and says STS is 'compatible with old scanner; PSI is better than STS'. It does not state the line widths; Uniden's remote-head client caps a line's attribute string at 36 characters and comments its large-font routine '16x8dot 16char' (RH536 LcdClass.cs), so the widths are unknown here."
+      },
+      "ranges": {
+        "confidence": "unknown",
+        "note": "X36 V1.05 has no VOL or SQL command (27 commands, p.3); volume and squelch are read from the GSI Property attributes and set with KEY. The Property VOL 0-29 or 0-15 and SQL 0-19 or 0-15 ranges on RC2 p.19 are the SDS family's."
+      },
+      "firmware": {
+        "known": [
+          "1.28.15",
+          "1.28.24"
+        ],
+        "latestKnown": "1.28.24",
+        "latestKnownDate": "2025-03-24",
+        "history": [
+          {
+            "version": "1.05.01",
+            "date": "2015-04-28",
+            "change": "Analyze implemented; Close Call hit shown without a prompt; faster conventional scan."
+          },
+          {
+            "version": "1.07.04",
+            "date": "2015-07",
+            "change": "Recording and Discovery fixes."
+          },
+          {
+            "version": "1.08.06",
+            "date": "2015-09-03",
+            "change": "'Added menu navigation support to serial protocol' (MNU/MSI/MSV/MSB); replay duration on menu navigation."
+          },
+          {
+            "version": "1.09.02",
+            "date": "2015-10-27",
+            "change": "Option to turn replay off."
+          },
+          {
+            "version": "1.10.02",
+            "date": "2015-12-04",
+            "change": "ProVoice upgrade; remote EPG command fixed; serial mode chosen automatically at boot with USB connected."
+          },
+          {
+            "version": "1.11.15",
+            "date": "2016-07-27",
+            "change": "DMR upgrade."
+          },
+          {
+            "version": "1.14.00",
+            "date": "2018-03-26",
+            "change": "NXDN/IDAS upgrade; ENC and NAC display."
+          },
+          {
+            "version": "1.15.00",
+            "date": "2018-04-20",
+            "change": "Remote command MSM,nnn: Mass Storage for nnn seconds, then reboot to serial."
+          },
+          {
+            "version": "1.26.00",
+            "date": "2019-04-20",
+            "change": "Housekeeping off on a single site."
+          },
+          {
+            "version": "1.28.14",
+            "date": "2021-06-25",
+            "change": "Revised-hardware housekeeping."
+          },
+          {
+            "version": "1.28.15",
+            "date": "2024-06-12",
+            "change": "NXDN RAN quick save, NXDN4800 after Service Search/Band Scope restart, P25 Phase 2 NAC/UID, OFT timing."
+          },
+          {
+            "version": "1.28.24",
+            "date": "2025-03-24",
+            "change": "DMR Tier 3 multi-block grant; EAS codes SQW, BLU, EWW, SSW, SSA."
+          }
+        ],
+        "note": "One image, no separate Sub version."
+      },
+      "capabilities": {
+        "analysisModes": {
+          "value": [
+            "CURRENT_ACTIVITY",
+            "LCN_MONITOR",
+            "ACTIVITY_LOG",
+            "LCN_FINDER",
+            "SYSTEM_STATUS",
+            "BAND_SCOPE",
+            "RAW_DATA_OUTPUT",
+            "RF_POWER_PLOT"
+          ],
+          "confidence": "documented",
+          "note": "The X36 spec is where Band Scope, Raw Data Output and RF Power Plot come from; RC2 marks them removed in the SDS100."
+        },
+        "bandScopeFrequencyHold": {
+          "value": "BFH planned in PLAN017, deleted before V1.05",
+          "confidence": "documented"
+        },
+        "menuNavigation": {
+          "value": true,
+          "since": "1.08.06",
+          "confidence": "documented"
+        },
+        "massStorageCommand": {
+          "value": "MSM[,nnn]",
+          "since": "1.15.00",
+          "confidence": "documented"
+        },
+        "keypadLock": {
+          "value": "Func + Power; only Channel, Func, Power/Light and the volume knob work",
+          "confidence": "documented"
+        },
+        "wifi": {
+          "value": false,
+          "confidence": "documented"
+        },
+        "recording": {
+          "value": "needs batteries installed",
+          "confidence": "documented"
+        },
+        "chargesWhileOn": {
+          "value": false,
+          "confidence": "documented"
+        },
+        "paidUpgrades": {
+          "value": [
+            "ProVoice (1.10.02)",
+            "DMR/MotoTRBO (1.11.15)",
+            "NXDN (1.14.00)"
+          ],
+          "confidence": "documented"
+        },
+        "battery": {
+          "value": "3 AA alkaline or NiMH, no battery-type switch; 6-14 h",
+          "confidence": "documented"
+        }
+      },
+      "sources": [
+        {
+          "ref": "X36",
+          "page": 1
+        },
+        {
+          "ref": "X36",
+          "page": 3
+        },
+        {
+          "ref": "X36",
+          "page": 4
+        },
+        {
+          "ref": "X36",
+          "page": 5
+        },
+        {
+          "ref": "X36",
+          "page": 36
+        },
+        {
+          "ref": "PLAN017",
+          "page": 4
+        },
+        {
+          "ref": "RH536",
+          "file": "LcdClass.cs"
+        },
+        {
+          "ref": "WEB",
+          "path": "uniden-info/BCD436HPFirmwareUpdate.html"
+        },
+        {
+          "ref": "WEB",
+          "path": "rr-wiki/BCD436HP.html"
+        },
+        {
+          "ref": "WEB",
+          "path": "rr-wiki/SDS100_and_SDS200_FAQ_Page.html"
+        },
+        {
+          "ref": "MARKS",
+          "page": "536_436_536",
+          "section": "usb cable"
+        },
+        {
+          "ref": "MARKS",
+          "page": "536_436_536",
+          "section": "using_gps"
+        },
+        {
+          "ref": "MARKS",
+          "page": "536_436_536",
+          "section": "setup gps"
+        },
+        {
+          "ref": "MARKS",
+          "page": "536_436_536",
+          "section": "keypad_lock"
+        },
+        {
+          "ref": "MARKS",
+          "page": "536_436_536",
+          "section": "recharging"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "hub/notes/web-firmware-history.md"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "hub/notes/marks-x36hp.md"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "hub/notes/web-serial-and-hidden.md"
+        }
+      ],
+      "notes": [
+        "Handheld of the x36HP pair; the SDS100's front panel and menus are functionally identical to it (wiki).",
+        "Key sheet (X36 p.36, BCD436HP column): V is Backlight, Q and T are '(none)', A/B/C are SYSTEM/DEPT/CHAN.",
+        "Uniden calls the x36 protocol documents 'provided as-is and without support'; the Remote Command Plan v0.17 and the Menu Tree Specification are marked internal and preliminary."
+      ]
+    },
+    {
+      "id": "BCD536HP",
+      "name": "Uniden BCD536HP",
+      "family": "x36hp",
+      "unidenNo": "UB375Z",
+      "mdl": [
+        "BCD536HP"
+      ],
+      "mdlNotes": [
+        "X36 p.4 lists BCD536HP and BCD436HP as the MODEL_NAME values. Not measured here."
+      ],
+      "usb": {
+        "vendorId": "unknown",
+        "productId": "unknown",
+        "class": "CDC-ACM",
+        "confidence": "inferred",
+        "note": "Same Windows driver as the rest of the family; IDs not read from a BCD536HP."
+      },
+      "ports": [
+        {
+          "name": "mini-USB (front, under E/yes)",
+          "role": "PC connectivity: Mass Storage or Serial Port at the USB prompt",
+          "confidence": "documented"
+        },
+        {
+          "name": "USB (rear)",
+          "role": "Wi-Fi dongle socket",
+          "confidence": "documented"
+        },
+        {
+          "name": "DB-9 RS-232 (rear)",
+          "role": "GPS input at 4800 bps; the Set Serial Port menu covers the front and rear ports",
+          "confidence": "documented"
+        },
+        {
+          "name": "Wi-Fi dongle",
+          "role": "Infrastructure or Access Point mode (up to 5 clients); the Siren app and Uniden's RH-536HP remote head talk to it on UDP 50536",
+          "confidence": "documented"
+        }
+      ],
+      "transports": [
+        "usb-serial",
+        "rs232",
+        "wifi",
+        "udp-50536",
+        "rtsp"
+      ],
+      "transportNotes": [
+        "The SDS200 Virtual Serial spec says UDP 50536 is used 'for compatibility BCD536HP'; Uniden's RH-536HP mkII client (C# source v0.02.12) uses that port for both discovery and commands.",
+        "RTSP audio over Wi-Fi is reported (ProScan's MediaMTX note covers the BCD536HP and SDS200; the remote head ships a VLC player); not documented in X36.",
+        "Remote control over Wi-Fi arrived with firmware 1.05.01 (2015-04-28) together with Wi-Fi unit firmware update through the scanner."
+      ],
+      "baudRate": 115200,
+      "baudNotes": [
+        "Inferred from the family and the client; the Set Serial Port menu offers Off, 4800 (GPS default), 9600, 19200, 38400, 57600, 115200 bps for both ports."
+      ],
+      "display": {
+        "lines": "unknown",
+        "largeWidth": "unknown",
+        "smallWidth": "unknown",
+        "stsTailFields": 9,
+        "stsTail": [
+          "RSV",
+          "RSV",
+          "RSV",
+          "RSV",
+          "RSV",
+          "RSV",
+          "RSV",
+          "BK_COLOR",
+          "BK_DIMMER"
+        ],
+        "pixels": "64x288 (height x width)",
+        "type": "monochrome dot-matrix, reversible for upside-down mounting; 3-line display mode",
+        "confidence": "documented",
+        "note": "X36 p.5: seven RSV then BK_COLOR and BK_DIMMER; Uniden's own client reads those nine as SQL, MUT, RSV, WAT, LED_1, LED_2, SIG_LVL, BK_COLOR, BK_DIMMER (RH536 Form1.cs). Line widths are not stated; the client caps attribute strings at 36 characters."
+      },
+      "ranges": {
+        "confidence": "unknown",
+        "note": "No VOL or SQL command in X36 V1.05; the RH-536HP client reads VOL and SQL from the GSI Property element and shows S=NN for 3 s while the squelch knob turns."
+      },
+      "firmware": {
+        "known": [
+          "1.28.16",
+          "1.28.24"
+        ],
+        "latestKnown": "1.28.24",
+        "latestKnownDate": "2025-03-24",
+        "history": [
+          {
+            "version": "1.05.01",
+            "date": "2015-04-28",
+            "change": "Remote control over Wi-Fi; Wi-Fi unit firmware update through the scanner."
+          },
+          {
+            "version": "1.06.10",
+            "date": "2015-04-10",
+            "change": "Analyze modes; a USB driver lock-up on some packet lengths fixed."
+          },
+          {
+            "version": "1.08.07",
+            "date": "2015-09-03",
+            "change": "Menu navigation for the Siren protocol."
+          },
+          {
+            "version": "1.10.02",
+            "date": "2015-12-04",
+            "change": "ProVoice; remote EPG command fixed; serial mode auto-selected at boot."
+          },
+          {
+            "version": "1.11.15",
+            "date": "2016-07-27",
+            "change": "DMR upgrade."
+          },
+          {
+            "version": "1.14.00",
+            "date": "2018-03-26",
+            "change": "NXDN/IDAS upgrade."
+          },
+          {
+            "version": "1.15.00",
+            "date": "2018-04-20",
+            "change": "MSM,nnn remote command."
+          },
+          {
+            "version": "1.17",
+            "date": "2018",
+            "change": "Wi-Fi noise fixed."
+          },
+          {
+            "version": "1.28.16",
+            "date": "2022-07-13",
+            "change": "New hardware could not decode 171.2250-173.9875 MHz (fixed)."
+          },
+          {
+            "version": "1.28.24",
+            "date": "2025-03-24",
+            "change": "DMR Tier 3 multi-block grant; EAS codes SQW, BLU, EWW, SSW, SSA."
+          }
+        ],
+        "note": "The 536HP and 436HP lists match unless noted (hub reading of both change logs)."
+      },
+      "capabilities": {
+        "analysisModes": {
+          "value": [
+            "CURRENT_ACTIVITY",
+            "LCN_MONITOR",
+            "ACTIVITY_LOG",
+            "LCN_FINDER",
+            "SYSTEM_STATUS",
+            "BAND_SCOPE",
+            "RAW_DATA_OUTPUT",
+            "RF_POWER_PLOT"
+          ],
+          "confidence": "documented"
+        },
+        "wifi": {
+          "value": true,
+          "confidence": "documented"
+        },
+        "networkDiscovery": {
+          "value": "SUS,UNIDEN,SCANNER broadcast to UDP 50536",
+          "confidence": "documented",
+          "note": "PLAN017 defines SUS; the RH-536HP client broadcasts it to 255.255.255.255:50536 and waits 5 s."
+        },
+        "menuNavigation": {
+          "value": true,
+          "since": "1.08.06",
+          "confidence": "documented"
+        },
+        "massStorageCommand": {
+          "value": "MSM[,nnn]",
+          "since": "1.15.00",
+          "confidence": "documented"
+        },
+        "threeLineDisplay": {
+          "value": true,
+          "confidence": "documented"
+        },
+        "clearAllScanAvoids": {
+          "value": "Func + hold Avoid (536HP only)",
+          "confidence": "documented"
+        },
+        "paidUpgrades": {
+          "value": [
+            "ProVoice (1.10.02)",
+            "DMR/MotoTRBO (1.11.15)",
+            "NXDN (1.14.00)"
+          ],
+          "confidence": "documented"
+        },
+        "vehicleMount": {
+          "value": "DIN-E / ISO",
+          "confidence": "documented"
+        }
+      },
+      "sources": [
+        {
+          "ref": "X36",
+          "page": 1
+        },
+        {
+          "ref": "X36",
+          "page": 3
+        },
+        {
+          "ref": "X36",
+          "page": 4
+        },
+        {
+          "ref": "X36",
+          "page": 5
+        },
+        {
+          "ref": "X36",
+          "page": 36
+        },
+        {
+          "ref": "PLAN017",
+          "page": 4
+        },
+        {
+          "ref": "VSN",
+          "page": 3
+        },
+        {
+          "ref": "RH536",
+          "file": "Form1.cs"
+        },
+        {
+          "ref": "RH536",
+          "file": "LcdClass.cs"
+        },
+        {
+          "ref": "RH536",
+          "file": "SearchUnidenScanner.cs"
+        },
+        {
+          "ref": "RH536",
+          "file": "VirtualSerialClass.cs"
+        },
+        {
+          "ref": "WEB",
+          "path": "uniden-info/BCD536HPFirmwareUpdate.html"
+        },
+        {
+          "ref": "WEB",
+          "path": "rr-wiki/BCD536HP.html"
+        },
+        {
+          "ref": "WEB",
+          "path": "uniden-info/manuals/BCD436HPom.pdf"
+        },
+        {
+          "ref": "WEB",
+          "path": "proscan/Using_MediaMTX_BCD536HP_SDS200_RTSP_Audio.pdf"
+        },
+        {
+          "ref": "MARKS",
+          "page": "536_436_536",
+          "section": "usb cable"
+        },
+        {
+          "ref": "MARKS",
+          "page": "536_436_536",
+          "section": "using_gps"
+        },
+        {
+          "ref": "MARKS",
+          "page": "536_436_536",
+          "section": "WiFi_Setup"
+        },
+        {
+          "ref": "MARKS",
+          "page": "536_436_536",
+          "section": "display"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "hub/notes/web-firmware-history.md"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "hub/notes/marks-x36hp.md"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "hub/notes/web-serial-and-hidden.md"
+        }
+      ],
+      "notes": [
+        "Mobile/base of the x36HP pair. Key sheet (X36 p.36 and RC2 p.37, BCD536HP column): F, >, <, ^ are the rotary knob; V is the VOL knob push; Q is the SQ knob push; T is the SREV service key; A/B/C are SYSTEM/DEPT/CHANNEL; Z and R are the ZIP and RANG keys.",
+        "The RH-536HP mkII client sends ALV every 10 s and PSI,150 every 5 s, uses NewLine CR, 1 MB buffers and 2 s timeouts, and reopens the port on errors."
+      ]
+    },
+    {
+      "id": "HP-1",
+      "name": "Uniden HomePatrol-1",
+      "family": "homepatrol",
+      "mdl": [],
+      "mdlNotes": [
+        "No MDL command: the HomePatrol-1 Remote Control Specification V2.05 is a tab-separated protocol with a decimal byte-sum checksum. RMT<tab>MODEL answers RMT<tab>MODEL<tab>HomePatrol-1<tab>[SUM]; RMT<tab>VERSION answers the firmware, HPDB and help-file versions. The SDS100 still answers the bare RMT and AUF forms (errors 494 and 471 with the checksum check on)."
+      ],
+      "usb": {
+        "vendorId": "unknown",
+        "productId": "unknown",
+        "class": "unknown",
+        "confidence": "unknown",
+        "note": "Serial drivers ship on the microSD card; the IDs are not in any source the hub holds."
+      },
+      "ports": [
+        {
+          "name": "mini-USB",
+          "role": "Mass Storage (Sentinel, database and firmware) or, after the paid Extreme upgrade, Serial mode for audio streaming, raw data output and serial control",
+          "confidence": "documented"
+        },
+        {
+          "name": "GPS",
+          "role": "external NMEA receiver; plugging one in resets the scan range to 0 miles",
+          "confidence": "documented"
+        }
+      ],
+      "transports": [
+        "usb-serial"
+      ],
+      "transportNotes": [
+        "'These remote controls should be used by USB serial port' (HP1). Serial mode is an Extreme-only USB mode, mutually exclusive with Mass Storage.",
+        "The protocol is hp-tab: RMT and AUF command families, fields separated by tabs, a [SUM] checksum field, replies OK or NG."
+      ],
+      "baudRate": "unknown",
+      "baudNotes": [
+        "No rate is stated in the hub's reading of HP1 or Mark's guide."
+      ],
+      "display": {
+        "lines": "unknown",
+        "type": "colour touch screen; the three centre rows are System, Department and Channel; tap a row to hold that level",
+        "stsNote": "The HP-1 STS is a tab-separated status with named fields (…name3, sql, mute, sig_lev, name4, name5), not the 20-line DSP_FORM dump of the SDS/x36 line.",
+        "confidence": "documented"
+      },
+      "ranges": {
+        "volume": [
+          0,
+          15
+        ],
+        "squelch": [
+          0,
+          15
+        ],
+        "confidence": "documented",
+        "note": "RMT VOL and RMT SQL, both 0-15, usable in all modes (HP1 pp.11-12); added in spec V2.02 with GATT, JPM, REC, MUTE and the avoid commands (firmware 2.02, 2012-01-07)."
+      },
+      "firmware": {
+        "known": [
+          "1.02.00",
+          "1.03.01",
+          "2.02",
+          "2.03.01",
+          "2.05.03",
+          "2.06(06)"
+        ],
+        "latestKnown": "2.06(06)",
+        "history": [
+          {
+            "version": "1.02.00",
+            "date": "2010-09-13",
+            "change": "LCD contrast range limited; more than 256 counties per state."
+          },
+          {
+            "version": "1.03.01",
+            "date": "2011-05-12",
+            "change": "Default power-off action; faster power-on; hold fixes."
+          },
+          {
+            "version": "2.00",
+            "date": "unknown",
+            "change": "Extreme upgrade introduced (paid key tied to the ESN)."
+          },
+          {
+            "version": "2.02",
+            "date": "2012-01-07",
+            "change": "New remote commands: volume, squelch, global attenuation, replay, record on/off, mute, avoid system/department/channel; LTR analyze; 128 Discovery sessions."
+          },
+          {
+            "version": "2.03.01",
+            "date": "unknown",
+            "change": "Low-pass filter switch for raw data output, plus a remote command for it."
+          },
+          {
+            "version": "2.05.03",
+            "date": "2014-05-19",
+            "change": "ATTEN and GPS status indication; P25 fixes."
+          },
+          {
+            "version": "2.06(06)",
+            "date": "unknown",
+            "change": "'General performance improvements'; the current HP-1 firmware."
+          }
+        ]
+      },
+      "capabilities": {
+        "serialControl": {
+          "value": "Extreme upgrade only",
+          "confidence": "documented"
+        },
+        "audioFeed": {
+          "value": "AUF command set: audio-file download over USB",
+          "confidence": "documented"
+        },
+        "rawDiscriminatorData": {
+          "value": true,
+          "confidence": "documented"
+        },
+        "p25Phase2": {
+          "value": false,
+          "confidence": "documented"
+        },
+        "analyze": {
+          "value": "LTR analyze added in 2.02 (system status, current activity, LCN monitor, activity log)",
+          "confidence": "documented"
+        },
+        "serviceTypes": {
+          "value": "Custom 1-8 from firmware v2; 'other' added in spec V2.04",
+          "confidence": "documented"
+        }
+      },
+      "sources": [
+        {
+          "ref": "HP1",
+          "page": 2
+        },
+        {
+          "ref": "HP1",
+          "page": 7
+        },
+        {
+          "ref": "HP1",
+          "page": 11
+        },
+        {
+          "ref": "HP1",
+          "page": 12
+        },
+        {
+          "ref": "HP1",
+          "page": 16
+        },
+        {
+          "ref": "WEB",
+          "path": "uniden-info/HomePatrol_HomePatrolUpdates.html"
+        },
+        {
+          "ref": "WEB",
+          "path": "uniden-info/HomePatrol_ExtremeUpdate.html"
+        },
+        {
+          "ref": "WEB",
+          "path": "rr-wiki/HomePatrol-1.html"
+        },
+        {
+          "ref": "MARKS",
+          "page": "HP_HP",
+          "section": "extreme version"
+        },
+        {
+          "ref": "MARKS",
+          "page": "HP_HP",
+          "section": "serial mode"
+        },
+        {
+          "ref": "MARKS",
+          "page": "HP_HP",
+          "section": "display"
+        },
+        {
+          "ref": "MARKS",
+          "page": "HP_HP",
+          "section": "update firmware"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "hub/notes/marks-homepatrol.md"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "hub/notes/web-firmware-history.md"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        }
+      ],
+      "notes": [
+        "The HomePatrol-1 is the ancestor of the family's database-driven model (favorites lists, service types, location); the x36HP merged its features into keypad radios.",
+        "Sentinel for the HP-1 is HomePatrol Sentinel (1.01.01 to 2.03.02), separate from BCDx36HP Sentinel."
+      ]
+    },
+    {
+      "id": "HP-2",
+      "name": "Uniden HomePatrol-2",
+      "family": "homepatrol",
+      "mdl": [],
+      "mdlNotes": [
+        "Unknown. No HomePatrol-2 remote-control document is in the hub; the HP-1 tab protocol (RMT MODEL) presumably applies, and what string it answers is not recorded."
+      ],
+      "usb": {
+        "vendorId": "unknown",
+        "productId": "unknown",
+        "class": "unknown",
+        "confidence": "unknown"
+      },
+      "ports": [
+        {
+          "name": "mini-USB",
+          "role": "DC 5 V supply, charging, Mass Storage for Sentinel, and 'USB audio output and control'; the USB prompt offers DC Supply as well as Mass Storage",
+          "confidence": "documented"
+        },
+        {
+          "name": "GPS",
+          "role": "external NMEA receiver (not included)",
+          "confidence": "documented"
+        }
+      ],
+      "transports": [
+        "usb-serial"
+      ],
+      "transportNotes": [
+        "The wiki lists 'USB Audio output and control' as a feature; Mark's guide says USB audio and control are the Extreme feature set on HP-1/HP-2. Whether the HP-2 needs a separate key is not recorded."
+      ],
+      "baudRate": "unknown",
+      "baudNotes": [
+        "Not in any source the hub holds."
+      ],
+      "display": {
+        "lines": "unknown",
+        "type": "colour touch screen like the HP-1",
+        "confidence": "documented"
+      },
+      "ranges": {
+        "confidence": "unknown",
+        "note": "Presumably the HP-1's RMT VOL/SQL 0-15; untested and undocumented for this model."
+      },
+      "firmware": {
+        "known": [],
+        "latestKnown": "unknown",
+        "history": [],
+        "note": "No HomePatrol-2 firmware change log was found on info.uniden.com (the HomePatrol2 twiki pages return 404). HomePatrol Sentinel 2.03.02 is the version that 'adds support for the HomePatrol 2'."
+      },
+      "capabilities": {
+        "p25Phase2": {
+          "value": true,
+          "confidence": "documented",
+          "note": "APCO 25 Phase II TDMA and X2-TDMA, HP-2 only among the HomePatrols."
+        },
+        "hiddenP25Menu": {
+          "value": "Audio Options, long-press the blank bottom-right area: P25 Filter A/B and P25 Mode",
+          "confidence": "reported"
+        },
+        "unitIdTagging": {
+          "value": true,
+          "confidence": "documented"
+        },
+        "recording": {
+          "value": true,
+          "confidence": "documented"
+        },
+        "battery": {
+          "value": "4 x AA NiMH 2300 mAh; charges from USB, sources under 500 mA only with the radio off",
+          "confidence": "documented"
+        }
+      },
+      "sources": [
+        {
+          "ref": "WEB",
+          "path": "rr-wiki/HomePatrol-2.html"
+        },
+        {
+          "ref": "WEB",
+          "path": "uniden-info/HomePatrol_HomePatrolSentinel.html"
+        },
+        {
+          "ref": "WEB",
+          "path": "rr-wiki/Uniden_Scanner_Test_Modes_for_the_HP_Series_scanners.html"
+        },
+        {
+          "ref": "MARKS",
+          "page": "HP_HP",
+          "section": "Main_Features"
+        },
+        {
+          "ref": "MARKS",
+          "page": "HP_HP",
+          "section": "power"
+        },
+        {
+          "ref": "MARKS",
+          "page": "HP_HP",
+          "section": "extreme version"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "hub/notes/marks-homepatrol.md"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "hub/notes/web-firmware-history.md"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "hub/notes/web-serial-and-hidden.md"
+        }
+      ],
+      "notes": [
+        "Ships with only a mini-USB cable (no AC or car adapter); powered and charged from USB.",
+        "Everything protocol-related for this model is unknown: no remote-control document, no captures, no third-party notes in the hub."
+      ]
+    },
+    {
+      "id": "SDS100",
+      "name": "Uniden SDS100",
+      "family": "sds",
+      "unidenNo": "UB383Z",
+      "mdl": [
+        "SDS100"
+      ],
+      "mdlNotes": [
+        "MDL answers MDL,SDS100 (measured 2026-10-01, firmware 1.23.15). The HomePatrol tab layer also answers RMT MODEL with the model and a number (community capture: RMT MODEL SDS100 1018)."
+      ],
+      "usb": {
+        "vendorId": "0x1965",
+        "productId": "0x001A",
+        "manufacturer": "UNIDEN AMERICA CORP.",
+        "class": "CDC-ACM",
+        "confidence": "measured",
+        "note": "Main-CPU serial port on the mini-USB (Charge) connector. On macOS the cu.usbmodem* name follows the hub socket, and /dev/cu.* allows concurrent opens, so a second process silently steals bytes."
+      },
+      "ports": [
+        {
+          "name": "mini-USB (Charge)",
+          "role": "main CPU serial or mass storage; only this port charges",
+          "usb": {
+            "vendorId": "0x1965",
+            "productId": "0x001A"
+          },
+          "protocols": [
+            "remote",
+            "hp-tab"
+          ],
+          "confidence": "measured"
+        },
+        {
+          "name": "micro-USB (USB1)",
+          "role": "sub-CPU console: single-byte commands, no echo, replies CR-terminated",
+          "usb": {
+            "vendorId": "0x1965",
+            "productId": "0x0019",
+            "product": "SDS100 Serial Port",
+            "manufacturer": "UNIDEN AMERICA CORP.",
+            "bcdDevice": "1.00",
+            "class": "CDC"
+          },
+          "protocols": [
+            "subcpu"
+          ],
+          "confidence": "inferred",
+          "note": "The VID, PID and strings are read from the sub-CPU firmware image's USB descriptor (NXP LPC43xx USB0 through the boot-ROM CDC driver); they have not yet been read off the bus. The community name 'SDS-100 Sub-processor' is not in the image. The console answers only after the host sets line coding, so any terminal program works and the baud rate is irrelevant."
+        },
+        {
+          "name": "GPS input",
+          "role": "NMEA GPS over the USB connector's ID pin (pin 2); pins 3 and 4 carry the serial data",
+          "confidence": "reported",
+          "note": "The GPS baud is the Set Serial Port value (default 4800), which is the same setting that governs the serial port, so GPS at 4800 and fast serial control conflict on one port."
+        }
+      ],
+      "transports": [
+        "usb-serial"
+      ],
+      "transportNotes": [
+        "No UDP, no LAN, no Bluetooth: the SDS100 has no network transport (ProScan author).",
+        "USB mode must be Serial Port at the 'USB Cable Detected' prompt; Mass Storage disables the remote protocol."
+      ],
+      "baudRate": 115200,
+      "baudNotes": [
+        "115200 8-N-1, no flow control, is what ProScan and the owner's library use; the port is USB CDC so the configured rate is generally not enforced.",
+        "Menu Set Up GPS > Set Serial Port offers Off, 4800 (default), 9600, 19200, 38400, 57600, 115200 bps."
+      ],
+      "display": {
+        "lines": 17,
+        "largeWidth": 24,
+        "smallWidth": 30,
+        "stsTailFields": 9,
+        "gstTailFields": 12,
+        "pixels": "240x320",
+        "type": "colour LCD, 147 user-selectable colours for text and background",
+        "confidence": "measured",
+        "note": "STS on the owner's radio returned 17 lines, every DSP_FORM bit predicting its field width exactly (24 large, 30 small). STS frames carry non-ASCII glyph bytes (0xa8 0xa9 on line 1, 0x8b 0x8c 0x8d on line 16) and never split a frame in 31 reads. Browsers decode latin-1 as windows-1252, which mangles 0x80-0x9F."
+      },
+      "ranges": {
+        "volume": [
+          0,
+          15
+        ],
+        "squelch": [
+          0,
+          15
+        ],
+        "confidence": "documented",
+        "note": "VOL,99 is answered VOL,OK and read back as 7 in one session; garbage coerced to 0 in another. Only the field count is checked, so OK is not confirmation."
+      },
+      "firmware": {
+        "known": [
+          "1.03.01",
+          "1.23.15",
+          "1.26.01"
+        ],
+        "latestKnown": "1.26.01",
+        "latestKnownDate": "2026-03-27",
+        "sub": {
+          "known": [
+            "1.03.06"
+          ],
+          "latestKnown": "1.03.15",
+          "latestKnownDate": "2025-10-17"
+        },
+        "ownersRadio": {
+          "main": "1.23.15",
+          "sub": "1.03.06"
+        },
+        "history": [
+          {
+            "version": "1.02.03",
+            "date": "2018-06-01",
+            "change": "First listed release; fewer false TGIDs on DMR."
+          },
+          {
+            "version": "1.03.01",
+            "date": "2018-06-29",
+            "change": "Unit ID Name 1-4 display items; rbn's command sieve ran on this build."
+          },
+          {
+            "version": "1.05.01 / Sub 1.01.05",
+            "date": "2018-08-12",
+            "change": "Site NAC Operation (Use/Ignore)."
+          },
+          {
+            "version": "1.07.00 / Sub 1.02.00",
+            "date": "2019-01-24",
+            "change": "RF high-pass filter option: Global Auto Filter and per-site/department Set Filter."
+          },
+          {
+            "version": "1.07.04",
+            "date": "2019-01-28",
+            "change": "Filter value Off."
+          },
+          {
+            "version": "1.08.05 / Sub 1.02.01",
+            "date": "2019-03-07",
+            "change": "Wide Normal/Invert/Auto filter values; Filter display item; prompt on exiting some modes."
+          },
+          {
+            "version": "1.09.02",
+            "date": "2019-04-05",
+            "change": "Housekeeping off while scanning one site."
+          },
+          {
+            "version": "1.10.00",
+            "date": "2019-04-15",
+            "change": "Current until 2022."
+          },
+          {
+            "version": "1.21.00",
+            "date": "2022-06-29",
+            "change": "2.5 and 3.125 kHz steps; revised hardware."
+          },
+          {
+            "version": "1.23.01 / Sub 1.03.02",
+            "date": "2023-12-21",
+            "change": "Waterfall (paid key); RSSI and signal bars recalibrated; spec V1.01 appends Waterfall."
+          },
+          {
+            "version": "1.23.03",
+            "date": "2023-12-28",
+            "change": "KEY LOCK mode (Func then Power)."
+          },
+          {
+            "version": "1.03.05 Sub",
+            "date": "2024-01-19",
+            "change": "Motorola Type II reception fix."
+          },
+          {
+            "version": "1.23.05",
+            "date": "2024-02-02",
+            "change": "Waterfall IF polarity fix."
+          },
+          {
+            "version": "1.23.07",
+            "date": "2024-03-22",
+            "change": "P25 Phase 2 NAC on voice channels."
+          },
+          {
+            "version": "1.03.06 Sub",
+            "date": "2024-07-11",
+            "change": "Louder Waterfall AM audio; the owner's sub version."
+          },
+          {
+            "version": "1.23.15",
+            "date": "2025-03-24",
+            "change": "DMR Tier 3 multi-block grant; EAS codes SQW, BLU; the owner's main version."
+          },
+          {
+            "version": "1.23.20 / Sub 1.03.15",
+            "date": "2025-10-17",
+            "change": "Headphone L/R Output menu; NAC in System Status; WFM/FMB squelch."
+          },
+          {
+            "version": "1.24.00",
+            "date": "2025-12-20",
+            "change": "P25 IV&D control-channel fix; volume-offset mute."
+          },
+          {
+            "version": "1.26.01",
+            "date": "2026-03-27",
+            "change": "P25 Manual Band Plan Type option; DMR OFT slot selection; GCS refused on this build (sdsctl)."
+          }
+        ],
+        "updateMethod": "Sentinel copies the image to the card in Mass Storage mode; there is no serial update protocol. The main-CPU .bin is encrypted and the key is in the radio."
+      },
+      "capabilities": {
+        "waterfall": {
+          "value": "paid key",
+          "since": "1.23.01",
+          "confidence": "documented"
+        },
+        "analysisModes": {
+          "value": [
+            "CURRENT_ACTIVITY",
+            "LCN_MONITOR",
+            "ACTIVITY_LOG",
+            "LCN_FINDER",
+            "SYSTEM_STATUS"
+          ],
+          "removed": [
+            "BAND_SCOPE",
+            "RAW_DATA_OUTPUT",
+            "RF_POWER_PLOT"
+          ],
+          "confidence": "documented",
+          "note": "RC2 pp.32-33 shade the three legacy modes 'Removed in SDS100'; AST,BAND_SCOPE answers AST,ERR (community). The front panel offers only LCN Finder and System Status."
+        },
+        "chargeStatusCommand": {
+          "value": false,
+          "confidence": "measured",
+          "note": "GCS answers in the ERR/NG class on 1.23.15 (20 of 20) and on 1.26.01 (sdsctl); battery only as the optional GSI Property Battery attribute."
+        },
+        "gsiBatteryAttribute": {
+          "value": "optional",
+          "confidence": "reported"
+        },
+        "keyLock": {
+          "value": true,
+          "since": "1.23.03",
+          "confidence": "documented"
+        },
+        "headphonePhaseMenu": {
+          "value": true,
+          "since": "1.23.20",
+          "confidence": "documented"
+        },
+        "builtInGps": {
+          "value": false,
+          "confidence": "documented"
+        },
+        "bluetooth": {
+          "value": false,
+          "confidence": "documented"
+        },
+        "network": {
+          "value": false,
+          "confidence": "reported"
+        },
+        "recording": {
+          "value": true,
+          "confidence": "documented"
+        },
+        "paidUpgrades": {
+          "value": [
+            "DMR/MotoTRBO",
+            "NXDN",
+            "ProVoice",
+            "Waterfall"
+          ],
+          "confidence": "documented"
+        },
+        "commandBufferBytes": {
+          "value": 256,
+          "confidence": "measured",
+          "note": "256 wire bytes including CR is answered; 257 gets no reply and wedges the link; 258 answers ERR."
+        },
+        "programModeExit": {
+          "value": "power cycle",
+          "confidence": "measured",
+          "note": "PRG enters program mode; EPG answers bare ERR; PRG inside a menu answers PRG,NG."
+        }
+      },
+      "timing": {
+        "roundTripMs": {
+          "median": 4.5,
+          "GSI": 22.8,
+          "STS": 11.1,
+          "bareErr": 1.0
+        },
+        "holdEngageS": 0.25,
+        "systemHoldReleaseS": 2.06,
+        "firmware": "1.23.15",
+        "date": "2026-09-28",
+        "confidence": "measured"
+      },
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 1
+        },
+        {
+          "ref": "RC2",
+          "page": 4
+        },
+        {
+          "ref": "RC2",
+          "page": 12
+        },
+        {
+          "ref": "RC2",
+          "page": 13
+        },
+        {
+          "ref": "RC2",
+          "page": 32
+        },
+        {
+          "ref": "RC2",
+          "page": 33
+        },
+        {
+          "ref": "RC2",
+          "page": 37
+        },
+        {
+          "ref": "RADIO",
+          "date": "2026-09-28",
+          "firmware": "1.23.15"
+        },
+        {
+          "ref": "RADIO",
+          "date": "2026-10-01",
+          "firmware": "1.23.15"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../NEXT.md"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "README.md"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "hub/notes/subcpu-console.md"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "hub/notes/web-firmware-history.md"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "hub/notes/web-serial-and-hidden.md"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "hub/notes/web-features.md"
+        },
+        {
+          "ref": "WEB",
+          "path": "uniden-info/SDS100FirmwareUpdate.html"
+        },
+        {
+          "ref": "WEB",
+          "path": "rr-wiki/SDS100.html"
+        },
+        {
+          "ref": "WEB",
+          "path": "radioreference-forums/sds100-putty-385843-p1.html"
+        },
+        {
+          "ref": "WEB",
+          "path": "radioreference-forums/mystery-usb1-port-372168-p1.html"
+        },
+        {
+          "ref": "WEB",
+          "path": "radioreference-forums/sds100-protocol-docs-373083-p2.html"
+        },
+        {
+          "ref": "SDSCTL",
+          "path": "docs/supported-models.md"
+        },
+        {
+          "ref": "MAN",
+          "page": 26
+        },
+        {
+          "ref": "MARKS",
+          "page": "SDS_100_200",
+          "section": "usb cable"
+        },
+        {
+          "ref": "MARKS",
+          "page": "SDS_100_200",
+          "section": "recharging"
+        }
+      ],
+      "notes": [
+        "The owner's test radio: Main 1.23.15, Sub 1.03.06 (Firmware Version screen, 2026-10-01). The catalog's V1_24_00 was an analysed firmware file, not the radio.",
+        "Front panel and menus are functionally identical to the BCD436HP (wiki); the SDS line is 'the guts of the X36HP series' plus RF filters (Mark's).",
+        "The radio answers OK to arguments it does not understand (MNU,NOPE, VOL,99, GLT,NOPE), so read state back with GSI rather than trusting OK.",
+        "The ESN appears in the owner's captures and notes; it is never copied into these records."
+      ]
+    },
+    {
+      "id": "SDS150",
+      "name": "Uniden SDS150",
+      "family": "sds",
+      "unidenNo": "UB391Z",
+      "mdl": [
+        "SDS150GBT"
+      ],
+      "mdlNotes": [
+        "RC2 p.4 lists SDS150GBT; sdsctl and the radiocli protocol notes saw MDL,SDS150GBT on hardware, and radiocli warns that matching an exact 'SDS150' misses. One radiocli command table instead prints MDL,SDS150 (conflicting; most likely a shorthand). sdsctl normalises the value to SDS150 while keeping the reported string."
+      ],
+      "usb": {
+        "vendorId": "unknown",
+        "productId": "unknown",
+        "class": "CDC-ACM",
+        "confidence": "inferred",
+        "note": "Old SDS100/200 COM-port drivers can conflict with the SDS150 on Windows (delete the hidden Uniden ports and reconnect in Mass Storage), which suggests a different PID; not read from hardware here."
+      },
+      "ports": [
+        {
+          "name": "USB-C",
+          "role": "data and charging; serial control or mass storage",
+          "confidence": "reported"
+        },
+        {
+          "name": "Bluetooth LE",
+          "role": "control and audio relay through Uniden's U/AWARE app; protocol unpublished; no direct Bluetooth audio devices",
+          "confidence": "documented"
+        },
+        {
+          "name": "GPS",
+          "role": "built-in receiver and antenna; Menu > GPS; manual location disables it; the clock is set from GPS",
+          "confidence": "documented"
+        }
+      ],
+      "transports": [
+        "usb-serial",
+        "bluetooth-le"
+      ],
+      "transportNotes": [
+        "Whether BLE carries the same remote-command set is unknown; U/AWARE's protocol is unpublished.",
+        "No native UDP control (sdsctl)."
+      ],
+      "baudRate": 115200,
+      "baudNotes": [
+        "Inferred from the family; radiocli and sdsctl drive it over USB serial. No SDS150-specific rate is documented."
+      ],
+      "display": {
+        "lines": "unknown",
+        "largeWidth": 24,
+        "smallWidth": 30,
+        "stsTailFields": 9,
+        "gstTailFields": 12,
+        "type": "IPS colour LCD, the same 2.02 x 1.54 inch panel size as the SDS100",
+        "confidence": "inferred",
+        "note": "RC2's STS/GST text covers the SDS150 (document scope p.1) without an SDS150 column; GST's LED2 (battery charge LED colour) is SDS150-only (RC2 p.11). The Bluetooth icon and battery current, temperature and USB Vbus voltage are SDS150-only display items."
+      },
+      "ranges": {
+        "volume": [
+          0,
+          15
+        ],
+        "squelch": [
+          0,
+          15
+        ],
+        "confidence": "documented",
+        "note": "RC2 pp.12-13: 0-15 for SDS100/SDS150; sdsctl encodes the same and marks the SDS150 specification-only."
+      },
+      "firmware": {
+        "known": [
+          "1.00.37",
+          "1.00.43",
+          "1.01.02"
+        ],
+        "latestKnown": "1.01.02",
+        "latestKnownDate": "2026-03-27",
+        "sub": {
+          "known": [],
+          "latestKnown": "unknown"
+        },
+        "history": [
+          {
+            "version": "1.00.37",
+            "date": "unknown",
+            "change": "The build radiocli's protocol notes were worked out on (2026-08); VER answered Version 1.00.37."
+          },
+          {
+            "version": "1.00.43",
+            "date": "2025-12-04",
+            "change": "P25 IV&D control-channel, LINK click, ProVoice and handoff fixes (the SDS100/200 1.24.00 set)."
+          },
+          {
+            "version": "1.01.02",
+            "date": "2026-03-27",
+            "change": "P25 Manual Band Plan Type; DMR OFT slot selection; 'Disable While ON' charging option; Celsius battery temperature; no reboot after USB disconnect in Mass Storage fixed; needs Sentinel 3.01.01."
+          }
+        ],
+        "note": "Released Q4 2025 at US$949.99 MSRP (wiki). No Sub version is listed on the SDS150 change-log page."
+      },
+      "capabilities": {
+        "waterfall": {
+          "value": "included",
+          "confidence": "documented",
+          "note": "A paid key on the SDS100/200, included on the SDS150 (Uniden staff)."
+        },
+        "chargeStatusCommand": {
+          "value": true,
+          "confidence": "reported",
+          "note": "GCS works on the SDS150 and returned CST=8 and a sixth field not in the spec (radiocli); sdsctl implements it unverified."
+        },
+        "gstLed2": {
+          "value": true,
+          "confidence": "documented",
+          "note": "Battery charge LED colour, SDS150 only (RC2 p.11)."
+        },
+        "builtInGps": {
+          "value": true,
+          "confidence": "documented"
+        },
+        "bluetooth": {
+          "value": "BLE via U/AWARE",
+          "confidence": "documented",
+          "note": "Bluetooth Options: function enable/disable, name (up to 7 characters after 'SDS150:'), pairing, reset pairings; up to 10 paired names."
+        },
+        "p25TdmaControlChannel": {
+          "value": true,
+          "confidence": "reported",
+          "note": "The SDS150 follows P25 TDMA (Phase 2) control channels; the SDS100/200 follow only FDMA control channels."
+        },
+        "headphonePhaseMenu": {
+          "value": true,
+          "confidence": "documented"
+        },
+        "keepAlive": {
+          "value": "KAL silent as specified",
+          "confidence": "reported",
+          "note": "radiocli on 1.00.37."
+        },
+        "taggedStatus": {
+          "value": "GS2,<tag> echoes a caller tag",
+          "confidence": "reported",
+          "note": "Undocumented; found on the SDS150 by radiocli."
+        },
+        "narrowIfFilter": {
+          "value": true,
+          "confidence": "reported",
+          "note": "The SDS150 manual's Srch/CloCall Opt table lists no Set Filter; whether filter menus remain is to verify."
+        },
+        "battery": {
+          "value": "BT-972, 2x18650, 7000 mAh, 3.6 V; cradle charging",
+          "confidence": "reported"
+        },
+        "recording": {
+          "value": true,
+          "confidence": "documented"
+        }
+      },
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 1
+        },
+        {
+          "ref": "RC2",
+          "page": 4
+        },
+        {
+          "ref": "RC2",
+          "page": 11
+        },
+        {
+          "ref": "RC2",
+          "page": 12
+        },
+        {
+          "ref": "RC2",
+          "page": 13
+        },
+        {
+          "ref": "SDSCTL",
+          "path": "docs/supported-models.md"
+        },
+        {
+          "ref": "SDSCTL",
+          "path": "docs/transports.md"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/readmes/albeebe_radiocli.README.md"
+        },
+        {
+          "ref": "WEB",
+          "path": "rr-wiki/SDS150.html"
+        },
+        {
+          "ref": "WEB",
+          "path": "uniden-info/SDS150FirmwareUpdate.html"
+        },
+        {
+          "ref": "WEB",
+          "path": "uniden-info/manuals/SDS150om.pdf"
+        },
+        {
+          "ref": "WEB",
+          "path": "radioreference-forums/sds150-official-tech-495127-p1.html"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "hub/notes/web-features.md"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "hub/notes/web-firmware-history.md"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "hub/notes/web-serial-and-hidden.md"
+        }
+      ],
+      "notes": [
+        "Handheld successor to the SDS100, slightly taller and wider, same screen size; USB-C, SD card under a side flap, IPS display, built-in GPS and BLE (wiki comparison).",
+        "Mark's SDS100/200 guide does not mention the SDS150 at all.",
+        "sdsctl marks SDS150 support specification-only; radiocli's notes are the only hardware observations the hub holds."
+      ]
+    },
+    {
+      "id": "SDS200",
+      "name": "Uniden SDS200",
+      "family": "sds",
+      "unidenNo": "UB384Z",
+      "mdl": [
+        "SDS200"
+      ],
+      "mdlNotes": [
+        "MDL,SDS200 is the documented reply (RC2 p.4) and the Virtual Serial spec's own example (VSN p.3). Not measured here; sdsctl verified the model string on firmware 1.26.01."
+      ],
+      "usb": {
+        "vendorId": "unknown",
+        "productId": "unknown",
+        "class": "CDC-ACM",
+        "confidence": "inferred",
+        "note": "The Windows driver is the same uniden_usbser.inf ('Uniden Serial Port (COMx)') as the SDS100 and x36, so a Uniden VID is expected; the IDs have not been read from an SDS200."
+      },
+      "ports": [
+        {
+          "name": "mini-USB (front)",
+          "role": "PC connectivity and charge port; main-CPU serial or mass storage",
+          "confidence": "reported"
+        },
+        {
+          "name": "micro-USB (front)",
+          "role": "listed as a second USB port; Mark's and the wiki repeat Uniden's 'audio streaming, raw data output and serial control' wording",
+          "confidence": "reported"
+        },
+        {
+          "name": "USB-A (rear)",
+          "role": "same wording as the micro-USB; use unknown",
+          "confidence": "reported"
+        },
+        {
+          "name": "LAN (Ethernet)",
+          "role": "virtual serial on UDP 50536, RTSP audio, FTP, a one-line HTTP page; can be switched off in LAN Settings",
+          "confidence": "documented"
+        },
+        {
+          "name": "GPS (RJ14)",
+          "role": "takes the CB-GPSK puck directly; Set Serial Port covers the front and rear ports",
+          "confidence": "reported"
+        }
+      ],
+      "transports": [
+        "usb-serial",
+        "udp-50536",
+        "rtsp",
+        "ftp"
+      ],
+      "transportNotes": [
+        "UDP 50536 'for compatibility BCD536HP': any remote command in a datagram, same replies, no header, no negotiation, no authentication. XML replies are split into datagrams, each ending in <Footer No=\"n\" EOT=\"0|1\"/>; the client re-requests lost packets.",
+        "Discovery: broadcast SUS,UNIDEN,SCANNER to UDP 50536 and collect SUS,[Model],[ScannerName],[ESN],[IP] replies (Uniden's client waits 5 s).",
+        "RTSP: rtsp://<ip>/au:scanner.au on TCP 554, G.711 u-law 8 kHz, RTP/AVP unicast, server 'Scanner Audio Server 0.0.1', session timeout 60; one client at a time.",
+        "FTP: read-only and writable accounts set in LAN Settings; GFM,UNIDEN and EFM,UNIDEN bracket writes (ProScan author); anonymous read works for recordings.",
+        "A commented-out WebSocket client to ws://<ip>:80/remotecontrol exists in Uniden's remote-head source; not observed working.",
+        "sdsctl validated USB serial, UDP control and RTSP audio on firmware 1.26.01 (a five-minute audio soak, 7,500 packets, every reliability counter zero)."
+      ],
+      "baudRate": 115200,
+      "baudNotes": [
+        "115200 8-N-1 over USB per ProScan and sdsctl; the configured rate is a USB CDC formality. The Set Serial Port menu (GPS) covers the front and rear ports."
+      ],
+      "display": {
+        "lines": "unknown",
+        "largeWidth": 24,
+        "smallWidth": 30,
+        "stsTailFields": 9,
+        "gstTailFields": 12,
+        "type": "3.5-inch colour LCD, 147 user-selectable colours",
+        "confidence": "documented",
+        "note": "RC2 p.4 gives STS lines of 24 or 30 characters for the whole SDS family and up to 20 lines (DSP_FORM 5-20 digits); the line count the SDS200 actually reports has not been captured here. The Font Data specification (FONT) is written for this model (UB384Z)."
+      },
+      "ranges": {
+        "volume": [
+          0,
+          29
+        ],
+        "squelch": [
+          0,
+          19
+        ],
+        "confidence": "measured",
+        "note": "RC2 pp.12-13 and File Spec V1.08 give 0-29 and 0-19. sdsctl measured volume 0 to 1 to 0 and squelch 2 to 3 to 2 over native UDP on firmware 1.26.01, with VOL,OK and SQL,OK acknowledgements and matching read-backs (reported, third-party hardware)."
+      },
+      "firmware": {
+        "known": [
+          "1.07.04",
+          "1.23.15",
+          "1.26.01"
+        ],
+        "latestKnown": "1.26.01",
+        "latestKnownDate": "2026-03-27",
+        "sub": {
+          "known": [
+            "1.02.00"
+          ],
+          "latestKnown": "1.03.15",
+          "latestKnownDate": "2025-10-17"
+        },
+        "history": [
+          {
+            "version": "1.07.04 / Sub 1.02.00",
+            "date": "2019-01-28",
+            "change": "First SDS200 release, with the RF filter options."
+          },
+          {
+            "version": "1.08.05 / Sub 1.02.01",
+            "date": "2019-03-07",
+            "change": "AMP OFF Timer (users say SDS200 only); Wide filter values."
+          },
+          {
+            "version": "1.09.02",
+            "date": "2019-04-05",
+            "change": "Priority scan no longer stops scanning (SDS200 only)."
+          },
+          {
+            "version": "1.10.00",
+            "date": "2019-04-15",
+            "change": "Same as SDS100."
+          },
+          {
+            "version": "1.21.00",
+            "date": "2022-06-29",
+            "change": "2.5 and 3.125 kHz steps."
+          },
+          {
+            "version": "1.23.01 / Sub 1.03.02",
+            "date": "2023-12-21",
+            "change": "Waterfall (paid key)."
+          },
+          {
+            "version": "1.23.03",
+            "date": "2023-12-28",
+            "change": "Recording no longer disabled on entering Waterfall; no KEY LOCK line in the SDS200 log."
+          },
+          {
+            "version": "1.23.15",
+            "date": "2025-03-24",
+            "change": "DMR Tier 3 multi-block grant; an SDS200E on this build answered KAL with ERR (community)."
+          },
+          {
+            "version": "1.23.20 / Sub 1.03.15",
+            "date": "2025-10-17",
+            "change": "Tone-Out mute fix; WX alert and SAME decoding improved; 'Bearcat' removed from the start-up screen."
+          },
+          {
+            "version": "1.24.00",
+            "date": "2025-12-20",
+            "change": "P25 IV&D control-channel fix."
+          },
+          {
+            "version": "1.26.01",
+            "date": "2026-03-27",
+            "change": "P25 Manual Band Plan Type; DMR OFT slot selection. sdsctl's validation build."
+          }
+        ],
+        "note": "The SDS200 shares the SDS100's Main/Sub numbering from 1.07.04 on."
+      },
+      "capabilities": {
+        "waterfall": {
+          "value": "paid key",
+          "since": "1.23.01",
+          "confidence": "documented"
+        },
+        "analysisModes": {
+          "value": [
+            "CURRENT_ACTIVITY",
+            "LCN_MONITOR",
+            "ACTIVITY_LOG",
+            "LCN_FINDER",
+            "SYSTEM_STATUS"
+          ],
+          "legacyUnverified": [
+            "BAND_SCOPE",
+            "RAW_DATA_OUTPUT",
+            "RF_POWER_PLOT"
+          ],
+          "confidence": "inferred",
+          "note": "RC2 marks the three legacy modes removed in the SDS100 only; that does not establish them on the SDS200."
+        },
+        "chargeStatusCommand": {
+          "value": "unknown",
+          "confidence": "unknown",
+          "note": "sdsctl rejects the battery operation on the SDS200 because it is not battery powered; whether the firmware answers GCS was not tested."
+        },
+        "network": {
+          "value": true,
+          "confidence": "documented"
+        },
+        "ftpWrites": {
+          "value": "GFM,UNIDEN / EFM,UNIDEN",
+          "confidence": "reported"
+        },
+        "keyLock": {
+          "value": "unknown",
+          "confidence": "unknown",
+          "note": "Not in the SDS200 1.23.03 change log."
+        },
+        "headphonePhaseMenu": {
+          "value": false,
+          "confidence": "documented",
+          "note": "The 1.23.20 line is SDS100-only; Sentinel lists it for SDS100/150."
+        },
+        "ampOffTimer": {
+          "value": true,
+          "since": "1.08.05",
+          "confidence": "reported"
+        },
+        "builtInGps": {
+          "value": false,
+          "confidence": "documented"
+        },
+        "recording": {
+          "value": true,
+          "confidence": "documented"
+        },
+        "paidUpgrades": {
+          "value": [
+            "DMR/MotoTRBO",
+            "NXDN",
+            "ProVoice",
+            "Waterfall"
+          ],
+          "confidence": "documented"
+        },
+        "vehicleMount": {
+          "value": "DIN-E / ISO",
+          "confidence": "documented"
+        }
+      },
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 1
+        },
+        {
+          "ref": "RC2",
+          "page": 4
+        },
+        {
+          "ref": "RC2",
+          "page": 12
+        },
+        {
+          "ref": "RC2",
+          "page": 13
+        },
+        {
+          "ref": "VSN",
+          "page": 3
+        },
+        {
+          "ref": "VSN",
+          "page": 4
+        },
+        {
+          "ref": "RTSP",
+          "page": 1
+        },
+        {
+          "ref": "FONT",
+          "page": 1
+        },
+        {
+          "ref": "SDSCTL",
+          "path": "docs/supported-models.md"
+        },
+        {
+          "ref": "SDSCTL",
+          "path": "docs/transports.md"
+        },
+        {
+          "ref": "RH536",
+          "file": "SearchUnidenScanner.cs"
+        },
+        {
+          "ref": "RH536",
+          "file": "VirtualSerialClass.cs"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "hub/notes/web-serial-and-hidden.md"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "hub/notes/web-features.md"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "hub/notes/web-firmware-history.md"
+        },
+        {
+          "ref": "WEB",
+          "path": "uniden-info/SDS200FirmwareUpdate.html"
+        },
+        {
+          "ref": "WEB",
+          "path": "uniden-info/SDSx00_File_Specification_V1_08.pdf"
+        },
+        {
+          "ref": "WEB",
+          "path": "rr-wiki/SDS200.html"
+        },
+        {
+          "ref": "WEB",
+          "path": "radioreference-forums/sds200-ftp-setup-410963-p1.html"
+        },
+        {
+          "ref": "WEB",
+          "path": "radioreference-forums/sds200-lan-383359-p1.html"
+        },
+        {
+          "ref": "WEB",
+          "path": "radioreference-forums/sds200-vlc-rtsp-387133-p1.html"
+        },
+        {
+          "ref": "WEB",
+          "path": "rr-wiki/SDS100_and_SDS200_FAQ_Page.html"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/2E0LXY_SDS200.html"
+        },
+        {
+          "ref": "MARKS",
+          "page": "SDS_100_200",
+          "section": "main features"
+        },
+        {
+          "ref": "MARKS",
+          "page": "SDS_100_200",
+          "section": "setup gps"
+        }
+      ],
+      "notes": [
+        "Mobile/base radio; front panel and menus functionally identical to the SDS100 (wiki). Separate Power/VOL and Squelch/Menu knobs: pressing the volume knob toggles the backlight dimmer, pressing the squelch knob opens the menu, pressing the scroll control is Func (Mark's).",
+        "'The LAN connection can do anything the serial port can do plus FTP read/write, and audio' (ProScan author).",
+        "No web UI: HTTP returns a single line naming the scanner. Uniden's Siren app (built for the BCD536HP Wi-Fi) works when given the SDS200's IP (community).",
+        "Per-model command availability is recorded on the command records, not here."
+      ]
+    }
+  ]
 }

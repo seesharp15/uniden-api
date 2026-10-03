@@ -1,11 +1,11 @@
-# `cdc` — audio codec status dump
+# `cdc` — Audio codec status dump (lower case)
 
-Dumps the audio codec's state in 11 lines with no prefix and no OK.
+Dumps the audio codec's state in eleven lines with no cdc prefix and no OK: speaker power and volume, PGA and mixer levels, mute status and a mute request value.
 
 | | |
 |---|---|
 | Protocol | remote |
-| Status | undocumented (seed record, not yet reviewed) |
+| Status | undocumented |
 | Confidence | measured |
 | Effect (worst form) | read-only |
 | Reply classes seen | `data` |
@@ -14,7 +14,7 @@ Dumps the audio codec's state in 11 lines with no prefix and no OK.
 
 | Model | Availability | Firmware | Note |
 |---|---|---|---|
-| SDS100 | ◔ reported |  | answered on fw 1.03.01 (rbn's sieve, 2018) |
+| SDS100 | ● measured | 1.23.15 | owner capture, 2026-10-01; upper-case CDC answered bare ERR in the walk; also present on 1.03.01 (rbn) |
 
 ## Forms
 
@@ -22,13 +22,14 @@ Dumps the audio codec's state in 11 lines with no prefix and no OK.
 
 Effect: **read-only**
 
+Reply: `(11 lines: codec access error, speaker power and volume, PGA levels, ADCMIX/PCMMIX mute status and levels, mute request)`
+
+- No prefix and no OK; the codec sits on I2C ('IIC').
+- The last line runs two values together, apparently a dropped CR and digit.
+
 ## Notes
 
-- rbn: lower case
-- pitfalls: The last line runs two values together ('level=2Mute Req'), apparently a dropped CR and digit
-- interactions: The codec sits on I2C ('IIC')
-- reported by the owner (2026-10-01): cdc: audio parameters
-- reported by the owner: Lower case. Upper-case CDC answered bare ERR in the walk. Reply format not recorded.
+- Lower case; the upper-case spelling is not a command.
 
 ## Sources
 

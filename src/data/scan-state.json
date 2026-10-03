@@ -1,4 +1,5 @@
 {
+  "generated": "2026-10-03",
   "channelHolds": {
     "CcHitsChannel": "CCHIT",
     "ConvFrequency": "CFREQ",
@@ -24,7 +25,35 @@
         "menu_input",
         "menu_selection"
       ],
-      "state": "menu"
+      "state": "menu",
+      "description": "A menu is open: Mode 'Menu tree' or V_Screen menu_selection/menu_input/direct_entry. Measured: the radio showing '--- M E N U ---' reports Mode=\"Menu tree\" V_Screen=\"menu_selection\" and stops naming the list, system, department and channel. A menu wins over a hold, so the rule comes first.",
+      "sources": [
+        {
+          "ref": "RADIO",
+          "date": "2026-09-28",
+          "firmware": "1.23.15"
+        },
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "RC2",
+          "page": 18
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../NEXT.md"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/models.py (CLASSIFY, read_rssi)"
+        },
+        {
+          "ref": "RF",
+          "file": "src/uniden_sds/web/catalog.json scanState and sentinels (imported by RadioFreq)"
+        }
+      ]
     },
     {
       "reason": "An analysis is running on the scanner",
@@ -34,20 +63,91 @@
         "rf_power_plot",
         "waterfall"
       ],
-      "state": "analysis"
+      "state": "analysis",
+      "description": "An analysis screen: V_Screen analyze, analyze_system_status, rf_power_plot or waterfall. Measured: on analyze the radio reports none of MonitorList, System, Department or Site, through a pause as well, so those names are retained and flagged stale rather than recomputed.",
+      "sources": [
+        {
+          "ref": "RADIO",
+          "date": "2026-09-28",
+          "firmware": "1.23.15"
+        },
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "RC2",
+          "page": 18
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../NEXT.md"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/models.py (CLASSIFY, read_rssi)"
+        },
+        {
+          "ref": "RF",
+          "file": "src/uniden_sds/web/catalog.json scanState and sentinels (imported by RadioFreq)"
+        }
+      ]
     },
     {
       "elements": [
         "ReplayDescription"
       ],
       "reason": "The scanner is replaying a recording",
-      "state": "replay"
+      "state": "replay",
+      "description": "A ReplayDescription element is present (RC2 p.26: File Index and ReplayMode).",
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 26
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/models.py (CLASSIFY, read_rssi)"
+        },
+        {
+          "ref": "RF",
+          "file": "src/uniden_sds/web/catalog.json scanState and sentinels (imported by RadioFreq)"
+        }
+      ]
     },
     {
       "any_hold": true,
       "mode_contains": " hold",
       "reason": null,
-      "state": "holding"
+      "state": "holding",
+      "description": "The mode contains ' hold' (case-insensitive substring) or any element carries Hold=\"On\". Measured: a system hold leaves Mode 'Scan Mode' with Hold=\"On\" on the System element, so holds must be read from the elements' own Hold attributes; a channel hold renames the mode to 'Scan Hold' on a conventional system and 'Trunk Scan Hold' on a trunked one, and 'Trunk Scan Hold' is not in RC2's p.19 list. The reason names what is held (channel, site, department, system). Never write a fixed-list check against the mode vocabulary.",
+      "sources": [
+        {
+          "ref": "RADIO",
+          "date": "2026-09-28",
+          "firmware": "1.23.15"
+        },
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "RC2",
+          "page": 18
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../NEXT.md"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/models.py (CLASSIFY, read_rssi)"
+        },
+        {
+          "ref": "RF",
+          "file": "src/uniden_sds/web/catalog.json scanState and sentinels (imported by RadioFreq)"
+        }
+      ]
     },
     {
       "reason": "Discovery is running on the scanner",
@@ -55,7 +155,30 @@
         "discovery_conventional",
         "discovery_trunking"
       ],
-      "state": "discovery"
+      "state": "discovery",
+      "description": "V_Screen discovery_conventional or discovery_trunking (RC2 p.18).",
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "RC2",
+          "page": 18
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../NEXT.md"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/models.py (CLASSIFY, read_rssi)"
+        },
+        {
+          "ref": "RF",
+          "file": "src/uniden_sds/web/catalog.json scanState and sentinels (imported by RadioFreq)"
+        }
+      ]
     },
     {
       "elements": [
@@ -65,7 +188,30 @@
       "screens": [
         "wx_alert"
       ],
-      "state": "weather"
+      "state": "weather",
+      "description": "V_Screen wx_alert or a WxMode element (RC2 pp.18, 21).",
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "RC2",
+          "page": 18
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../NEXT.md"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/models.py (CLASSIFY, read_rssi)"
+        },
+        {
+          "ref": "RF",
+          "file": "src/uniden_sds/web/catalog.json scanState and sentinels (imported by RadioFreq)"
+        }
+      ]
     },
     {
       "modes": [
@@ -75,7 +221,30 @@
       "screens": [
         "tone_out"
       ],
-      "state": "tone_out"
+      "state": "tone_out",
+      "description": "V_Screen tone_out or Mode 'Tone-Out' (RC2 pp.18-19).",
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "RC2",
+          "page": 18
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../NEXT.md"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/models.py (CLASSIFY, read_rssi)"
+        },
+        {
+          "ref": "RF",
+          "file": "src/uniden_sds/web/catalog.json scanState and sentinels (imported by RadioFreq)"
+        }
+      ]
     },
     {
       "modes": [
@@ -94,7 +263,35 @@
         "repeater_find",
         "reverse_frequency"
       ],
-      "state": "search"
+      "state": "search",
+      "description": "Searching rather than scanning the lists: the custom_search, quick_search, close_call, cc_searching, reverse_frequency and repeater_find screens, or the Custom Search, Quick Search, Close Call and Close Call Only modes. The reason quotes the mode. Measured: QSH,1315500 gave Mode 'Quick Search Hold', Freq 131.550000MHz, Mod WFMB.",
+      "sources": [
+        {
+          "ref": "RADIO",
+          "date": "2026-10-01",
+          "firmware": "1.23.15"
+        },
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "RC2",
+          "page": 18
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../NEXT.md"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/models.py (CLASSIFY, read_rssi)"
+        },
+        {
+          "ref": "RF",
+          "file": "src/uniden_sds/web/catalog.json scanState and sentinels (imported by RadioFreq)"
+        }
+      ]
     },
     {
       "modes": [
@@ -109,7 +306,30 @@
         "custom_with_scan",
         "trunk_scan"
       ],
-      "state": "scanning"
+      "state": "scanning",
+      "description": "Sweeping: the conventional_scan, trunk_scan, custom_with_scan and cchits_with_scan screens, or the Scan Mode, Service Scan and Trunk Scan modes. Anything not matched by a rule is 'unknown', never scanning.",
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "RC2",
+          "page": 18
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../NEXT.md"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/models.py (CLASSIFY, read_rssi)"
+        },
+        {
+          "ref": "RF",
+          "file": "src/uniden_sds/web/catalog.json scanState and sentinels (imported by RadioFreq)"
+        }
+      ]
     }
   ],
   "holdLevels": [
@@ -118,7 +338,7 @@
     "department",
     "system"
   ],
-  "note": "Apply `classify` in order; first match wins; no match is 'unknown' and not scanning. The Mode and V_Screen vocabularies the source prints are incomplete - a trunked channel hold reports 'Trunk Scan Hold', which is absent from them - so match on these rules and never on a fixed list of spellings.",
+  "note": "The GSI fold rules RadioFreq imports today: `scanState` and `sentinels` are copied from src/uniden_sds/web/catalog.json (which scripts/build_web.py emits from models.py CLASSIFY) so the service and the WebSerial bridge fold alike; each rule carries a description with its measured basis. Apply `classify` in order, first match wins, no match is 'unknown' and not scanning.",
   "retained": [
     "favorites_list",
     "system",
@@ -143,6 +363,95 @@
     "nothing": "The scanner reported neither a mode nor a screen",
     "unrecognised": "The scanner reports {value!r}, which is not a mode this library reads as scanning"
   },
+  "descriptions": {
+    "channelTags": "Elements naming the object being received on, in priority order; the first one present is the channel (RC2 p.18 matrix).",
+    "channelHolds": "Which element's Hold attribute means a channel hold, and the HLD target it corresponds to.",
+    "holdLevels": "The hold levels, most specific first; the reason for 'holding' names the first level whose element says Hold=\"On\". Site holds exist (F + soft key 2 on the radio) but Site was never seen unnamed or held in 60 reads.",
+    "retained": "Context the radio stops reporting in menus and analyses. Only an ABSENT element carries its last name over, listed in stale. An element reported with an Index and no Name gets no name: the radio reports a department by Index alone routinely (14 of 60 reads, Index 4294967295), and a carried name would be whatever was there before, which need not be what is there now.",
+    "retainedElements": "Which GSI element names each retained field.",
+    "sweepingScreens": "The screens that count as scanning the lists.",
+    "unknownReason": "Text for a state no rule matched: nothing reported, or an unrecognised Mode/V_Screen value.",
+    "dbCounter": "A changed MonitorList DB_Counter invalidates every Index and every retained name from the generation before it (RC2 pp.19, 27: 'It is invalid if DB_Counter differs'; 0-65535, wraps to 0)."
+  },
+  "measured": [
+    {
+      "date": "2026-09-28",
+      "model": "SDS100",
+      "firmware": "1.23.15",
+      "sent": "GSI during a system hold",
+      "received": "Mode=\"Scan Mode\" with Hold=\"On\" on the System element",
+      "source": {
+        "ref": "RESEARCH",
+        "file": "../NEXT.md"
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "model": "SDS100",
+      "firmware": "1.23.15",
+      "sent": "GSI during a channel hold on a trunked system",
+      "received": "Mode=\"Trunk Scan Hold\"; through RadioFreq's hold endpoint the mode went Trunk Scan, Trunk Scan Hold, Trunk Scan (engaged 0.03 s, released 0.25 s)",
+      "source": {
+        "ref": "RESEARCH",
+        "file": "../NEXT.md"
+      }
+    },
+    {
+      "date": "2026-10-01",
+      "model": "SDS100",
+      "firmware": "1.23.15",
+      "sent": "HLD,CFREQ,107,",
+      "received": "HLD,OK; GSI: Scan Hold on the channel, Hold=\"On\"",
+      "source": {
+        "ref": "RESEARCH",
+        "file": "sources/sds100-observed.json"
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "model": "SDS100",
+      "firmware": "1.23.15",
+      "sent": "GSI with a menu open",
+      "received": "Mode=\"Menu tree\" V_Screen=\"menu_selection\"",
+      "source": {
+        "ref": "RESEARCH",
+        "file": "../NEXT.md"
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "model": "SDS100",
+      "firmware": "1.23.15",
+      "sent": "GSI on an analysis screen",
+      "received": "V_Screen=\"analyze\" with no MonitorList, System, Department or Site element, through the pause as well",
+      "source": {
+        "ref": "RESEARCH",
+        "file": "../NEXT.md"
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "model": "SDS100",
+      "firmware": "1.23.15",
+      "sent": "GSI, 60 reads",
+      "received": "MonitorList present 60, unnamed 0; System 60/0; Department 60, unnamed 14 with Index 4294967295; Site present 34, unnamed 0",
+      "source": {
+        "ref": "RESEARCH",
+        "file": "../NEXT.md"
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "model": "SDS100",
+      "firmware": "1.23.15",
+      "sent": "GSI",
+      "received": "median round trip 22.8 ms",
+      "source": {
+        "ref": "RESEARCH",
+        "file": "../NEXT.md"
+      }
+    }
+  ],
   "sentinels": {
     "rssi": {
       "absent": true,
@@ -151,9 +460,146 @@
       "element": "Property",
       "note": "Replace the attribute itself, not a derived copy: consumers read Property.Rssi straight out of the GSI XML as well as through properties.",
       "sentinel": -999,
-      "text": "--"
+      "text": "--",
+      "description": "Property Rssi of exactly -999 is the radio's no-signal value, not a reading; it and unparseable values read as absent and display as '--'. Real readings keep the radio's own spelling. RC2 p.19 only says 'Rssi 0-' and its p.17 example prints a voltage (0.377); firmware 1.23.01 recalibrated RSSI and newer firmware reports dBm (the anchored vector uses -101). The -999 value is reported for the undocumented PWR command ('PWR,<dBm>,<freq>, -999 with no signal') and is what RadioFreq folds.",
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 19
+        },
+        {
+          "ref": "RC2",
+          "page": 17
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/models.py (CLASSIFY, read_rssi)"
+        },
+        {
+          "ref": "RF",
+          "file": "src/uniden_sds/web/catalog.json scanState and sentinels (imported by RadioFreq)"
+        },
+        {
+          "ref": "WEB",
+          "path": "radioreference-forums/rssi-remote-command-436104-p1.html"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+        }
+      ],
+      "confidence": "reported"
+    },
+    "unnamedIndex": {
+      "element": "Department (seen); any element (rule)",
+      "attribute": "Index",
+      "sentinel": 4294967295,
+      "description": "0xFFFFFFFF. The radio reports an element with this Index and no Name when it is on an object it is not naming (14 of 60 reads of Department). It is also the Index of 'Full Database' in GLT,FL and in the MonitorList element (RC2 p.17, VSN p.3), and the JPM SCN_MODE value that starts scanning from the top channel (RC2 p.8). Never carry a retained name for an element reported unnamed.",
+      "confidence": "measured",
+      "sources": [
+        {
+          "ref": "RESEARCH",
+          "file": "../NEXT.md"
+        },
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        },
+        {
+          "ref": "RC2",
+          "page": 17
+        },
+        {
+          "ref": "RC2",
+          "page": 8
+        },
+        {
+          "ref": "VSN",
+          "page": 3
+        }
+      ]
+    },
+    "searchWithScanIndex": {
+      "element": "MonitorList / GLT FL",
+      "attribute": "Index",
+      "sentinel": 4261412864,
+      "description": "0xFE000000, the Index of 'Search with Scan' in GLT,FL (measured 2026-09-28). ListType SWS in the MonitorList element (RC2 p.19).",
+      "confidence": "measured",
+      "sources": [
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        },
+        {
+          "ref": "RC2",
+          "page": 19
+        }
+      ]
+    }
+  },
+  "constants": {
+    "noRssiText": {
+      "text": "--",
+      "description": "The radio's own display text for no reading (NO_RSSI).",
+      "sources": [
+        {
+          "ref": "RESEARCH",
+          "file": "../src/uniden_sds/models.py (CLASSIFY, read_rssi)"
+        }
+      ]
     }
   },
   "noRssi": "--",
-  "_note": "Interim copy of the Python catalog's scanState and sentinels sections (2026-10-03); the research workshop's sourced scan-state.json replaces it through build_data.py."
+  "sources": [
+    {
+      "ref": "RC2",
+      "page": 17
+    },
+    {
+      "ref": "RC2",
+      "page": 18
+    },
+    {
+      "ref": "RC2",
+      "page": 19
+    },
+    {
+      "ref": "RC2",
+      "page": 26
+    },
+    {
+      "ref": "RC2",
+      "page": 27
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "../NEXT.md"
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "sources/sds100-observed.json"
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "../src/uniden_sds/models.py (CLASSIFY, read_rssi)"
+    },
+    {
+      "ref": "RF",
+      "file": "src/uniden_sds/web/catalog.json scanState and sentinels (imported by RadioFreq)"
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "../tests/scan_state_cases.json"
+    },
+    {
+      "ref": "RADIO",
+      "date": "2026-09-28",
+      "firmware": "1.23.15"
+    },
+    {
+      "ref": "RADIO",
+      "date": "2026-10-01",
+      "firmware": "1.23.15"
+    }
+  ]
 }

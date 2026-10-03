@@ -1,42 +1,51 @@
-# `SGP` — purpose unknown (undocumented)
+# `SGP` — SAME group settings (family); refuses on the SDS
 
-SGP is recognised by the parser but its purpose and argument list are unknown.
+In the BCD396T family, Get/Set SAME group settings in program mode. On the SDS100 the walk got bare ERR to both forms; on the SDS150 it refuses every argument shape tried.
 
 | | |
 |---|---|
 | Protocol | remote |
-| Status | undocumented (seed record, not yet reviewed) |
-| Confidence | measured |
+| Status | undocumented |
+| Confidence | inferred |
 | Documented in | BCD396T 7.13 |
-| Effect (worst form) | reversible |
+| Effect (worst form) | setting |
+| Reply classes seen | `ERR` |
 
 ## Models
 
 | Model | Availability | Firmware | Note |
 |---|---|---|---|
-| SDS100 | × absent | 1.23.15 | bare ERR to the one- and two-field forms in the 2026-09-28 walk |
-| SDS150 | · unknown |  | also present |
+| SDS100 | × absent | 1.23.15 | bare ERR to the no-field and one-field walk forms |
+| SDS150 | ◔ reported |  | radiocli: SGP,ERR to every shape tried; a real command with an unguessed argument list |
 
 ## Forms
 
-### `SGP,[SAME_INDEX]` (form1)
+### `SGP,<same_index>` (get)
 
-Effect: **reversible**. Requires: program-mode
+Effect: **read-only**. Requires: program-mode
 
-Reply: `SGP,[NAME],[FIPS1],...,[FIPS8]`
+| Field | Shape | | Meaning |
+|---|---|---|---|
+| `same_index` | int 1–5 | required |  |
 
-### `SGP,[SAME_INDEX],[NAME],[FIPS1],...,[FIPS8]` (form2)
+Reply: `SGP,<name>,<fips1>,...,<fips8>`
 
-Effect: **reversible**. Requires: program-mode
+- BCD396T meaning; FIPS are 6 digits or dashes for none.
+
+### `SGP,<same_index>,<name>,<fips1>,...,<fips8>` (set)
+
+Effect: **setting**. Requires: program-mode
+
+| Field | Shape | | Meaning |
+|---|---|---|---|
+| `same_index` | int 1–5 | required |  |
 
 Reply: `SGP,OK`
 
 ## Notes
 
-- BCD396T: SAME_INDEX 1-5; FIPS 6 digits or dashes for none.
-- interactions: Reading: BCD396T SGP = Get/Set SAME Group Settings, program mode only
-- open: Probe SGP with zero to three fields and read state back (research/tools/probe_effect.py).
-- BCD396T category: Weather Settings; program mode only
+- The family form is program-mode only; whether the SDS keeps it is unknown.
+- Probe SGP with zero to three fields and read the state back.
 
 ## Sources
 

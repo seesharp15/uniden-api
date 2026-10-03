@@ -1,19 +1,22 @@
-# `MSN` — purpose unknown (undocumented)
+# `MSN` — Silent; purpose unknown
 
-MSN is recognised by the parser but its purpose and argument list are unknown.
+Answers nothing on the SDS150 sweep; it was sent immediately after MSM, so the silence may only mean the radio was already leaving for mass storage.
 
 | | |
 |---|---|
 | Protocol | remote |
-| Status | undocumented (seed record, not yet reviewed) |
-| Confidence | measured |
+| Status | undocumented |
+| Confidence | reported |
 | Effect (worst form) | read-only |
+| Reply | none expected |
+| Reply classes seen | `none` |
 
 ## Models
 
 | Model | Availability | Firmware | Note |
 |---|---|---|---|
-| SDS150 | · unknown |  | found in the 1.00.37 census |
+| SDS100 | · unknown |  | not distinguished; a bare ERR in a letters-only walk would hide an arity requirement |
+| SDS150 | ◔ reported |  | radiocli: no reply; inconclusive because it followed MSM |
 
 ## Forms
 
@@ -21,12 +24,15 @@ MSN is recognised by the parser but its purpose and argument list are unknown.
 
 Effect: **read-only**
 
+Reply: `(no reply observed)`
+
+- radiocli later confirmed MSM alone does the mass-storage switch, so MSN had nothing to do with it.
+
 ## Notes
 
-- pitfalls: Name not in the SDS100 1.23.15 walk; a bare ERR there may hide an arity requirement (serial.reply-classes)
-- interactions: Reading: Unknown
-- open: Does the SDS100 answer MSN with arguments?
+- Purpose unknown; the one observation is confounded by the preceding MSM.
 
 ## Sources
 
 - WEB github/readmes/albeebe_radiocli_research_protocol.md
+- RESEARCH hub/notes/web-serial-and-hidden.md

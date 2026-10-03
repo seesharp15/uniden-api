@@ -1,0 +1,698 @@
+{
+  "document": "MSI",
+  "title": "Menu status information",
+  "commands": [
+    "MSI"
+  ],
+  "relatedCommands": {
+    "MNU": "enter a menu by id [RC2 p.9]",
+    "MSV": "select an item index or input a string [RC2 p.10]",
+    "MSB": "back one level, or RETURN_PREVOUS_MODE (sic) to leave [RC2 p.10]"
+  },
+  "confidence": "measured",
+  "summary": "The XML document returned by MSI: the current menu level (title, index, type, value, selection) with its items, input constraints, location prompt or error message, and a paging Footer.",
+  "envelope": {
+    "header": "MSI,<XML>,",
+    "prolog": "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
+    "example": "<MSI Name=\"Title\" Index=\"xxxxxx\"> ... </MSI>",
+    "notes": [
+      "The example prints Index=\"xxxxxx \" with a trailing space [RC2 p.10]"
+    ]
+  },
+  "sources": [
+    {
+      "ref": "RC2",
+      "page": 10
+    },
+    {
+      "ref": "RC200",
+      "page": 10
+    },
+    {
+      "ref": "RC001",
+      "page": 11
+    },
+    {
+      "ref": "X36",
+      "pages": [
+        10,
+        11
+      ]
+    },
+    {
+      "ref": "RC2",
+      "page": 35
+    },
+    {
+      "ref": "RC200",
+      "page": 33
+    },
+    {
+      "ref": "X36",
+      "page": 34
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "sources/sds100-observed.json"
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "consolidation/agent-reports/2026-10-01-old-session-findings.md"
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "NEXT.md"
+    },
+    {
+      "ref": "WEB",
+      "path": "github/readmes/albeebe_radiocli_research_oddities.md"
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "hub/notes/prior-art.md"
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "docs/menus.md"
+    },
+    {
+      "ref": "RESEARCH",
+      "file": "docs/lists.md"
+    }
+  ],
+  "root": {
+    "element": "MSI",
+    "attributes": [
+      {
+        "name": "Name",
+        "type": "text",
+        "notes": [
+          "Menu title"
+        ]
+      },
+      {
+        "name": "Index",
+        "type": "index",
+        "notes": [
+          "Menu index"
+        ]
+      },
+      {
+        "name": "MenuType",
+        "type": "enum",
+        "values": [
+          "TypeSelect",
+          "TypeInput",
+          "TypeLocation",
+          "TypeError"
+        ]
+      },
+      {
+        "name": "Value",
+        "type": "string",
+        "notes": [
+          "Current set value of the level"
+        ]
+      },
+      {
+        "name": "Selected",
+        "type": "string",
+        "notes": [
+          "No value description in any version. Measured: MSV,1 on the Select Service screen set Selected without moving the cursor, so it is the selected item, distinct from the cursor row [RESEARCH consolidation/agent-reports/2026-10-01-old-session-findings.md]"
+        ]
+      }
+    ]
+  },
+  "elements": [
+    {
+      "name": "MenuItem",
+      "attributes": [
+        {
+          "name": "Name",
+          "type": "text",
+          "notes": [
+            "Item name as shown on the screen"
+          ]
+        },
+        {
+          "name": "Index",
+          "type": "index",
+          "notes": [
+            "Selection index to send with MSV; not the ordinal position: the top menu runs 0-7 then 9-15 on the SDS100 (measured)"
+          ]
+        },
+        {
+          "name": "Value",
+          "type": "string",
+          "notes": [
+            "The item's current value, e.g. On/Off for a list in Select Lists to Monitor [RESEARCH docs/lists.md; RESEARCH hub/notes/prior-art.md]"
+          ]
+        }
+      ],
+      "documented": true,
+      "presence": {
+        "always": false,
+        "menuType": "TypeSelect"
+      },
+      "parent": "MSI",
+      "versions": {
+        "PLAN017": "absent (no menu commands in the 2015 plan; MNU/MSI/MSV/MSB and the MSI sheet were added in x36 V1.02, 2015-07-15)",
+        "X36": "present (command pp.10-11, sheet p.34)",
+        "RC001": "present (command p.11; the sheet is lost, the PDF ends at p.34)",
+        "RC200": "present (command p.10, sheet p.33)",
+        "RC2": "present (command p.10, sheet p.35)"
+      },
+      "measured": [
+        {
+          "date": "2026-09-29",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "The top menu lists indexes 0-7 then 9-15, with Analyze (8) missing; Settings skips 6 and 9. MNU has no Analyze entry point either",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "sources/sds100-observed.json"
+          }
+        },
+        {
+          "date": "2026-09-29",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "The Select Service screen lists no items; MSV,1 sets Selected without moving the cursor and two KEY,E presses toggle a row",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "consolidation/agent-reports/2026-10-01-old-session-findings.md"
+          }
+        },
+        {
+          "date": "2026-09-29",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Toggle items such as Set FL Startup Key re-show the same level with the Value flipped",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "consolidation/agent-reports/2026-10-01-old-session-findings.md"
+          }
+        },
+        {
+          "date": "2026-10-01",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Select Lists to Monitor: items carry Value On/Off; selecting one toggles it, and MSV is answered only when the list finishes loading (up to 1-2 minutes for a large list)",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "consolidation/agent-reports/2026-10-01-old-session-findings.md"
+          }
+        }
+      ],
+      "reported": [
+        {
+          "model": "SDS150",
+          "firmware": "1.00.37",
+          "note": "Listings are truncated without saying so: a layout editor of up to 50 areas lists 20, a 147-colour picker 26, the Customize menu none, a favorites-list menu omits Review Avoids; a picker's listing does not mark the current entry",
+          "source": {
+            "ref": "WEB",
+            "path": "github/readmes/albeebe_radiocli_research_oddities.md"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 35
+        },
+        {
+          "ref": "RC200",
+          "page": 33
+        },
+        {
+          "ref": "X36",
+          "page": 34
+        }
+      ],
+      "notes": [
+        "Children of a TypeSelect menu (mapping of MenuType to child element inferred from the names; the sheet does not state it)"
+      ]
+    },
+    {
+      "name": "MenuInput",
+      "attributes": [
+        {
+          "name": "MaxLength",
+          "type": "int",
+          "range": [
+            1,
+            64
+          ]
+        },
+        {
+          "name": "EnableKeys",
+          "type": "string",
+          "notes": [
+            "The characters the user may input"
+          ]
+        },
+        {
+          "name": "AddedInformation",
+          "type": "string",
+          "notes": [
+            "Free text, e.g. a unit shown beside the field"
+          ]
+        }
+      ],
+      "documented": true,
+      "presence": {
+        "always": false,
+        "menuType": "TypeInput"
+      },
+      "parent": "MSI",
+      "versions": {
+        "PLAN017": "absent (no menu commands in the 2015 plan; MNU/MSI/MSV/MSB and the MSI sheet were added in x36 V1.02, 2015-07-15)",
+        "X36": "present (command pp.10-11, sheet p.34)",
+        "RC001": "present (command p.11; the sheet is lost, the PDF ends at p.34)",
+        "RC200": "present (command p.10, sheet p.33)",
+        "RC2": "present (command p.10, sheet p.35)"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 35
+        },
+        {
+          "ref": "RC200",
+          "page": 33
+        },
+        {
+          "ref": "X36",
+          "page": 34
+        }
+      ],
+      "notes": [
+        "Set with MSV,,<string>; a comma in the value is sent as TAB [RC2 p.10]"
+      ]
+    },
+    {
+      "name": "MenuLocation",
+      "attributes": [
+        {
+          "name": "MaxLength",
+          "type": "int",
+          "range": "1-"
+        },
+        {
+          "name": "EnableKeys",
+          "type": "string"
+        },
+        {
+          "name": "IsLatitude",
+          "type": "enum",
+          "values": [
+            "1",
+            "0"
+          ],
+          "notes": [
+            "\"1\" = latitude (printed 'Lan'), \"0\" = longitude"
+          ]
+        }
+      ],
+      "documented": true,
+      "presence": {
+        "always": false,
+        "menuType": "TypeLocation"
+      },
+      "parent": "MSI",
+      "versions": {
+        "PLAN017": "absent (no menu commands in the 2015 plan; MNU/MSI/MSV/MSB and the MSI sheet were added in x36 V1.02, 2015-07-15)",
+        "X36": "present (command pp.10-11, sheet p.34)",
+        "RC001": "present (command p.11; the sheet is lost, the PDF ends at p.34)",
+        "RC200": "present (command p.10, sheet p.33)",
+        "RC2": "present (command p.10, sheet p.35)"
+      },
+      "measured": [],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 35
+        },
+        {
+          "ref": "RC200",
+          "page": 33
+        },
+        {
+          "ref": "X36",
+          "page": 34
+        }
+      ],
+      "notes": [
+        "No complete representation of a location value or cursor edit is given"
+      ]
+    },
+    {
+      "name": "MenuErrorMsg",
+      "attributes": [
+        {
+          "name": "Text",
+          "type": "text",
+          "notes": [
+            "Error message"
+          ]
+        },
+        {
+          "name": "ScanButton",
+          "type": "enum",
+          "values": [
+            "1",
+            "0"
+          ],
+          "notes": [
+            "\"1\" = the Scan button is enabled, \"0\" disabled"
+          ]
+        }
+      ],
+      "documented": true,
+      "presence": {
+        "always": false,
+        "menuType": "TypeError"
+      },
+      "parent": "MSI",
+      "versions": {
+        "PLAN017": "absent (no menu commands in the 2015 plan; MNU/MSI/MSV/MSB and the MSI sheet were added in x36 V1.02, 2015-07-15)",
+        "X36": "present (command pp.10-11, sheet p.34)",
+        "RC001": "present (command p.11; the sheet is lost, the PDF ends at p.34)",
+        "RC200": "present (command p.10, sheet p.33)",
+        "RC2": "present (command p.10, sheet p.35)"
+      },
+      "measured": [
+        {
+          "date": "2026-09-29",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "MSI while scanning or in replay answers MenuType=\"TypeError\" with a Footer only and no MenuErrorMsg; with a popup up the reply is empty",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "sources/sds100-observed.json"
+          }
+        }
+      ],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 35
+        },
+        {
+          "ref": "RC200",
+          "page": 33
+        },
+        {
+          "ref": "X36",
+          "page": 34
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Footer",
+      "attributes": [
+        {
+          "name": "No",
+          "type": "int",
+          "notes": [
+            "Page number from 1"
+          ]
+        },
+        {
+          "name": "EOT",
+          "type": "enum",
+          "values": [
+            "0",
+            "1"
+          ],
+          "notes": [
+            "\"1\" on the last page"
+          ]
+        }
+      ],
+      "documented": false,
+      "presence": {
+        "always": false,
+        "menuType": "any"
+      },
+      "parent": "MSI",
+      "versions": {
+        "PLAN017": "absent",
+        "X36": "absent",
+        "RC001": "absent",
+        "RC200": "absent",
+        "RC2": "absent"
+      },
+      "measured": [
+        {
+          "date": "2026-09-29",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "note": "Present on the TypeError reply while scanning (the only child); long levels arrive paged with the same Footer as GLT",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "sources/sds100-observed.json"
+          }
+        }
+      ],
+      "reported": [],
+      "sources": [
+        {
+          "ref": "RESEARCH",
+          "file": "sources/sds100-observed.json"
+        },
+        {
+          "ref": "VSN",
+          "pages": [
+            3,
+            4
+          ]
+        }
+      ],
+      "notes": [
+        "Not on the MSI sheet of any version; the same element the VSN spec documents for paged GLT replies over UDP [VSN pp.3-4]",
+        "Library rule (not a documented or captured fact): each MSI request returns the next page of the level, wrapping after the last, so a client reads until the page marked EOT=\"1\" and joins the MenuItem lists in page order. Recorded only as the library's behaviour; no raw capture of a multi-page MSI is in research/ (open question)"
+      ]
+    }
+  ],
+  "menuTypes": [
+    {
+      "value": "TypeSelect",
+      "child": "MenuItem",
+      "msv": "the selected item's Index",
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 35
+        },
+        {
+          "ref": "RC200",
+          "page": 33
+        },
+        {
+          "ref": "X36",
+          "page": 34
+        }
+      ]
+    },
+    {
+      "value": "TypeInput",
+      "child": "MenuInput",
+      "msv": "the input string (comma sent as TAB)",
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 35
+        },
+        {
+          "ref": "RC200",
+          "page": 33
+        },
+        {
+          "ref": "X36",
+          "page": 34
+        }
+      ]
+    },
+    {
+      "value": "TypeLocation",
+      "child": "MenuLocation",
+      "msv": "not described",
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 35
+        },
+        {
+          "ref": "RC200",
+          "page": 33
+        },
+        {
+          "ref": "X36",
+          "page": 34
+        }
+      ]
+    },
+    {
+      "value": "TypeError",
+      "child": "MenuErrorMsg",
+      "msv": "n/a",
+      "sources": [
+        {
+          "ref": "RC2",
+          "page": 35
+        },
+        {
+          "ref": "RC200",
+          "page": 33
+        },
+        {
+          "ref": "X36",
+          "page": 34
+        }
+      ],
+      "notes": [
+        "Also the reply while the radio is not in a menu (scanning, replay), then with a Footer only (measured)"
+      ]
+    }
+  ],
+  "paging": {
+    "element": "Footer",
+    "documented": false,
+    "rule": "Pages carry <Footer No=\"n\" EOT=\"0|1\"/>; one page per MSI request (library rule, see Footer element)",
+    "sources": [
+      {
+        "ref": "RESEARCH",
+        "file": "sources/sds100-observed.json"
+      },
+      {
+        "ref": "VSN",
+        "pages": [
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  "measured": [
+    {
+      "date": "2026-09-29",
+      "model": "SDS100",
+      "firmware": "1.23.15",
+      "note": "MSI while scanning or in replay: MenuType=\"TypeError\", Footer only. MSI with a popup up: empty",
+      "source": {
+        "ref": "RESEARCH",
+        "file": "sources/sds100-observed.json"
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "model": "SDS100",
+      "firmware": "1.23.15",
+      "note": "MSI omits items the screen shows: top menu 0-7 then 9-15 (Analyze missing); Settings skips 6 and 9",
+      "source": {
+        "ref": "RESEARCH",
+        "file": "sources/sds100-observed.json"
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "model": "SDS100",
+      "firmware": "1.23.15",
+      "note": "MSB,,RETURN_PREVOUS_MODE leaves the menu in 0.22-0.26 s; MSB during a 'Press Any Key' screen drops out of the menu",
+      "source": {
+        "ref": "RESEARCH",
+        "file": "sources/sds100-observed.json"
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "model": "SDS100",
+      "firmware": "1.23.15",
+      "note": "Popup text uses bare CRs inside the XML; Manage Full Database with Full DB off raises a popup; a digit key while scanning gives V_Screen menu_input",
+      "source": {
+        "ref": "RESEARCH",
+        "file": "consolidation/agent-reports/2026-10-01-old-session-findings.md"
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "model": "SDS100",
+      "firmware": "1.23.15",
+      "note": "A menu open on the radio reports Mode 'Menu tree' and V_Screen 'menu_selection' in GSI; FQK/SQK/DQK answer NG and SVC answers SVC,ERR inside a menu",
+      "source": {
+        "ref": "RESEARCH",
+        "file": "consolidation/agent-reports/2026-10-01-old-session-findings.md"
+      }
+    },
+    {
+      "date": "2026-09-28",
+      "model": "SDS100",
+      "firmware": "1.23.15",
+      "note": "MNU,NOPE (unknown menu id) answers MNU,OK; read MSI back rather than trusting OK",
+      "source": {
+        "ref": "RESEARCH",
+        "file": "sources/sds100-observed.json"
+      }
+    }
+  ],
+  "reported": [
+    {
+      "model": "SDS150",
+      "firmware": "1.00.37",
+      "note": "MSV is refused by name and by index inside a colour picker; the knob is the only way to move it",
+      "source": {
+        "ref": "WEB",
+        "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+      }
+    },
+    {
+      "model": "SDS150",
+      "firmware": "1.00.37",
+      "note": "There is no MNU id for Display Options; that menu is reachable only by keys",
+      "source": {
+        "ref": "WEB",
+        "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+      }
+    },
+    {
+      "model": "SDS150",
+      "firmware": "1.00.37",
+      "note": "Whether a truncated listing is a fixed first N or a window around the cursor has not been measured",
+      "source": {
+        "ref": "WEB",
+        "path": "github/readmes/albeebe_radiocli_research_oddities.md"
+      }
+    }
+  ],
+  "versions": {
+    "PLAN017": "absent (no menu commands in the 2015 plan; MNU/MSI/MSV/MSB and the MSI sheet were added in x36 V1.02, 2015-07-15)",
+    "X36": "present (command pp.10-11, sheet p.34)",
+    "RC001": "present (command p.11; the sheet is lost, the PDF ends at p.34)",
+    "RC200": "present (command p.10, sheet p.33)",
+    "RC2": "present (command p.10, sheet p.35)"
+  },
+  "errata": [
+    "IsLatitude prints '\"1\"=Lan' for latitude [RC2 p.35]",
+    "Selected has no value description in any version",
+    "The sheet does not say which child element goes with which MenuType; the mapping here is inferred from the names",
+    "The Footer element is absent from the sheet although the radio sends it",
+    "MSB's exit token is misspelled RETURN_PREVOUS_MODE and the radio requires the misspelling [RC2 p.10]",
+    "The MSI sheet is missing from RC001 (truncated PDF) [RC001 p.34]"
+  ],
+  "notes": [
+    "Menu positions change between firmware versions; read MSI after navigating rather than hard-coding item numbers [RESEARCH docs/menus.md]",
+    "The listing is the only source of indexes and the screen (STS/GST) the only complete source of entries; a walk of a long menu needs both (reported)",
+    "The x36 Menu Tree Specification marks some items as hidden from MSI (not remote-controllable) [RESEARCH hub/catalog/search.jsonl]"
+  ],
+  "openQuestions": [
+    "Capture a raw multi-page MSI on the SDS100 to confirm the one-page-per-request wrap rule the library uses",
+    "Does the SDS100 truncate long levels like the SDS150, or page them?",
+    "What does Selected contain on a TypeSelect level when nothing has been set by MSV?"
+  ]
+}

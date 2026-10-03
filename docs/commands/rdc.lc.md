@@ -1,11 +1,11 @@
-# `rdc` — receiver debug telemetry stream
+# `rdc` — Receiver debug telemetry stream (lower case)
 
-Starts a continuous receiver telemetry stream: target and current frequency, filter output, noise, LNA, D/A, modulation, IFX, squelch counter and signal/squelch flags.
+Starts a continuous receiver telemetry stream: target and current frequency, filter output, noise, LNA, D/A, modulation, IF shift, a squelch counter and signal/squelch flags. No stop is known short of a power cycle.
 
 | | |
 |---|---|
 | Protocol | remote |
-| Status | undocumented (seed record, not yet reviewed) |
+| Status | undocumented |
 | Confidence | measured |
 | Effect (worst form) | hazardous |
 | Hazard | streams-until-stopped |
@@ -16,7 +16,7 @@ Starts a continuous receiver telemetry stream: target and current frequency, fil
 
 | Model | Availability | Firmware | Note |
 |---|---|---|---|
-| SDS100 | ◔ reported |  | answered on fw 1.03.01 (rbn's sieve, 2018) |
+| SDS100 | ● measured | 1.23.15 | owner capture, 2026-10-01; also present on 1.03.01 (rbn), then a shorter line |
 
 ## Forms
 
@@ -24,17 +24,16 @@ Starts a continuous receiver telemetry stream: target and current frequency, fil
 
 Effect: **hazardous**
 
-Reply: `04602750, 04602750,FIR2=20989, Noise=28318, DA=320,595, 4240854`
+Reply: `rdc,OK then a continuous stream of: <target_freq>, <current_freq>, FIR2=, Noise=, Noise Ave=, LNA=, DA=a,b, Mod=, IFX=, sq_wp=, SP=, SC=, <counter>`
+
+- Answers rdc,OK and then streams until the session is killed; nothing tried stopped it.
+- Other commands still answer between stream lines.
+- The 1.03.01 line had only the two frequencies, FIR2, Noise, DA and the counter; the rest were added since.
 
 ## Notes
 
-- rbn: Lower case. Reads like receiver debug data: the frequency twice (460.2750 MHz), FIR2, Noise, DA values. The reply carries no rdc prefix.
-- pitfalls: Nothing tried stopped it; the session was killed. Untried: `rdc` again, `rdc,0`, power cycle
-- interactions: Field readings: 1st freq =… (442 characters; display dump reduced to its shape)
-- interactions: 24,923 lines (3 MB) in one capture, about 370 lines/s if the counter is ms; other commands still answered (ERR) between lines
-- open: How to stop the stream.
-- open: Meaning of LNA, Mod and IFX codes.
-- Starts a continuous receiver telemetry stream with no documented stop.
+- Untried stops: rdc again, rdc,0, or a power cycle.
+- The LNA, Mod and IFX codes are unexplained.
 
 ## Sources
 

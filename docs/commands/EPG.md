@@ -1,11 +1,11 @@
-# `EPG` — Exit Program Mode (absent on the SDS)
+# `EPG` — Exit program mode (absent on the SDS)
 
-The family's program-mode exit; the SDS100 and SDS150 answer bare ERR to it in and out of program mode.
+The family's program-mode exit. The SDS100 and SDS150 answer bare ERR to it in and out of program mode, so a power cycle is the only way out of PRG.
 
 | | |
 |---|---|
 | Protocol | remote |
-| Status | undocumented (seed record, not yet reviewed) |
+| Status | undocumented |
 | Confidence | measured |
 | Documented in | BCD396T 7.13 |
 | Effect (worst form) | read-only |
@@ -15,10 +15,11 @@ The family's program-mode exit; the SDS100 and SDS150 answer bare ERR to it in a
 
 | Model | Availability | Firmware | Note |
 |---|---|---|---|
-| SDS100 | × absent | 1.23.15 | bare ERR to the one- and two-field forms in the 2026-09-28 walk |
-| SDS150 | · unknown |  | Bare ERR from normal and program mode |
-| BCD436HP | · unknown |  | Existed; fixed in firmware 1.10.02 |
-| BCD536HP | · unknown |  | Existed; fixed in firmware 1.10.02 |
+| SDS100 | × absent | 1.23.15 | bare ERR to the no-field and one-field forms in the 2026-09-28 walk, in and out of program mode |
+| SDS150 | ◔ reported |  | radiocli: bare ERR from normal and program mode, so it is genuinely absent |
+| BCD436HP | ◔ reported |  | existed; a problem with the remote EPG was fixed in x36 firmware 1.10.02 |
+| BCD536HP | ◔ reported |  | existed; a problem with the remote EPG was fixed in x36 firmware 1.10.02 |
+| HP-1 | ◐ documented |  | the HomePatrol tab layer has RMT EPG (HP1 p.7) |
 
 ## Forms
 
@@ -28,10 +29,19 @@ Effect: **read-only**
 
 Reply: `EPG,OK`
 
+Reply: `ERR`
+
+- On the SDS it only ever answers bare ERR.
+
+## Measured
+
+| Date | Model / firmware | Sent | Received | Note |
+|---|---|---|---|---|
+| 2026-09-28 | SDS100 1.23.15 | `EPG` | `ERR` | No family-style exit from program mode. (RESEARCH sources/sds100-observed.json) |
+
 ## Notes
 
-- BCD396T: The scanner leaves Program Mode into Scan Hold Mode.
-- BCD396T category: Programming Mode Control
+- Because EPG does nothing on the SDS, PRG can only be left by a power cycle.
 
 ## Sources
 
@@ -39,3 +49,4 @@ Reply: `EPG,OK`
 - RADIO 2026-09-28 fw 1.23.15 (sds100-observed.json#EPG)
 - RESEARCH legacy/bcd396t.md
 - WEB github/readmes/albeebe_radiocli_research_protocol.md
+- WEB uniden-info/BCD436HPFirmwareUpdate.html

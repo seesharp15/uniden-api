@@ -1,31 +1,46 @@
-# `FPR` — File properties or prepare; refused
+# `FPR` — File prepare reception: open a card file and return its size
 
-File prepare reception: read a file from the scanner. Answers NG (exists, refused at this time) on the SDS100 and SDS150; Uniden's 2015 x36 plan documents it as a PRG-mode file command, marked Delete.
+File prepare reception: opens a file on the SD card to be read out and returns its size; FRX then sends it. A program-mode file command in Uniden's 2015 x36 plan. The SDS answers NG outside program mode.
 
 | | |
 |---|---|
 | Protocol | remote |
-| Status | preliminary (seed record, not yet reviewed) |
+| Status | preliminary |
 | Confidence | inferred |
 | Documented in | PLAN017 0.17 |
 | Effect (worst form) | read-only |
+| Reply classes seen | `CMD,OK`, `CMD,ERR`, `CMD,NG` |
 
 ## Models
 
 | Model | Availability | Firmware | Note |
 |---|---|---|---|
-| SDS100 | ● measured | 1.23.15 | answers on the owner's radio (2026-09-28 walk or later session); answered on fw 1.03.01 (rbn's sieve, 2018); NG on 1.03.01 and 1.23.15 |
-| SDS150 | · unknown |  | NG |
-| BCD436HP | · unknown |  | In plan v0.17 (2015-01-26), marked Delete; absent from V1.05 |
-| BCD536HP | · unknown |  | In plan v0.17 (2015-01-26), marked Delete; absent from V1.05 |
+| SDS100 | ● measured | 1.23.15 | NG on 1.03.01 and 1.23.15; untested inside program mode |
+| SDS150 | ◔ reported |  | radiocli: FPR,NG |
+| BCD436HP | ◐ documented |  | PLAN017; marked Delete; absent from V1.05 |
+| BCD536HP | ◐ documented |  | PLAN017; marked Delete; absent from V1.05 |
 
 ## Forms
 
-### `FPR` (main)
+### `FPR,<path>` (main)
 
 Effect: **read-only**. Requires: program-mode
 
+| Field | Shape | | Meaning |
+|---|---|---|---|
+| `path` | path | required | up to 260 characters |
+
+Reply: `FPR,OK,<size>`
+
+| Field | Shape | | Meaning |
+|---|---|---|---|
+| `size` | int | required | file size in bytes |
+
+Reply: `FPR,ERR,0001`
+
 Reply: `FPR,NG`
+
+- Prepares the file that a following FRX reads out; it does not itself transfer data.
 
 ## History
 
@@ -33,16 +48,14 @@ Reply: `FPR,NG`
 
 ## Notes
 
-- undocumented catalog: Refuses with the other three file commands, so it probably belongs to the same subsystem, but the expansion is genuinely unclear. File PRoperties and File PRepare both fit.
-- pitfalls: The local catalog had FTX and FRX reversed until 2026-10-02; FTX writes to the radio
-- pitfalls: Testing needs PRG, which has no exit but a power cycle (serial.prg)
-- open: Untested in PRG mode on the SDS.
+- Pairs with FRX (read a file out) and FTX (write a file in), all behind program mode.
 
 ## Sources
 
 - RESEARCH undocumented-commands.md
 - WEB radioreference-forums/sds100-protocol-docs-373083-p1.html (rbn's command sieve, fw 1.03.01)
 - RESEARCH rosetta.md#fpr
-- WEB p.9
+- PLAN017 p.9
 - WEB github/readmes/albeebe_radiocli_research_protocol.md
 - RESEARCH sources/rbn-sieve-fw10301.json
+- RESEARCH hub/notes/web-serial-and-hidden.md

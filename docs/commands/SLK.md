@@ -1,20 +1,21 @@
 # `SLK` — Search or system lockout, probably
 
-SLK is recognised by the parser but its purpose and argument list are unknown.
+Recognised by the parser; its arguments and purpose are not established.
 
 | | |
 |---|---|
 | Protocol | remote |
-| Status | undocumented (seed record, not yet reviewed) |
+| Status | undocumented |
 | Confidence | inferred |
 | Effect (worst form) | read-only |
+| Reply classes seen | `CMD,ERR` |
 
 ## Models
 
 | Model | Availability | Firmware | Note |
 |---|---|---|---|
-| SDS100 | ● measured | 1.23.15 | answers on the owner's radio (2026-09-28 walk or later session) |
-| SDS150 | · unknown |  | also present |
+| SDS100 | ● measured | 1.23.15 | answers SLK,ERR to the no-field and one-field forms, so the parser knows it; arguments not established |
+| SDS150 | ◔ reported |  | radiocli: refuses a bare call with ERR |
 
 ## Forms
 
@@ -26,9 +27,9 @@ Reply: `SLK,ERR`
 
 ## Notes
 
-- undocumented catalog: Lockout (L/O) is core Uniden vocabulary. Safe to read, but avoid writes -- if this is lockout it would modify your favourites lists.
-- interactions: Reading: Search or system lockout (guess, low-medium); avoid writes
-- open: Probe SLK with zero to three fields and read state back (research/tools/probe_effect.py).
+- Guess: a lockout command, since L/O is core Uniden vocabulary (untested).
+- New since 1.03.01 (absent from rbn's 2018 sieve).
+- Read-only probing only, because a write could change the favorites lists.
 
 ## Sources
 

@@ -1,51 +1,60 @@
 # `GLG` — Get reception status
 
-One-line summary of the current reception: frequency, modulation, attenuator, tone code, system/department/channel names, squelch, mute and three later fields; all empty when idle.
+One line describing the current reception: frequency or TGID, modulation, attenuation, tone code, system/department/channel names, squelch, mute and three later fields; every field empty when nothing is being received.
 
 | | |
 |---|---|
 | Protocol | remote |
-| Status | undocumented (seed record, not yet reviewed) |
+| Status | undocumented |
 | Confidence | conflicting |
 | Documented in | BCD396T 7.13 |
 | Effect (worst form) | read-only |
-| Reply classes seen | `CMD,ERR`, `data` |
+| Reply classes seen | `data`, `ERR` |
 
 ## Models
 
 | Model | Availability | Firmware | Note |
 |---|---|---|---|
-| SDS100 | ● measured | 1.23.15 | answers on the owner's radio (2026-09-28 walk or later session); answered on fw 1.03.01 (rbn's sieve, 2018); Undocumented, 12 fields |
-| SDS150 | · unknown |  | Undocumented, 12 fields |
+| SDS100 | ● measured | 1.23.15 | 12 fields; empty when idle; filled while receiving (rbn capture, 1.03.01) |
+| SDS150 | ◔ reported |  | radiocli: 12 fields; ProScan uses GLG |
 
 ## Forms
 
-### `GLG` (main)
+### `GLG` (get)
 
 Effect: **read-only**
 
-Reply: `GLG,,,,,,,,,,,,`
+Reply: `GLG,<freq/tgid>,<mod>,<att>,<tone>,<name1>,<name2>,<name3>,<sql>,<mute>,<tag1>,<tag2>,<f12>`
+
+| Field | Shape | | Meaning |
+|---|---|---|---|
+| `freq_tgid` | string | required | frequency with a decimal point, or TGID |
+| `mod` | string | required | AM/FM/NFM/WFM... |
+| `att` | int | required |  |
+| `tone` | int | required | CTCSS/DCS code 0-231 in the family code table |
+| `name1` | text | required | system or search name |
+| `name2` | text | required | department or group name |
+| `name3` | text | required | channel name |
+| `sql` | int | required |  |
+| `mute` | int | required |  |
+| `tag1` | string | required |  |
+| `tag2` | string | required |  |
+| `f12` | string | required | NONE on the SDS100 1.03.01 capture; a number on the SDS150 |
+
+- Takes no arguments; GLG,0 is refused and the one-empty-field form GLG, answers GLG,ERR.
+- The BCD396T spec has nine fields (through mute); three were added on later models.
+- tone 97 decodes to CTCSS 179.9 Hz in the family code table.
 
 ## Measured
 
 | Date | Model / firmware | Sent | Received | Note |
 |---|---|---|---|---|
-| 2026-09-28 | SDS100 1.23.15 | `GLG` | `GLG,,,,,,,,,,,, (12 empty fields)` | 12 fields where the BCD396T spec has 9, so later models added three. rbn's fw 1.03.01 capture shows them filled: two empty and one NONE. Empty because nothing was being received. (RESEARCH sources/sds100-observed.json) |
-| 2026-09-28 | SDS100 1.23.15 | `GLG,` | `GLG,ERR` | 12 fields where the BCD396T spec has 9, so later models added three. rbn's fw 1.03.01 capture shows them filled: two empty and one NONE. Empty because nothing was being received. (RESEARCH sources/sds100-observed.json) |
+| 2026-09-28 | SDS100 1.23.15 | `GLG` | `GLG,,,,,,,,,,,,` | Twelve empty fields because nothing was being received. (RESEARCH sources/sds100-observed.json) |
+| 2026-09-28 | SDS100 1.23.15 | `GLG,` | `GLG,ERR` | The one-empty-field form is rejected. (RESEARCH sources/sds100-observed.json) |
 
 ## Errata
 
-- Field 12: `NONE` on the SDS100 1.03.01 capture, `227` on the SDS150; one project calls GLG 'XML telemetry' while captures show a comma line.
-
-## Notes
-
-- undocumented catalog: Get reception status. Twelve fields: the… (371 characters; display dump reduced to its shape)
-- rbn: While receiving. 12 fields: frequency with a decimal point, FM, ATT 0, tone 97 (CTCSS 179.9 Hz in the BCD396T code table), system, department, channel, SQL 0, MUT 1, two empty fields, NONE.
-- BCD396T: 9 fields. Empty until a frequency or TGID is detected. NAME1 system or search, NAME2 group, NAME3 channel. CTCSS/DCS is a code 0-231.
-- pitfalls: Takes no arguments; `GLG,0` refused (SDS150)
-- interactions: Tone 97 = CTCSS 179.9 Hz in the family's code table
-- open: Capture GLG while receiving on 1.23.15 and name fields 10-12.
-- BCD396T category: Remote Control
+- Field 12 reads NONE on the SDS100 1.03.01 capture and a number on the SDS150; one project describes GLG as XML, but every capture is a comma line.
 
 ## Sources
 
@@ -56,4 +65,3 @@ Reply: `GLG,,,,,,,,,,,,`
 - RESEARCH sources/rbn-sieve-fw10301.json
 - WEB github/readmes/albeebe_radiocli_research_protocol.md
 - RESEARCH legacy/bcd396t.md
-- WEB radioreference-forums/sds100-protocol-docs-373083-p2.html

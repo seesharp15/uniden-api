@@ -1,20 +1,20 @@
-# `esn` — short serial number
+# `esn` — Short serial number (lower case)
 
-Lower-case twin of ESN: returns the 14-digit serial with no suffix or trailing field.
+Lower-case twin of ESN: returns the serial with no suffix and no trailing field.
 
 | | |
 |---|---|
 | Protocol | remote |
-| Status | undocumented (seed record, not yet reviewed) |
+| Status | undocumented |
 | Confidence | measured |
 | Effect (worst form) | read-only |
-| Reply classes seen | `ERR`, `data` |
+| Reply classes seen | `data`, `ERR` |
 
 ## Models
 
 | Model | Availability | Firmware | Note |
 |---|---|---|---|
-| SDS100 | ◔ reported |  | answered on fw 1.03.01 (rbn's sieve, 2018) |
+| SDS100 | ● measured | 1.23.15 | owner, 2026-10-01; mixed-case variants answered ERR, so case is not folded; also seen on 1.03.01 (rbn) |
 
 ## Forms
 
@@ -22,11 +22,17 @@ Lower-case twin of ESN: returns the 14-digit serial with no suffix or trailing f
 
 Effect: **read-only**
 
-Reply: `esn,383260880*****`
+Reply: `esn,<esn>`
+
+| Field | Shape | | Meaning |
+|---|---|---|---|
+| `esn` | string | required | the serial, masked here; no suffix or trailing field |
+
+- Shorter than the upper-case ESN reply, which adds a suffix and a trailing flag.
 
 ## Notes
 
-- rbn: Lower case gives a shorter reply, with no suffix or trailing field.
+- Treat the value as personal data and never publish it.
 
 ## Sources
 

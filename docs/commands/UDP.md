@@ -1,36 +1,37 @@
-# `UDP` — Returns NOTHING; networking
+# `UDP` — Silent; purpose unknown
 
-Accepted with no reply at all on the SDS100 and SDS150; purpose unknown.
+Accepted with no reply at all on the SDS100 and SDS150, with any argument; its purpose is not established.
 
 | | |
 |---|---|
 | Protocol | remote |
-| Status | undocumented (seed record, not yet reviewed) |
+| Status | undocumented |
 | Confidence | inferred |
-| Effect (worst form) | destructive |
+| Effect (worst form) | read-only |
 | Deny list | yes: the library refuses it unless the caller opts in |
 | Reply | none expected |
+| Reply classes seen | `none` |
 
 ## Models
 
 | Model | Availability | Firmware | Note |
 |---|---|---|---|
-| SDS100 | ● measured | 1.23.15 | answers on the owner's radio (2026-09-28 walk or later session); answered on fw 1.03.01 (rbn's sieve, 2018) |
-| SDS150 | · unknown |  | Silent, like KAL and SUS |
+| SDS100 | ● measured | 1.23.15 | no reply over USB; active on 1.03.01 and 1.23.15 |
+| SDS150 | ◔ reported |  | radiocli: silent like KAL and SUS; arguments change nothing; likely for a model with networking |
 
 ## Forms
 
 ### `UDP` (main)
 
-Effect: **destructive**
+Effect: **read-only**
 
 Reply: `(no reply at all)`
 
+- UDP,0, UDP,1, UDP,ON and UDP,OFF all return nothing, like KAL.
+
 ## Notes
 
-- undocumented catalog: UDP is a protocol name rather than an ab… (224 characters; display dump reduced to its shape)
-- pitfalls: The SDS100 has no network; the name invites a wrong conclusion
-- No reply; meaning unknown.
+- The name invites a network reading, but the SDS100 has no network and the SDS150 has no WiFi attribute or card config; it may be a command for another model. Kept on the deny list because its effect cannot be read back.
 
 ## Sources
 
