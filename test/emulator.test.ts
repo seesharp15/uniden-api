@@ -200,8 +200,7 @@ describe("the emulated SDS100, through the real library", () => {
     const on = await applyHold(s, "system", true, { timeout: 500 });
     expect(on).toMatchObject({ confirmed: true, observed: true });
     expect(emu.radio.holds.system).toBe(true);
-    expect(emu.radio.popup).toEqual(["System Hold On", ""]);
-    await new Promise((done) => setTimeout(done, 80)); // the popup would take the release key
+    expect(emu.radio.popup).toBeNull(); // only a site hold flashes a popup
     const off = await applyHold(s, "system", false, { timeout: 500 });
     expect(off.confirmed).toBe(true);
     expect(emu.radio.holds.system).toBe(false);
@@ -218,10 +217,15 @@ describe("the emulated SDS100, through the real library", () => {
     t.advance(2);
     expect(r.func).toBe(false);
     r.reply("KEY,A,P");
-    expect(r.popup?.[0]).toBe("System Hold On");
-    expect(emu.screen()).toBe("popup");
-    r.reply("KEY,A,P"); // swallowed by the popup
+    expect(r.popup).toBeNull(); // a system hold has no popup, only its row highlighted
     expect(r.holds.system).toBe(true);
+    r.reply("KEY,A,P");
+    r.reply("KEY,F,P");
+    r.reply("KEY,B,P"); // Func, Site: the one hold that flashes a popup
+    expect(r.popup?.[0]).toBe("Site Hold On");
+    expect(emu.screen()).toBe("popup");
+    r.reply("KEY,B,P"); // swallowed by the popup
+    expect(r.holds.site).toBe(true);
     t.advance(2001);
     expect(r.popup).toBeNull();
     r.reply("KEY,^,P");

@@ -133,7 +133,7 @@ export function inputLines(title: string, value: string, cursorAt: number, added
   ];
 }
 
-/** The two-line popup over scanning (`System Hold On`, `Close Call` / `CC DND`), 12 lines, form 001111111100. */
+/** The two-line popup over scanning (`Site Hold On`, `Close Call` / `CC DND`), 12 lines, form 001111111100. */
 export function popupLines(first: string, second: string): Line[] {
   const l = (text = "", large = true): Line => ({ text, large });
   return [l("", false), l("", false), l(), l(), l(first), l(second), l(), l(), l(), l(), l("", false), l("", false)];

@@ -855,9 +855,9 @@ export class EmulatedRadio {
   }
 
   /**
-   * A hold on or off. A system, department or site hold flashes its popup (the owner's radio: "Site Hold
-   * On"); a channel hold has none: the channel row is highlighted and the radio stays on it. A hold taken
-   * between calls holds what was last received; releasing it lets the scanning carry on.
+   * A hold on or off. Only a site hold flashes a popup ("Site Hold On"); system, department and channel
+   * holds have none, only the held row highlighted (the owner, 2026-10-03). Releasing a hold lets the
+   * scanning carry on.
    */
   private setHold(kind: keyof EmulatedRadio["holds"], on: boolean): void {
     this.holds[kind] = on;
@@ -871,8 +871,9 @@ export class EmulatedRadio {
       this.touch();
       return;
     }
-    const label = { system: "System", department: "Department", site: "Site" }[kind];
-    this.flash([`${label} Hold ${on ? "On" : "Off"}`, ""]);
+    // only a site hold flashes its popup; system and department holds just highlight their row (the owner)
+    if (kind === "site") this.flash([`Site Hold ${on ? "On" : "Off"}`, ""]);
+    else this.touch();
   }
 
   /**
