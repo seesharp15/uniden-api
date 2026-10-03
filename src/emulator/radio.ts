@@ -100,6 +100,8 @@ export class EmulatedRadio {
   call: { endsAt: number; delayUntil: number } | null = null;
   private nextCallAt = 0;
   private lastIdleStepAt = 0;
+  /** Modulation chosen with Func then soft key 3 (Mod), by site (trunked) or channel (conventional) Index. */
+  readonly modulation = new Map<number, string>();
   private readonly serviceNames = new Map<string, string>();
   /** Lists loading after a monitor toggle: the radio answers nothing until this clears. */
   loadingUntil = 0;
@@ -483,7 +485,7 @@ export class EmulatedRadio {
       const named = this.showsChannel();
       ctx.department = (named || this.holds.department) && here.department ? { name: here.department.name, index: this.indexOf("department", here.department), qKey: "None", hold: this.holds.department, avoid: "Off" } : { index: UNNAMED, qKey: "None", hold: this.holds.department, avoid: "Off" };
       ctx.tgid = named && here.channel ? { index: this.indexOf("channel", here.channel), tgid: `TGID:${here.channel.tgid ?? ""}`, name: here.channel.name, hold: this.holds.channel, nTag: "None" } : { index: UNNAMED, tgid: "TGID: ---", hold: this.holds.channel, nTag: "None" };
-      if (here.site) ctx.site = { name: here.site.name, index: this.indexOf("site", here.site), qKey: "None", hold: this.holds.site, mod: "NFM" };
+      if (here.site) ctx.site = { name: here.site.name, index: this.indexOf("site", here.site), qKey: "None", hold: this.holds.site, mod: this.modulation.get(this.indexOf("site", here.site)) ?? "NFM" };
       if (here.site) ctx.siteFrequency = { freq: Number(here.site.frequencies[0] ?? "0").toFixed(6).padStart(10), nac: here.site.nac ?? "0", search: here.site.nacSearch === true };
       // Measured on the owner's radio: a site hold puts "SITE HOLD" in InfoArea1 (captures/live-gsi.bin).
       // The texts for the other holds have not been captured yet; they stay out until they are.
@@ -491,7 +493,7 @@ export class EmulatedRadio {
       ctx.overwrite = named ? undefined : here.site?.nacSearch ? "ID Searching..." : "ID Scanning...";
     } else if (here) {
       ctx.department = here.department ? { name: here.department.name, index: this.indexOf("department", here.department), qKey: "None", hold: this.holds.department, avoid: "Off" } : { index: UNNAMED, qKey: "None", hold: this.holds.department, avoid: "Off" };
-      if (here.channel) ctx.conv = { name: here.channel.name, index: this.indexOf("channel", here.channel), freq: ` ${Number(here.channel.frequency ?? "0").toFixed(6).padStart(10)}MHz`, mod: here.channel.modulation ?? "NFM", hold: this.holds.channel, nTag: "None", avoid: "Off" };
+      if (here.channel) ctx.conv = { name: here.channel.name, index: this.indexOf("channel", here.channel), freq: ` ${Number(here.channel.frequency ?? "0").toFixed(6).padStart(10)}MHz`, mod: this.modulation.get(this.indexOf("channel", here.channel)) ?? here.channel.modulation ?? "NFM", hold: this.holds.channel, nTag: "None", avoid: "Off" };
     }
     return ctx;
   }
@@ -660,6 +662,10 @@ export class EmulatedRadio {
         this.setHold("department", !this.holds.department);
         return;
       case "C":
+        if (func) {
+          this.cycleModulation();
+          return;
+        }
         this.setHold("channel", !this.holds.channel);
         return;
       case "4":
@@ -689,6 +695,25 @@ export class EmulatedRadio {
           this.touch();
         }
     }
+  }
+
+  /**
+   * Func then soft key 3 (Mod): the next modulation for the site being scanned (trunked: AUTO, NFM, FM)
+   * or the channel on screen (conventional: AUTO, AM, NFM, FM, WFM, FMB). The popup is this emulator's
+   * guess at how the radio shows it; it has not been captured.
+   */
+  private cycleModulation(): void {
+    const here = this.at();
+    if (!here) return;
+    const trunk = here.system.type !== "Conventional";
+    const target = trunk ? here.site : here.channel;
+    if (!target) return;
+    const index = trunk ? this.indexOf("site", target) : this.indexOf("channel", target);
+    const modes = trunk ? ["AUTO", "NFM", "FM"] : ["AUTO", "AM", "NFM", "FM", "WFM", "FMB"];
+    const now = this.modulation.get(index) ?? (trunk ? "AUTO" : (here.channel?.modulation ?? "AUTO"));
+    const next = modes[(modes.indexOf(now) + 1) % modes.length] ?? "AUTO";
+    this.modulation.set(index, next);
+    this.flash(["Modulation", next]);
   }
 
   /**

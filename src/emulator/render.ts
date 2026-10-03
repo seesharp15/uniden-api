@@ -72,6 +72,9 @@ export interface ScanScreen {
   call?: { tgid?: string | undefined; service?: string | undefined } | undefined;
 }
 
+/** The Close Call soft-key label the radio draws while Func is lit: nine glyphs, one per column. */
+const FUNC_CLOSE_CALL = "\xd0\xd1\xd2\xd3\xd4\xd5\xd6\xd7\xd8";
+
 /** The detail screen while scanning, 17 lines, lines 5, 7 and 9 large (the system, department and status). */
 export function scanLines(s: ScanScreen): Line[] {
   const two = (n: number) => String(n).padStart(2);
@@ -92,7 +95,8 @@ export function scanLines(s: ScanScreen): Line[] {
     { text: `WACN: ---       NOISE:${s.noise}   ` },
     { text: `${fit(s.systemType, 16)}RSSI: ${s.rssi}` },
     { text: s.meter ? `               ${s.meter}` : "" },
-    { text: ` ${(s.softKeys ?? ["SYSTEM", "DEPT", "CHANNEL"]).map((k, i) => fit(k, i === 0 ? 9 : 10)).join(" ")}`, style: "********* ********** *********" },
+    // With Func lit the soft keys are Close Call (its own nine glyphs, 0xD0-0xD8), Site and Mod (the owner's radio)
+    { text: s.func ? `${FUNC_CLOSE_CALL}    SITE       MOD   ` : ` ${(s.softKeys ?? ["SYSTEM", "DEPT", "CHANNEL"]).map((k, i) => fit(k, i === 0 ? 9 : 10)).join(" ")}`, style: "********* ********** *********" },
   ];
   const held = { system: 4, department: 6, site: 7, channel: 8 } as const;
   if (s.highlight) {
