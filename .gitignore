@@ -1,0 +1,24 @@
+# Build output is never committed on main. The release script commits it on the
+# tagged release commit only, so `npm install github:seesharp15/uniden-api#vX.Y.Z`
+# needs no build in the consumer.
+dist/
+packages/*/dist/
+
+node_modules/
+.DS_Store
+*.log
+.vitest/
+coverage/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+
+# Never in this repo: owner data and vendor documents (see scripts/publish-check.mjs).
+*.pdf
+*.hpd
+*.hpe
+*.avd
+scanner.inf
+profile.cfg
+f_list.cfg
+discvery.cfg
+app_data.cfg
