@@ -104,7 +104,7 @@ An empty index field works on the SDS100 ● [RADIO 2026-10-01 fw 1.23.15]. No v
 
 The sheet never pairs a type with its child ? inferred from the names [RC2 p.35]. On the SDS100:
 
-- Outside a menu, and in Quick Key Navigation, the reply is `MenuType="TypeError"` with a `Footer` and no `MenuErrorMsg`; under a popup it is empty ● [RADIO 2026-09-29 fw 1.23.15] [RF docs/live/sds100-behavior.md].
+- Outside a menu, and in Quick Key Navigation, the reply is `MenuType="TypeError"` with a `Footer` and no `MenuErrorMsg`; under a popup it is empty ● [RADIO 2026-09-29 fw 1.23.15] ◔ [RF docs/live/sds100-behavior.md].
 - The root `Index` is a firmware pointer, so match levels by `Name`. `Value` is the row under the cursor and `Selected` its index ◔ [RF docs/live/sds100-behavior.md].
 - Item indexes are not row numbers: the main menu lists 0-7 then 9-15 ● [RADIO 2026-10-01 fw 1.23.15].
 
@@ -116,7 +116,7 @@ The SDS150 truncates with no marker (20 of 50 layout areas, 26 of 147 colours), 
 
 ### Hidden items
 
-Uniden marks some entries as hidden from MSI, among them Review Avoid, Discovery Run, Program SAME, Band Defaults, Analyze and Auto Locate ◐ [MT107 p.4]. On the SDS100 the main menu skips index 8 (Analyze), Settings skips 6 and 9, and Freq Avoids, Band Defaults, Restore Options and Edit Band Plan are on screen but not listed ● [RADIO 2026-09-29 fw 1.23.15] [RF docs/live/sds100-behavior.md]. With the cursor on a hidden entry, `MSI` reports it in `Value` and `Selected`, and `MSV` with its index still opens it ◔ [RF docs/live/sds100-behavior.md]. The SDS150 walk found twelve hidden entries ◔ [WEB github/readmes/albeebe_radiocli_research_menu-tree.md].
+Uniden marks some entries as hidden from MSI, among them Review Avoid, Discovery Run, Program SAME, Band Defaults, Analyze and Auto Locate ◐ [MT107 p.4]. On the SDS100 the main menu skips index 8 (Analyze), Settings skips 6 and 9, and Freq Avoids, Band Defaults, Restore Options and Edit Band Plan are on screen but not listed ● [RADIO 2026-09-29 fw 1.23.15] ◔ [RF docs/live/sds100-behavior.md]. With the cursor on a hidden entry, `MSI` reports it in `Value` and `Selected`, and `MSV` with its index still opens it ◔ [RF docs/live/sds100-behavior.md]. The SDS150 walk found twelve hidden entries ◔ [WEB github/readmes/albeebe_radiocli_research_menu-tree.md].
 
 ### MSV: choosing and entering
 
@@ -146,11 +146,11 @@ Names are ASCII 0x20 to 0x7E, at most 64 characters ◐ [RC2 p.27]. The `MSV` fo
 
 ### On/Off rows
 
-Select Service Types and Select Lists to Monitor draw rows ending `:On`, `:Off` or `:---`, and each `MenuItem` has that `Value`. `E`, or `MSV` with the row's index, flips the row in place ◔ [RF docs/live/sds100-behavior.md]. A service type with no channels shows `---` and cannot be set ◐ [MAN p.28]. Once the Select Service level listed no items; `MSV,1` set `Selected` without moving the cursor, and two `E` presses toggled a row ● [RADIO 2026-09-29 fw 1.23.15].
+Select Service Types and Select Lists to Monitor draw rows ending `:On`, `:Off` or `:---`, and each `MenuItem` has that `Value`. `E`, or `MSV` with the row's index, flips the row in place, and `MSI` then shows the new `Value` ● [RADIO 2026-09-29 fw 1.23.15]. A service type with no channels shows `---` and cannot be set ◐ [MAN p.28]. Once the Select Service level listed no items; `MSV,1` set `Selected` without moving the cursor, and two `E` presses toggled a row ● [RADIO 2026-09-29 fw 1.23.15].
 
 ### MSB: back and out
 
-`MSB,<reserved>,` goes back one level, landing on the entry it came from; `MSB,<reserved>,RETURN_PREVOUS_MODE` leaves ◐ [RC2 p.10] ● [RADIO 2026-09-29 fw 1.23.15]. Keep the misspelling: the SDS100 leaves on it, and on the SDS150 the corrected spelling breaks the command ◔ [WEB github/readmes/albeebe_radiocli_research_oddities.md]. Leaving takes 0.22 to 0.26 s ● [RADIO 2026-09-29 fw 1.23.15]. On a "Press Any Key" screen `MSB` drops out of the menu entirely, so send `KEY,.,P` first ◔ [RF docs/live/sds100-behavior.md]. On the panel, Menu goes up a level and Avoid leaves ◐ [MAN p.31], as does soft key 1 ◔ [RF docs/live/sds100-behavior.md].
+`MSB,<reserved>,` goes back one level, landing on the entry it came from; `MSB,<reserved>,RETURN_PREVOUS_MODE` leaves ◐ [RC2 p.10] ● [RADIO 2026-09-29 fw 1.23.15]. Keep the misspelling: the SDS100 leaves on it, and on the SDS150 the corrected spelling breaks the command ◔ [WEB github/readmes/albeebe_radiocli_research_oddities.md]. Leaving takes 0.22 to 0.26 s ● [RADIO 2026-09-29 fw 1.23.15]. On a "Press Any Key" screen `MSB` drops out of the menu entirely ● [RADIO 2026-09-29 fw 1.23.15], so send `KEY,.,P` first ◔ [RF docs/live/sds100-behavior.md]. On the panel, Menu goes up a level and Avoid leaves ◐ [MAN p.31], as does soft key 1 ◔ [RF docs/live/sds100-behavior.md].
 
 ### What an open menu blocks
 

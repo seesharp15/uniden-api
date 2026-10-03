@@ -50,7 +50,7 @@ The matrix changed once. The BCDx36HP spec had a `band_scope` column with `RfPow
 |---|---|---|---|
 | `Property Sig` | 0-4 | 5 | ≠ [RC2 p.19] [RADIO 2026-09-26 fw 1.23.15] |
 | `Property Rssi` | "0-", example `0.377` | dBm-like integers (-84; -88 to -96 receiving), `-999` idle | ≠ [RC2 pp.17, 19] [RADIO 2026-09-29 fw 1.23.15] |
-| `Property Backlight` | in examples, in no table | `100` or `0`, following the light key | ≠ [RC2 p.19] [RF docs/live/sds100-behavior.md] |
+| `Property Backlight` | in examples, in no table | `100` or `0`, following the light key | ≠ [RC2 p.19] ◔ [RF docs/live/sds100-behavior.md] |
 | `Property WiFi`, `Battery` | listed | absent | ● [RADIO 2026-09-26 fw 1.23.15] |
 | `Property F` | Off/On | absent inside a menu | ● [RADIO 2026-09-28 fw 1.23.15] |
 | `AGC`, `DispFormat` | all modes | never arrive; `DispFormat` has no attributes in any version | ≠ [RC2 p.18] [RADIO 2026-09-26 fw 1.23.15] |
@@ -160,7 +160,7 @@ Display text is Latin-1 bytes. Bytes in the control range and above 0x7F are ico
 | `0x8B`-`0x90`; `0x92 0x93` | REC; Priority Channel | ◐ [FONT p.4] ● [RADIO 2026-09-29 fw 1.23.15] |
 | `0x94`-`0x97`, `0x98`-`0x9B`, `0x9C`-`0x9F` | AVOID, T-Avoid, HOLD | ◐ [FONT p.4] ● AVOID [RADIO 2026-09-29 fw 1.23.15] |
 | `0xA6`-`0xAD` | signal levels 1 to 5 | ◐ [FONT p.4] ● [RADIO 2026-09-29 fw 1.23.15] |
-| `0xAE 0xAF` | active-channel indicator, or the top pair of the meter | ≠ [FONT p.4] [RF docs/live/sds100-behavior.md] |
+| `0xAE 0xAF` | active-channel indicator, or the top pair of the meter | ≠ [FONT p.4] ◔ [RF docs/live/sds100-behavior.md] |
 | `0xD0`-`0xD8` | Close Call in the tables; the Func soft-key graphic on the SDS100 | ≠ [FONT p.5] [RADIO 2026-09-29 fw 1.23.15] |
 
 `0x92 0x93` was first read as list arrows and corrected from the Font Data tables after a reverse-video P was seen on screen. ● [RADIO 2026-09-29 fw 1.23.15] All 256 bytes, with the character RadioFreq draws for each, are in the data package; the drawn characters are rendering choices, not Uniden's. [data package glyphs.json] The tables' own printing errors are on [Errata](./errata.md).

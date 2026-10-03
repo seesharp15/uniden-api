@@ -117,5 +117,5 @@ Files the radio and Sentinel really write also differ from the document: `None` 
 
 ## Owner's manual
 
-- Func stays lit for 3 s by the manual and 4 s on the SDS100. ≠ [MAN p.23] [RF docs/live/sds100-behavior.md]
+- Func stays lit for 3 s by the manual and 4 s on the SDS100. ≠ [MAN p.23] ● [RADIO 2026-09-28 fw 1.23.15]
 - The manual says Select Lists to Monitor does not change a list's quick-key status, and an `FQK` write on the SDS100 did not change which lists were scanned while the menu path did. The quick key and the monitor flag may be two separate states. ◐ [MAN p.31] ● [RADIO 2026-09-28 fw 1.23.15] ? inferred

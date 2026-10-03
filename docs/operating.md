@@ -28,14 +28,14 @@ The key sheet has columns for the BCD536HP and the SDS100 only ◐ [RC2 p.37]. T
 | `A` | Soft key 1 | System | System hold on, then off, after a popup; leaves an analysis and resumes scanning ● [RESEARCH docs/keys-services.md] |
 | `B` | Soft key 2 | Dept | Department hold; after Func, site hold |
 | `C` | Soft key 3 | Channel | Channel hold on and off |
-| `F` | Func | rotary knob | Lights Func for 4 s or until the next key |
+| `F` | Func | rotary knob | Lights Func for 4 s or until the next key ● [RADIO 2026-09-28 fw 1.23.15] |
 | `M` | Menu | Menu | Opens the menu; in a menu, up one level |
 | `E` | E / yes | E / yes | Enter, or Yes in a dialog ◐ [RC2 p.25] |
 | `.` | . / no | . / no | No; deletes in a number entry |
-| `<`, `>` | knob turn | knob turn | Scan direction (GSI `Dir` flips about 0.4 s later); in a menu, the cursor |
+| `<`, `>` | knob turn | knob turn | Scan direction (GSI `Dir` flips about 0.4 s later ● [RADIO 2026-09-28 fw 1.23.15]); in a menu, the cursor |
 | `^` | knob push | knob push | Volume mode: a 15-cell bar replaces the bottom rows; another push, key or about 10 s ends it |
 | `V` | Backlight | volume knob push | Backlight on and off (GSI `Backlight` 100 or 0) |
-| `Y` | Replay | Replay | Audio replay, or a Nothing to Replay popup |
+| `Y` | Replay | Replay | Audio replay, or a Nothing to Replay popup ● [RADIO 2026-09-29 fw 1.23.15] |
 | `Z` | Zip | Zip | Country and ZIP code entry |
 | `L` | Avoid | Avoid | Avoids the current channel; in a menu, leaves it ◐ [MAN p.31] |
 | `Q`, `T` | none | squelch push, Service | No key on the SDS100 ◐ [RC2 p.37] |
@@ -45,7 +45,7 @@ No document maps the SDS200's keys; its Func is a press of the scroll control an
 
 ### Func
 
-Func stays lit for 4 s on the SDS100, not the 3 s the manual gives ≠ [RF docs/live/sds100-behavior.md] [MAN p.23]. While lit, GSI shows `Property F="On"`; inside a menu the attribute is absent ● [RADIO 2026-09-28 fw 1.23.15]. To send a Func combination, send `KEY,F,P`, confirm `F="On"`, then send the second key inside the window ? inferred from those two measurements.
+Func stays lit for 4 s on the SDS100, not the 3 s the manual gives ≠ [MAN p.23] ● [RADIO 2026-09-28 fw 1.23.15]. While lit, GSI shows `Property F="On"`; inside a menu the attribute is absent ● [RADIO 2026-09-28 fw 1.23.15]. To send a Func combination, send `KEY,F,P`, confirm `F="On"`, then send the second key inside the window ? inferred from those two measurements.
 
 | Func then | Does | How known |
 |---|---|---|

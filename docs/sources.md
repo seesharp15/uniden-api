@@ -14,7 +14,7 @@ Each claim ends with a mark and its source. ● measured on the owner's radio (m
 |---|---|---|
 | ● | measured | Seen on the project owner's SDS100, with the bytes sent and received, the firmware and the date, in this project's own captures. RadioFreq's notes do not count, although they were made on the same radio: they are cited as reported until this project repeats the measurement. |
 | ◐ | documented | A named Uniden document or Uniden web page says it, with a page or path. |
-| ◔ | reported | A third party tested it on their own hardware and said so: a guide author, a forum post, another open-source project, or what Uniden's own client software does. RadioFreq's notes are marked this way too: they were made on the same SDS100, but they record what was seen rather than the bytes. |
+| ◔ | reported | A third party tested it on their own hardware and said so: a guide author, a forum post, another open-source project, or what Uniden's own client software does. RadioFreq's notes are also marked this way; see `RF` below. |
 | ? | inferred | A reasonable reading from names, reply shapes or the older protocol family. Nobody has tested it. |
 | ≠ | conflicting | The sources disagree. Each side is cited, and the text says which one the library follows. |
 
