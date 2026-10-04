@@ -19,6 +19,7 @@ class Radio {
   ];
   loading: { index: string; until: number } | null = null;
   readonly written: string[] = [];
+  lastA = -Infinity;
 
   gsi(): string {
     const mode = this.menuOpen ? "Menu tree" : "Scan Mode";
@@ -70,7 +71,13 @@ class Radio {
         return "HLD,OK\r";
       case "KEY":
         if (f[0] === "F") this.fn = this.fn === "On" ? "Off" : "On";
-        if (f[0] === "A" && this.fn === "Off") this.systemHold = this.systemHold === "On" ? "Off" : "On";
+        // System: a press holds; on a held system, a second press within 2 s releases it (the owner, 2026-10-03)
+        if (f[0] === "A" && this.fn === "Off") {
+          const now = Date.now();
+          if (this.systemHold === "Off") this.systemHold = "On";
+          else if (now - this.lastA < 2000) this.systemHold = "Off";
+          this.lastA = now;
+        }
         return "KEY,OK\r";
       case "JPM":
         this.menuOpen = false;

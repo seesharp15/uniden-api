@@ -66,8 +66,8 @@ export interface ScanScreen {
   softKeys?: [string, string, string] | undefined;
   /** Func lit: the F glyph (0x02 0x03) opens the top row, as the owner's radio draws it. */
   func?: boolean | undefined;
-  /** The held level's row is highlighted (its style row all `*`), as the owner's radio draws a hold. */
-  highlight?: "system" | "department" | "site" | "channel" | null | undefined;
+  /** Each held level's row is highlighted (its style row all `*`), as the owner's radio draws a hold. */
+  highlight?: readonly ("system" | "department" | "site" | "channel")[] | undefined;
   /** During a call: the talkgroup row (`TGID:191h`) and the service type row (`Law Dispatch`). */
   call?: { tgid?: string | undefined; service?: string | undefined } | undefined;
 }
@@ -100,8 +100,8 @@ export function scanLines(s: ScanScreen): Line[] {
     { text: s.func ? `${FUNC_CLOSE_CALL}    SITE       MOD   ` : ` ${(s.softKeys ?? ["SYSTEM", "DEPT", "CHANNEL"]).map((k, i) => fit(k, i === 0 ? 9 : 10)).join(" ")}`, style: "********* ********** *********" },
   ];
   const held = { system: 4, department: 6, site: 7, channel: 8 } as const;
-  if (s.highlight) {
-    const row = lines[held[s.highlight]];
+  for (const level of s.highlight ?? []) {
+    const row = lines[held[level]];
     if (row) row.style = "*".repeat(row.large ? LARGE : SMALL);
   }
   if (s.knob) {

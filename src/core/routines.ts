@@ -104,6 +104,9 @@ export function applyHold(scanner: Scanner, kind: HoldKind, enabled: boolean, op
         if (layer.properties.F !== wanted) throw new ProtocolError("the Function layer did not change; no hold key was sent");
       }
       await scanner.send("KEY", [key, "P"]);
+      // System, Dept and Channel release on a second press within 2 s; a single press only selects the level
+      // again (the owner, 2026-10-03). A site hold goes on and off with Func then the key.
+      if (!enabled && kind !== "site") await scanner.send("KEY", [key, "P"]);
     }
     const started = Date.now();
     const deadline = started + timeout;
@@ -198,6 +201,7 @@ async function releaseInTransaction(scanner: Scanner, kind: Exclude<HoldKind, "c
     await waitForSnapshot(scanner, (s) => s.properties.F === (kind === "site" ? "On" : "Off"));
   }
   await scanner.send("KEY", [HOLD_LEVELS[kind].key, "P"]);
+  if (kind !== "site") await scanner.send("KEY", [HOLD_LEVELS[kind].key, "P"]); // the second press, within 2 s, releases
 }
 
 export interface MonitorItem {

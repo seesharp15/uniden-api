@@ -53,6 +53,9 @@ interface Position {
 }
 
 const UNNAMED = 4294967295;
+/** How long a soft key's level stays selected after its press, or after the last knob turn at that level (the owner). */
+const SELECT_MS = 2000;
+type HoldLevel = "system" | "department" | "channel";
 
 /**
  * An On/Off row as the radio draws it: a name up to 20 characters padded to 20; a longer one cut to 18
@@ -105,6 +108,10 @@ export class EmulatedRadio {
    */
   call: { endsAt: number; delayUntil: number } | null = null;
   private nextCallAt = 0;
+  /** The level the knob steps: the soft key last pressed, for SELECT_MS or while the knob keeps turning it. */
+  private selected: { level: HoldLevel; until: number } | null = null;
+  /** When each soft key was last pressed: a second press within SELECT_MS releases its hold. */
+  private readonly softKeyAt = new Map<HoldLevel, number>();
   /** The signal of the call being received, in dBm: each call comes in at its own strength. */
   private callRssi = -86;
   private lastIdleStepAt = 0;
@@ -368,18 +375,56 @@ export class EmulatedRadio {
 
   /** NXT, PRV and the knob in a hold: the next channel in the held department, or the next department of the held system. */
   private step(): void {
+    this.stepLevel(this.holds.channel ? "channel" : this.holds.department ? "department" : this.holds.system ? "system" : "channel", this.dir === "Up" ? 1 : -1);
+  }
+
+  /**
+   * The knob at a level: the next or previous system (of the lists being scanned), department (of the
+   * system) or channel (of the department). Lower levels follow: a new system puts the held department and
+   * channel on its first ones, a new department its first channel (the owner, 2026-10-03).
+   */
+  private stepLevel(level: HoldLevel, step: 1 | -1): void {
     const here = this.at();
     if (!here) return;
-    const dir = this.dir === "Up" ? 1 : -1;
-    const channels = here.department?.channels.length ?? 0;
-    if (this.holds.department || this.holds.channel || !this.holds.system) {
-      if (channels) this.pos.channel = (this.pos.channel + dir + channels) % channels;
+    if (level === "system") {
+      const all = this.monitored().flatMap((list, li) => list.systems.map((_, si) => ({ li, si })));
+      const at = all.findIndex((x) => x.li === this.pos.list % Math.max(1, this.monitored().length) && x.si === this.pos.system);
+      const next = all[(Math.max(0, at) + step + all.length) % Math.max(1, all.length)];
+      if (next) this.pos = { list: next.li, system: next.si, site: 0, department: 0, channel: 0 };
+    } else if (level === "department") {
+      const count = here.system.departments.length;
+      if (count) this.pos = { ...this.pos, department: (this.pos.department + step + count) % count, channel: 0 };
     } else {
-      const departments = here.system.departments.length;
-      if (departments) this.pos.department = (this.pos.department + dir + departments) % departments;
-      this.pos.channel = 0;
+      const count = here.department?.channels.length ?? 0;
+      if (count) this.pos = { ...this.pos, channel: (this.pos.channel + step + count) % count };
     }
-    if (this.holds.channel) this.call = null;
+    this.call = null;
+    this.receiving = false;
+    this.nextCallAt = this.clock() + this.idleGap();
+    this.touch();
+  }
+
+  /**
+   * System, Dept or Channel (the owner, 2026-10-03): a level not held goes on hold and is selected; pressed
+   * again within SELECT_MS the hold comes off; later, it is selected again (nothing on screen changes), so
+   * the knob steps that level.
+   */
+  private softKey(level: HoldLevel): void {
+    const now = this.clock();
+    const last = this.softKeyAt.get(level);
+    this.softKeyAt.set(level, now);
+    if (!this.holds[level]) {
+      this.setHold(level, true);
+      this.selected = { level, until: now + SELECT_MS };
+      return;
+    }
+    if (last !== undefined && now - last < SELECT_MS) {
+      this.setHold(level, false);
+      if (this.selected?.level === level) this.selected = null;
+      this.softKeyAt.delete(level);
+      return;
+    }
+    this.selected = { level, until: now + SELECT_MS };
     this.touch();
   }
 
@@ -507,7 +552,7 @@ export class EmulatedRadio {
       icons: this.dir === "Up" ? "\x1a\x1b" : "\x1c\x1d", // the scan direction: up arrow, or down arrow
       knob: this.knob ? { kind: this.knob, level: this.knob === "volume" ? this.volume : this.squelch, battery: this.scenario.settings.battery ?? "BATT 4.18V" } : undefined,
       func: this.func,
-      highlight: this.holds.channel ? "channel" : this.holds.department ? "department" : this.holds.site ? "site" : this.holds.system ? "system" : null,
+      highlight: (["system", "department", "site", "channel"] as const).filter((level) => this.holds[level]),
       call: onChannel && chan ? { tgid: trunk ? tgid : undefined, service: this.serviceName(chan.serviceType) } : undefined,
     });
     return lines;
@@ -804,8 +849,13 @@ export class EmulatedRadio {
           this.armKnob();
         } else {
           this.dir = key === ">" ? "Up" : "Down";
-          if (this.holds.channel || this.holds.department) this.step();
-          else if (this.call) {
+          const now = this.clock();
+          const selected = this.selected && now < this.selected.until ? this.selected.level : null;
+          // a selected level is stepped; once the selection has run out the knob is itself again, holds or not
+          if (selected && this.selected) {
+            this.stepLevel(selected, key === ">" ? 1 : -1);
+            this.selected.until = now + SELECT_MS;
+          } else if (this.call) {
             // a turn while a call is coming in moves past it and scanning carries on (the owner, 2026-10-03)
             this.call = null;
             this.receiving = false;
@@ -825,21 +875,21 @@ export class EmulatedRadio {
           this.flash(["Close Call", this.closeCall === "Off" ? "CC Off" : this.closeCall]);
           return;
         }
-        this.setHold("system", !this.holds.system);
+        this.softKey("system");
         return;
       case "B":
         if (func) {
           this.setHold("site", !this.holds.site);
           return;
         }
-        this.setHold("department", !this.holds.department);
+        this.softKey("department");
         return;
       case "C":
         if (func) {
           this.cycleModulation();
           return;
         }
-        this.setHold("channel", !this.holds.channel);
+        this.softKey("channel");
         return;
       case "4":
         if (func) {
