@@ -157,6 +157,15 @@ export class EmulatedRadio {
         if (!list) return undefined;
         return list.monitor ? "On" : "Off";
       },
+      // measured: Set All Lists On/Off flashes "All Lists" / "Monitor On|Off" and turns every list on or off
+      onAction: (name) => {
+        if (name !== "Set All Lists On" && name !== "Set All Lists Off") return false;
+        const on = name === "Set All Lists On";
+        for (const list of options.scenario.lists) this.setMonitor(list.name, on);
+        this.syncQuickKeys();
+        this.flash(["All Lists", `Monitor ${on ? "On" : "Off"}`]);
+        return true;
+      },
     });
     this.volume = options.scenario.settings.volume;
     this.squelch = options.scenario.settings.squelch;
@@ -605,6 +614,8 @@ export class EmulatedRadio {
 
   sts(): string {
     if (this.programMode) return renderSts([{ text: "Remote Mode", large: true }, { text: "Keypad Lock", large: true }, ...Array.from({ length: 8 }, () => ({ text: "", large: true }))], STS_TAIL);
+    // a popup is drawn over whatever is under it, a menu included (Set All Lists On/Off flashes there)
+    if (this.popup) return renderSts(popupLines(this.popup[0] ?? "", this.popup[1] ?? ""), ["1", "1", "0", "0", "", "", "0", "OFF", "3"]);
     if (this.menu.open) {
       const l = this.menu.level;
       if (l?.input) {
@@ -635,7 +646,6 @@ export class EmulatedRadio {
       const blank = (): Line => ({ text: "", large: true });
       return renderSts([{ text: "Quick Key Navigation", style: "_".repeat(24), large: true }, { text: digits, style: " ".repeat(digits.length) + "*", large: true }, blank(), blank(), { text: `F${decade}:${keys}`, large: true }, { text: "S-:----------", large: true }, { text: "D-:----------", large: true }, blank(), blank(), blank()], STS_TAIL);
     }
-    if (this.popup) return renderSts(popupLines(this.popup[0] ?? "", this.popup[1] ?? ""), ["1", "1", "0", "0", "", "", "0", "OFF", "3"]);
     if (this.nothingToScan()) return this.nothingToScanSts();
     return renderSts(this.scanScreenLines(), STS_TAIL);
   }

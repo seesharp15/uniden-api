@@ -43,6 +43,8 @@ export interface MenuEngineOptions {
   settings: Map<string, string>;
   /** The On/Off value of an owner-object row (a favorites list in Select Lists to Monitor), from the radio's state. */
   instanceValue?: (kind: string, name: string) => string | undefined;
+  /** An action the radio itself carries out (Set All Lists On/Off); true when it did. */
+  onAction?: (name: string) => boolean;
 }
 
 const INFO_TYPES = new Set(["info", "prompt"]);
@@ -103,6 +105,7 @@ export class MenuEngine {
   readonly scenario: Scenario;
   readonly settings: Map<string, string>;
   private readonly instanceValue: (kind: string, name: string) => string | undefined;
+  private readonly onAction: (name: string) => boolean;
   private stack: MenuLevel[] = [];
 
   constructor(options: MenuEngineOptions) {
@@ -110,6 +113,7 @@ export class MenuEngine {
     this.scenario = options.scenario;
     this.settings = options.settings;
     this.instanceValue = options.instanceValue ?? (() => undefined);
+    this.onAction = options.onAction ?? (() => false);
   }
 
   get open(): boolean {
@@ -546,6 +550,8 @@ export class MenuEngine {
       this.back();
       return "chosen";
     }
+    // what the radio itself does (Set All Lists On/Off): it flashes and stays on this level
+    if (this.onAction(e.name)) return "chosen";
     return "nothing";
   }
 
