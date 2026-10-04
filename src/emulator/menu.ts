@@ -45,6 +45,13 @@ export interface MenuEngineOptions {
   instanceValue?: (kind: string, name: string) => string | undefined;
   /** An action the radio itself carries out (Set All Lists On/Off); true when it did. */
   onAction?: (name: string) => boolean;
+  /**
+   * Set Quick Key Status: the 100 rows, `00:<name>` On or Off, `01:-----` --- where no list (or, under
+   * a favorites list, no system) has the key (BCDx36HP Menu Tree Spec V1.07); `list` names the favorites
+   * list for its systems' keys. `onQuickKey` turns one on or off.
+   */
+  quickKeyRows?: (list?: string) => { name: string; value: string }[];
+  onQuickKey?: (key: string, on: boolean, list?: string) => void;
 }
 
 const INFO_TYPES = new Set(["info", "prompt"]);
@@ -83,17 +90,18 @@ const SEARCH_FIELDS: Record<string, keyof Omit<ScenarioCustomSearch, "name">> = 
 /** The search limits' entry, as measured: 11 characters, the unit right of the value. */
 const LIMIT_INPUT = { maxLength: 11, addedInformation: "           (MHz)", enableKeys: "0123456789." };
 /**
- * What the emulator shows for a screen, mode or action it does not emulate (the owner, 2026-10-03): an
- * information screen, any key goes back.
+ * What a screen, mode or action the emulator does not emulate opens (the owner, 2026-10-03): a menu level
+ * named after it with this one row, which does nothing; Menu goes back.
  */
-export const NOT_EMULATED: MenuNode = {
-  name: "Not Emulated",
-  type: "info",
+export const CONNECT_ROW = "Connect your scanner to use this";
+const connectLevel = (name: string): MenuNode => ({
+  name,
+  type: "menu",
   effect: "reversible",
   crawlSafe: true,
   sources: [],
-  notes: ["Connect your actual", "radio for this", "feature."],
-};
+  children: [{ name: CONNECT_ROW, type: "action", effect: "reversible", crawlSafe: true, sources: [] }],
+});
 /** Entries the radio draws but leaves out of MSI (SDS100-BEHAVIOR.md 4.4). */
 const HIDDEN_FROM_MSI = new Set(["Analyze", "Review Avoids", "Edit Band Plan"]);
 /** A site frequency as the radio names it: ` 851.012500MHz`. */
@@ -106,6 +114,8 @@ export class MenuEngine {
   readonly settings: Map<string, string>;
   private readonly instanceValue: (kind: string, name: string) => string | undefined;
   private readonly onAction: (name: string) => boolean;
+  private readonly quickKeyRows: (list?: string) => { name: string; value: string }[];
+  private readonly onQuickKey: (key: string, on: boolean, list?: string) => void;
   private stack: MenuLevel[] = [];
 
   constructor(options: MenuEngineOptions) {
@@ -114,6 +124,8 @@ export class MenuEngine {
     this.settings = options.settings;
     this.instanceValue = options.instanceValue ?? (() => undefined);
     this.onAction = options.onAction ?? (() => false);
+    this.quickKeyRows = options.quickKeyRows ?? (() => []);
+    this.onQuickKey = options.onQuickKey ?? (() => undefined);
   }
 
   get open(): boolean {
@@ -200,6 +212,11 @@ export class MenuEngine {
       for (const v of values ?? []) add(v, { name: v, type: "action", effect: "setting", crawlSafe: false, sources: [] });
       return entries;
     }
+    if (node.type === "onoff-list" && (node.title ?? node.name) === "Set Quick Key Status") {
+      for (const row of this.quickKeyRows(this.through("favorites-list")))
+        add(row.name, { name: row.name, type: "onoff-row", effect: "setting", crawlSafe: false, sources: [] }, row.value, "quick-key");
+      return entries;
+    }
     if (node.type === "instance-list") {
       // Fixed entries (Full Database, Search with Scan, New ...) sit before the owner's objects on the radio.
       const template = node.children?.find((c) => c.name === "{instance}");
@@ -246,10 +263,10 @@ export class MenuEngine {
     return field ? this.searchHere()?.[field] : undefined;
   }
 
-  /** The screen for what the emulator does not emulate: connect the radio. */
-  private notEmulated(): "info" {
-    this.push(NOT_EMULATED);
-    return "info";
+  /** What the emulator does not emulate: a level with one row, connect the scanner. */
+  private notEmulated(name: string): "entered" {
+    this.push(connectLevel(name));
+    return "entered";
   }
 
   /** Whether the system the menu came through is P25 trunked (the type whose menus were measured). */
@@ -326,6 +343,7 @@ export class MenuEngine {
     const l = this.level;
     const e = this.current();
     if (!l || !e) return "nothing";
+    if (e.name === CONNECT_ROW) return "nothing";
     if (l.node.type === "value-list") {
       // a channel's alert is stored on the channel in its favorites list, and the radio asks the second
       // half (Set Level after a tone, Set Pattern after a color) at once
@@ -366,7 +384,8 @@ export class MenuEngine {
       if (/^-+$/.test(e.value ?? "")) return "nothing";
       const next = e.value === "On" ? "Off" : "On";
       e.value = next;
-      this.settings.set(`${l.key} > ${e.name}`, next);
+      if (e.instanceOf === "quick-key") this.onQuickKey(e.name.slice(0, 2), next === "On", this.through("favorites-list"));
+      else this.settings.set(`${l.key} > ${e.name}`, next);
       return "flipped";
     }
     // Edit Srch Limit opens straight on the lower limit, then the upper (measured)
@@ -380,17 +399,17 @@ export class MenuEngine {
       return "entered";
     }
     // an information screen would show the radio's own data, which the emulator does not have
-    if (e.node.type === "info") return this.notEmulated();
+    if (e.node.type === "info") return this.notEmulated(e.name);
     if (INFO_TYPES.has(e.node.type)) {
       this.push(e.node);
       return "info";
     }
     if (e.node.type === "action") {
       const done = this.act(l, e);
-      return done === "nothing" ? this.notEmulated() : done;
+      return done === "nothing" ? this.notEmulated(e.name) : done;
     }
     // a mode (Custom Search, Discovery, Waterfall, Weather Scan, ...) the emulator cannot run
-    return this.notEmulated();
+    return this.notEmulated(e.name);
   }
 
   // The owner's objects, edited in memory --------------------------------------------------------

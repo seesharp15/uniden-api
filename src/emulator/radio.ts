@@ -98,6 +98,8 @@ export class EmulatedRadio {
   programMode = false;
   dir: "Up" | "Down" = "Up";
   quickKeys = new Map<string, "on" | "off">();
+  /** System quick keys switched in Set Quick Key Status, by `<list>:<key>`; on unless switched off. */
+  readonly systemQuickKeys = new Map<string, "on" | "off">();
   services: string[];
   recording = false;
   closeCall: string;
@@ -165,6 +167,25 @@ export class EmulatedRadio {
         this.syncQuickKeys();
         this.flash(["All Lists", `Monitor ${on ? "On" : "Off"}`]);
         return true;
+      },
+      quickKeyRows: (listName) => {
+        const pad = (n: number) => String(n).padStart(2, "0");
+        if (listName === undefined)
+          return Array.from({ length: 100 }, (_, n) => {
+            const list = options.scenario.lists.find((l) => l.quickKey === String(n));
+            return list ? { name: `${pad(n)}:${list.name}`, value: this.quickKeys.get(String(n)) === "off" ? "Off" : "On" } : { name: `${pad(n)}:-----`, value: "---" };
+          });
+        const systems = options.scenario.lists.find((l) => l.name === listName)?.systems ?? [];
+        return Array.from({ length: 100 }, (_, n) => {
+          const system = systems.find((y) => y.quickKey === String(n));
+          return system ? { name: `${pad(n)}:${system.name}`, value: this.systemQuickKeys.get(`${listName}:${n}`) === "off" ? "Off" : "On" } : { name: `${pad(n)}:-----`, value: "---" };
+        });
+      },
+      onQuickKey: (key, on, listName) => {
+        const n = String(Number(key));
+        if (listName === undefined) this.quickKeys.set(n, on ? "on" : "off");
+        else this.systemQuickKeys.set(`${listName}:${n}`, on ? "on" : "off");
+        this.syncQuickKeys();
       },
     });
     this.volume = options.scenario.settings.volume;
