@@ -56,6 +56,8 @@ const UNNAMED = 4294967295;
 /** How long a soft key's level stays selected after its press, or after the last knob turn at that level (the owner). */
 const SELECT_MS = 2000;
 type HoldLevel = "system" | "department" | "channel";
+/** How long the alert light shows for a channel the knob or a hold lands on (not measured). */
+const ALERT_MS = 2000;
 
 /**
  * An On/Off row as the radio draws it: a name up to 20 characters padded to 20; a longer one cut to 18
@@ -110,6 +112,8 @@ export class EmulatedRadio {
   private nextCallAt = 0;
   /** The level the knob steps: the soft key last pressed, for SELECT_MS or while the knob keeps turning it. */
   private selected: { level: HoldLevel; until: number } | null = null;
+  /** Until when the current channel's alert light shows: through a call, or a while after the channel is landed on. */
+  private alertUntil = 0;
   /** When each soft key was last pressed: a second press within SELECT_MS releases its hold. */
   private readonly softKeyAt = new Map<HoldLevel, number>();
   /** The signal of the call being received, in dBm: each call comes in at its own strength. */
@@ -321,6 +325,7 @@ export class EmulatedRadio {
     this.callRssi = -105 + Math.floor(this.random() * 45);
     this.call = { endsAt, delayUntil: endsAt + Math.max(0, Number.isFinite(delay) ? delay : 2) * 1000 };
     this.receiving = true;
+    this.alertUntil = endsAt;
     this.notify();
   }
 
@@ -398,6 +403,8 @@ export class EmulatedRadio {
       const count = here.department?.channels.length ?? 0;
       if (count) this.pos = { ...this.pos, channel: (this.pos.channel + step + count) % count };
     }
+    // a channel the knob lands on is selected, and its alert goes off as on a call (the owner, 2026-10-03)
+    if (level === "channel" || this.holds.channel) this.alertUntil = this.clock() + ALERT_MS;
     this.call = null;
     this.receiving = false;
     this.nextCallAt = this.clock() + this.idleGap();
@@ -685,11 +692,11 @@ export class EmulatedRadio {
   }
 
   /**
-   * The alert light (GSI A_Led): the color of the channel being received, if its favorites list gives it
-   * one, lit for the pattern: On steady, Slow Blink once a second, Fast Blink twice a second. Off otherwise. How fast the radio blinks, and whether A_Led itself blinks, are not measured.
+   * The alert light (GSI A_Led): the color of the channel just selected (a call on it, the knob or a
+   * channel hold landing on it), if its favorites list gives it one, lit for the pattern: On steady, Slow Blink once a second, Fast Blink twice a second. Off otherwise. How fast the radio blinks, and whether A_Led itself blinks, are not measured.
    */
   private alertLight(): string {
-    const channel = this.receiving ? this.at()?.channel : undefined;
+    const channel = this.clock() < this.alertUntil ? this.at()?.channel : undefined;
     const color = channel?.alertColor;
     if (!color || color === "Off") return "Off";
     // half of a fast blink (250 ms) is shorter than a status poll, so a poller never misses the light twice running
@@ -979,6 +986,7 @@ export class EmulatedRadio {
     const pick = pool[Math.floor(this.random() * pool.length)];
     if (!pick) return;
     this.pos = { ...this.pos, department: pick.index, channel: pick.ci };
+    this.alertUntil = this.clock() + ALERT_MS;
   }
 
   /** Quick Key Navigation: digits build a quick key 1-99, E takes it and toggles the list, Menu or Avoid leaves. */
