@@ -149,12 +149,36 @@ export function scenarioFromFiles(files, options = {}) {
       for (let i = 0; i < 10; i++) services.push(on(cst?.fields[i] ?? "") ? "1" : "0");
     }
   }
+  // Custom searches: the profile's ten LimitSearch records, as the menu shows their values.
+  let customSearches;
+  if (files.profile) {
+    const records = parseTabDocument(files.profile).records.filter((r) => r.tag === "LimitSearch");
+    // columns: SrchId, Name, Lower, Upper, Modulation, Step, Delay, Attenuator, BankStatus, Avoid, 4 reserved, HoldTime, AnalogAgc, DigitalAgc, P25WaitingTime, ...
+    const mhz = (hz) => (/^\d+$/.test(hz ?? "") ? (Number(hz) / 1e6).toFixed(6) : undefined);
+    const delay = (d) => (d === "-10" ? "-10 sec" : d === "-5" ? "- 5 sec" : /^\d+$/.test(d ?? "") ? `${d} sec` : undefined);
+    if (records.length)
+      customSearches = records.map((r) => {
+        const f = r.fields;
+        const c = { name: f[1] || "Custom" };
+        const set = (k, v) => v !== undefined && v !== "" && (c[k] = v);
+        set("lower", mhz(f[2]));
+        set("upper", mhz(f[3]));
+        set("modulation", f[4] === "AUTO" ? "Auto" : f[4]);
+        set("step", f[5] === "Auto" ? "Auto" : undefined);
+        set("delay", delay(f[6]));
+        set("attenuator", f[7]);
+        set("holdTime", f[14]);
+        set("digitalWait", /^\d+$/.test(f[17] ?? "") ? `${f[17]} ms` : undefined);
+        return c;
+      });
+  }
   const scenario = {
     version: 1,
     origin: scrub ? "synthetic" : "recorded",
     model: "SDS100",
     firmware: options.firmware ?? "Version 1.23.15",
     lists,
+    ...(customSearches ? { customSearches } : {}),
     settings: { volume: 5, squelch: 5, ...(services ? { services } : {}) },
   };
   return { scenario, systemTypes: Object.fromEntries(seenTypes), listsSkipped: flist.entries.length - lists.length };

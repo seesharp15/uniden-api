@@ -8082,6 +8082,8 @@
                     "type": "value-list",
                     "values": [
                       "Auto",
+                      "2.5 kHz",
+                      "3.125kHz",
                       "5.0 kHz",
                       "6.25kHz",
                       "7.5 kHz",

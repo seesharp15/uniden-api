@@ -9,7 +9,7 @@
  * entries are the owner's objects are filled from the scenario.
  */
 import type { MenuNode, MenuTree } from "../data/types.js";
-import type { Scenario, ScenarioDepartment, ScenarioList, ScenarioSite, ScenarioSystem } from "./scenario.js";
+import type { Scenario, ScenarioCustomSearch, ScenarioDepartment, ScenarioList, ScenarioSite, ScenarioSystem } from "./scenario.js";
 
 export interface MenuLevel {
   node: MenuNode;
@@ -28,8 +28,12 @@ export interface MenuLevel {
   onTake?: ((text: string) => void) | undefined;
   /** For number entry. */
   input?: { text: string; fresh: boolean } | undefined;
-  /** A prompt that is one step of a sequence (Set Date asks the year, then the month, then the day). */
-  sequence?: { steps: MenuNode[]; at: number } | undefined;
+  /**
+   * A prompt that is one step of a sequence (Set Date asks the year, then the month, then the day). In a
+   * chain the earlier steps stay below it, so Menu goes back one step (Edit Srch Limit: the upper limit
+   * goes back to the lower, measured 2026-10-03).
+   */
+  sequence?: { steps: MenuNode[]; at: number; chain?: boolean } | undefined;
 }
 
 export interface MenuEngineOptions {
@@ -63,6 +67,19 @@ const ALERT_FIELDS: Record<string, "alertTone" | "alertVolume" | "alertColor" | 
   "Set Alert Light": "alertColor",
   "Set Pattern": "alertPattern",
 };
+/** A custom search's settings, stored on the search (Search for... > Edit Custom > Custom n). */
+const SEARCH_FIELDS: Record<string, keyof Omit<ScenarioCustomSearch, "name">> = {
+  "Set Lower Limit": "lower",
+  "Set Upper Limit": "upper",
+  "Set Delay Time": "delay",
+  "Set Modulation": "modulation",
+  "Set Attenuator": "attenuator",
+  "Set Step": "step",
+  "Digital Waiting Time": "digitalWait",
+  "Set Hold Time": "holdTime",
+};
+/** The search limits' entry, as measured: 11 characters, the unit right of the value. */
+const LIMIT_INPUT = { maxLength: 11, addedInformation: "           (MHz)", enableKeys: "0123456789." };
 /** Entries the radio draws but leaves out of MSI (SDS100-BEHAVIOR.md 4.4). */
 const HIDDEN_FROM_MSI = new Set(["Analyze", "Review Avoids", "Edit Band Plan"]);
 /** A site frequency as the radio names it: ` 851.012500MHz`. */
@@ -140,14 +157,16 @@ export class MenuEngine {
       const alert = ALERT_FIELDS[node.name];
       const stored = alert ? this.resolve().channel?.[alert] : undefined;
       const shown = stored === undefined ? undefined : alert === "alertTone" ? (stored === "Off" ? "Off" : `Alert ${stored}`) : alert === "alertVolume" ? (stored === "Auto" ? "Auto" : `Level ${stored}`) : stored;
-      const current = shown ?? this.settings.get(key) ?? node.default;
+      const current = shown ?? this.searchValue(node.name) ?? this.settings.get(key) ?? node.default;
       const at = level.entries.findIndex((e) => e.name === current);
       level.cursor = at >= 0 ? at : 0;
     }
     if (node.type === "number" || node.type === "text") {
       const naming = NAME_ENTRIES.has(node.name) ? this.level?.instance?.name : undefined;
       if (naming !== undefined) level.node = { ...node, title: "Edit Name", input: NAME_INPUT };
-      level.input = { text: naming ?? this.settings.get(key) ?? node.default ?? "", fresh: true };
+      const limit = this.searchHere() && (node.name === "Set Lower Limit" || node.name === "Set Upper Limit");
+      if (limit) level.node = { ...node, input: { ...node.input, ...LIMIT_INPUT } };
+      level.input = { text: naming ?? this.searchValue(node.name) ?? this.settings.get(key) ?? node.default ?? "", fresh: true };
     }
     this.stack.push(level);
   }
@@ -160,7 +179,9 @@ export class MenuEngine {
     };
     const rowValue = (name: string, child: MenuNode, kind?: string) => this.settings.get(`${key} > ${name}`) ?? (kind ? this.instanceValue(kind, name) : undefined) ?? child.default ?? "Off";
     if (node.type === "value-list") {
-      for (const v of node.values ?? []) add(v, { name: v, type: "action", effect: "setting", crawlSafe: false, sources: [] });
+      // a search key's ranges name the custom searches as they are named now (assumed, not measured)
+      const values = this.level?.instance?.kind === "search-key" ? [".", ...this.customSearches().map((c) => c.name), "Tone Out", "Close Call", "Waterfall"] : node.values;
+      for (const v of values ?? []) add(v, { name: v, type: "action", effect: "setting", crawlSafe: false, sources: [] });
       return entries;
     }
     if (node.type === "instance-list") {
@@ -189,6 +210,24 @@ export class MenuEngine {
       else add(c.name, c);
     }
     return entries;
+  }
+
+  /** The ten custom searches: the scenario's, else the radio's own Custom 0-9 with their defaults. */
+  private customSearches(): ScenarioCustomSearch[] {
+    this.scenario.customSearches ??= Array.from({ length: 10 }, (_, n) => ({ name: `Custom ${n}` }));
+    return this.scenario.customSearches;
+  }
+
+  /** The custom search the menu came through, if any. */
+  private searchHere(): ScenarioCustomSearch | undefined {
+    const name = this.through("custom-search");
+    return name === undefined ? undefined : this.customSearches().find((c) => c.name === name);
+  }
+
+  /** What the custom search the menu came through stores for an entry, if it is one of its settings. */
+  private searchValue(entry: string): string | undefined {
+    const field = SEARCH_FIELDS[entry];
+    return field ? this.searchHere()?.[field] : undefined;
   }
 
   /** Whether the system the menu came through is P25 trunked (the type whose menus were measured). */
@@ -225,6 +264,13 @@ export class MenuEngine {
         return departments.map((d) => d.name);
       case "channel":
         return departments.flatMap((d) => d.channels.map((c) => c.name));
+      case "custom-search":
+        return this.customSearches().map((c) => c.name);
+      // fixed sets, as measured on the owner's radio
+      case "search-key":
+        return ["Search Key 1", "Search Key 2", "Search Key 3"];
+      case "tone-out":
+        return Array.from({ length: 32 }, (_, n) => `Tone-Out ${n}`);
       case "site-frequency": {
         const siteName = this.through("site");
         return systems.flatMap((x) => x.sites ?? []).filter((y) => siteName === undefined || y.name === siteName).flatMap((y) => y.frequencies.map(frequencyName));
@@ -271,6 +317,14 @@ export class MenuEngine {
         if (next && e.name !== "Off") this.push(next);
         return "chosen";
       }
+      const field = SEARCH_FIELDS[l.node.name];
+      const search = field ? this.searchHere() : undefined;
+      if (field && search) {
+        search[field] = e.name;
+        this.settings.set(l.key, e.name);
+        this.back();
+        return "chosen";
+      }
       if (l.node.name === "New System") {
         const type = e.name;
         this.prompt(["Confirm?", 'Yes="E" / No="."'], () => {
@@ -292,6 +346,12 @@ export class MenuEngine {
       e.value = next;
       this.settings.set(`${l.key} > ${e.name}`, next);
       return "flipped";
+    }
+    // Edit Srch Limit opens straight on the lower limit, then the upper (measured)
+    const chained = e.node.type === "menu" && e.node.name === "Edit Srch Limit" ? (e.node.children ?? []).filter((c) => c.type === "number") : [];
+    if (chained[0]) {
+      this.push(chained[0], { steps: chained, at: 0, chain: true });
+      return "entered";
     }
     if (e.node.type === "menu" || e.node.type === "value-list" || e.node.type === "number" || e.node.type === "text" || e.node.type === "instance-list" || e.node.type === "onoff-list" || e.node.type === "location") {
       this.push(e.node, undefined, e.instanceOf ? { kind: e.instanceOf, name: e.name } : undefined);
@@ -338,6 +398,8 @@ export class MenuEngine {
         return at.system?.departments;
       case "channel":
         return at.department?.channels;
+      case "custom-search":
+        return this.customSearches();
       default:
         return undefined;
     }
@@ -546,14 +608,19 @@ export class MenuEngine {
       l.onTake(l.input?.text ?? "");
       return "chosen";
     }
+    const field = SEARCH_FIELDS[l.node.name];
+    const search = field ? this.searchHere() : undefined;
     if (l.input && NAME_ENTRIES.has(l.node.name)) this.rename(l.input.text);
+    else if (l.input && field && search) search[field] = l.input.text;
     else if (l.input) this.settings.set(l.key, l.input.text);
     const isInput = (n: MenuNode) => n.type === "number" || n.type === "text";
     const steps = l.sequence?.steps ?? (isInput(l.node) ? [l.node, ...(l.node.children ?? []).filter(isInput)] : [l.node]);
     const at = l.sequence?.at ?? 0;
-    this.stack.pop();
+    const chain = l.sequence?.chain === true;
+    if (!chain) this.stack.pop();
     const next = steps[at + 1];
-    if (next) this.push(next, { steps, at: at + 1 });
+    if (next) this.push(next, { steps, at: at + 1, ...(chain ? { chain } : {}) });
+    else if (chain) for (let n = 0; n <= at; n++) this.stack.pop();
     return "chosen";
   }
 

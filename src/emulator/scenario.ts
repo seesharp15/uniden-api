@@ -72,6 +72,22 @@ export interface ScenarioSettings {
   closeCall?: "Off" | "CC DND" | "CC Priority";
 }
 
+/**
+ * A custom search (profile.cfg LimitSearch, Search for... > Edit Custom), its values as the menu shows
+ * them: limits in MHz (`25.000000`), `2 sec`, `Auto`, `Off`, `400 ms`.
+ */
+export interface ScenarioCustomSearch {
+  name: string;
+  lower?: string;
+  upper?: string;
+  delay?: string;
+  modulation?: string;
+  attenuator?: string;
+  step?: string;
+  digitalWait?: string;
+  holdTime?: string;
+}
+
 export interface Scenario {
   version: 1;
   /** `synthetic` for made-up data, `recorded` for a scrubbed recording from a real radio. */
@@ -82,6 +98,8 @@ export interface Scenario {
   /** How long the radio sits on each channel while sweeping, milliseconds. */
   dwellMs?: number;
   lists: ScenarioList[];
+  /** The ten custom searches; the radio's own Custom 0-9 when left out. */
+  customSearches?: ScenarioCustomSearch[];
   settings: ScenarioSettings;
   /** Database generation reported as DB_Counter. */
   databaseCounter?: number;
