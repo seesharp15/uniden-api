@@ -80,6 +80,18 @@ const SEARCH_FIELDS: Record<string, keyof Omit<ScenarioCustomSearch, "name">> = 
 };
 /** The search limits' entry, as measured: 11 characters, the unit right of the value. */
 const LIMIT_INPUT = { maxLength: 11, addedInformation: "           (MHz)", enableKeys: "0123456789." };
+/**
+ * What the emulator shows for a screen, mode or action it does not emulate (the owner, 2026-10-03): an
+ * information screen, any key goes back.
+ */
+export const NOT_EMULATED: MenuNode = {
+  name: "Not Emulated",
+  type: "info",
+  effect: "reversible",
+  crawlSafe: true,
+  sources: [],
+  notes: ["Connect your actual", "radio for this", "feature."],
+};
 /** Entries the radio draws but leaves out of MSI (SDS100-BEHAVIOR.md 4.4). */
 const HIDDEN_FROM_MSI = new Set(["Analyze", "Review Avoids", "Edit Band Plan"]);
 /** A site frequency as the radio names it: ` 851.012500MHz`. */
@@ -230,6 +242,12 @@ export class MenuEngine {
     return field ? this.searchHere()?.[field] : undefined;
   }
 
+  /** The screen for what the emulator does not emulate: connect the radio. */
+  private notEmulated(): "info" {
+    this.push(NOT_EMULATED);
+    return "info";
+  }
+
   /** Whether the system the menu came through is P25 trunked (the type whose menus were measured). */
   private isP25(): boolean {
     return /^P25 (Trunk|X2-TDMA)$/.test(this.resolve().system?.type ?? "");
@@ -357,13 +375,18 @@ export class MenuEngine {
       this.push(e.node, undefined, e.instanceOf ? { kind: e.instanceOf, name: e.name } : undefined);
       return "entered";
     }
+    // an information screen would show the radio's own data, which the emulator does not have
+    if (e.node.type === "info") return this.notEmulated();
     if (INFO_TYPES.has(e.node.type)) {
       this.push(e.node);
       return "info";
     }
-    if (e.node.type === "action") return this.act(l, e);
-    // other actions that would change something: the emulator does nothing harmful
-    return "nothing";
+    if (e.node.type === "action") {
+      const done = this.act(l, e);
+      return done === "nothing" ? this.notEmulated() : done;
+    }
+    // a mode (Custom Search, Discovery, Waterfall, Weather Scan, ...) the emulator cannot run
+    return this.notEmulated();
   }
 
   // The owner's objects, edited in memory --------------------------------------------------------

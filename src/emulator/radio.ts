@@ -923,7 +923,10 @@ export class EmulatedRadio {
         if (/^\d$/.test(key) && !func) {
           this.quickKeyNav = { digits: key };
           this.touch();
+          return;
         }
+        // those functions, Q.SRCH, PRI and ZIP/SERVICES are not emulated (the owner, 2026-10-03)
+        if (func || key === "Z") this.flash(["Connect your radio", "for this feature"]);
     }
   }
 
