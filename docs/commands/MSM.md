@@ -39,10 +39,11 @@ Effect: **hazardous**
 |---|---|---|---|
 | `seconds` | int | required | mass storage for this many seconds, then the radio reboots by itself (measured on the SDS100, 2026-10-04; documented on the x36) |
 
-Reply: `MSM,OK`
+Reply: `(none: the link drops; MSM,2 and MSM,5 timed out)`
 
-- Measured 2026-10-04 on the SDS100 (1.23.15): the radio goes to Mass Storage and reboots by itself after the given seconds, with nobody at the radio. Sent in program mode it leaves program mode this way.
-- Whether it comes back in Serial mode without asking at the radio, and what 0 means, are not yet recorded.
+- Measured 2026-10-04 on the SDS100 (1.23.15): the radio goes to Mass Storage, reboots by itself after about the given seconds, and comes back in Serial mode without anyone choosing at the radio. MSM,1 reboots at once: the clean way out of program mode.
+- The serial link is gone for those seconds and the reboot, so a client sees the request time out (MSM,2 and MSM,5 did): send it without waiting for a reply, then reconnect.
+- What MSM,0 does is not yet recorded.
 
 ## Measured
 
@@ -55,6 +56,7 @@ Reply: `MSM,OK`
 - The nearest thing to a remote power-off before the documented POF; recover by ejecting the volume and power cycling.
 - Measured 2026-10-04 on the SDS100 (1.23.15): sent in program mode (after PRG) it answers MSM,OK and leaves program mode, the way out that EPG is not; the radio goes to Mass Storage; ending the USB connection there makes it reboot, and it is reconnected in Serial mode afterwards.
 - Measured 2026-10-04 (owner): MSM,<seconds> reboots the radio by itself after that many seconds, so PRG, the file reads (DIR, FPR, FRX), then MSM,<seconds> read the card over serial with nobody at the radio.
+- Measured 2026-10-04 (owner): MSM,1 is the way out of program mode: Mass Storage for a moment, then a reboot straight back to Serial mode.
 
 ## Sources
 
