@@ -207,7 +207,8 @@ export class Connection {
   }
 
   sendLine(line: string, options: RequestOptions = {}): Promise<Frame | null> {
-    const [name = "", ...params] = line.split(",");
+    // the name ends at a comma, or at a tab in a HomePatrol tab-layer frame (RMT\tEPG\t481)
+    const [name = "", ...params] = line.split(/[,\t]/);
     this.guard(name, params, options);
     return this.exchange(name, encodeLine(line), options);
   }

@@ -95,6 +95,10 @@ describe("the HTTP handler table", () => {
     await expect(api.call("PUT", "/v1/recording", { enabled: true })).rejects.toMatchObject({ status: 409, body: { error: "CommandRefused", code: "0002" } });
     await expect(api.call("POST", "/v1/command", { command: "PRG" })).rejects.toMatchObject({ status: 422 });
     expect(await call(api, "POST", "/v1/command", { command: "PRG", allow_denied: true })).toMatchObject({ fields: ["OK"] });
+    // a raw line goes as written, its reply matched by the first field, a comma or a tab ending it
+    expect(await call(api, "POST", "/v1/command", { command: "MDL", line: "MDL" })).toMatchObject({ command: "MDL" });
+    const tab = await api.call("POST", "/v1/command", { command: "RMT", line: "RMT\tEPG\t481", timeout: 1 }).catch((x: unknown) => x);
+    expect((tab as APIError).status).not.toBe(504);
     const e = await api.call("POST", "/v1/command", { command: "AST", parameters: ["CURRENT_ACTIVITY", "1"], timeout: 0.05 }).catch((x: unknown) => x);
     expect(e).toBeInstanceOf(APIError);
     expect((e as APIError).status).toBe(504);

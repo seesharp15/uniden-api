@@ -436,7 +436,7 @@ export function createApi(scanner: Scanner, options: ApiOptions = {}): Api {
     { method: "DELETE", path: "/v1/analysis/sessions/:id", tag: "Analysis", summary: "Delete a recorded analysis.", effect: "read-only", handler: async ({ params }) => ({ sent: await sessions.delete(params.id as string), acknowledged: true }) },
     { method: "GET", path: "/v1/analysis/state", tag: "Analysis", summary: "The running analysis folded into rows; kept says whether it is being recorded.", effect: "read-only", handler: async () => { await closeIfQuiet(); await sessions.update(analysis); return { ...analysis.toJSON(cadence), kept: sessions.current !== null }; } },
     {
-      method: "POST", path: "/v1/command", tag: "Advanced", summary: "Any command, raw. Nothing is retried; the deny list applies unless allow_denied.", effect: "hazardous", body: { command: "name", parameters: "fields", expect: "reply name(s)", timeout: "seconds", response: "false for no reply", on_timeout: "fail or abandon", allow_denied: "boolean" },
+      method: "POST", path: "/v1/command", tag: "Advanced", summary: "Any command, raw. Nothing is retried; the deny list applies unless allow_denied. With line, that one line is sent as written (a tab-layer frame, say) and its reply is matched by its first field.", effect: "hazardous", body: { command: "name", parameters: "fields", line: "a raw line to send instead", expect: "reply name(s)", timeout: "seconds", response: "false for no reply", on_timeout: "fail or abandon", allow_denied: "boolean" },
       handler: async ({ body }) => {
         const name = str(body.command, "command");
         const parameters = (body.parameters as (string | number)[] | undefined) ?? [];
@@ -446,7 +446,7 @@ export function createApi(scanner: Scanner, options: ApiOptions = {}): Api {
         if (body.response === false) opts.response = false;
         if (body.on_timeout === "abandon") opts.onTimeout = "abandon";
         if (body.allow_denied !== undefined) opts.allowDenied = bool(body.allow_denied, "allow_denied");
-        const reply = await conn.request(name, parameters, opts);
+        const reply = body.line !== undefined && body.line !== null ? await conn.requestLine(str(body.line, "line"), opts) : await conn.request(name, parameters, opts);
         return reply ? frameToJson(reply) : { sent: true, acknowledged: false };
       },
     },

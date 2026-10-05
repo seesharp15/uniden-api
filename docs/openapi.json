@@ -3154,7 +3154,7 @@
         "tags": [
           "Advanced"
         ],
-        "summary": "Any command, raw. Nothing is retried; the deny list applies unless allow_denied.",
+        "summary": "Any command, raw. Nothing is retried; the deny list applies unless allow_denied. With line, that one line is sent as written (a tab-layer frame, say) and its reply is matched by its first field.",
         "operationId": "post_v1_command",
         "x-effect": "hazardous",
         "parameters": [],
@@ -3200,6 +3200,9 @@
                   },
                   "parameters": {
                     "description": "fields"
+                  },
+                  "line": {
+                    "description": "a raw line to send instead"
                   },
                   "expect": {
                     "description": "reply name(s)"
