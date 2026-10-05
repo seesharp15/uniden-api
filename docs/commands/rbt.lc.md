@@ -1,6 +1,6 @@
-# `rbt` — rbt (lower case): probably a reboot counter
+# `rbt` — rbt (lower case): reboot counter
 
-Lower-case command. Bare rbt answers rbt,<n> and does nothing visible; any comma argument gets a bare ERR. It does not reboot the radio. On the SDS100 (1.23.15) it answered rbt,0 after a power cycle and rbt,5 later the same evening, after several self-reboots through MSM,<seconds>: most likely the count of software reboots since power-on (inferred; not yet confirmed one reboot at a time).
+Lower-case command. Bare rbt answers rbt,<n>, the number of software reboots: on the SDS100 (1.23.15) it read 5, then 6 after one more MSM,2 self-reboot (measured 2026-10-04), and 0 after a power cycle earlier that evening (so probably counted since power-on). Any comma argument gets a bare ERR. It does not itself reboot the radio.
 
 | | |
 |---|---|
@@ -26,13 +26,13 @@ Reply: `rbt,<n>`
 
 | Field | Shape | | Meaning |
 |---|---|---|---|
-| `n` | int | required | 0 after a power cycle, 5 after several MSM reboots: probably software reboots since power-on (inferred) |
+| `n` | int | required | software reboots: one more per MSM,<seconds> self-reboot (5 then 6, measured); 0 after a power cycle (seen once) |
 
 Reply: `ERR`
 
 - rbt<TAB>0 also answers rbt,0: the radio ignored what followed the tab.
 - RMT<TAB>rbt answers RMT<TAB>ERR<TAB>494 in program mode.
-- To confirm: read rbt, send MSM,1, reconnect, read rbt again (one more?); then power cycle and read it (0?).
+- Still to confirm: that a power cycle resets it to 0 (it read 0 after one, before the MSM reboots).
 
 ## Notes
 
@@ -43,3 +43,4 @@ Reply: `ERR`
 - WEB radioreference-forums/sds100-protocol-docs-373083-p1.html (rbn's command sieve, fw 1.03.01)
 - RESEARCH sources/rbn-sieve-fw10301.json
 - RADIO 2026-10-04 fw 1.23.15 (owner's SDS100, program-mode session through RadioFreq's console)
+- RADIO 2026-10-04 fw 1.23.15 (owner's SDS100: rbt 5, MSM,2, rbt 6)
