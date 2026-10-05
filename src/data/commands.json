@@ -14281,7 +14281,7 @@
             {
               "name": "seconds",
               "type": "int",
-              "note": "mass storage for this many seconds, then the radio reboots by itself (measured on the SDS100, 2026-10-04; documented on the x36)"
+              "note": "mass storage for this many seconds, then the radio reboots by itself (measured on the SDS100, 2026-10-04; documented on the x36); 1 or more (0 does not reboot)"
             }
           ],
           "reply": {
@@ -14292,7 +14292,7 @@
           "notes": [
             "Measured 2026-10-04 on the SDS100 (1.23.15): the radio goes to Mass Storage, reboots by itself after about the given seconds, and comes back in Serial mode without anyone choosing at the radio. MSM,1 reboots at once: the clean way out of program mode.",
             "The serial link is gone for those seconds and the reboot, so a client sees the request time out (MSM,2 and MSM,5 did): send it without waiting for a reply, then reconnect.",
-            "What MSM,0 does is not yet recorded."
+            "MSM,0 did not give the self-reboot (owner, 2026-10-04: it 'doesn't seem to work'); its reply was not recorded. Use 1 or more."
           ]
         }
       ],
