@@ -77,6 +77,7 @@ Reply: `GLT,<XML>, followed by <GLT> with one child element per record, named af
 - Only the first target-sheet option is used by GLT; its parent requirements per kind are on the target sheet [RC2 p.14].
 - Uniden's client reopens the serial port on a GLT exception [RH536 RemoteCommand.cs].
 - Open: does the SDS100 ever truncate a GLT reply, or always send every frame? Capture raw bytes of GLT,FL and a large GLT,TGID with a long read timeout (hub answer Q-serial-0384). Open: GLT,WX and GLT,CCHIT replies on the SDS100.
+- The scanner-manager wiki reports GLT,SYS working on the SDS100 (1.26.01) though in no SDS spec, and multi-chunk XML pagination with <Footer No="N" EOT="0\|1"/> concatenated until EOT="1".
 
 ## Sources
 
@@ -96,3 +97,4 @@ Reply: `GLT,<XML>, followed by <GLT> with one child element per record, named af
 - RH536 Form_PlayMode_UserRec.cs
 - VSN (Footer No/EOT per datagram)
 - RESEARCH hub/notes/rc-vs-existing-docs.md
+- WEB github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md (scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15))

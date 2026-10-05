@@ -37,6 +37,7 @@ Reply: `<value>`
 - What the buffer holds is not known; radio check 8 is to capture it with a known carrier on frequency.
 - A forum post exercised this key on an SDS100 and described the result; the firmware reading agrees.
 - A 2025 forum capture labelled 'MDL' (128 signed values followed by a long run of zero lines) has this key's shape.
+- The scanner-manager wiki (SUB 1.03.15, from its own decompile and live tests) calls it FFT magnitude.
 
 ## Sources
 
@@ -45,3 +46,4 @@ Reply: `<value>`
 - WEB radioreference-forums/mystery-usb1-port-372168-p1.html (2018 thread: the dump letters and the gain keys)
 - WEB radioreference-forums/dual-serial-interfaces-488772-p1.html (2025 thread: the .MDL. capture, the / RSSI change, timeouts instead of ERR)
 - RESEARCH hub/notes/web-serial-and-hidden.md (section 4)
+- WEB github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md (scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15))

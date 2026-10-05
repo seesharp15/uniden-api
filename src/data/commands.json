@@ -3791,7 +3791,7 @@
         "SDS100": {
           "status": "absent",
           "firmware": "1.23.15",
-          "note": "bare ERR to the one- and two-field forms in the 2026-09-28 walk"
+          "note": "bare ERR to the one- and two-field forms in the 2026-09-28 walk; ERR on 1.26.01 (scanner-manager wiki)"
         }
       },
       "forms": [
@@ -3839,6 +3839,11 @@
           "ref": "RESEARCH",
           "file": "legacy/bcd396t.md",
           "note": "digest of the BCD396T spec: general rules, program mode, value tables"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "notes": [
@@ -3847,7 +3852,8 @@
         "Marked as a test-mode command in the spec.",
         "Family rule: one command at a time; wait for the reply before sending the next.",
         "Family rule (BCD396T pp. 7-8): bare ERR means a command format or value error; NG means the command exists but is not allowed in the current state; FER and ORER are framing and overrun errors on the link. The per-command pages omit these.",
-        "Lineage only: the SDS line does not answer this command (see models); recorded for the family's design, not as a target."
+        "Lineage only: the SDS line does not answer this command (see models); recorded for the family's design, not as a target.",
+        "The scanner-manager wiki lists it among the SDS100's vestigial mnemonics that answer ERR (MAIN 1.26.01)."
       ],
       "reviewed": true
     },
@@ -4079,7 +4085,7 @@
         "SDS100": {
           "status": "absent",
           "firmware": "1.23.15",
-          "note": "bare ERR to the one- and two-field forms in the 2026-09-28 walk"
+          "note": "bare ERR to the one- and two-field forms in the 2026-09-28 walk; ERR on 1.26.01 (scanner-manager wiki)"
         }
       },
       "forms": [
@@ -4159,6 +4165,11 @@
           "ref": "RESEARCH",
           "file": "legacy/bcd396t.md",
           "note": "digest of the BCD396T spec: general rules, program mode, value tables"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "notes": [
@@ -4168,7 +4179,8 @@
         "Family rule (BCD396T pp. 7-8): bare ERR means a command format or value error; NG means the command exists but is not allowed in the current state; FER and ORER are framing and overrun errors on the link. The per-command pages omit these.",
         "Family rule for set forms: an empty field leaves that parameter unchanged, and the whole set is aborted if any field has a format error.",
         "Program mode only: enter with PRG, leave with EPG. In program mode the BCD396T shows 'Remote Mode' / 'Keypad Lock' and only the POWER and Function keys work.",
-        "Lineage only: the SDS line does not answer this command (see models); recorded for the family's design, not as a target."
+        "Lineage only: the SDS line does not answer this command (see models); recorded for the family's design, not as a target.",
+        "The scanner-manager wiki lists it among the SDS100's vestigial mnemonics that answer ERR (MAIN 1.26.01)."
       ],
       "reviewed": true
     },
@@ -5175,7 +5187,7 @@
         "SDS100": {
           "status": "absent",
           "firmware": "1.23.15",
-          "note": "bare ERR to the one- and two-field forms in the 2026-09-28 walk"
+          "note": "bare ERR to the one- and two-field forms in the 2026-09-28 walk; ERR on 1.26.01 (scanner-manager wiki)"
         }
       },
       "forms": [
@@ -5224,6 +5236,11 @@
           "ref": "RESEARCH",
           "file": "legacy/bcd396t.md",
           "note": "digest of the BCD396T spec: general rules, program mode, value tables"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "notes": [
@@ -5233,7 +5250,8 @@
         "Family rule: one command at a time; wait for the reply before sending the next.",
         "Family rule (BCD396T pp. 7-8): bare ERR means a command format or value error; NG means the command exists but is not allowed in the current state; FER and ORER are framing and overrun errors on the link. The per-command pages omit these.",
         "Program mode only: enter with PRG, leave with EPG. In program mode the BCD396T shows 'Remote Mode' / 'Keypad Lock' and only the POWER and Function keys work.",
-        "Lineage only: the SDS line does not answer this command (see models); recorded for the family's design, not as a target."
+        "Lineage only: the SDS line does not answer this command (see models); recorded for the family's design, not as a target.",
+        "The scanner-manager wiki lists it among the SDS100's vestigial mnemonics that answer ERR (MAIN 1.26.01)."
       ],
       "reviewed": true
     },
@@ -5485,7 +5503,7 @@
         "SDS100": {
           "status": "absent",
           "firmware": "1.23.15",
-          "note": "bare ERR to the one- and two-field forms in the 2026-09-28 walk"
+          "note": "bare ERR to the one- and two-field forms in the 2026-09-28 walk; ERR on 1.26.01 (scanner-manager wiki)"
         }
       },
       "forms": [
@@ -5765,6 +5783,11 @@
           "ref": "RESEARCH",
           "file": "legacy/bcd396t.md",
           "note": "digest of the BCD396T spec: general rules, program mode, value tables"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "notes": [
@@ -5775,7 +5798,8 @@
         "Family rule (BCD396T pp. 7-8): bare ERR means a command format or value error; NG means the command exists but is not allowed in the current state; FER and ORER are framing and overrun errors on the link. The per-command pages omit these.",
         "Family rule for set forms: an empty field leaves that parameter unchanged, and the whole set is aborted if any field has a format error.",
         "Program mode only: enter with PRG, leave with EPG. In program mode the BCD396T shows 'Remote Mode' / 'Keypad Lock' and only the POWER and Function keys work.",
-        "Lineage only: the SDS line does not answer this command (see models); recorded for the family's design, not as a target."
+        "Lineage only: the SDS line does not answer this command (see models); recorded for the family's design, not as a target.",
+        "The scanner-manager wiki lists it among the SDS100's vestigial mnemonics that answer ERR (MAIN 1.26.01)."
       ],
       "reviewed": true
     },
@@ -6007,6 +6031,11 @@
           "ref": "RESEARCH",
           "file": "hub/notes/web-serial-and-hidden.md",
           "note": "section 4"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "notes": [
@@ -6016,7 +6045,8 @@
         "USB port only. On the board UARTs this byte does not reach the dump code.",
         "What the buffer holds is not known; radio check 8 is to capture it with a known carrier on frequency.",
         "A forum post exercised this key on an SDS100 and described the result; the firmware reading agrees.",
-        "That the pairs are I and Q is inferred from the two source buffers, not proven."
+        "That the pairs are I and Q is inferred from the two source buffers, not proven.",
+        "The scanner-manager wiki (SUB 1.03.15, from its own decompile and live tests) calls it interleaved I,Q."
       ],
       "reviewed": true
     },
@@ -6276,10 +6306,16 @@
           "date": "2026-10-04",
           "firmware": "1.23.15",
           "note": "owner's SDS100, inside program mode (after PRG), through RadioFreq's console"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-USB-Modes.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "notes": [
-        "Behind PRG, which has no working exit on the SDS but a power cycle."
+        "Behind PRG, which has no working exit on the SDS but a power cycle.",
+        "The scanner-manager wiki (2026) says SD file I/O is impossible in Serial mode, and its probes never send PRG; measured here 2026-10-04 that DIR, FPR and FRX read the card inside program mode."
       ],
       "reviewed": true
     },
@@ -8355,7 +8391,7 @@
         "SDS100": {
           "status": "absent",
           "firmware": "1.23.15",
-          "note": "Refused: 20 of 20 sends answered in the ERR/NG class, median 1.34 ms [RADIO 2026-09-28]; a generic ERR on 1.26.01 per sdsctl, which reads the optional GSI Property Battery instead [SDSCTL supported-models.md]"
+          "note": "Refused: 20 of 20 sends answered in the ERR/NG class, median 1.34 ms [RADIO 2026-09-28]; a generic ERR on 1.26.01 per sdsctl, which reads the optional GSI Property Battery instead [SDSCTL supported-models.md]; ERR on 1.26.01 (scanner-manager wiki)"
         },
         "SDS150": {
           "status": "reported",
@@ -8538,6 +8574,11 @@
         {
           "ref": "WEB",
           "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "errata": [
@@ -8548,7 +8589,8 @@
       "notes": [
         "On the SDS100 use the optional Battery attribute of the GSI/PSI Property element (0.0-3.3, unit unstated) instead; it can also be absent [RC2 p.19] [SDSCTL supported-models.md].",
         "Whether an SDS200 on external power answers GCS is untested; its CST 0 (no external power or no battery) would be the expected value if it did.",
-        "Other clients: sdsctl routes its battery operation to GCS on the SDS150 only, to GSI Battery on the SDS100, and refuses it on the SDS200 [SDSCTL supported-models.md]."
+        "Other clients: sdsctl routes its battery operation to GCS on the SDS150 only, to GSI Battery on the SDS100, and refuses it on the SDS200 [SDSCTL supported-models.md].",
+        "The scanner-manager wiki: GCS answers ERR on the SDS100 (MAIN 1.26.01), though V2.00 lists it; may be SDS200/SDS150 only."
       ],
       "reviewed": true
     },
@@ -8698,7 +8740,7 @@
         "SDS100": {
           "status": "absent",
           "firmware": "1.23.15",
-          "note": "bare ERR to the one- and two-field forms in the 2026-09-28 walk"
+          "note": "bare ERR to the one- and two-field forms in the 2026-09-28 walk; ERR on 1.26.01 (scanner-manager wiki)"
         }
       },
       "forms": [
@@ -8777,6 +8819,11 @@
           "ref": "RESEARCH",
           "file": "legacy/bcd396t.md",
           "note": "digest of the BCD396T spec: general rules, program mode, value tables"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "notes": [
@@ -8785,7 +8832,8 @@
         "TGID format depends on the trunking system type (an appendix not in the PDF).",
         "Family rule: one command at a time; wait for the reply before sending the next.",
         "Family rule (BCD396T pp. 7-8): bare ERR means a command format or value error; NG means the command exists but is not allowed in the current state; FER and ORER are framing and overrun errors on the link. The per-command pages omit these.",
-        "Lineage only: the SDS line does not answer this command (see models); recorded for the family's design, not as a target."
+        "Lineage only: the SDS line does not answer this command (see models); recorded for the family's design, not as a target.",
+        "The scanner-manager wiki lists it among the SDS100's vestigial mnemonics that answer ERR (MAIN 1.26.01)."
       ],
       "reviewed": true
     },
@@ -8803,7 +8851,7 @@
         "SDS100": {
           "status": "absent",
           "firmware": "1.23.15",
-          "note": "bare ERR to the one- and two-field forms in the 2026-09-28 walk"
+          "note": "bare ERR to the one- and two-field forms in the 2026-09-28 walk; ERR on 1.26.01 (scanner-manager wiki)"
         }
       },
       "forms": [
@@ -8940,6 +8988,11 @@
           "ref": "RESEARCH",
           "file": "legacy/bcd396t.md",
           "note": "digest of the BCD396T spec: general rules, program mode, value tables"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "notes": [
@@ -8951,7 +9004,8 @@
         "Family rule (BCD396T pp. 7-8): bare ERR means a command format or value error; NG means the command exists but is not allowed in the current state; FER and ORER are framing and overrun errors on the link. The per-command pages omit these.",
         "Family rule for set forms: an empty field leaves that parameter unchanged, and the whole set is aborted if any field has a format error.",
         "Program mode only: enter with PRG, leave with EPG. In program mode the BCD396T shows 'Remote Mode' / 'Keypad Lock' and only the POWER and Function keys work.",
-        "Lineage only: the SDS line does not answer this command (see models); recorded for the family's design, not as a target."
+        "Lineage only: the SDS line does not answer this command (see models); recorded for the family's design, not as a target.",
+        "The scanner-manager wiki lists it among the SDS100's vestigial mnemonics that answer ERR (MAIN 1.26.01)."
       ],
       "reviewed": true
     },
@@ -9612,6 +9666,11 @@
         {
           "ref": "RESEARCH",
           "file": "hub/notes/rc-vs-existing-docs.md"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "errata": [
@@ -9628,7 +9687,8 @@
         "The Index is a RAM handle used by HLD and AVD; MyId relates to the RadioReference id; both are stale once DB_Counter changes [RC2 pp.15, 27].",
         "Only the first target-sheet option is used by GLT; its parent requirements per kind are on the target sheet [RC2 p.14].",
         "Uniden's client reopens the serial port on a GLT exception [RH536 RemoteCommand.cs].",
-        "Open: does the SDS100 ever truncate a GLT reply, or always send every frame? Capture raw bytes of GLT,FL and a large GLT,TGID with a long read timeout (hub answer Q-serial-0384). Open: GLT,WX and GLT,CCHIT replies on the SDS100."
+        "Open: does the SDS100 ever truncate a GLT reply, or always send every frame? Capture raw bytes of GLT,FL and a large GLT,TGID with a long read timeout (hub answer Q-serial-0384). Open: GLT,WX and GLT,CCHIT replies on the SDS100.",
+        "The scanner-manager wiki reports GLT,SYS working on the SDS100 (1.26.01) though in no SDS spec, and multi-chunk XML pagination with <Footer No=\"N\" EOT=\"0|1\"/> concatenated until EOT=\"1\"."
       ],
       "reviewed": true
     },
@@ -9952,6 +10012,11 @@
         {
           "ref": "RESEARCH",
           "file": "hub/notes/rc-vs-existing-docs.md"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "errata": [
@@ -9967,7 +10032,8 @@
         "Index handles are assigned when data loads into RAM and are invalid once MonitorList DB_Counter changes (0-65535, wrapping); compare the counter before using a saved Index [RC2 pp.19, 27].",
         "A system or department hold narrows the sweep without stopping it, so the channel keeps changing under a hold; movement is not evidence of a release [RESEARCH ../NEXT.md].",
         "A popup takes the next key: System Hold On and similar toasts show for about 2 s and swallow a key pressed meanwhile; wait about 3 s between two presses of a toggle [RF docs/live/sds100-behavior.md].",
-        "On the SDS150 Mute is the best keyup/unkey signal: it follows the carrier, flips in the same document as Rssi, and Sig lags about 170 ms at both ends [WEB radiocli protocol]."
+        "On the SDS150 Mute is the best keyup/unkey signal: it follows the carrier, flips in the same document as Rssi, and Sig lags about 170 ms at both ends [WEB radiocli protocol].",
+        "The scanner-manager wiki (SDS100, MAIN 1.26.01) reports GSI,PROP and GSI,FULL working, the latter adding a SAD attribute on <SiteFrequency>; GSI,XML and GSI,RAW ignore their argument; GSI,XML,? gives an unresolved Index view. Not yet measured here."
       ],
       "reported": [
         {
@@ -10644,7 +10710,7 @@
       "protocol": "subcpu",
       "status": "undocumented",
       "summary": "On the USB port, prints two tables of value pairs (128 lines tagged H, then 16 tagged h). On the board UARTs the same byte sets the DSP NCO to 2.400 MHz with tuner standard 0x2F and IF profile 0.",
-      "confidence": "inferred",
+      "confidence": "conflicting",
       "models": {
         "SDS100": {
           "status": "reported",
@@ -10743,6 +10809,11 @@
           "ref": "RESEARCH",
           "file": "hub/notes/web-serial-and-hidden.md",
           "note": "section 4"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "notes": [
@@ -10751,7 +10822,8 @@
         "Thirteen lower-case keys (o q w d r m z h l s t u v) are handled on the USB port only, before the shared table; h and l are also shared-table keys on the board UARTs, where they retune the NCO instead.",
         "USB port only. On the board UARTs this byte does not reach the dump code.",
         "What the buffer holds is not known; radio check 8 is to capture it with a known carrier on frequency.",
-        "The USB dump is community-reported; the UART retune form is read from the firmware only, which is why the record's confidence is inferred."
+        "The USB dump is community-reported; the UART retune form is read from the firmware only, which is why the record's confidence is inferred.",
+        "The scanner-manager wiki (SUB 1.03.15, from its own decompile and live tests) calls it a streaming 'H, %ld, %ld' monitor. That differs from the reading here; both are kept until a capture settles it."
       ],
       "reviewed": true
     },
@@ -11846,8 +11918,8 @@
       ],
       "models": {
         "SDS100": {
-          "status": "unknown",
-          "note": "Never tried on the owner's radio. The undocumented ALV, which answers ALV,OK to any form, is the keep-alive the 1.23.15 command walk found [RESEARCH undocumented-commands.md]"
+          "status": "reported",
+          "note": "Never tried on the owner's radio. The undocumented ALV, which answers ALV,OK to any form, is the keep-alive the 1.23.15 command walk found [RESEARCH undocumented-commands.md]; ERR on 1.26.01 (scanner-manager wiki)"
         },
         "SDS150": {
           "status": "reported",
@@ -11965,6 +12037,11 @@
         {
           "ref": "WEB",
           "path": "radioreference-forums/sds100-putty-385843-p1.html"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "errata": [
@@ -11975,7 +12052,8 @@
         "radiocli reads KAL as existing for push mode, where no other traffic would otherwise flow [WEB radiocli protocol.md].",
         "Do not send an empty line as a keep-alive; it answers a bare ERR [WEB radioreference-forums/sds100-putty-385843-p1.html].",
         "On the SDS100 and the x36 line the practical keep-alive is the undocumented ALV, which answers ALV,OK to any argument and showed no side effect in state reads; Uniden's own client uses it [RESEARCH undocumented-commands.md] [RH536 Form2.cs].",
-        "Other silent names on the SDS100 are SUS and UDP, purpose unknown; silence alone does not make a command a keep-alive [RESEARCH undocumented-commands.md]."
+        "Other silent names on the SDS100 are SUS and UDP, purpose unknown; silence alone does not make a command a keep-alive [RESEARCH undocumented-commands.md].",
+        "The scanner-manager wiki: KAL answers ERR on the SDS100 (MAIN 1.26.01), though V2.00 lists it; may be SDS200/SDS150 only."
       ],
       "reviewed": true
     },
@@ -12664,7 +12742,7 @@
       "protocol": "subcpu",
       "status": "undocumented",
       "summary": "On the USB port, prints one line per FFT bin (512 or 1024) of two floats and an integer. On the board UARTs the same byte sets the DSP NCO to 1.830 MHz with tuner standard 0x27 and IF profile 2.",
-      "confidence": "inferred",
+      "confidence": "conflicting",
       "models": {
         "SDS100": {
           "status": "reported",
@@ -12750,6 +12828,11 @@
           "ref": "RESEARCH",
           "file": "hub/notes/web-serial-and-hidden.md",
           "note": "section 4"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "notes": [
@@ -12758,7 +12841,8 @@
         "Thirteen lower-case keys (o q w d r m z h l s t u v) are handled on the USB port only, before the shared table; h and l are also shared-table keys on the board UARTs, where they retune the NCO instead.",
         "USB port only. On the board UARTs this byte does not reach the dump code.",
         "What the buffer holds is not known; radio check 8 is to capture it with a known carrier on frequency.",
-        "The USB dump is community-reported; the UART retune form is read from the firmware only, which is why the record's confidence is inferred."
+        "The USB dump is community-reported; the UART retune form is read from the firmware only, which is why the record's confidence is inferred.",
+        "The scanner-manager wiki (SUB 1.03.15, from its own decompile and live tests) calls it a large log buffer. That differs from the reading here; both are kept until a capture settles it."
       ],
       "reviewed": true
     },
@@ -13251,6 +13335,11 @@
           "ref": "RESEARCH",
           "file": "hub/notes/web-serial-and-hidden.md",
           "note": "section 4"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "notes": [
@@ -13260,7 +13349,8 @@
         "USB port only. On the board UARTs this byte does not reach the dump code.",
         "What the buffer holds is not known; radio check 8 is to capture it with a known carrier on frequency.",
         "A forum post exercised this key on an SDS100 and described the result; the firmware reading agrees.",
-        "A 2025 forum capture labelled 'MDL' (128 signed values followed by a long run of zero lines) has this key's shape."
+        "A 2025 forum capture labelled 'MDL' (128 signed values followed by a long run of zero lines) has this key's shape.",
+        "The scanner-manager wiki (SUB 1.03.15, from its own decompile and live tests) calls it FFT magnitude."
       ],
       "reviewed": true
     },
@@ -13467,7 +13557,7 @@
         "SDS100": {
           "status": "absent",
           "firmware": "1.23.15",
-          "note": "bare ERR to the one- and two-field forms in the 2026-09-28 walk"
+          "note": "bare ERR to the one- and two-field forms in the 2026-09-28 walk; ERR on 1.26.01 (scanner-manager wiki)"
         }
       },
       "forms": [
@@ -13516,6 +13606,11 @@
           "ref": "RESEARCH",
           "file": "legacy/bcd396t.md",
           "note": "digest of the BCD396T spec: general rules, program mode, value tables"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "notes": [
@@ -13524,7 +13619,8 @@
         "Family rule: one command at a time; wait for the reply before sending the next.",
         "Family rule (BCD396T pp. 7-8): bare ERR means a command format or value error; NG means the command exists but is not allowed in the current state; FER and ORER are framing and overrun errors on the link. The per-command pages omit these.",
         "Program mode only: enter with PRG, leave with EPG. In program mode the BCD396T shows 'Remote Mode' / 'Keypad Lock' and only the POWER and Function keys work.",
-        "Lineage only: the SDS line does not answer this command (see models); recorded for the family's design, not as a target."
+        "Lineage only: the SDS line does not answer this command (see models); recorded for the family's design, not as a target.",
+        "The scanner-manager wiki lists it among the SDS100's vestigial mnemonics that answer ERR (MAIN 1.26.01)."
       ],
       "reviewed": true
     },
@@ -15032,6 +15128,11 @@
           "ref": "RESEARCH",
           "file": "hub/notes/web-serial-and-hidden.md",
           "note": "section 4"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "notes": [
@@ -15041,7 +15142,8 @@
         "USB port only. On the board UARTs this byte does not reach the dump code.",
         "What the buffer holds is not known; radio check 8 is to capture it with a known carrier on frequency.",
         "A forum post exercised this key on an SDS100 and described the result; the firmware reading agrees.",
-        "Reported as one of the nine dump letters (d h l m o q r w z) in 2018; only the shape was read from the firmware."
+        "Reported as one of the nine dump letters (d h l m o q r w z) in 2018; only the shape was read from the firmware.",
+        "The scanner-manager wiki (SUB 1.03.15, from its own decompile and live tests) calls it ADC peak-to-peak dump."
       ],
       "reviewed": true
     },
@@ -15059,7 +15161,7 @@
         "SDS100": {
           "status": "absent",
           "firmware": "1.23.15",
-          "note": "bare ERR to the one- and two-field forms in the 2026-09-28 walk"
+          "note": "bare ERR to the one- and two-field forms in the 2026-09-28 walk; ERR on 1.26.01 (scanner-manager wiki)"
         }
       },
       "forms": [
@@ -15170,6 +15272,11 @@
           "ref": "RESEARCH",
           "file": "legacy/bcd396t.md",
           "note": "digest of the BCD396T spec: general rules, program mode, value tables"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "notes": [
@@ -15180,7 +15287,8 @@
         "Family rule (BCD396T pp. 7-8): bare ERR means a command format or value error; NG means the command exists but is not allowed in the current state; FER and ORER are framing and overrun errors on the link. The per-command pages omit these.",
         "Family rule for set forms: an empty field leaves that parameter unchanged, and the whole set is aborted if any field has a format error.",
         "Program mode only: enter with PRG, leave with EPG. In program mode the BCD396T shows 'Remote Mode' / 'Keypad Lock' and only the POWER and Function keys work.",
-        "Lineage only: the SDS line does not answer this command (see models); recorded for the family's design, not as a target."
+        "Lineage only: the SDS line does not answer this command (see models); recorded for the family's design, not as a target.",
+        "The scanner-manager wiki lists it among the SDS100's vestigial mnemonics that answer ERR (MAIN 1.26.01)."
       ],
       "reviewed": true
     },
@@ -15752,12 +15860,18 @@
           "date": "2026-10-04",
           "firmware": "1.23.15",
           "note": "owner's SDS100, program-mode session through RadioFreq's console"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "notes": [
         "Gates the file commands DIR, FPR, FRX and FTX, which answer NG outside it.",
         "Measured 2026-10-04 on the SDS100 (1.23.15): MSM leaves program mode; the radio goes to Mass Storage and is reconnected in Serial mode afterwards. The file commands DIR, FPR and FRX work inside program mode (NG outside it), so PRG, the file reads, then MSM read the card over serial without a power cycle.",
-        "Measured 2026-10-04: inside program mode the HomePatrol layer is refused (RMT<TAB>EPG<TAB>481 and RMT<TAB>MODEL<TAB>630 both answer RMT<TAB>ERR<TAB>494), and a bare EPG once left the radio answering nothing (MDL, GSI timed out) until it was power cycled."
+        "Measured 2026-10-04: inside program mode the HomePatrol layer is refused (RMT<TAB>EPG<TAB>481 and RMT<TAB>MODEL<TAB>630 both answer RMT<TAB>ERR<TAB>494), and a bare EPG once left the radio answering nothing (MDL, GSI timed out) until it was power cycled.",
+        "The scanner-manager project keeps PRG and EPG on its never-send list, so it has not seen program mode or the file commands it opens."
       ],
       "reviewed": true
     },
@@ -15775,7 +15889,7 @@
         "SDS100": {
           "status": "absent",
           "firmware": "1.23.15",
-          "note": "bare ERR to the one- and two-field forms in the 2026-09-28 walk"
+          "note": "bare ERR to the one- and two-field forms in the 2026-09-28 walk; ERR on 1.26.01 (scanner-manager wiki)"
         }
       },
       "forms": [
@@ -15852,6 +15966,11 @@
           "ref": "RESEARCH",
           "file": "legacy/bcd396t.md",
           "note": "digest of the BCD396T spec: general rules, program mode, value tables"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "notes": [
@@ -15861,7 +15980,8 @@
         "Family rule (BCD396T pp. 7-8): bare ERR means a command format or value error; NG means the command exists but is not allowed in the current state; FER and ORER are framing and overrun errors on the link. The per-command pages omit these.",
         "Family rule for set forms: an empty field leaves that parameter unchanged, and the whole set is aborted if any field has a format error.",
         "Program mode only: enter with PRG, leave with EPG. In program mode the BCD396T shows 'Remote Mode' / 'Keypad Lock' and only the POWER and Function keys work.",
-        "Lineage only: the SDS line does not answer this command (see models); recorded for the family's design, not as a target."
+        "Lineage only: the SDS line does not answer this command (see models); recorded for the family's design, not as a target.",
+        "The scanner-manager wiki lists it among the SDS100's vestigial mnemonics that answer ERR (MAIN 1.26.01)."
       ],
       "reviewed": true
     },
@@ -16747,6 +16867,11 @@
           "ref": "RESEARCH",
           "file": "hub/notes/web-serial-and-hidden.md",
           "note": "section 4"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "notes": [
@@ -16755,7 +16880,8 @@
         "Thirteen lower-case keys (o q w d r m z h l s t u v) are handled on the USB port only, before the shared table; h and l are also shared-table keys on the board UARTs, where they retune the NCO instead.",
         "USB port only. On the board UARTs this byte does not reach the dump code.",
         "What the buffer holds is not known; radio check 8 is to capture it with a known carrier on frequency.",
-        "A forum post exercised this key on an SDS100 and described the result; the firmware reading agrees."
+        "A forum post exercised this key on an SDS100 and described the result; the firmware reading agrees.",
+        "The scanner-manager wiki (SUB 1.03.15, from its own decompile and live tests) calls it DSP buffer A (I/Q channel)."
       ],
       "reviewed": true
     },
@@ -17496,6 +17622,11 @@
           "ref": "RESEARCH",
           "file": "hub/notes/web-serial-and-hidden.md",
           "note": "section 4"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "notes": [
@@ -17505,7 +17636,8 @@
         "USB port only. On the board UARTs this byte does not reach the dump code.",
         "What the buffer holds is not known; radio check 8 is to capture it with a known carrier on frequency.",
         "A forum post exercised this key on an SDS100 and described the result; the firmware reading agrees.",
-        "The only dump that starts without a CRLF."
+        "The only dump that starts without a CRLF.",
+        "The scanner-manager wiki (SUB 1.03.15, from its own decompile and live tests) calls it audio / post-filter samples."
       ],
       "reviewed": true
     },
@@ -19027,6 +19159,11 @@
           "ref": "RESEARCH",
           "file": "hub/notes/subcpu-console.md",
           "note": "section 4a"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "notes": [
@@ -19036,7 +19173,8 @@
         "USB port only. On the board UARTs this byte does not reach the dump code.",
         "What the buffer holds is not known; radio check 8 is to capture it with a known carrier on frequency.",
         "Read from the sub-CPU firmware image 1.03.06 and cross-checked against 1.03.15 (handler identical); not yet tried on the radio. None of the 11 radio checks in the note has run.",
-        "Not among the nine dump letters the community found; the firmware adds s and v."
+        "Not among the nine dump letters the community found; the firmware adds s and v.",
+        "The scanner-manager wiki (SUB 1.03.15, from its own decompile and live tests) calls it compact stats."
       ],
       "reviewed": true
     },
@@ -21725,7 +21863,7 @@
       "protocol": "subcpu",
       "status": "undocumented",
       "summary": "Switches a continuous binary stream of DSP samples from the DSP stage that runs first on or off (mode 1); 256 bytes go out every time that stage runs.",
-      "confidence": "inferred",
+      "confidence": "conflicting",
       "models": {
         "SDS100": {
           "status": "inferred",
@@ -21782,6 +21920,11 @@
           "ref": "RESEARCH",
           "file": "hub/notes/subcpu-console.md",
           "note": "section 7"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "notes": [
@@ -21792,7 +21935,8 @@
         "Read from the sub-CPU firmware image 1.03.06 and cross-checked against 1.03.15 (handler identical); not yet tried on the radio. None of the 11 radio checks in the note has run.",
         "The stream is binary and continuous; a text terminal shows garbage until the key is sent again. A DSP re-initialisation (S, T, E to L) also clears the stream flag.",
         "Changes only the console's own streaming flag, nothing in the receiver.",
-        "Nothing is written to flash: all console state lives in RAM, in the R840 tuner registers and on one GPIO line, so a power cycle restores the boot state."
+        "Nothing is written to flash: all console state lives in RAM, in the R840 tuner registers and on one GPIO line, so a power cycle restores the boot state.",
+        "The scanner-manager wiki (SUB 1.03.15, from its own decompile and live tests) calls it a silent mode-flag toggle. That differs from the reading here; both are kept until a capture settles it."
       ],
       "reviewed": true
     },
@@ -22954,6 +23098,11 @@
           "ref": "RESEARCH",
           "file": "firmware.md",
           "note": "sub-CPU image container and checksum"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "notes": [
@@ -22963,7 +23112,8 @@
         "Read from the sub-CPU firmware image 1.03.06 and cross-checked against 1.03.15 (handler identical); not yet tried on the radio. None of the 11 radio checks in the note has run.",
         "Slow: it sums 1 MiB before answering.",
         "The sum covers the image payload (file offset 0x80 to the end) followed by 0xFF fill to 1 MiB; a script reproduces both header tags exactly.",
-        "Radio check 2: confirm the reply matches the D6BE shown by TST,1 next to Sub 1.03.06."
+        "Radio check 2: confirm the reply matches the D6BE shown by TST,1 next to Sub 1.03.06.",
+        "The scanner-manager wiki (SUB 1.03.15, from its own decompile and live tests) calls it a special binary path, not fully decompiled."
       ],
       "reviewed": true
     },
@@ -22973,7 +23123,7 @@
       "protocol": "subcpu",
       "status": "undocumented",
       "summary": "Switches a continuous binary stream of DSP samples from a later DSP stage on or off (mode 2); 256 bytes go out every time that stage runs.",
-      "confidence": "inferred",
+      "confidence": "conflicting",
       "models": {
         "SDS100": {
           "status": "inferred",
@@ -23030,6 +23180,11 @@
           "ref": "RESEARCH",
           "file": "hub/notes/subcpu-console.md",
           "note": "section 7"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "notes": [
@@ -23040,7 +23195,8 @@
         "Read from the sub-CPU firmware image 1.03.06 and cross-checked against 1.03.15 (handler identical); not yet tried on the radio. None of the 11 radio checks in the note has run.",
         "The stream is binary and continuous; a text terminal shows garbage until the key is sent again. A DSP re-initialisation (S, T, E to L) also clears the stream flag.",
         "Changes only the console's own streaming flag, nothing in the receiver.",
-        "Nothing is written to flash: all console state lives in RAM, in the R840 tuner registers and on one GPIO line, so a power cycle restores the boot state."
+        "Nothing is written to flash: all console state lives in RAM, in the R840 tuner registers and on one GPIO line, so a power cycle restores the boot state.",
+        "The scanner-manager wiki (SUB 1.03.15, from its own decompile and live tests) calls it a silent mode-flag toggle. That differs from the reading here; both are kept until a capture settles it."
       ],
       "reviewed": true
     },
@@ -23674,6 +23830,11 @@
           "ref": "RESEARCH",
           "file": "hub/notes/subcpu-console.md",
           "note": "section 4a"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "notes": [
@@ -23683,7 +23844,8 @@
         "USB port only. On the board UARTs this byte does not reach the dump code.",
         "What the buffer holds is not known; radio check 8 is to capture it with a known carrier on frequency.",
         "Read from the sub-CPU firmware image 1.03.06 and cross-checked against 1.03.15 (handler identical); not yet tried on the radio. None of the 11 radio checks in the note has run.",
-        "Not among the nine dump letters the community found; the firmware adds s and v."
+        "Not among the nine dump letters the community found; the firmware adds s and v.",
+        "The scanner-manager wiki (SUB 1.03.15, from its own decompile and live tests) calls it 32-bit dual stream."
       ],
       "reviewed": true
     },
@@ -24367,6 +24529,11 @@
           "ref": "RESEARCH",
           "file": "hub/notes/web-serial-and-hidden.md",
           "note": "section 4"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "notes": [
@@ -24375,7 +24542,8 @@
         "Thirteen lower-case keys (o q w d r m z h l s t u v) are handled on the USB port only, before the shared table; h and l are also shared-table keys on the board UARTs, where they retune the NCO instead.",
         "USB port only. On the board UARTs this byte does not reach the dump code.",
         "What the buffer holds is not known; radio check 8 is to capture it with a known carrier on frequency.",
-        "A forum post exercised this key on an SDS100 and described the result; the firmware reading agrees."
+        "A forum post exercised this key on an SDS100 and described the result; the firmware reading agrees.",
+        "The scanner-manager wiki (SUB 1.03.15, from its own decompile and live tests) calls it DSP buffer B (I/Q channel)."
       ],
       "reviewed": true
     },
@@ -24845,6 +25013,11 @@
           "ref": "RESEARCH",
           "file": "hub/notes/web-serial-and-hidden.md",
           "note": "section 4"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "notes": [
@@ -24854,7 +25027,8 @@
         "USB port only. On the board UARTs this byte does not reach the dump code.",
         "What the buffer holds is not known; radio check 8 is to capture it with a known carrier on frequency.",
         "A forum post exercised this key on an SDS100 and described the result; the firmware reading agrees.",
-        "The line count follows the demodulation mode set with N F A W B."
+        "The line count follows the demodulation mode set with N F A W B.",
+        "The scanner-manager wiki (SUB 1.03.15, from its own decompile and live tests) calls it accumulator dump."
       ],
       "reviewed": true
     },

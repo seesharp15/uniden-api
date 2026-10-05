@@ -1301,13 +1301,44 @@
           "ref": "MARKS",
           "page": "SDS_100_200",
           "section": "recharging"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Architecture.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-USB-Modes.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Firmware.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/Streaming-Server.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
+        },
+        {
+          "ref": "WEB",
+          "path": "github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md",
+          "note": "scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15)"
         }
       ],
       "notes": [
         "The owner's test radio: Main 1.23.15, Sub 1.03.06 (Firmware Version screen, 2026-10-01). The catalog's V1_24_00 was an analysed firmware file, not the radio.",
         "Front panel and menus are functionally identical to the BCD436HP (wiki); the SDS line is 'the guts of the X36HP series' plus RF filters (Mark's).",
         "The radio answers OK to arguments it does not understand (MNU,NOPE, VOL,99, GLT,NOPE), so read state back with GSI rather than trusting OK.",
-        "The ESN appears in the owner's captures and notes; it is never copied into these records."
+        "The ESN appears in the owner's captures and notes; it is never copied into these records.",
+        "Hardware (scanner-manager wiki): MAIN is an STM32-family MCU whose firmware is encrypted (entropy about 8 bits/byte in every 64 KiB chunk, no shared strings across builds), so it is learnt only through the serial protocol; SUB is an NXP LPC43xx that drives the Rafael R840 tuner over I2C and runs the DDC chain (ADC, CIC, FIR1, FIR2, NCO, FFT); the two talk over an internal USART2 at 115200 8N1 with no flow control.",
+        "Boot prompt (scanner-manager wiki, firmware 1.23.07 and later): with USB connected, the period key picks Serial; Mass Storage and Serial are never offered together (no combined MSC and CDC seen).",
+        "USB carries no audio (scanner-manager wiki): its streaming feature captures the headphone jack into the computer.",
+        "The scanner-manager wiki describes Serial mode as two CDC ports, MAIN 0x001A and SUB 0x0019, without naming connectors; here the SUB console is on the second, micro-USB connector, and one cable to the mini-USB shows only MAIN (the owner's Mac, 2026-10-04).",
+        "Updating MAIN from 1.23.07 to 1.26.01 wiped the LCR location; service types, quick keys and favorites were kept, and GSI gained fields (scanner-manager wiki).",
+        "The SUB console answers MDL and VER (model SDS100-SUB and its version) four times over, with a prefix fallback on M* and V* (scanner-manager wiki)."
       ]
     },
     {

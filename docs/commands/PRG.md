@@ -49,6 +49,7 @@ Reply: `PRG,NG`
 - Gates the file commands DIR, FPR, FRX and FTX, which answer NG outside it.
 - Measured 2026-10-04 on the SDS100 (1.23.15): MSM leaves program mode; the radio goes to Mass Storage and is reconnected in Serial mode afterwards. The file commands DIR, FPR and FRX work inside program mode (NG outside it), so PRG, the file reads, then MSM read the card over serial without a power cycle.
 - Measured 2026-10-04: inside program mode the HomePatrol layer is refused (RMT<TAB>EPG<TAB>481 and RMT<TAB>MODEL<TAB>630 both answer RMT<TAB>ERR<TAB>494), and a bare EPG once left the radio answering nothing (MDL, GSI timed out) until it was power cycled.
+- The scanner-manager project keeps PRG and EPG on its never-send list, so it has not seen program mode or the file commands it opens.
 
 ## Sources
 
@@ -61,3 +62,4 @@ Reply: `PRG,NG`
 - WEB uniden-info/BCD436HPFirmwareUpdate.html
 - RADIO 2026-10-04 fw 1.23.15 (owner's SDS100, inside program mode (after PRG), through RadioFreq's console)
 - RADIO 2026-10-04 fw 1.23.15 (owner's SDS100, program-mode session through RadioFreq's console)
+- WEB github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md (scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15))

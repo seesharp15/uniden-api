@@ -37,9 +37,11 @@ Reply: `<value>`
 - What the buffer holds is not known; radio check 8 is to capture it with a known carrier on frequency.
 - A forum post exercised this key on an SDS100 and described the result; the firmware reading agrees.
 - The line count follows the demodulation mode set with N F A W B.
+- The scanner-manager wiki (SUB 1.03.15, from its own decompile and live tests) calls it accumulator dump.
 
 ## Sources
 
 - RESEARCH hub/notes/subcpu-console.md (section 4a)
 - WEB radioreference-forums/mystery-usb1-port-372168-p1.html (2018 thread: the dump letters and the gain keys)
 - RESEARCH hub/notes/web-serial-and-hidden.md (section 4)
+- WEB github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md (scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15))

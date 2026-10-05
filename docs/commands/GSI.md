@@ -82,6 +82,7 @@ Seen by someone else on their hardware, or in notes this project does not treat 
 - A system or department hold narrows the sweep without stopping it, so the channel keeps changing under a hold; movement is not evidence of a release [RESEARCH ../NEXT.md].
 - A popup takes the next key: System Hold On and similar toasts show for about 2 s and swallow a key pressed meanwhile; wait about 3 s between two presses of a toggle [RF docs/live/sds100-behavior.md].
 - On the SDS150 Mute is the best keyup/unkey signal: it follows the carrier, flips in the same document as Rssi, and Sig lags about 170 ms at both ends [WEB radiocli protocol].
+- The scanner-manager wiki (SDS100, MAIN 1.26.01) reports GSI,PROP and GSI,FULL working, the latter adding a SAD attribute on <SiteFrequency>; GSI,XML and GSI,RAW ignore their argument; GSI,XML,? gives an unresolved Index view. Not yet measured here.
 
 ## Sources
 
@@ -97,3 +98,4 @@ Seen by someone else on their hardware, or in notes this project does not treat 
 - WEB radioreference-forums/psi-clear-buffer-393843-p1.html
 - SDSCTL docs/supported-models.md
 - RESEARCH hub/notes/rc-vs-existing-docs.md
+- WEB github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md (scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15))

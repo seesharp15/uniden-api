@@ -37,9 +37,11 @@ Reply: `U<sum>`
 - Slow: it sums 1 MiB before answering.
 - The sum covers the image payload (file offset 0x80 to the end) followed by 0xFF fill to 1 MiB; a script reproduces both header tags exactly.
 - Radio check 2: confirm the reply matches the D6BE shown by TST,1 next to Sub 1.03.06.
+- The scanner-manager wiki (SUB 1.03.15, from its own decompile and live tests) calls it a special binary path, not fully decompiled.
 
 ## Sources
 
 - RESEARCH hub/notes/subcpu-console.md (section 1)
 - RESEARCH hub/notes/subcpu-console.md (section 4b)
 - RESEARCH firmware.md (sub-CPU image container and checksum)
+- WEB github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md (scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15))

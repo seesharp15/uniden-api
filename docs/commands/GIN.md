@@ -15,7 +15,7 @@ Get/Set Group Info.
 
 | Model | Availability | Firmware | Note |
 |---|---|---|---|
-| SDS100 | × absent | 1.23.15 | bare ERR to the one- and two-field forms in the 2026-09-28 walk |
+| SDS100 | × absent | 1.23.15 | bare ERR to the one- and two-field forms in the 2026-09-28 walk; ERR on 1.26.01 (scanner-manager wiki) |
 
 ## Forms
 
@@ -66,9 +66,11 @@ Reply: `GIN,OK`
 - Family rule for set forms: an empty field leaves that parameter unchanged, and the whole set is aborted if any field has a format error.
 - Program mode only: enter with PRG, leave with EPG. In program mode the BCD396T shows 'Remote Mode' / 'Keypad Lock' and only the POWER and Function keys work.
 - Lineage only: the SDS line does not answer this command (see models); recorded for the family's design, not as a target.
+- The scanner-manager wiki lists it among the SDS100's vestigial mnemonics that answer ERR (MAIN 1.26.01).
 
 ## Sources
 
 - BCD396T p.24
 - RESEARCH sources/bcd396t.json
 - RESEARCH legacy/bcd396t.md (digest of the BCD396T spec: general rules, program mode, value tables)
+- WEB github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md (scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15))

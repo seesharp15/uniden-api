@@ -6,7 +6,7 @@ Switches a continuous binary stream of DSP samples from the DSP stage that runs 
 |---|---|
 | Protocol | subcpu |
 | Status | undocumented |
-| Confidence | inferred |
+| Confidence | conflicting |
 | Effect (worst form) | hazardous |
 | Hazard | streams-until-stopped |
 | Deny list | yes: the library refuses it unless the caller opts in |
@@ -43,8 +43,10 @@ Reply: `<byte1><byte2> x 128` (binary, 256 bytes)
 - The stream is binary and continuous; a text terminal shows garbage until the key is sent again. A DSP re-initialisation (S, T, E to L) also clears the stream flag.
 - Changes only the console's own streaming flag, nothing in the receiver.
 - Nothing is written to flash: all console state lives in RAM, in the R840 tuner registers and on one GPIO line, so a power cycle restores the boot state.
+- The scanner-manager wiki (SUB 1.03.15, from its own decompile and live tests) calls it a silent mode-flag toggle. That differs from the reading here; both are kept until a capture settles it.
 
 ## Sources
 
 - RESEARCH hub/notes/subcpu-console.md (section 4a)
 - RESEARCH hub/notes/subcpu-console.md (section 7)
+- WEB github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md (scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15))

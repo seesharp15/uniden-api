@@ -15,7 +15,7 @@ Reports battery charge state, voltage, remaining capacity, current and temperatu
 
 | Model | Availability | Firmware | Note |
 |---|---|---|---|
-| SDS100 | × absent | 1.23.15 | Refused: 20 of 20 sends answered in the ERR/NG class, median 1.34 ms [RADIO 2026-09-28]; a generic ERR on 1.26.01 per sdsctl, which reads the optional GSI Property Battery instead [SDSCTL supported-models.md] |
+| SDS100 | × absent | 1.23.15 | Refused: 20 of 20 sends answered in the ERR/NG class, median 1.34 ms [RADIO 2026-09-28]; a generic ERR on 1.26.01 per sdsctl, which reads the optional GSI Property Battery instead [SDSCTL supported-models.md]; ERR on 1.26.01 (scanner-manager wiki) |
 | SDS150 | ◔ reported |  | Answers on 1.00.37, including a state 8 and a sixth field the spec lacks [WEB radiocli protocol.md]; sdsctl implements it for the SDS150 but has not verified it on hardware [SDSCTL supported-models.md] |
 | SDS200 | · unknown |  | No model restriction in the spec [RC2 p.12]; sdsctl's matrix says No and its battery operation refuses the SDS200 as a non-handheld, without a capture [SDSCTL supported-models.md] |
 | BCD436HP | × absent |  | Not in the X36 1.05 command list [X36 p.3] |
@@ -70,6 +70,7 @@ Reply: `ERR`
 - On the SDS100 use the optional Battery attribute of the GSI/PSI Property element (0.0-3.3, unit unstated) instead; it can also be absent [RC2 p.19] [SDSCTL supported-models.md].
 - Whether an SDS200 on external power answers GCS is untested; its CST 0 (no external power or no battery) would be the expected value if it did.
 - Other clients: sdsctl routes its battery operation to GCS on the SDS150 only, to GSI Battery on the SDS100, and refuses it on the SDS200 [SDSCTL supported-models.md].
+- The scanner-manager wiki: GCS answers ERR on the SDS100 (MAIN 1.26.01), though V2.00 lists it; may be SDS200/SDS150 only.
 
 ## Sources
 
@@ -85,3 +86,4 @@ Reply: `ERR`
 - RESEARCH sources/sds100-observed.json
 - SDSCTL 2026-10-03/sds200-0.30.0/sds200-0.30.0/docs/supported-models.md
 - WEB github/readmes/albeebe_radiocli_research_protocol.md
+- WEB github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md (scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15))

@@ -6,7 +6,7 @@ On the USB port, prints one line per FFT bin (512 or 1024) of two floats and an 
 |---|---|
 | Protocol | subcpu |
 | Status | undocumented |
-| Confidence | inferred |
+| Confidence | conflicting |
 | Effect (worst form) | setting |
 | Reply classes seen | `data`, `none` |
 
@@ -49,6 +49,7 @@ Effect: **setting**
 - USB port only. On the board UARTs this byte does not reach the dump code.
 - What the buffer holds is not known; radio check 8 is to capture it with a known carrier on frequency.
 - The USB dump is community-reported; the UART retune form is read from the firmware only, which is why the record's confidence is inferred.
+- The scanner-manager wiki (SUB 1.03.15, from its own decompile and live tests) calls it a large log buffer. That differs from the reading here; both are kept until a capture settles it.
 
 ## Sources
 
@@ -57,3 +58,4 @@ Effect: **setting**
 - RESEARCH hub/notes/subcpu-console.md (section 5a)
 - WEB radioreference-forums/mystery-usb1-port-372168-p1.html (2018 thread: the dump letters and the gain keys)
 - RESEARCH hub/notes/web-serial-and-hidden.md (section 4)
+- WEB github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md (scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15))

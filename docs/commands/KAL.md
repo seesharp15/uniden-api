@@ -16,7 +16,7 @@ Keeps a session alive; the spec says the radio sends nothing back, the SDS150 is
 
 | Model | Availability | Firmware | Note |
 |---|---|---|---|
-| SDS100 | · unknown |  | Never tried on the owner's radio. The undocumented ALV, which answers ALV,OK to any form, is the keep-alive the 1.23.15 command walk found [RESEARCH undocumented-commands.md] |
+| SDS100 | ◔ reported |  | Never tried on the owner's radio. The undocumented ALV, which answers ALV,OK to any form, is the keep-alive the 1.23.15 command walk found [RESEARCH undocumented-commands.md]; ERR on 1.26.01 (scanner-manager wiki) |
 | SDS150 | ◔ reported |  | Silent on 1.00.37, the only name in about 9,500 that answered with silence rather than a refusal; arguments made no difference [WEB radiocli protocol.md] |
 | SDS200 | ◔ reported |  | Answers ERR on an SDS200E running 1.23.15 [WEB github/2E0LXY_SDS200.html]; firmware newer than 1.23.15 untested |
 | BCD436HP | × absent |  | Not in the X36 1.05 command list [X36 p.3]; the RH-536HP client keeps its session alive with ALV every 10 s instead [RH536 Form2.cs] |
@@ -55,6 +55,7 @@ Reply: `ERR`
 - Do not send an empty line as a keep-alive; it answers a bare ERR [WEB radioreference-forums/sds100-putty-385843-p1.html].
 - On the SDS100 and the x36 line the practical keep-alive is the undocumented ALV, which answers ALV,OK to any argument and showed no side effect in state reads; Uniden's own client uses it [RESEARCH undocumented-commands.md] [RH536 Form2.cs].
 - Other silent names on the SDS100 are SUS and UDP, purpose unknown; silence alone does not make a command a keep-alive [RESEARCH undocumented-commands.md].
+- The scanner-manager wiki: KAL answers ERR on the SDS100 (MAIN 1.26.01), though V2.00 lists it; may be SDS200/SDS150 only.
 
 ## Sources
 
@@ -69,3 +70,4 @@ Reply: `ERR`
 - WEB github/readmes/albeebe_radiocli_research_protocol.md
 - WEB github/2E0LXY_SDS200.html
 - WEB radioreference-forums/sds100-putty-385843-p1.html
+- WEB github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md (scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15))

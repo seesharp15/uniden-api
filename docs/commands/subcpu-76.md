@@ -38,7 +38,9 @@ Reply: `<a>, <b>`
 - What the buffer holds is not known; radio check 8 is to capture it with a known carrier on frequency.
 - Read from the sub-CPU firmware image 1.03.06 and cross-checked against 1.03.15 (handler identical); not yet tried on the radio. None of the 11 radio checks in the note has run.
 - Not among the nine dump letters the community found; the firmware adds s and v.
+- The scanner-manager wiki (SUB 1.03.15, from its own decompile and live tests) calls it 32-bit dual stream.
 
 ## Sources
 
 - RESEARCH hub/notes/subcpu-console.md (section 4a)
+- WEB github/disturbedkh_scanner-manager_wiki/RE-Serial-Protocol.md (scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15))

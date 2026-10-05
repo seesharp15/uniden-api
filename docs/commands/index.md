@@ -21,7 +21,7 @@ Every serial command any source knows for the Uniden HomePatrol family, generate
 | [`HLD`](./HLD.md) | Hold a selected object | reversible | ● | ◔ | ◔ | ◐ | ◐ | · | · | 2.00 | 1.02 | 0.01 | 1.05 | 0.17 |  |  | measured |
 | [`JNT`](./JNT.md) | Jump to number tags | reversible | ◐ | ◔ | ◐ | ◐ | ◐ | · | · | 2.00 | 1.02 | 0.01 | 1.05 | 0.17 |  |  | documented |
 | [`JPM`](./JPM.md) | Jump mode | reversible | ◐ | ◔ | ◐ | ◐ | ◐ | · | · | 2.00 | 1.02 | 0.01 | 1.05 |  |  |  | documented |
-| [`KAL`](./KAL.md) | Send keepalive | read-only | · | ◔ | ◔ | × | × | · | · | 2.00 |  |  |  |  |  |  | conflicting |
+| [`KAL`](./KAL.md) | Send keepalive | read-only | ◔ | ◔ | ◔ | × | × | · | · | 2.00 |  |  |  |  |  |  | conflicting |
 | [`KEY`](./KEY.md) | Press a front-panel key | reversible | ● | ◔ | ◔ | ◐ | ◐ | · | · | 2.00 | 1.02 | 0.01 | 1.05 | 0.17 |  | 7.13 | conflicting |
 | [`LCR`](./LCR.md) | Location and range | setting | ● | ◐ | ◐ | ◐ | ◐ | · | · | 2.00 | 1.02 | 0.01 | 1.05 |  |  |  | measured |
 | [`MDL`](./MDL.md) | Model identification | read-only | ● | ◔ | ◔ | ◐ | ◐ | · | · | 2.00 | 1.02 | 0.01 | 1.05 | 0.17 |  | 7.13 | measured |
@@ -144,7 +144,7 @@ Every serial command any source knows for the Uniden HomePatrol family, generate
 | [`G`](./subcpu-47.md) | Sub-CPU: test mode A=2 B=0 | hazardous ⛔ | ? | · | · | · | · | · | · |  |  |  |  |  |  |  | inferred |
 | [`g`](./subcpu-67.md) | Sub-CPU: NCO profile g | setting | ? | · | · | · | · | · | · |  |  |  |  |  |  |  | inferred |
 | [`H`](./subcpu-48.md) | Sub-CPU: test mode A=1 B=0 | hazardous ⛔ | ? | · | · | · | · | · | · |  |  |  |  |  |  |  | inferred |
-| [`h`](./subcpu-68.md) | Sub-CPU: dump h tables (USB) or NCO 2.400 MHz profile 0 (UART) | setting | ◔ | · | · | · | · | · | · |  |  |  |  |  |  |  | inferred |
+| [`h`](./subcpu-68.md) | Sub-CPU: dump h tables (USB) or NCO 2.400 MHz profile 0 (UART) | setting | ◔ | · | · | · | · | · | · |  |  |  |  |  |  |  | conflicting |
 | [`I`](./subcpu-49.md) | Sub-CPU: test mode A=0 B=0 | hazardous ⛔ | ? | · | · | · | · | · | · |  |  |  |  |  |  |  | inferred |
 | [`i`](./subcpu-69.md) | Sub-CPU: NCO profile i | setting | ? | · | · | · | · | · | · |  |  |  |  |  |  |  | inferred |
 | [`J`](./subcpu-4a.md) | Sub-CPU: test mode A=0 B=1 | hazardous ⛔ | ? | · | · | · | · | · | · |  |  |  |  |  |  |  | inferred |
@@ -152,7 +152,7 @@ Every serial command any source knows for the Uniden HomePatrol family, generate
 | [`K`](./subcpu-4b.md) | Sub-CPU: test mode A=0 B=2 | hazardous ⛔ | ? | · | · | · | · | · | · |  |  |  |  |  |  |  | inferred |
 | [`k`](./subcpu-6b.md) | Sub-CPU: NCO profile k | setting | ? | · | · | · | · | · | · |  |  |  |  |  |  |  | inferred |
 | [`L`](./subcpu-4c.md) | Sub-CPU: test mode A=0 B=3 | hazardous ⛔ | ? | · | · | · | · | · | · |  |  |  |  |  |  |  | inferred |
-| [`l`](./subcpu-6c.md) | Sub-CPU: dump FFT tables (USB) or NCO 1.830 MHz profile 2 (UART) | setting | ◔ | · | · | · | · | · | · |  |  |  |  |  |  |  | inferred |
+| [`l`](./subcpu-6c.md) | Sub-CPU: dump FFT tables (USB) or NCO 1.830 MHz profile 2 (UART) | setting | ◔ | · | · | · | · | · | · |  |  |  |  |  |  |  | conflicting |
 | [`M`](./subcpu-4d.md) | Sub-CPU: model name | read-only | ? | · | · | · | · | · | · |  |  |  |  |  |  |  | inferred |
 | [`m`](./subcpu-6d.md) | Sub-CPU: dump DSP buffer m | read-only | ◔ | · | · | · | · | · | · |  |  |  |  |  |  |  | reported |
 | [`N`](./subcpu-4e.md) | Sub-CPU: demodulation mode N (probably NFM) | setting | ? | · | · | · | · | · | · |  |  |  |  |  |  |  | inferred |
@@ -167,9 +167,9 @@ Every serial command any source knows for the Uniden HomePatrol family, generate
 | [`S`](./subcpu-53.md) | Sub-CPU: leave test mode | setting | ? | · | · | · | · | · | · |  |  |  |  |  |  |  | inferred |
 | [`s`](./subcpu-73.md) | Sub-CPU: dump six DSP counters | read-only | ? | · | · | · | · | · | · |  |  |  |  |  |  |  | inferred |
 | [`T`](./subcpu-54.md) | Sub-CPU: re-run test-mode setup | hazardous ⛔ | ? | · | · | · | · | · | · |  |  |  |  |  |  |  | inferred |
-| [`t`](./subcpu-74.md) | Sub-CPU: binary sample stream mode 1 | hazardous ⛔ | ? | · | · | · | · | · | · |  |  |  |  |  |  |  | inferred |
+| [`t`](./subcpu-74.md) | Sub-CPU: binary sample stream mode 1 | hazardous ⛔ | ? | · | · | · | · | · | · |  |  |  |  |  |  |  | conflicting |
 | [`U`](./subcpu-55.md) | Sub-CPU: flash checksum | read-only | ? | · | · | · | · | · | · |  |  |  |  |  |  |  | inferred |
-| [`u`](./subcpu-75.md) | Sub-CPU: binary sample stream mode 2 | hazardous ⛔ | ? | · | · | · | · | · | · |  |  |  |  |  |  |  | inferred |
+| [`u`](./subcpu-75.md) | Sub-CPU: binary sample stream mode 2 | hazardous ⛔ | ? | · | · | · | · | · | · |  |  |  |  |  |  |  | conflicting |
 | [`V`](./subcpu-56.md) | Sub-CPU: firmware version | read-only | ? | · | · | · | · | · | · |  |  |  |  |  |  |  | inferred |
 | [`v`](./subcpu-76.md) | Sub-CPU: dump DSP buffer v | read-only | ? | · | · | · | · | · | · |  |  |  |  |  |  |  | inferred |
 | [`W`](./subcpu-57.md) | Sub-CPU: demodulation mode W (probably WFM) | setting | ? | · | · | · | · | · | · |  |  |  |  |  |  |  | inferred |

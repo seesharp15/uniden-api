@@ -46,6 +46,7 @@ Reply: `DIR,NG`
 ## Notes
 
 - Behind PRG, which has no working exit on the SDS but a power cycle.
+- The scanner-manager wiki (2026) says SD file I/O is impossible in Serial mode, and its probes never send PRG; measured here 2026-10-04 that DIR, FPR and FRX read the card inside program mode.
 
 ## Sources
 
@@ -57,3 +58,4 @@ Reply: `DIR,NG`
 - RESEARCH sources/rbn-sieve-fw10301.json
 - RESEARCH hub/notes/web-serial-and-hidden.md
 - RADIO 2026-10-04 fw 1.23.15 (owner's SDS100, inside program mode (after PRG), through RadioFreq's console)
+- WEB github/disturbedkh_scanner-manager_wiki/RE-USB-Modes.md (scanner-manager wiki (fetched 2026-10-04; SDS100 MAIN 1.26.01, SUB 1.03.15))
