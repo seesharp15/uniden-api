@@ -37,11 +37,12 @@ Effect: **hazardous**
 
 | Field | Shape | | Meaning |
 |---|---|---|---|
-| `seconds` | int | required | mass storage for this many seconds, then reboot to serial (x36) |
+| `seconds` | int | required | mass storage for this many seconds, then the radio reboots by itself (measured on the SDS100, 2026-10-04; documented on the x36) |
 
 Reply: `MSM,OK`
 
-- Documented on the x36; whether the SDS returns to serial by itself is untested.
+- Measured 2026-10-04 on the SDS100 (1.23.15): the radio goes to Mass Storage and reboots by itself after the given seconds, with nobody at the radio. Sent in program mode it leaves program mode this way.
+- Whether it comes back in Serial mode without asking at the radio, and what 0 means, are not yet recorded.
 
 ## Measured
 
@@ -53,6 +54,7 @@ Reply: `MSM,OK`
 
 - The nearest thing to a remote power-off before the documented POF; recover by ejecting the volume and power cycling.
 - Measured 2026-10-04 on the SDS100 (1.23.15): sent in program mode (after PRG) it answers MSM,OK and leaves program mode, the way out that EPG is not; the radio goes to Mass Storage; ending the USB connection there makes it reboot, and it is reconnected in Serial mode afterwards.
+- Measured 2026-10-04 (owner): MSM,<seconds> reboots the radio by itself after that many seconds, so PRG, the file reads (DIR, FPR, FRX), then MSM,<seconds> read the card over serial with nobody at the radio.
 
 ## Sources
 
@@ -63,3 +65,4 @@ Reply: `MSM,OK`
 - WEB uniden-info/BCD536HPFirmwareUpdate.html
 - WEB radioreference-forums/bcd536-remote-command-msm-371007-p1.html
 - RADIO 2026-10-04 fw 1.23.15 (owner's SDS100, program-mode session through RadioFreq's console)
+- RADIO 2026-10-04 fw 1.23.15 (owner's SDS100: MSM,<seconds> self-reboots)
