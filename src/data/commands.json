@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-03",
+  "generated": "2026-10-04",
   "source": "uniden_rosettastone build/data/commands (private workshop); see DATA-SCHEMA in the knowledge base",
   "count": 225,
   "commands": [
@@ -6171,8 +6171,8 @@
       "title": "Directory listing of the SD card (refused outside program mode)",
       "protocol": "remote",
       "status": "preliminary",
-      "summary": "Lists a path on the SD card as an XML DirInfo document; a program-mode file command in Uniden's 2015 x36 plan. The SDS100 and SDS150 answer NG outside program mode.",
-      "confidence": "inferred",
+      "summary": "Lists a path on the SD card as an XML DirInfo document of DIR and FILE entries. Measured on the SDS100 (1.23.15) inside program mode; outside it the SDS answers NG.",
+      "confidence": "measured",
       "documentedIn": {
         "PLAN017": "0.17"
       },
@@ -6186,7 +6186,7 @@
         "SDS100": {
           "status": "measured",
           "firmware": "1.23.15",
-          "note": "NG on 1.03.01 and 1.23.15; untested inside program mode"
+          "note": "DIR,/BCDx36HP answered DIR,<XML> inside program mode (2026-10-04); NG outside it (1.03.01, 1.23.15)"
         },
         "SDS150": {
           "status": "reported",
@@ -6226,7 +6226,9 @@
             "program-mode"
           ],
           "notes": [
-            "Reply is an XML DirInfo with DIR and FILE elements carrying Name, Date and Size (PLAN017 p.10).",
+            "Measured form: DIR,/BCDx36HP (forward slashes, a leading slash, no trailing slash) answered DIR,<XML> with a DirInfo document.",
+            "Each entry is <DIR Name Date/> or <FILE Name Date Size/>; Date is YYYY/MM/DD_HH:MM:SS, Size in bytes (files only). Lines end in CR and are indented two spaces.",
+            "Entries come in the card's directory order, not sorted, and include dot entries and macOS ._ files.",
             "On the SDS it answers NG outside program mode; NG means invalid at this time."
           ]
         }
@@ -6268,6 +6270,12 @@
         {
           "ref": "RESEARCH",
           "file": "hub/notes/web-serial-and-hidden.md"
+        },
+        {
+          "ref": "RADIO",
+          "date": "2026-10-04",
+          "firmware": "1.23.15",
+          "note": "owner's SDS100, inside program mode (after PRG), through RadioFreq's console"
         }
       ],
       "notes": [
@@ -7529,8 +7537,8 @@
       "title": "File prepare reception: open a card file and return its size",
       "protocol": "remote",
       "status": "preliminary",
-      "summary": "File prepare reception: opens a file on the SD card to be read out and returns its size; FRX then sends it. A program-mode file command in Uniden's 2015 x36 plan. The SDS answers NG outside program mode.",
-      "confidence": "inferred",
+      "summary": "File prepare reception: opens a file on the SD card to be read out and answers FPR,OK,<size>; FRX then sends it. Measured on the SDS100 (1.23.15) inside program mode; outside it the SDS answers NG.",
+      "confidence": "measured",
       "documentedIn": {
         "PLAN017": "0.17"
       },
@@ -7544,7 +7552,7 @@
         "SDS100": {
           "status": "measured",
           "firmware": "1.23.15",
-          "note": "NG on 1.03.01 and 1.23.15; untested inside program mode"
+          "note": "FPR,/BCDx36HP/scanner.inf answered FPR,OK,117 inside program mode (2026-10-04), the size DIR lists; NG outside it"
         },
         "SDS150": {
           "status": "reported",
@@ -7594,7 +7602,8 @@
             "program-mode"
           ],
           "notes": [
-            "Prepares the file that a following FRX reads out; it does not itself transfer data."
+            "Prepares the file that a following FRX reads out; it does not itself transfer data.",
+            "Measured: FPR,<path> answers FPR,OK,<size>, the size in decimal bytes, equal to the Size DIR lists for the file."
           ]
         }
       ],
@@ -7636,6 +7645,12 @@
         {
           "ref": "RESEARCH",
           "file": "hub/notes/web-serial-and-hidden.md"
+        },
+        {
+          "ref": "RADIO",
+          "date": "2026-10-04",
+          "firmware": "1.23.15",
+          "note": "owner's SDS100, inside program mode (after PRG), through RadioFreq's console"
         }
       ],
       "notes": [
@@ -7870,8 +7885,8 @@
       "title": "File receive: read a prepared file out of the radio",
       "protocol": "remote",
       "status": "preliminary",
-      "summary": "File receive: the scanner sends the file chosen by FPR to the controller as binary, then a text SUM. A program-mode file command in Uniden's 2015 x36 plan. The SDS answers NG outside program mode.",
-      "confidence": "conflicting",
+      "summary": "File receive: after FPR, bare FRX sends the prepared file's bytes exactly as on the card, with no header, then SUM=<hex> and CR. Measured on the SDS100 (1.23.15) inside program mode; outside it the SDS answers NG.",
+      "confidence": "measured",
       "documentedIn": {
         "PLAN017": "0.17"
       },
@@ -7885,7 +7900,7 @@
         "SDS100": {
           "status": "measured",
           "firmware": "1.23.15",
-          "note": "NG on 1.03.01 and 1.23.15; untested inside program mode"
+          "note": "after FPR on a 117-byte file, FRX sent the 117 bytes then SUM=1B4F inside program mode (2026-10-04); FRX, (empty argument) answered ERR; NG outside program mode"
         },
         "SDS150": {
           "status": "reported",
@@ -7907,13 +7922,20 @@
           "fields": [],
           "reply": [
             {
-              "pattern": "<binary file>, then SUM=<hex>",
+              "pattern": "<the file's bytes, exactly FPR's size, no header>SUM=<hex>\\r",
               "binary": {
-                "terminator": "SUM text line"
-              }
+                "length": "the size FPR answered",
+                "terminator": "SUM=<hex> then CR"
+              },
+              "note": "SUM is the byte sum of the file in uppercase hex: 0x1B4F for the measured 117-byte scanner.inf (tab-separated, CRLF lines). Whether it is cut to 16 bits for a larger file is not yet measured."
             },
             {
-              "pattern": "FRX,NG"
+              "pattern": "ERR",
+              "note": "FRX, with an empty argument"
+            },
+            {
+              "pattern": "FRX,NG",
+              "note": "outside program mode"
             }
           ],
           "effect": "read-only",
@@ -7922,7 +7944,8 @@
           ],
           "notes": [
             "Reads the file out; it does not write to the card. FPR must have opened the file first.",
-            "The scanner sends a text SUM when the transfer completes."
+            "Send it bare: FRX, with an empty argument answers ERR.",
+            "The data carries the file's own CR and LF bytes, so a line reader splits it: read exactly FPR's size, then the SUM line."
           ]
         }
       ],
@@ -7963,10 +7986,17 @@
         {
           "ref": "RESEARCH",
           "file": "hub/notes/web-serial-and-hidden.md"
+        },
+        {
+          "ref": "RADIO",
+          "date": "2026-10-04",
+          "firmware": "1.23.15",
+          "note": "owner's SDS100, inside program mode (after PRG), through RadioFreq's console"
         }
       ],
       "errata": [
-        "The local catalog once read FRX as the card write and FTX as the read; the x36 plan reverses that: FTX writes to the card, FPR then FRX read out."
+        "The local catalog once read FRX as the card write and FTX as the read; the x36 plan reverses that: FTX writes to the card, FPR then FRX read out.",
+        "Measured 2026-10-04: the reply has no FRX, prefix; the file's bytes start at once and SUM=<hex> follows them."
       ],
       "notes": [
         "The harmless direction of the pair; FTX is the card write."
@@ -15686,10 +15716,17 @@
         {
           "ref": "WEB",
           "path": "uniden-info/BCD436HPFirmwareUpdate.html"
+        },
+        {
+          "ref": "RADIO",
+          "date": "2026-10-04",
+          "firmware": "1.23.15",
+          "note": "owner's SDS100, inside program mode (after PRG), through RadioFreq's console"
         }
       ],
       "notes": [
-        "Gates the file commands DIR, FPR, FRX and FTX, which answer NG outside it."
+        "Gates the file commands DIR, FPR, FRX and FTX, which answer NG outside it.",
+        "Measured 2026-10-04 on the SDS100 (1.23.15): inside program mode DIR, FPR and FRX work (they answer NG outside it), so PRG is how the card is read over serial; leaving still takes a power cycle."
       ],
       "reviewed": true
     },

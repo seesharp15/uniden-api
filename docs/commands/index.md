@@ -1,6 +1,6 @@
 # Command specification
 
-Every serial command any source knows for the Uniden HomePatrol family, generated from the data package on 2026-10-03. 225 commands. Marks: ● measured on hardware, ◐ documented by Uniden, ◔ reported by a third party, ? inferred, ≠ sources conflict, × absent, · unknown.
+Every serial command any source knows for the Uniden HomePatrol family, generated from the data package on 2026-10-04. 225 commands. Marks: ● measured on hardware, ◐ documented by Uniden, ◔ reported by a third party, ? inferred, ≠ sources conflict, × absent, · unknown.
 
 ## Remote command protocol, documented
 
@@ -56,14 +56,14 @@ Every serial command any source knows for the Uniden HomePatrol family, generate
 | [`CFC`](./CFC.md) | Purpose unknown (undocumented) | read-only | · | ◔ | · | · | · | · | · |  |  |  |  |  |  |  | reported |
 | [`cli`](./cli.lc.md) | cli (lower case; purpose unknown) | read-only | ◔ | · | · | · | · | · | · |  |  |  |  |  |  |  | reported |
 | [`crg`](./crg.lc.md) | crg (lower case; purpose unknown) | read-only | ◔ | · | · | · | · | · | · |  |  |  |  |  |  |  | reported |
-| [`DIR`](./DIR.md) | Directory listing of the SD card (refused outside program mode) | read-only | ● | ◔ | · | ◐ | ◐ | · | · |  |  |  |  | 0.17 |  |  | inferred |
+| [`DIR`](./DIR.md) | Directory listing of the SD card (refused outside program mode) | read-only | ● | ◔ | · | ◐ | ◐ | · | · |  |  |  |  | 0.17 |  |  | measured |
 | [`DLC`](./DLC.md) | A counter or flag, possibly download progress | read-only | ● | ◔ | · | · | · | · | · |  |  |  |  |  |  |  | inferred |
 | [`EFM`](./EFM.md) | End FTP mode (SDS200) | setting | ● | ◔ | ◔ | · | · | · | · |  |  |  |  |  |  |  | conflicting |
 | [`EPG`](./EPG.md) | Exit program mode (absent on the SDS) | read-only | × | ◔ | · | ◔ | ◔ | ◐ | · |  |  |  |  |  |  | 7.13 | measured |
 | [`ESN`](./ESN.md) | Electronic serial number | read-only | ● | ◔ | · | · | · | · | · |  |  |  |  |  |  |  | measured |
 | [`esn`](./esn.lc.md) | Short serial number (lower case) | read-only | ● | · | · | · | · | · | · |  |  |  |  |  |  |  | measured |
-| [`FPR`](./FPR.md) | File prepare reception: open a card file and return its size | read-only | ● | ◔ | · | ◐ | ◐ | · | · |  |  |  |  | 0.17 |  |  | inferred |
-| [`FRX`](./FRX.md) | File receive: read a prepared file out of the radio | read-only | ● | ◔ | · | ◐ | ◐ | · | · |  |  |  |  | 0.17 |  |  | conflicting |
+| [`FPR`](./FPR.md) | File prepare reception: open a card file and return its size | read-only | ● | ◔ | · | ◐ | ◐ | · | · |  |  |  |  | 0.17 |  |  | measured |
+| [`FRX`](./FRX.md) | File receive: read a prepared file out of the radio | read-only | ● | ◔ | · | ◐ | ◐ | · | · |  |  |  |  | 0.17 |  |  | measured |
 | [`FTX`](./FTX.md) | File transmit: write a file to the SD card | hazardous ⛔ | ● | ◔ | · | ◐ | ◐ | · | · |  |  |  |  | 0.17 |  |  | conflicting |
 | [`GFM`](./GFM.md) | Enter FTP mode (SDS200) | setting | ● | ◔ | ◔ | · | · | · | · |  |  |  |  |  |  |  | conflicting |
 | [`GGP`](./GGP.md) | Purpose unknown (undocumented) | read-only | · | ◔ | · | · | · | · | · |  |  |  |  |  |  |  | reported |

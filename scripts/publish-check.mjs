@@ -37,7 +37,13 @@ function walk(dir) {
   for (const name of readdirSync(dir)) {
     const path = join(dir, name);
     const rel = relative(root, path);
-    const st = statSync(path);
+    // a link that leads nowhere (a browser profile's lock, say) has nothing to check
+    let st;
+    try {
+      st = statSync(path);
+    } catch {
+      continue;
+    }
     if (st.isDirectory()) {
       if (!skipDirs.has(name)) walk(path);
       continue;

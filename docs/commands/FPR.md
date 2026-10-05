@@ -1,12 +1,12 @@
 # `FPR` — File prepare reception: open a card file and return its size
 
-File prepare reception: opens a file on the SD card to be read out and returns its size; FRX then sends it. A program-mode file command in Uniden's 2015 x36 plan. The SDS answers NG outside program mode.
+File prepare reception: opens a file on the SD card to be read out and answers FPR,OK,<size>; FRX then sends it. Measured on the SDS100 (1.23.15) inside program mode; outside it the SDS answers NG.
 
 | | |
 |---|---|
 | Protocol | remote |
 | Status | preliminary |
-| Confidence | inferred |
+| Confidence | measured |
 | Documented in | PLAN017 0.17 |
 | Effect (worst form) | read-only |
 | Reply classes seen | `CMD,OK`, `CMD,ERR`, `CMD,NG` |
@@ -15,7 +15,7 @@ File prepare reception: opens a file on the SD card to be read out and returns i
 
 | Model | Availability | Firmware | Note |
 |---|---|---|---|
-| SDS100 | ● measured | 1.23.15 | NG on 1.03.01 and 1.23.15; untested inside program mode |
+| SDS100 | ● measured | 1.23.15 | FPR,/BCDx36HP/scanner.inf answered FPR,OK,117 inside program mode (2026-10-04), the size DIR lists; NG outside it |
 | SDS150 | ◔ reported |  | radiocli: FPR,NG |
 | BCD436HP | ◐ documented |  | PLAN017; marked Delete; absent from V1.05 |
 | BCD536HP | ◐ documented |  | PLAN017; marked Delete; absent from V1.05 |
@@ -41,6 +41,7 @@ Reply: `FPR,ERR,0001`
 Reply: `FPR,NG`
 
 - Prepares the file that a following FRX reads out; it does not itself transfer data.
+- Measured: FPR,<path> answers FPR,OK,<size>, the size in decimal bytes, equal to the Size DIR lists for the file.
 
 ## History
 
@@ -59,3 +60,4 @@ Reply: `FPR,NG`
 - WEB github/readmes/albeebe_radiocli_research_protocol.md
 - RESEARCH sources/rbn-sieve-fw10301.json
 - RESEARCH hub/notes/web-serial-and-hidden.md
+- RADIO 2026-10-04 fw 1.23.15 (owner's SDS100, inside program mode (after PRG), through RadioFreq's console)

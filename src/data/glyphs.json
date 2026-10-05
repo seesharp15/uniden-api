@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-03",
+  "generated": "2026-10-04",
   "note": "Byte-to-glyph map for STS/GST/PST display text. The SDS200 Font Data Specification V1.00 (UB384Z, 2018-08-02) prints two tables: pages 2-6 and pages 7-12; the extracted text does not say which font size each is, and the second differs only above 0x7F ('secondTable' here). The bytes measured on the owner's SDS100 (1.23.15) match the first table. Drawable characters are RadioFreq's current choices, cited as RF; they are rendering decisions, not Uniden's. Display text is Latin-1 bytes: browsers that decode 0x80-0x9F as windows-1252 mangle these glyphs.",
   "glyphs": [
     {

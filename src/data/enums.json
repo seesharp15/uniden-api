@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-03",
+  "generated": "2026-10-04",
   "note": "Enumerations the library, its docs and the emulator share. Lists that RadioFreq's catalog.json already carries (analyses, cadence, parameters, values, avoidTargets, enums, listParents, menus, modes, navTargets, serviceTypes, targetLabels, targets) keep that structure under the same names so the public build can regenerate it; each item adds its sources. Modes and screens (the GSI vocabulary) are left to the XML dictionaries. Per-model command availability lives on the command records.",
   "keys": [
     {

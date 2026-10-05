@@ -1,12 +1,12 @@
 # `DIR` — Directory listing of the SD card (refused outside program mode)
 
-Lists a path on the SD card as an XML DirInfo document; a program-mode file command in Uniden's 2015 x36 plan. The SDS100 and SDS150 answer NG outside program mode.
+Lists a path on the SD card as an XML DirInfo document of DIR and FILE entries. Measured on the SDS100 (1.23.15) inside program mode; outside it the SDS answers NG.
 
 | | |
 |---|---|
 | Protocol | remote |
 | Status | preliminary |
-| Confidence | inferred |
+| Confidence | measured |
 | Documented in | PLAN017 0.17 |
 | Effect (worst form) | read-only |
 | Reply classes seen | `xml`, `CMD,NG` |
@@ -15,7 +15,7 @@ Lists a path on the SD card as an XML DirInfo document; a program-mode file comm
 
 | Model | Availability | Firmware | Note |
 |---|---|---|---|
-| SDS100 | ● measured | 1.23.15 | NG on 1.03.01 and 1.23.15; untested inside program mode |
+| SDS100 | ● measured | 1.23.15 | DIR,/BCDx36HP answered DIR,<XML> inside program mode (2026-10-04); NG outside it (1.03.01, 1.23.15) |
 | SDS150 | ◔ reported |  | radiocli: DIR,NG, the first command seen refusing with NG rather than ERR |
 | BCD436HP | ◐ documented |  | PLAN017; marked Delete; absent from V1.05 |
 | BCD536HP | ◐ documented |  | PLAN017; marked Delete; absent from V1.05 |
@@ -34,7 +34,9 @@ Reply: `DIR,<XML>` (XML document DirInfo)
 
 Reply: `DIR,NG`
 
-- Reply is an XML DirInfo with DIR and FILE elements carrying Name, Date and Size (PLAN017 p.10).
+- Measured form: DIR,/BCDx36HP (forward slashes, a leading slash, no trailing slash) answered DIR,<XML> with a DirInfo document.
+- Each entry is <DIR Name Date/> or <FILE Name Date Size/>; Date is YYYY/MM/DD_HH:MM:SS, Size in bytes (files only). Lines end in CR and are indented two spaces.
+- Entries come in the card's directory order, not sorted, and include dot entries and macOS ._ files.
 - On the SDS it answers NG outside program mode; NG means invalid at this time.
 
 ## History
@@ -54,3 +56,4 @@ Reply: `DIR,NG`
 - WEB github/readmes/albeebe_radiocli_research_protocol.md
 - RESEARCH sources/rbn-sieve-fw10301.json
 - RESEARCH hub/notes/web-serial-and-hidden.md
+- RADIO 2026-10-04 fw 1.23.15 (owner's SDS100, inside program mode (after PRG), through RadioFreq's console)

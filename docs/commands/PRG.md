@@ -48,6 +48,7 @@ Reply: `PRG,NG`
 ## Notes
 
 - Gates the file commands DIR, FPR, FRX and FTX, which answer NG outside it.
+- Measured 2026-10-04 on the SDS100 (1.23.15): inside program mode DIR, FPR and FRX work (they answer NG outside it), so PRG is how the card is read over serial; leaving still takes a power cycle.
 
 ## Sources
 
@@ -58,3 +59,4 @@ Reply: `PRG,NG`
 - WEB github/readmes/albeebe_radiocli_research_protocol.md
 - RESEARCH sources/rbn-sieve-fw10301.json
 - WEB uniden-info/BCD436HPFirmwareUpdate.html
+- RADIO 2026-10-04 fw 1.23.15 (owner's SDS100, inside program mode (after PRG), through RadioFreq's console)

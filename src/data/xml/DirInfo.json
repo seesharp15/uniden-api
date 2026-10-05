@@ -9,9 +9,9 @@
     "FPR": "File Prepare Reception, PLAN017 p.9, marked Delete",
     "FRX": "File Receive, PLAN017 p.9, marked Delete"
   },
-  "confidence": "inferred",
+  "confidence": "measured",
   "status": "preliminary",
-  "summary": "The XML document the 2015 BCDx36HP command plan defined for DIR: a <DirInfo> root with <DIR> and <FILE> children for one path of the SD card. The plan marks the command for deletion, no released specification carries it, and the SDS100 refuses it with NG.",
+  "summary": "The XML document DIR answers with: a <DirInfo> root with <DIR> and <FILE> children for one path of the SD card. Measured on the SDS100 (1.23.15) inside program mode; the 2015 plan's shape holds.",
   "request": {
     "pattern": "DIR,<path>",
     "fields": [
@@ -204,5 +204,14 @@
   "openQuestions": [
     "Does DIR,/ (or DIR with a path) answer inside program mode on the SDS100, as the plan requires?",
     "Does any BCDx36HP firmware still answer DIR?"
+  ],
+  "observed": [
+    {
+      "date": "2026-10-04",
+      "firmware": "1.23.15",
+      "model": "SDS100",
+      "request": "DIR,/BCDx36HP",
+      "note": "DIR entries carry Name and Date; FILE entries Name, Date and Size; Date YYYY/MM/DD_HH:MM:SS; lines end in CR and are indented two spaces; directory order, dot entries and macOS ._ files included."
+    }
   ]
 }

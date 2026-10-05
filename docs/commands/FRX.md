@@ -1,12 +1,12 @@
 # `FRX` — File receive: read a prepared file out of the radio
 
-File receive: the scanner sends the file chosen by FPR to the controller as binary, then a text SUM. A program-mode file command in Uniden's 2015 x36 plan. The SDS answers NG outside program mode.
+File receive: after FPR, bare FRX sends the prepared file's bytes exactly as on the card, with no header, then SUM=<hex> and CR. Measured on the SDS100 (1.23.15) inside program mode; outside it the SDS answers NG.
 
 | | |
 |---|---|
 | Protocol | remote |
 | Status | preliminary |
-| Confidence | conflicting |
+| Confidence | measured |
 | Documented in | PLAN017 0.17 |
 | Effect (worst form) | read-only |
 | Reply classes seen | `binary`, `CMD,NG` |
@@ -15,7 +15,7 @@ File receive: the scanner sends the file chosen by FPR to the controller as bina
 
 | Model | Availability | Firmware | Note |
 |---|---|---|---|
-| SDS100 | ● measured | 1.23.15 | NG on 1.03.01 and 1.23.15; untested inside program mode |
+| SDS100 | ● measured | 1.23.15 | after FPR on a 117-byte file, FRX sent the 117 bytes then SUM=1B4F inside program mode (2026-10-04); FRX, (empty argument) answered ERR; NG outside program mode |
 | SDS150 | ◔ reported |  | radiocli: FRX,NG |
 | BCD436HP | ◐ documented |  | PLAN017; marked Delete; absent from V1.05 |
 | BCD536HP | ◐ documented |  | PLAN017; marked Delete; absent from V1.05 |
@@ -26,12 +26,15 @@ File receive: the scanner sends the file chosen by FPR to the controller as bina
 
 Effect: **read-only**. Requires: program-mode
 
-Reply: `<binary file>, then SUM=<hex>` (binary, undefined bytes)
+Reply: `<the file's bytes, exactly FPR's size, no header>SUM=<hex>\r` (binary, undefined bytes)
+
+Reply: `ERR`
 
 Reply: `FRX,NG`
 
 - Reads the file out; it does not write to the card. FPR must have opened the file first.
-- The scanner sends a text SUM when the transfer completes.
+- Send it bare: FRX, with an empty argument answers ERR.
+- The data carries the file's own CR and LF bytes, so a line reader splits it: read exactly FPR's size, then the SUM line.
 
 ## History
 
@@ -40,6 +43,7 @@ Reply: `FRX,NG`
 ## Errata
 
 - The local catalog once read FRX as the card write and FTX as the read; the x36 plan reverses that: FTX writes to the card, FPR then FRX read out.
+- Measured 2026-10-04: the reply has no FRX, prefix; the file's bytes start at once and SUM=<hex> follows them.
 
 ## Notes
 
@@ -54,3 +58,4 @@ Reply: `FRX,NG`
 - WEB github/readmes/albeebe_radiocli_research_protocol.md
 - RESEARCH sources/rbn-sieve-fw10301.json
 - RESEARCH hub/notes/web-serial-and-hidden.md
+- RADIO 2026-10-04 fw 1.23.15 (owner's SDS100, inside program mode (after PRG), through RadioFreq's console)
