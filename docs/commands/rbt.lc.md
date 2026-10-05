@@ -1,6 +1,6 @@
-# `rbt` — rbt (lower case): a status read, not a reboot
+# `rbt` — rbt (lower case): probably a reboot counter
 
-Lower-case command. Bare rbt answers rbt,0 on the SDS100 (1.23.15), inside program mode and out, and does nothing visible; with any comma argument it answers a bare ERR. Despite the name it did not reboot the radio. What the value means is not established.
+Lower-case command. Bare rbt answers rbt,<n> and does nothing visible; any comma argument gets a bare ERR. It does not reboot the radio. On the SDS100 (1.23.15) it answered rbt,0 after a power cycle and rbt,5 later the same evening, after several self-reboots through MSM,<seconds>: most likely the count of software reboots since power-on (inferred; not yet confirmed one reboot at a time).
 
 | | |
 |---|---|
@@ -26,12 +26,13 @@ Reply: `rbt,<n>`
 
 | Field | Shape | | Meaning |
 |---|---|---|---|
-| `n` | int | required | 0 when measured; meaning unknown |
+| `n` | int | required | 0 after a power cycle, 5 after several MSM reboots: probably software reboots since power-on (inferred) |
 
 Reply: `ERR`
 
 - rbt<TAB>0 also answers rbt,0: the radio ignored what followed the tab.
 - RMT<TAB>rbt answers RMT<TAB>ERR<TAB>494 in program mode.
+- To confirm: read rbt, send MSM,1, reconnect, read rbt again (one more?); then power cycle and read it (0?).
 
 ## Notes
 
