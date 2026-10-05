@@ -79,7 +79,7 @@ Every serial command any source knows for the Uniden HomePatrol family, generate
 | [`PWR`](./PWR.md) | Signal power: RSSI and current frequency | read-only | ● | ◔ | ◔ | · | · | · | · |  |  |  |  |  |  |  | measured |
 | [`QKS`](./QKS.md) | Quick search, probably | read-only | ● | ◔ | · | · | · | · | · |  |  |  |  |  |  |  | inferred |
 | [`RBS`](./RBS.md) | Possibly reboot system; do not probe | read-only ⛔ | ● | ◔ | · | · | · | · | · |  |  |  |  |  |  |  | inferred |
-| [`rbt`](./rbt.lc.md) | Possibly reboot (lower case); untried | hazardous ⛔ | ◔ | · | · | · | · | · | · |  |  |  |  |  |  |  | reported |
+| [`rbt`](./rbt.lc.md) | rbt (lower case): a status read, not a reboot | read-only | ◔ | · | · | · | · | · | · |  |  |  |  |  |  |  | measured |
 | [`RBW`](./RBW.md) | Unknown; gone by 1.23.15 | read-only | ◔ | · | · | · | · | · | · |  |  |  |  |  |  |  | reported |
 | [`RDB`](./RDB.md) | Leave debug mode 2 | reversible | ● | · | · | · | · | · | · |  |  |  |  |  |  |  | measured |
 | [`rdc`](./rdc.lc.md) | Receiver debug telemetry stream (lower case) | hazardous ⛔ | ● | · | · | · | · | · | · |  |  |  |  |  |  |  | measured |

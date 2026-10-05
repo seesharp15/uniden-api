@@ -7249,10 +7249,17 @@
         {
           "ref": "WEB",
           "path": "uniden-info/BCD436HPFirmwareUpdate.html"
+        },
+        {
+          "ref": "RADIO",
+          "date": "2026-10-04",
+          "firmware": "1.23.15",
+          "note": "owner's SDS100, program-mode session through RadioFreq's console"
         }
       ],
       "notes": [
-        "Because EPG does nothing on the SDS, PRG can only be left by a power cycle."
+        "Because EPG does nothing on the SDS, PRG can only be left by a power cycle.",
+        "Measured 2026-10-04: in program mode a bare EPG once got no reply and left the radio answering nothing (MDL, GSI timed out) until a power cycle. Leave program mode with MSM instead."
       ],
       "reviewed": true
     },
@@ -14335,10 +14342,17 @@
         {
           "ref": "WEB",
           "path": "radioreference-forums/bcd536-remote-command-msm-371007-p1.html"
+        },
+        {
+          "ref": "RADIO",
+          "date": "2026-10-04",
+          "firmware": "1.23.15",
+          "note": "owner's SDS100, program-mode session through RadioFreq's console"
         }
       ],
       "notes": [
-        "The nearest thing to a remote power-off before the documented POF; recover by ejecting the volume and power cycling."
+        "The nearest thing to a remote power-off before the documented POF; recover by ejecting the volume and power cycling.",
+        "Measured 2026-10-04 on the SDS100 (1.23.15): sent in program mode (after PRG) it answers MSM,OK and leaves program mode, the way out that EPG is not; the radio goes to Mass Storage; ending the USB connection there makes it reboot, and it is reconnected in Serial mode afterwards."
       ],
       "reviewed": true
     },
@@ -15591,7 +15605,7 @@
       "title": "Enter program mode",
       "protocol": "remote",
       "status": "undocumented",
-      "summary": "Enters program mode: the screen shows 'Remote Mode' / 'Keypad Lock' and the keypad locks. There is no working exit on the SDS; a power cycle is the only way out.",
+      "summary": "Enters program mode: the screen shows 'Remote Mode' / 'Keypad Lock' and the keypad locks. EPG does not leave it on the SDS; MSM (switch to Mass Storage) does, measured 2026-10-04, and so does a power cycle.",
       "confidence": "measured",
       "documentedIn": {
         "BCD396T": "7.13"
@@ -15647,7 +15661,7 @@
       ],
       "paged": false,
       "noReply": false,
-      "hazard": "power-cycle-to-exit",
+      "hazard": null,
       "denylist": true,
       "measured": [
         {
@@ -15722,11 +15736,18 @@
           "date": "2026-10-04",
           "firmware": "1.23.15",
           "note": "owner's SDS100, inside program mode (after PRG), through RadioFreq's console"
+        },
+        {
+          "ref": "RADIO",
+          "date": "2026-10-04",
+          "firmware": "1.23.15",
+          "note": "owner's SDS100, program-mode session through RadioFreq's console"
         }
       ],
       "notes": [
         "Gates the file commands DIR, FPR, FRX and FTX, which answer NG outside it.",
-        "Measured 2026-10-04 on the SDS100 (1.23.15): inside program mode DIR, FPR and FRX work (they answer NG outside it), so PRG is how the card is read over serial; leaving still takes a power cycle."
+        "Measured 2026-10-04 on the SDS100 (1.23.15): MSM leaves program mode; the radio goes to Mass Storage and is reconnected in Serial mode afterwards. The file commands DIR, FPR and FRX work inside program mode (NG outside it), so PRG, the file reads, then MSM read the card over serial without a power cycle.",
+        "Measured 2026-10-04: inside program mode the HomePatrol layer is refused (RMT<TAB>EPG<TAB>481 and RMT<TAB>MODEL<TAB>630 both answer RMT<TAB>ERR<TAB>494), and a bare EPG once left the radio answering nothing (MDL, GSI timed out) until it was power cycled."
       ],
       "reviewed": true
     },
@@ -17536,22 +17557,29 @@
         {
           "ref": "WEB",
           "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+        },
+        {
+          "ref": "RADIO",
+          "date": "2026-10-04",
+          "firmware": "1.23.15",
+          "note": "owner's SDS100, program-mode session through RadioFreq's console"
         }
       ],
       "notes": [
         "Guess: ReBoot System or Band Scope, both disruptive (untested).",
         "Kept on the deny list as a precaution: both readings would disrupt the radio.",
-        "Do not probe for arguments; if it reboots, the effect cannot be undone over the wire."
+        "Do not probe for arguments; if it reboots, the effect cannot be undone over the wire.",
+        "Measured 2026-10-04 on the SDS100 (1.23.15) in program mode: RBS, RBS,0, RBS,1 and RBS,2 each answered a bare ERR, and RMT<TAB>RBS answered RMT<TAB>ERR<TAB>494. No reboot."
       ],
       "reviewed": true
     },
     {
       "name": "rbt",
-      "title": "Possibly reboot (lower case); untried",
+      "title": "rbt (lower case): a status read, not a reboot",
       "protocol": "remote",
       "status": "undocumented",
-      "summary": "Lower-case command reported active on firmware 1.03.01; the name suggests a reboot, but it has not been tried.",
-      "confidence": "reported",
+      "summary": "Lower-case command. Bare rbt answers rbt,0 on the SDS100 (1.23.15), inside program mode and out, and does nothing visible; with any comma argument it answers a bare ERR. Despite the name it did not reboot the radio. What the value means is not established.",
+      "confidence": "measured",
       "models": {
         "SDS100": {
           "status": "reported",
@@ -17560,16 +17588,30 @@
       },
       "forms": [
         {
-          "id": "main",
+          "id": "get",
           "request": "rbt",
           "fields": [],
-          "reply": {
-            "pattern": "(active; reply not recorded)"
-          },
-          "effect": "hazardous",
+          "reply": [
+            {
+              "pattern": "rbt,<n>",
+              "fields": [
+                {
+                  "name": "n",
+                  "type": "int",
+                  "note": "0 when measured; meaning unknown"
+                }
+              ]
+            },
+            {
+              "pattern": "ERR",
+              "note": "with a comma argument: rbt,0  rbt,1  rbt,9  rbt,01  rbt,0x00  rbt,now  rbt, (empty)"
+            }
+          ],
+          "effect": "read-only",
           "requires": [],
           "notes": [
-            "The name reads as reboot; treated as a reboot by default until shown otherwise."
+            "rbt<TAB>0 also answers rbt,0: the radio ignored what followed the tab.",
+            "RMT<TAB>rbt answers RMT<TAB>ERR<TAB>494 in program mode."
           ]
         }
       ],
@@ -17578,8 +17620,8 @@
       ],
       "paged": false,
       "noReply": false,
-      "hazard": "reboots",
-      "denylist": true,
+      "hazard": null,
+      "denylist": false,
       "sources": [
         {
           "ref": "WEB",
@@ -17589,6 +17631,12 @@
         {
           "ref": "RESEARCH",
           "file": "sources/rbn-sieve-fw10301.json"
+        },
+        {
+          "ref": "RADIO",
+          "date": "2026-10-04",
+          "firmware": "1.23.15",
+          "note": "owner's SDS100, program-mode session through RadioFreq's console"
         }
       ],
       "notes": [
@@ -18818,6 +18866,12 @@
         {
           "ref": "RESEARCH",
           "file": "hub/notes/web-serial-and-hidden.md"
+        },
+        {
+          "ref": "RADIO",
+          "date": "2026-10-04",
+          "firmware": "1.23.15",
+          "note": "owner's SDS100, program-mode session through RadioFreq's console"
         }
       ],
       "errata": [
@@ -18828,7 +18882,8 @@
         "Frame: RMT<TAB><SUB><TAB>[args<TAB>...]<SUM><CR>, where SUM is the decimal sum of every byte before it, including the last TAB; replies split on tab and end the same way.",
         "On the SDS100 a frame needs either a correct checksum or cdb,M,0 (checksum check off); hence hp-checksum-off on the SDS-side requires.",
         "The HP-1 modes replay and raw-data-monitor have no value in the SDS requires enum and are noted per form.",
-        "The SDS equivalents of the holds, stepping, volume, squelch, mode jump and avoids are the comma commands HLD, NXT, PRV, VOL, SQL, JPM, URC and AVD."
+        "The SDS equivalents of the holds, stepping, volume, squelch, mode jump and avoids are the comma commands HLD, NXT, PRV, VOL, SQL, JPM, URC and AVD.",
+        "Measured 2026-10-04 on the SDS100 (1.23.15), in program mode: RMT<TAB>EPG<TAB>481, RMT<TAB>MODEL<TAB>630, RMT<TAB>rbt and RMT<TAB>RBS all answered RMT<TAB>ERR<TAB>494 (the checksum of RMT<TAB>ERR<TAB>), so the layer is refused there; outside program mode not yet tried."
       ],
       "reviewed": true
     },

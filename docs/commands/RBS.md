@@ -31,6 +31,7 @@ Reply: `RBS,ERR`
 - Guess: ReBoot System or Band Scope, both disruptive (untested).
 - Kept on the deny list as a precaution: both readings would disrupt the radio.
 - Do not probe for arguments; if it reboots, the effect cannot be undone over the wire.
+- Measured 2026-10-04 on the SDS100 (1.23.15) in program mode: RBS, RBS,0, RBS,1 and RBS,2 each answered a bare ERR, and RMT<TAB>RBS answered RMT<TAB>ERR<TAB>494. No reboot.
 
 ## Sources
 
@@ -39,3 +40,4 @@ Reply: `RBS,ERR`
 - RESEARCH sources/rbn-sieve-fw10301.json
 - RESEARCH rosetta.md#rbs
 - WEB github/readmes/albeebe_radiocli_research_protocol.md
+- RADIO 2026-10-04 fw 1.23.15 (owner's SDS100, program-mode session through RadioFreq's console)

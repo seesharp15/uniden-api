@@ -387,6 +387,7 @@ Reply: `RMT	CAVOID	NG	<sum>`
 - On the SDS100 a frame needs either a correct checksum or cdb,M,0 (checksum check off); hence hp-checksum-off on the SDS-side requires.
 - The HP-1 modes replay and raw-data-monitor have no value in the SDS requires enum and are noted per form.
 - The SDS equivalents of the holds, stepping, volume, squelch, mode jump and avoids are the comma commands HLD, NXT, PRV, VOL, SQL, JPM, URC and AVD.
+- Measured 2026-10-04 on the SDS100 (1.23.15), in program mode: RMT<TAB>EPG<TAB>481, RMT<TAB>MODEL<TAB>630, RMT<TAB>rbt and RMT<TAB>RBS all answered RMT<TAB>ERR<TAB>494 (the checksum of RMT<TAB>ERR<TAB>), so the layer is refused there; outside program mode not yet tried.
 
 ## Sources
 
@@ -401,3 +402,4 @@ Reply: `RMT	CAVOID	NG	<sum>`
 - RESEARCH hub/catalog/serial.md
 - RESEARCH undocumented-commands.md
 - RESEARCH hub/notes/web-serial-and-hidden.md
+- RADIO 2026-10-04 fw 1.23.15 (owner's SDS100, program-mode session through RadioFreq's console)

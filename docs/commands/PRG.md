@@ -1,6 +1,6 @@
 # `PRG` — Enter program mode
 
-Enters program mode: the screen shows 'Remote Mode' / 'Keypad Lock' and the keypad locks. There is no working exit on the SDS; a power cycle is the only way out.
+Enters program mode: the screen shows 'Remote Mode' / 'Keypad Lock' and the keypad locks. EPG does not leave it on the SDS; MSM (switch to Mass Storage) does, measured 2026-10-04, and so does a power cycle.
 
 | | |
 |---|---|
@@ -9,7 +9,6 @@ Enters program mode: the screen shows 'Remote Mode' / 'Keypad Lock' and the keyp
 | Confidence | measured |
 | Documented in | BCD396T 7.13 |
 | Effect (worst form) | hazardous |
-| Hazard | power-cycle-to-exit |
 | Deny list | yes: the library refuses it unless the caller opts in |
 | Reply classes seen | `CMD,OK`, `CMD,NG`, `ERR` |
 
@@ -48,7 +47,8 @@ Reply: `PRG,NG`
 ## Notes
 
 - Gates the file commands DIR, FPR, FRX and FTX, which answer NG outside it.
-- Measured 2026-10-04 on the SDS100 (1.23.15): inside program mode DIR, FPR and FRX work (they answer NG outside it), so PRG is how the card is read over serial; leaving still takes a power cycle.
+- Measured 2026-10-04 on the SDS100 (1.23.15): MSM leaves program mode; the radio goes to Mass Storage and is reconnected in Serial mode afterwards. The file commands DIR, FPR and FRX work inside program mode (NG outside it), so PRG, the file reads, then MSM read the card over serial without a power cycle.
+- Measured 2026-10-04: inside program mode the HomePatrol layer is refused (RMT<TAB>EPG<TAB>481 and RMT<TAB>MODEL<TAB>630 both answer RMT<TAB>ERR<TAB>494), and a bare EPG once left the radio answering nothing (MDL, GSI timed out) until it was power cycled.
 
 ## Sources
 
@@ -60,3 +60,4 @@ Reply: `PRG,NG`
 - RESEARCH sources/rbn-sieve-fw10301.json
 - WEB uniden-info/BCD436HPFirmwareUpdate.html
 - RADIO 2026-10-04 fw 1.23.15 (owner's SDS100, inside program mode (after PRG), through RadioFreq's console)
+- RADIO 2026-10-04 fw 1.23.15 (owner's SDS100, program-mode session through RadioFreq's console)

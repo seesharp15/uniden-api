@@ -52,6 +52,7 @@ Reply: `MSM,OK`
 ## Notes
 
 - The nearest thing to a remote power-off before the documented POF; recover by ejecting the volume and power cycling.
+- Measured 2026-10-04 on the SDS100 (1.23.15): sent in program mode (after PRG) it answers MSM,OK and leaves program mode, the way out that EPG is not; the radio goes to Mass Storage; ending the USB connection there makes it reboot, and it is reconnected in Serial mode afterwards.
 
 ## Sources
 
@@ -61,3 +62,4 @@ Reply: `MSM,OK`
 - WEB github/readmes/albeebe_radiocli_research_protocol.md
 - WEB uniden-info/BCD536HPFirmwareUpdate.html
 - WEB radioreference-forums/bcd536-remote-command-msm-371007-p1.html
+- RADIO 2026-10-04 fw 1.23.15 (owner's SDS100, program-mode session through RadioFreq's console)

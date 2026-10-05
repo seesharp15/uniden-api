@@ -42,6 +42,7 @@ Reply: `ERR`
 ## Notes
 
 - Because EPG does nothing on the SDS, PRG can only be left by a power cycle.
+- Measured 2026-10-04: in program mode a bare EPG once got no reply and left the radio answering nothing (MDL, GSI timed out) until a power cycle. Leave program mode with MSM instead.
 
 ## Sources
 
@@ -50,3 +51,4 @@ Reply: `ERR`
 - RESEARCH legacy/bcd396t.md
 - WEB github/readmes/albeebe_radiocli_research_protocol.md
 - WEB uniden-info/BCD436HPFirmwareUpdate.html
+- RADIO 2026-10-04 fw 1.23.15 (owner's SDS100, program-mode session through RadioFreq's console)

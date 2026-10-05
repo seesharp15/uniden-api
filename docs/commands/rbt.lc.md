@@ -1,15 +1,13 @@
-# `rbt` — Possibly reboot (lower case); untried
+# `rbt` — rbt (lower case): a status read, not a reboot
 
-Lower-case command reported active on firmware 1.03.01; the name suggests a reboot, but it has not been tried.
+Lower-case command. Bare rbt answers rbt,0 on the SDS100 (1.23.15), inside program mode and out, and does nothing visible; with any comma argument it answers a bare ERR. Despite the name it did not reboot the radio. What the value means is not established.
 
 | | |
 |---|---|
 | Protocol | remote |
 | Status | undocumented |
-| Confidence | reported |
-| Effect (worst form) | hazardous |
-| Hazard | reboots |
-| Deny list | yes: the library refuses it unless the caller opts in |
+| Confidence | measured |
+| Effect (worst form) | read-only |
 | Reply classes seen | `data` |
 
 ## Models
@@ -20,13 +18,20 @@ Lower-case command reported active on firmware 1.03.01; the name suggests a rebo
 
 ## Forms
 
-### `rbt` (main)
+### `rbt` (get)
 
-Effect: **hazardous**
+Effect: **read-only**
 
-Reply: `(active; reply not recorded)`
+Reply: `rbt,<n>`
 
-- The name reads as reboot; treated as a reboot by default until shown otherwise.
+| Field | Shape | | Meaning |
+|---|---|---|---|
+| `n` | int | required | 0 when measured; meaning unknown |
+
+Reply: `ERR`
+
+- rbt<TAB>0 also answers rbt,0: the radio ignored what followed the tab.
+- RMT<TAB>rbt answers RMT<TAB>ERR<TAB>494 in program mode.
 
 ## Notes
 
@@ -36,3 +41,4 @@ Reply: `(active; reply not recorded)`
 
 - WEB radioreference-forums/sds100-protocol-docs-373083-p1.html (rbn's command sieve, fw 1.03.01)
 - RESEARCH sources/rbn-sieve-fw10301.json
+- RADIO 2026-10-04 fw 1.23.15 (owner's SDS100, program-mode session through RadioFreq's console)
