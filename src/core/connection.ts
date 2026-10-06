@@ -396,6 +396,9 @@ export class Connection {
   private report(error: FrameError): void {
     this.frameErrors++;
     this.lastFrameError = error;
+    // A fragment is no request's reply: between AUF blocks the SDS100's status push and an AUF DATA reply
+    // can tear into each other (measured 2026-10-06), and the torn block is asked for again (NAK).
+    if (error.fragment) return;
     const pending = this.pending;
     if (pending && !pending.settled) {
       pending.settled = true;

@@ -146,9 +146,12 @@ export function isErrorFrame(frame: Frame): boolean {
  */
 export class FrameError extends ProtocolError {
   readonly raw: Uint8Array;
-  constructor(message: string, raw: Uint8Array) {
+  /** A line that starts with no command name: no request's reply, so it fails none. */
+  readonly fragment: boolean;
+  constructor(message: string, raw: Uint8Array, options: { fragment?: boolean } = {}) {
     super(`${message}; received ${describeBytes(raw)}`, decodeLatin1(raw));
     this.raw = raw;
+    this.fragment = options.fragment ?? false;
   }
 }
 
@@ -302,7 +305,7 @@ export class FrameDecoder {
         }
       }
       if (!REPLY_IDENT.test(ident)) {
-        errors.push(new FrameError(`invalid reply identifier ${JSON.stringify(ident)}: a frame starts with the command's name, so this is a fragment split early or a binary payload sent without configured framing`, raw));
+        errors.push(new FrameError(`invalid reply identifier ${JSON.stringify(ident)}: a frame starts with the command's name, so this is a fragment split early or a binary payload sent without configured framing`, raw, { fragment: true }));
         continue;
       }
       const rest = fields.slice(1);

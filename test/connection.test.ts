@@ -173,10 +173,11 @@ describe("Connection", () => {
     expect(port.written).toEqual(["PRG"]);
   });
 
-  it("an unreadable frame fails only the pending request and is counted", async () => {
-    const { conn } = await connect((line) => (line === "MDL" ? "??junk\r" : "VER,1\r"));
-    await expect(conn.request("MDL")).rejects.toBeInstanceOf(FrameError);
+  it("a fragment is counted but fails no request: the reply after it is still taken", async () => {
+    const { conn } = await connect((line) => (line === "MDL" ? "??junk\rMDL,SDS100\r" : "VER,1\r"));
+    expect((await conn.request("MDL"))?.fields).toEqual(["SDS100"]);
     expect(conn.frameErrors).toBe(1);
+    expect(conn.lastFrameError).toBeInstanceOf(FrameError);
     expect(conn.lastFrameError?.message).toMatch(/invalid reply identifier/);
     expect(conn.connected).toBe(true);
     expect((await conn.request("VER"))?.fields).toEqual(["1"]);
