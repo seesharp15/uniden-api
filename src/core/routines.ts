@@ -442,7 +442,8 @@ export async function pullRecording(scanner: Scanner, options: { retries?: numbe
       if (good) break;
       if (attempt >= retries) {
         await ask(scanner, ["AUF", "DATA", "CAN"]).catch(() => null);
-        throw new ProtocolError(`AUF DATA block ${expected} could not be read: ${fields.slice(0, 2).join(" ") || "no reply"}`);
+        const got = fields.length ? `${fields.slice(0, 2).join(" ")}${fields[2] !== undefined ? ` and ${fields[2].length} characters` : ""} (${fields.length} fields, checksum ${reply?.checksumOk === false ? "wrong" : "ok"})` : "nothing";
+        throw new ProtocolError(`AUF DATA block ${expected} could not be read: the radio sent ${got}`);
       }
       // a garbled block is asked for again (HP1 V2.05: NAK <block>)
       reply = await ask(scanner, ["AUF", "DATA", "NAK", String(expected)]);
