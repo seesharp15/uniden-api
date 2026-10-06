@@ -32,7 +32,7 @@ Every serial command any source knows for the Uniden HomePatrol family, generate
 | [`NXT`](./NXT.md) | Move forward from a target | reversible | ◐ | ◔ | ◔ | ◐ | ◐ | · | · | 2.00 | 1.02 | 0.01 | 1.05 | 0.17 |  |  | documented |
 | [`POF`](./POF.md) | Power off | hazardous ⛔ | ◐ | ◔ | ◐ | × | × | · | · | 2.00 |  |  |  |  |  | 7.13 | conflicting |
 | [`PRV`](./PRV.md) | Move backward from a target | reversible | ◐ | ◔ | ◔ | ◐ | ◐ | · | · | 2.00 | 1.02 | 0.01 | 1.05 | 0.17 |  |  | documented |
-| [`PSI`](./PSI.md) | Push scanner information | reversible | ◔ | ◔ | ◔ | ◐ | ◐ | · | · | 2.00 | 1.02 | 0.01 | 1.05 |  |  |  | reported |
+| [`PSI`](./PSI.md) | Push scanner information | reversible | ● | ◔ | ◔ | ◐ | ◐ | · | · | 2.00 | 1.02 | 0.01 | 1.05 |  |  |  | reported |
 | [`PWF`](./PWF.md) | Push waterfall FFT | reversible | ◐ | ◔ | ◔ | · | · | · | · | 2.00 | 1.02 |  |  |  |  |  | conflicting |
 | [`QSH`](./QSH.md) | Tune and enter quick-search hold | reversible | ● | ◔ | ◐ | ◐ | ◐ | · | · | 2.00 | 1.02 | 0.01 | 1.05 | 0.17 |  | 7.13 | measured |
 | [`SQK`](./SQK.md) | System quick keys | setting | ● | ◐ | ◐ | ◐ | ◐ | · | · | 2.00 | 1.02 | 0.01 | 1.05 |  |  |  | conflicting |

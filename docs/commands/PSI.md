@@ -17,7 +17,7 @@ Makes the radio push the ScannerInfo XML document on a timer until told to stop;
 
 | Model | Availability | Firmware | Note |
 |---|---|---|---|
-| SDS100 | ◔ reported | 1.26.01 | sdsctl drives PSI over USB serial on 1.26.01; the push ended on its own after roughly three minutes. Never exercised on the owner's 1.23.15 radio (SDSCTL docs/tui.md, docs/supported-models.md). |
+| SDS100 | ● measured | 1.23.15 | On the owner's radio (2026-10-05): PSI,n pushes the ScannerInfo document every n ms, PSI,0 stops; PSI,100 streams without slowing the radio noticeably and PSI,1 also works; a second field is accepted and does nothing; GSI still answers intact while the push runs. sdsctl saw the push end on its own after roughly three minutes on 1.26.01 (SDSCTL docs/tui.md, docs/supported-models.md). |
 | SDS150 | ◔ reported | 1.00.37 | radiocli: bare PSI reads the interval back, PSI,1 starts, PSI,0 stops; about 60 KB/s at interval 1 (WEB radiocli protocol). |
 | SDS200 | ◔ reported | 1.26.01 | sdsctl over UDP 50536: default PSI,500; the push stopped after about three minutes, so it is re-armed every 120 s; PSI,0 on close (SDSCTL docs/daemon-runtime.md). |
 | BCD436HP | ◐ documented |  | X36 pp.7, 15; Uniden's RH-536HP client sends PSI,150 at start and every 5 s, and PSI,0 on close (RH536 Form2.Designer.cs, RemoteCommand.cs). |
@@ -31,7 +31,7 @@ Effect: **reversible**
 
 | Field | Shape | | Meaning |
 |---|---|---|---|
-| `interval` | int | required | Push interval; not defined in any spec. Units are inferred to be milliseconds from PSI,1000 giving about one document per second and Uniden's own PSI,150 [WEB psi-clear-buffer; RH536 RemoteCommand.cs]. Minimum, maximum and default are unknown; 1 was accepted by an SDS150 (60 KB/s) and 150, 500 and 1000 by SDS100/SDS200 radios. |
+| `interval` | int | required | Push interval; not defined in any spec. Units are inferred to be milliseconds from PSI,1000 giving about one document per second and Uniden's own PSI,150 [WEB psi-clear-buffer; RH536 RemoteCommand.cs]. Milliseconds, measured on an SDS100 1.23.15 (2026-10-05): PSI,250 pushes every 250 ms. Maximum and default are unknown; 1 was accepted by an SDS150 (60 KB/s) and an SDS100, and 100, 150, 250, 500 and 1000 by SDS100/SDS200 radios. |
 
 Reply: `PSI,<XML>, followed by the ScannerInfo document, repeated every interval` (XML document ScannerInfo)
 

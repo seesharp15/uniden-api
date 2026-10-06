@@ -293,6 +293,116 @@
         }
       }
     },
+    "/v1/push": {
+      "put": {
+        "tags": [
+          "Status"
+        ],
+        "summary": "Has the radio push its state every interval_ms (PSI); 0 stops. While pushes arrive, /v1/status answers from the newest one.",
+        "operationId": "put_v1_push",
+        "x-effect": "reversible",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "interval_ms": {
+                    "description": "integer, 0 to 60000"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Streams"
+        ],
+        "summary": "PSI with the given parameters; nothing awaited.",
+        "operationId": "post_v1_push",
+        "x-effect": "reversible",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "parameters": {
+                    "description": "the PSI fields"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/scanner-state": {
       "get": {
         "tags": [
@@ -2474,62 +2584,6 @@
                   },
                   "timeout": {
                     "description": "seconds; abandons on timeout"
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v1/push": {
-      "post": {
-        "tags": [
-          "Streams"
-        ],
-        "summary": "PSI with the given parameters; nothing awaited.",
-        "operationId": "post_v1_push",
-        "x-effect": "reversible",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "4XX": {
-            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "5XX": {
-            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "parameters": {
-                    "description": "the PSI fields"
                   }
                 }
               }

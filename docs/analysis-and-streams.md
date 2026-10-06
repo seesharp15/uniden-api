@@ -20,7 +20,9 @@ The protocol has no request identifiers, so a pushed frame and the reply to a cl
 
 Every spec says only that `PSI` outputs the document periodically and that the interval can be changed by a parameter, which is never defined. ◐ [RC2 p.17] [RC001 p.16] [X36 p.15] Third parties found the rest. On an SDS150 1.00.37 a bare `PSI` reads the interval back (`PSI,0` when off), `PSI,1` answers `PSI,OK` and starts the documents, and `PSI,0` stops them. At interval 1 it pushed about 60 KB of documents a second. ◔ [WEB github/readmes/albeebe_radiocli_research_protocol.md]
 
-The interval is most likely milliseconds: sdsctl describes its default `PSI,500` as a 500 ms update interval, and Uniden's own client uses 150. ? inferred from [SDSCTL docs/tui.md] [RH536 RemoteCommand.cs]
+On the owner's SDS100 1.23.15 the interval is milliseconds: `PSI,250` pushes every 250 ms, `PSI,100` streams without slowing the radio noticeably, `PSI,1` also works, `PSI,0` stops, a second field is accepted and does nothing, and `GSI` still answers intact while the push runs. ● SDS100 1.23.15, 2026-10-05
+
+The interval was first inferred to be milliseconds: sdsctl describes its default `PSI,500` as a 500 ms update interval, and Uniden's own client uses 150. ? inferred from [SDSCTL docs/tui.md] [RH536 RemoteCommand.cs]
 
 Stopping is not instant. After `PSI,0`, documents already queued keep arriving in chunks of about 1000 bytes until drained, and no command clears the queue. ◔ [WEB radioreference-forums/psi-clear-buffer-393843-p1.html] Read until the line is quiet after the last closing `</ScannerInfo>`. ? inferred from the same report
 

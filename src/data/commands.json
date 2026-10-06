@@ -16223,9 +16223,9 @@
       ],
       "models": {
         "SDS100": {
-          "status": "reported",
-          "firmware": "1.26.01",
-          "note": "sdsctl drives PSI over USB serial on 1.26.01; the push ended on its own after roughly three minutes. Never exercised on the owner's 1.23.15 radio (SDSCTL docs/tui.md, docs/supported-models.md)."
+          "status": "measured",
+          "firmware": "1.23.15",
+          "note": "On the owner's radio (2026-10-05): PSI,n pushes the ScannerInfo document every n ms, PSI,0 stops; PSI,100 streams without slowing the radio noticeably and PSI,1 also works; a second field is accepted and does nothing; GSI still answers intact while the push runs. sdsctl saw the push end on its own after roughly three minutes on 1.26.01 (SDSCTL docs/tui.md, docs/supported-models.md)."
         },
         "SDS150": {
           "status": "reported",
@@ -16255,7 +16255,7 @@
               "name": "interval",
               "type": "int",
               "required": true,
-              "note": "Push interval; not defined in any spec. Units are inferred to be milliseconds from PSI,1000 giving about one document per second and Uniden's own PSI,150 [WEB psi-clear-buffer; RH536 RemoteCommand.cs]. Minimum, maximum and default are unknown; 1 was accepted by an SDS150 (60 KB/s) and 150, 500 and 1000 by SDS100/SDS200 radios."
+              "note": "Push interval; not defined in any spec. Units are inferred to be milliseconds from PSI,1000 giving about one document per second and Uniden's own PSI,150 [WEB psi-clear-buffer; RH536 RemoteCommand.cs]. Milliseconds, measured on an SDS100 1.23.15 (2026-10-05): PSI,250 pushes every 250 ms. Maximum and default are unknown; 1 was accepted by an SDS150 (60 KB/s) and an SDS100, and 100, 150, 250, 500 and 1000 by SDS100/SDS200 radios."
             }
           ],
           "reply": [

@@ -14,7 +14,7 @@ Every route is a method on `Scanner` or a routine, so the service adds no behavi
 | Area | Routes |
 |---|---|
 | Health | `GET /v1/health`, `POST /v1/reconnect`, `POST /v1/keep-alive` |
-| Identity and state | `GET /v1/identity`, `/v1/status`, `/v1/scanner-state`, `/v1/display`, `/v1/charge` |
+| Identity and state | `GET /v1/identity`, `/v1/status`, `/v1/scanner-state`, `/v1/display`, `/v1/charge`; `PUT /v1/push` |
 | Levels and keys | `GET`/`PUT /v1/volume`, `/v1/squelch`; `POST /v1/keys` |
 | Scanning | `/v1/tune`, `/v1/scan`, `/v1/scan/resume`, `/v1/mode`, `/v1/hold`, `/v1/holds/:kind`, `/v1/move`, `/v1/avoid`, `/v1/tags`, `/v1/power-off` |
 | Lists | `GET /v1/lists/:kind`, `/v1/monitor-lists` and its jobs, `/v1/quick-keys`, `/v1/services` |
@@ -23,6 +23,8 @@ Every route is a method on `Scanner` or a routine, so the service adds no behavi
 | Raw | `POST /v1/command` for any command the data package allows |
 
 Errors map to statuses: 404 unknown object, 405 not for this model, 409 wrong state (`NG`), 422 bad argument, 502 the radio refused, 503 not connected, 504 timeout. A timeout closes the connection, as in the library; `POST /v1/reconnect` opens it again.
+
+`PUT /v1/push` with `interval_ms` has the radio push its state (`PSI`); while pushes arrive, `GET /v1/status` answers from the newest one with no request to the radio and says `pushed: true`. A push that goes quiet (the radio stops it after about three minutes) is armed again by the next status read; a raw `PSI,0` turns it off for good.
 
 `GET /v1/events` is a server-sent event stream of every frame the radio pushes (`PSI`, `AST`, `PWF`) and a heartbeat.
 

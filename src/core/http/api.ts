@@ -213,9 +213,12 @@ export function createApi(scanner: Scanner, options: ApiOptions = {}): Api {
   const jobs = new Map<string, ToggleJob>();
   const jobView = (j: ToggleJob): ToggleJob => ({ ...j, elapsed: Math.round(((j.finished ?? now()) - j.started) * 1000) / 1000 });
 
+  // a pushed reading may answer several requests: it is folded once
+  let folded: { snapshot: Snapshot; state: ReturnType<Scanner["fold"]> } | null = null;
   const withState = async () => {
-    const snapshot = await scanner.snapshot();
-    return { ...snapshotToJson(snapshot), scanner_state: scanner.fold(snapshot) };
+    const snapshot = await scanner.reading();
+    if (folded?.snapshot !== snapshot) folded = { snapshot, state: scanner.fold(snapshot) };
+    return { ...snapshotToJson(snapshot), scanner_state: folded.state, pushed: snapshot === scanner.pushedSnapshot() };
   };
   const health = () => ({
     connected: conn.connected,
@@ -253,6 +256,13 @@ export function createApi(scanner: Scanner, options: ApiOptions = {}): Api {
     {
       method: "GET", path: "/v1/status", tag: "Status", summary: "One GSI reading with the folded scan state.", effect: "read-only",
       handler: async () => ({ ...(await withState()), frame_errors: conn.frameErrors, last_frame_error: conn.lastFrameError?.message ?? null }),
+    },
+    {
+      method: "PUT", path: "/v1/push", tag: "Status", summary: "Has the radio push its state every interval_ms (PSI); 0 stops. While pushes arrive, /v1/status answers from the newest one.", effect: "reversible", body: { interval_ms: "integer, 0 to 60000" },
+      handler: async ({ body }) => {
+        await scanner.push(num(body.interval_ms, "interval_ms"));
+        return { interval_ms: scanner.pushing };
+      },
     },
     { method: "GET", path: "/v1/scanner-state", tag: "Status", summary: "The folded scan state alone.", effect: "read-only", handler: async () => (await withState()).scanner_state },
     {
@@ -447,6 +457,7 @@ export function createApi(scanner: Scanner, options: ApiOptions = {}): Api {
         if (body.on_timeout === "abandon") opts.onTimeout = "abandon";
         if (body.allow_denied !== undefined) opts.allowDenied = bool(body.allow_denied, "allow_denied");
         const reply = body.line !== undefined && body.line !== null ? await conn.requestLine(str(body.line, "line"), opts) : await conn.request(name, parameters, opts);
+        if (body.line === undefined || body.line === null) scanner.followRawPush(name, parameters);
         return reply ? frameToJson(reply) : { sent: true, acknowledged: false };
       },
     },

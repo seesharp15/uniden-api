@@ -211,4 +211,24 @@ describe("Scanner", () => {
     await expect(s.level("VOL")).rejects.toBeInstanceOf(ProtocolError);
     await expect(s.chargeStatus()).rejects.toBeInstanceOf(ProtocolError);
   });
+
+  it("answers readings from the radio's push while it is fresh, and arms it again once it goes quiet", async () => {
+    const { port, s } = await scanner(radio({ PSI: () => undefined }));
+    await s.push(100);
+    expect(port.written).toContain("PSI,100");
+    await port.emit('PSI,<XML>,\r<ScannerInfo Mode="Trunk Scan" V_Screen="trunk_scan"><Property F="Off" VOL="5" SQL="3"/></ScannerInfo>\r');
+    await new Promise((r) => setTimeout(r, 20));
+    const pushed = await s.reading();
+    expect(pushed.mode).toBe("Trunk Scan");
+    expect(port.written.filter((l) => l === "GSI")).toHaveLength(0);
+    // stale: a GSI read answers, and PSI is sent again
+    (s as unknown as { pushed: { at: number } }).pushed.at -= 5000;
+    (s as unknown as { pushArmedAt: number }).pushArmedAt -= 5000;
+    expect((await s.reading()).mode).toBe("Scan Mode");
+    expect(port.written.filter((l) => l === "PSI,100")).toHaveLength(2);
+    // a raw PSI,0 keeps it off
+    s.followRawPush("PSI", [0]);
+    expect(s.pushing).toBe(0);
+    expect(s.pushedSnapshot()).toBeNull();
+  });
 });

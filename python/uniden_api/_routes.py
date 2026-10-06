@@ -18,6 +18,8 @@ ROUTES: tuple[tuple[str, str, str, str], ...] = (
     ("get_v1_service-types", "GET", "/v1/service-types", "read-only"),
     ("get_v1_identity", "GET", "/v1/identity", "read-only"),
     ("get_v1_status", "GET", "/v1/status", "read-only"),
+    ("put_v1_push", "PUT", "/v1/push", "reversible"),
+    ("post_v1_push", "POST", "/v1/push", "reversible"),
     ("get_v1_scanner-state", "GET", "/v1/scanner-state", "read-only"),
     ("get_v1_display", "GET", "/v1/display", "read-only"),
     ("get_v1_charge", "GET", "/v1/charge", "read-only"),
@@ -59,7 +61,6 @@ ROUTES: tuple[tuple[str, str, str, str], ...] = (
     ("post_v1_menu_read", "POST", "/v1/menu/read", "reversible"),
     ("put_v1_menu_value", "PUT", "/v1/menu/value", "setting"),
     ("post_v1_menu_back", "POST", "/v1/menu/back", "reversible"),
-    ("post_v1_push", "POST", "/v1/push", "reversible"),
     ("post_v1_waterfall_push", "POST", "/v1/waterfall/push", "reversible"),
     ("post_v1_waterfall_read", "POST", "/v1/waterfall/read", "read-only"),
     ("post_v1_waterfall_binary", "POST", "/v1/waterfall/binary", "read-only"),
@@ -138,6 +139,26 @@ class Routes:
         GET /v1/status (Status). Effect: read-only.
         """
         return self.request("GET", "/v1/status")
+
+    def put_v1_push(self, *, interval_ms: int | None = None) -> Any:
+        """Has the radio push its state every interval_ms (PSI); 0 stops. While pushes arrive, /v1/status answers from the newest one.
+
+        PUT /v1/push (Status). Effect: reversible.
+
+        Args:
+            interval_ms: (body) integer, 0 to 60000
+        """
+        return self.request("PUT", "/v1/push", body=_fields({"interval_ms": interval_ms}))
+
+    def post_v1_push(self, *, parameters: list[str | int] | None = None) -> Any:
+        """PSI with the given parameters; nothing awaited.
+
+        POST /v1/push (Streams). Effect: reversible.
+
+        Args:
+            parameters: (body) the PSI fields
+        """
+        return self.request("POST", "/v1/push", body=_fields({"parameters": parameters}))
 
     def get_v1_scanner_state(self) -> Any:
         """The folded scan state alone.
@@ -542,16 +563,6 @@ class Routes:
         """
         return self.request("POST", "/v1/menu/back", body=_fields({"exit_menu": exit_menu, "reserved": reserved, "timeout": timeout}))
 
-    def post_v1_push(self, *, parameters: list[str | int] | None = None) -> Any:
-        """PSI with the given parameters; nothing awaited.
-
-        POST /v1/push (Streams). Effect: reversible.
-
-        Args:
-            parameters: (body) the PSI fields
-        """
-        return self.request("POST", "/v1/push", body=_fields({"parameters": parameters}))
-
     def post_v1_waterfall_push(self, *, on_off: str | None = None, fft_type: str | int | None = None) -> Any:
         """PWF.
 
@@ -665,18 +676,19 @@ class Routes:
         """
         return self.request("GET", "/v1/analysis/state")
 
-    def post_v1_command(self, *, command: str | None = None, parameters: list[str | int] | None = None, expect: str | list[str] | None = None, timeout: float | None = None, response: bool | None = None, on_timeout: str | None = None, allow_denied: bool | None = None) -> Any:
-        """Any command, raw. Nothing is retried; the deny list applies unless allow_denied.
+    def post_v1_command(self, *, command: str | None = None, parameters: list[str | int] | None = None, line: Any | None = None, expect: str | list[str] | None = None, timeout: float | None = None, response: bool | None = None, on_timeout: str | None = None, allow_denied: bool | None = None) -> Any:
+        """Any command, raw. Nothing is retried; the deny list applies unless allow_denied. With line, that one line is sent as written (a tab-layer frame, say) and its reply is matched by its first field.
 
         POST /v1/command (Advanced). Effect: hazardous.
 
         Args:
             command: (body) name
             parameters: (body) fields
+            line: (body) a raw line to send instead
             expect: (body) reply name(s)
             timeout: (body) seconds
             response: (body) false for no reply
             on_timeout: (body) fail or abandon
             allow_denied: (body) boolean
         """
-        return self.request("POST", "/v1/command", body=_fields({"command": command, "parameters": parameters, "expect": expect, "timeout": timeout, "response": response, "on_timeout": on_timeout, "allow_denied": allow_denied}))
+        return self.request("POST", "/v1/command", body=_fields({"command": command, "parameters": parameters, "line": line, "expect": expect, "timeout": timeout, "response": response, "on_timeout": on_timeout, "allow_denied": allow_denied}))

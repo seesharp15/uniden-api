@@ -118,6 +118,11 @@ export class Scanner {
   modelHint: string | null;
   private readonly context: ScanContext;
   private readonly statusTimeout: number;
+  /** The newest ScannerInfo the radio pushed (PSI), kept as it arrives. */
+  private pushed: Snapshot | null = null;
+  /** The push interval asked for, in ms; 0 when no push is wanted. */
+  private pushInterval = 0;
+  private pushArmedAt = 0;
 
   constructor(connection: Connection, data: ScannerData, options: ScannerOptions = {}) {
     this.connection = connection;
@@ -125,12 +130,21 @@ export class Scanner {
     this.modelHint = options.model ?? null;
     this.context = new ScanContext(data.scanRules);
     this.statusTimeout = options.statusTimeout ?? 5000;
+    connection.addFrameListener((frame) => {
+      if (frame.xml?.tag !== "ScannerInfo") return;
+      try {
+        this.pushed = readSnapshot(frame, data.sentinels);
+      } catch {
+        /* not a reading */
+      }
+    });
   }
 
   // Raw access -------------------------------------------------------------------------------
 
   /** Sends any command and returns its reply unchanged. Nothing is retried. */
   async command(name: string, parameters: readonly (string | number)[] = [], options: RequestOptions = {}): Promise<Frame> {
+    this.followRawPush(name, parameters);
     const reply = await this.connection.request(name, parameters, options);
     if (!reply) throw new ProtocolError(`${name}: no reply was expected`);
     return reply;
@@ -179,6 +193,48 @@ export class Scanner {
   async snapshot(): Promise<Snapshot> {
     const timeout = Math.min(this.connection.timeout, this.statusTimeout);
     return readSnapshot(await this.command("GSI", [], { timeout }), this.data.sentinels);
+  }
+
+  /**
+   * Has the radio push a ScannerInfo every `intervalMs` (PSI), or stops it with 0. Measured on an SDS100
+   * (2026-10-05): PSI,0 stops; PSI,n pushes every n ms, down to PSI,1; a second field is accepted and does
+   * nothing. The push stops by itself after about 3 minutes (sdsctl), so `reading` arms it again.
+   */
+  async push(intervalMs: number): Promise<void> {
+    const ms = integer(intervalMs, 0, 60000, "interval", "PSI");
+    await this.fire("PSI", [ms]);
+    this.pushInterval = ms;
+    this.pushArmedAt = Date.now();
+    if (ms === 0) this.pushed = null;
+  }
+
+  /** A raw PSI (a console, say) decides the push from then on: after PSI,0 it is not armed again. */
+  followRawPush(name: string, parameters: readonly (string | number)[]): void {
+    if (name !== "PSI") return;
+    const ms = Number(parameters[0]);
+    this.pushInterval = ms > 0 ? ms : 0;
+    this.pushArmedAt = Date.now();
+  }
+
+  /** The push interval asked for, in ms; 0 when none. */
+  get pushing(): number {
+    return this.pushInterval;
+  }
+
+  /** The newest pushed reading if one arrived within `maxAge` ms (three intervals, at least a second), else null. */
+  pushedSnapshot(maxAge = Math.max(1000, 3 * this.pushInterval)): Snapshot | null {
+    return this.pushInterval && this.pushed && Date.now() - this.pushed.at <= maxAge ? this.pushed : null;
+  }
+
+  /**
+   * The current reading: the newest push while it is fresh, otherwise one GSI read. A push that has gone
+   * quiet (the radio's 3-minute stop, a reboot) is armed again, at most every 3 seconds.
+   */
+  async reading(): Promise<Snapshot> {
+    const pushed = this.pushedSnapshot();
+    if (pushed) return pushed;
+    if (this.pushInterval && Date.now() - this.pushArmedAt > 3000) await this.push(this.pushInterval).catch(() => undefined);
+    return this.snapshot();
   }
 
   /** As `snapshot`, inside a transaction the caller holds. */
@@ -593,6 +649,7 @@ export class Scanner {
   /** PSI with the given parameters, unvalidated: the specification never defines them. No reply. */
   async configurePush(...parameters: (string | number)[]): Promise<void> {
     if (!parameters.length) throw new ArgumentError("PSI", "supply the PSI parameters; the specification omits their grammar (Uniden's client sends PSI,150; PSI,0 stops it)");
+    this.followRawPush("PSI", parameters);
     return this.fire("PSI", parameters);
   }
 
