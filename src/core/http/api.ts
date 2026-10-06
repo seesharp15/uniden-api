@@ -11,7 +11,7 @@
 import { AnalysisSessions, AnalysisState, MemorySessionStore, type SessionStore } from "../analysis.js";
 import { CommandTimeout, CommandRefused, APIError, ArgumentError, PortError, ProtocolError } from "../errors.js";
 import { FrameError, decodeLatin1, isErrorFrame, type Frame } from "../framing.js";
-import { applyHold, monitorLists, resumeScan, setListMonitor, type HoldKind, type MonitorOutcome } from "../routines.js";
+import { applyHold, audioFeedState, monitorLists, pullRecording, resumeScan, setAudioFeed, setListMonitor, type HoldKind, type MonitorOutcome, type Recording } from "../routines.js";
 import type { Scanner } from "../scanner.js";
 import type { Snapshot } from "../snapshot.js";
 import type { XmlNode } from "../xml.js";
@@ -211,6 +211,10 @@ export function createApi(scanner: Scanner, options: ApiOptions = {}): Api {
 
   // A list load can take a minute or more, so a toggle runs as a background job.
   const jobs = new Map<string, ToggleJob>();
+  // one recording is pulled at a time: two pulls at once would interleave on the radio's one feed
+  let pulling: Promise<Recording | null> = Promise.resolve(null);
+  const pullNext = () => (pulling = pulling.catch(() => null).then(() => pullRecording(scanner)));
+
   const jobView = (j: ToggleJob): ToggleJob => ({ ...j, elapsed: Math.round(((j.finished ?? now()) - j.started) * 1000) / 1000 });
 
   // a pushed reading may answer several requests: it is folded once
@@ -391,6 +395,22 @@ export function createApi(scanner: Scanner, options: ApiOptions = {}): Api {
       },
     },
     { method: "POST", path: "/v1/push", tag: "Streams", summary: "PSI with the given parameters; nothing awaited.", effect: "reversible", body: { parameters: "the PSI fields" }, handler: async ({ body }) => { await scanner.configurePush(...((body.parameters as (string | number)[] | undefined) ?? [])); return { sent: true, acknowledged: false }; } },
+    { method: "GET", path: "/v1/audio-feed", tag: "Streams", summary: "Whether the HomePatrol audio feed (AUF) is on.", effect: "read-only", handler: async () => ({ on: await audioFeedState(scanner) }) },
+    {
+      method: "PUT", path: "/v1/audio-feed", tag: "Streams", summary: "Turns the audio feed (AUF STS) on or off. While it is on the radio's Replay and User Rec are off.", effect: "setting", body: { on: "boolean" },
+      handler: async ({ body }) => {
+        const on = bool(body.on, "on");
+        await setAudioFeed(scanner, on);
+        return { on };
+      },
+    },
+    {
+      method: "POST", path: "/v1/audio-feed/next", tag: "Streams", summary: "The next recording through the audio feed, as a base64 WAV; recording is null when none is waiting. The radio deletes each recording once it is sent.", effect: "destructive",
+      handler: async () => {
+        const r = await pullNext();
+        return { recording: r ? { name: r.name, size: r.size, date: r.date, wav_base64: base64(r.wav) } : null };
+      },
+    },
     { method: "POST", path: "/v1/waterfall/push", tag: "Streams", summary: "PWF.", effect: "reversible", body: { on_off: "ON or OFF", fft_type: "default 1" }, handler: async ({ body }) => { await scanner.configureWaterfallPush(str(body.on_off, "on_off"), (body.fft_type as string | number | undefined) ?? 1); return { sent: true, acknowledged: false }; } },
     { method: "POST", path: "/v1/waterfall/read", tag: "Streams", summary: "GWF: one 240-value frame.", effect: "read-only", body: { on_off: "ON", fft_type: "1" }, handler: async ({ body }) => frameToJson(await scanner.waterfall(str(body.on_off, "on_off", "ON"), (body.fft_type as string | number | undefined) ?? 1)) },
     { method: "POST", path: "/v1/waterfall/binary", tag: "Streams", summary: "GW2: a binary frame read by length.", effect: "read-only", body: { parameters: "default [1, ON]", payload_bytes: "default 240" }, handler: async ({ body }) => frameToJson(await scanner.waterfallBinary((body.parameters as (string | number)[] | undefined) ?? [1, "ON"], body.payload_bytes ? { payloadBytes: num(body.payload_bytes, "payload_bytes") } : {})) },

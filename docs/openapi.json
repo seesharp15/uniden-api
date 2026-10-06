@@ -2592,6 +2592,142 @@
         }
       }
     },
+    "/v1/audio-feed": {
+      "get": {
+        "tags": [
+          "Streams"
+        ],
+        "summary": "Whether the HomePatrol audio feed (AUF) is on.",
+        "operationId": "get_v1_audio-feed",
+        "x-effect": "read-only",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Streams"
+        ],
+        "summary": "Turns the audio feed (AUF STS) on or off. While it is on the radio's Replay and User Rec are off.",
+        "operationId": "put_v1_audio-feed",
+        "x-effect": "setting",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "on": {
+                    "description": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/audio-feed/next": {
+      "post": {
+        "tags": [
+          "Streams"
+        ],
+        "summary": "The next recording through the audio feed, as a base64 WAV; recording is null when none is waiting. The radio deletes each recording once it is sent.",
+        "operationId": "post_v1_audio-feed_next",
+        "x-effect": "destructive",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/waterfall/push": {
       "post": {
         "tags": [

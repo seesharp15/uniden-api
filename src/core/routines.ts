@@ -365,3 +365,91 @@ export async function switchOnOffRow(scanner: Scanner, rowName: string, options:
     }
   });
 }
+
+// Audio feed -------------------------------------------------------------------------------------
+
+/** One recording fed out by the radio, whole. */
+export interface Recording {
+  /** The radio's file name, `yyyy-MM-dd_HH-mm-ss.wav`. */
+  name: string;
+  /** Its size as INFO gave it, in bytes. */
+  size: number;
+  /** INFO's date, `MM/dd/yyyy HH:mm:ss`, on the radio's clock. */
+  date: string;
+  /** The WAV file. */
+  wav: Uint8Array;
+}
+
+const feedFields = (frame: { command: string; fields: string[] } | null): string[] => (frame?.command === "AUF" ? frame.fields.slice(0, -1) : []);
+
+/** The audio feed (AUF STS): on, off, or null when the radio does not say. */
+export async function audioFeedState(scanner: Scanner): Promise<boolean | null> {
+  const f = feedFields(await scanner.connection.requestTab(["AUF", "STS"]));
+  return f[0] === "STS" && (f[1] === "ON" || f[1] === "OFF") ? f[1] === "ON" : null;
+}
+
+/**
+ * Turns the HomePatrol audio feed on or off (AUF STS). While it is on, the radio's Replay and User
+ * Rec are off, and each recording `pullRecording` takes is deleted from the radio.
+ */
+export async function setAudioFeed(scanner: Scanner, on: boolean): Promise<void> {
+  const f = feedFields(await scanner.connection.requestTab(["AUF", "STS", on ? "ON" : "OFF"]));
+  if (f[0] !== "STS" || f[1] !== "OK") throw new CommandRefused("AUF", f[1] === "NG" ? "NG" : "ERR", undefined, `STS ${on ? "ON" : "OFF"} answered ${f.join(" ") || "nothing"}${on ? "; the radio must be scanning, not in a menu" : ""}`);
+}
+
+/**
+ * The next recording off the radio through the audio feed, or null when none is waiting. Measured on
+ * an SDS100 1.23.15 (2026-10-05), as HPe-rc runs it: INFO names the file; INFO ACK (no reply) accepts
+ * it; DATA sends block 1 and each DATA ACK the next, 2048 bytes as hex, until EOT; a last DATA ACK
+ * closes it, and the radio deletes it. A transfer left open (INFO answers NG or ERR with the feed on) is
+ * cleared with STS OFF then ON; with the feed off the pull is refused. Each exchange is its own request, so other commands go between blocks.
+ */
+export async function pullRecording(scanner: Scanner, options: { retries?: number } = {}): Promise<Recording | null> {
+  const conn = scanner.connection;
+  const retries = options.retries ?? 3;
+  let info = feedFields(await conn.requestTab(["AUF", "INFO"]));
+  if (info[0] === "INFO" && (info[1] === "NG" || info[1] === "ERR")) {
+    // NG while the feed is off; otherwise a transfer was left open
+    if ((await audioFeedState(scanner)) === false) throw new CommandRefused("AUF", "NG", undefined, "the audio feed is off: turn it on first (AUF STS ON)");
+    await setAudioFeed(scanner, false);
+    await setAudioFeed(scanner, true);
+    info = feedFields(await conn.requestTab(["AUF", "INFO"]));
+  }
+  if (info[0] !== "INFO" || info[1] === "NG" || info[1] === "ERR") throw new ProtocolError(`AUF INFO answered ${info.join(" ") || "nothing"}`);
+  if (!info[1]) return null;
+  const [, name = "", sizeText = "0", date = ""] = info;
+  await conn.requestTab(["AUF", "INFO", "ACK"], { response: false });
+  const chunks: Uint8Array[] = [];
+  let expected = 1;
+  let reply = await conn.requestTab(["AUF", "DATA"]);
+  for (;;) {
+    let fields = feedFields(reply);
+    for (let attempt = 0; ; attempt++) {
+      if (fields[0] === "DATA" && fields[1] === "EOT") {
+        await conn.requestTab(["AUF", "DATA", "ACK"], { response: false });
+        const wav = new Uint8Array(chunks.reduce((n, c) => n + c.length, 0));
+        let at = 0;
+        for (const c of chunks) {
+          wav.set(c, at);
+          at += c.length;
+        }
+        return { name, size: Number(sizeText), date, wav };
+      }
+      const good = reply?.checksumOk !== false && fields[0] === "DATA" && fields.length === 3 && /^\d+$/.test(fields[1] ?? "") && /^(?:[0-9A-Fa-f]{2})*$/.test(fields[2] ?? "");
+      if (good) break;
+      if (attempt >= retries) {
+        await conn.requestTab(["AUF", "DATA", "CAN"]).catch(() => null);
+        throw new ProtocolError(`AUF DATA block ${expected} could not be read: ${fields.slice(0, 2).join(" ") || "no reply"}`);
+      }
+      // a garbled block is asked for again (HP1 V2.05: NAK <block>)
+      reply = await conn.requestTab(["AUF", "DATA", "NAK", String(expected)]);
+      fields = feedFields(reply);
+    }
+    const hex = fields[2] as string;
+    const block = new Uint8Array(hex.length / 2);
+    for (let i = 0; i < block.length; i++) block[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+    chunks.push(block);
+    expected = (Number(fields[1]) % 255) + 1;
+    reply = await conn.requestTab(["AUF", "DATA", "ACK"]);
+  }
+}

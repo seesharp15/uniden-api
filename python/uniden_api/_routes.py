@@ -61,6 +61,9 @@ ROUTES: tuple[tuple[str, str, str, str], ...] = (
     ("post_v1_menu_read", "POST", "/v1/menu/read", "reversible"),
     ("put_v1_menu_value", "PUT", "/v1/menu/value", "setting"),
     ("post_v1_menu_back", "POST", "/v1/menu/back", "reversible"),
+    ("get_v1_audio-feed", "GET", "/v1/audio-feed", "read-only"),
+    ("put_v1_audio-feed", "PUT", "/v1/audio-feed", "setting"),
+    ("post_v1_audio-feed_next", "POST", "/v1/audio-feed/next", "destructive"),
     ("post_v1_waterfall_push", "POST", "/v1/waterfall/push", "reversible"),
     ("post_v1_waterfall_read", "POST", "/v1/waterfall/read", "read-only"),
     ("post_v1_waterfall_binary", "POST", "/v1/waterfall/binary", "read-only"),
@@ -562,6 +565,30 @@ class Routes:
             timeout: (body) seconds; abandons on timeout
         """
         return self.request("POST", "/v1/menu/back", body=_fields({"exit_menu": exit_menu, "reserved": reserved, "timeout": timeout}))
+
+    def get_v1_audio_feed(self) -> Any:
+        """Whether the HomePatrol audio feed (AUF) is on.
+
+        GET /v1/audio-feed (Streams). Effect: read-only.
+        """
+        return self.request("GET", "/v1/audio-feed")
+
+    def put_v1_audio_feed(self, *, on: bool | None = None) -> Any:
+        """Turns the audio feed (AUF STS) on or off. While it is on the radio's Replay and User Rec are off.
+
+        PUT /v1/audio-feed (Streams). Effect: setting.
+
+        Args:
+            on: (body) boolean
+        """
+        return self.request("PUT", "/v1/audio-feed", body=_fields({"on": on}))
+
+    def post_v1_audio_feed_next(self) -> Any:
+        """The next recording through the audio feed, as a base64 WAV; recording is null when none is waiting. The radio deletes each recording once it is sent.
+
+        POST /v1/audio-feed/next (Streams). Effect: destructive.
+        """
+        return self.request("POST", "/v1/audio-feed/next")
 
     def post_v1_waterfall_push(self, *, on_off: str | None = None, fft_type: str | int | None = None) -> Any:
         """PWF.

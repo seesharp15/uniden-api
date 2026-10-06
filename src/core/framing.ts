@@ -89,7 +89,8 @@ export function encodeLine(line: string): Uint8Array {
 export function tabChecksum(prefix: Uint8Array): number {
   let sum = 0;
   for (const b of prefix) sum += b;
-  return sum;
+  // the HomePatrol spec's "2 byte" checksum: long AUF DATA replies wrap (measured on an SDS100, 2026-10-05)
+  return sum % 65536;
 }
 
 /** Builds a HomePatrol-layer frame: `CMD\targ\t...\t<sum>\r`. */

@@ -20,6 +20,7 @@ Every route is a method on `Scanner` or a routine, so the service adds no behavi
 | Lists | `GET /v1/lists/:kind`, `/v1/monitor-lists` and its jobs, `/v1/quick-keys`, `/v1/services` |
 | Menus | `POST /v1/menu/open`, `GET /v1/menu`, `POST /v1/menu/read`, `PUT /v1/menu/value`, `POST /v1/menu/back` |
 | Analysis | `/v1/push`, `/v1/waterfall/*`, `/v1/analysis/*` and the session store |
+| Audio feed | `GET`/`PUT /v1/audio-feed` (AUF on or off), `POST /v1/audio-feed/next` (the next recording as a base64 WAV, or `null`; the radio deletes it once sent) |
 | Raw | `POST /v1/command` for any command the data package allows |
 
 Errors map to statuses: 404 unknown object, 405 not for this model, 409 wrong state (`NG`), 422 bad argument, 502 the radio refused, 503 not connected, 504 timeout. A timeout closes the connection, as in the library; `POST /v1/reconnect` opens it again.
