@@ -25,3 +25,6 @@ app_data.cfg
 
 # Local, never committed: the owner's real card data and scenarios built from it.
 local/
+
+# a Chrome user-data folder left by a headless browser run (--user-data-dir=profile)
+/profile/
