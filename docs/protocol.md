@@ -87,7 +87,7 @@ A bare `ERR` does not prove a command is absent. `RDB` answers it outside the de
 
 ### The HomePatrol tab layer
 
-The SDS100 still answers `RMT` and `AUF` from the HomePatrol-1 protocol. Its frame is command, TAB, sub-command, TAB, arguments, TAB, checksum, CR. ◐ [HP1 p.5] The checksum is the decimal sum of every byte before it, tabs included; `ERR` covers format, value and checksum errors, and `NG` means invalid at the time. ◐ [HP1 p.4] [HPERC hpe-rc.py]
+The SDS100 still answers `RMT` and `AUF` from the HomePatrol-1 protocol. Its frame is command, TAB, sub-command, TAB, arguments, TAB, checksum, CR. ◐ [HP1 p.5] The checksum is the decimal sum of every byte before it, tabs included, modulo 65536 (the spec's "2 byte"; long `AUF DATA` replies wrap ● [RADIO 2026-10-05 fw 1.23.15]); `ERR` covers format, value and checksum errors, and `NG` means invalid at the time. ◐ [HP1 p.4] [HPERC hpe-rc.py]
 
 | Sent to the SDS100 | Reply | How known |
 |---|---|---|
@@ -95,7 +95,7 @@ The SDS100 still answers `RMT` and `AUF` from the HomePatrol-1 protocol. Its fra
 | `RMT` | `RMT<TAB>ERR<TAB>494` | ● [RADIO 2026-09-28 fw 1.23.15] |
 | `RMT` with `MODEL` | `RMT<TAB>MODEL<TAB>SDS100<TAB>1018` | ◔ [RESEARCH sources/owner-notes-2026-10-01.json] |
 
-Each trailing number is exactly the byte sum of the text before it. ● [RESEARCH undocumented-commands.md] The comma forms `AUF,` and `RMT,` answer plain `ERR`. ● [RADIO 2026-09-28 fw 1.23.15] The lowercase `cdb,M,0` and `cdb,M,1` reportedly turn the checksum check off and on. ◔ [WEB radioreference-forums/sds100-protocol-docs-373083-p2.html] A correctly summed request to the SDS100 is untested. On the HomePatrol-1, feeding audio with `AUF` deletes each recording once sent. ◐ [HP1 p.17] See [`RMT`](./commands/RMT.md) and [`AUF`](./commands/AUF.md).
+Each trailing number is exactly the byte sum of the text before it. ● [RESEARCH undocumented-commands.md] The comma forms `AUF,` and `RMT,` answer plain `ERR`. ● [RADIO 2026-09-28 fw 1.23.15] The lowercase `cdb,M,0` and `cdb,M,1` reportedly turn the checksum check off and on. ◔ [WEB radioreference-forums/sds100-protocol-docs-373083-p2.html] On the SDS100 the field after the last tab is always the checksum slot and must be present: `RMT<TAB>MODEL` answers `ERR`, while `RMT<TAB>MODEL<TAB>1` answers the model, and `AUF<TAB>STS<TAB>ON` is a read. Whether `cdb,M,0` was in effect during those tests is unknown. ● [RADIO 2026-10-05 fw 1.23.15] On the HomePatrol-1, feeding audio with `AUF` deletes each recording once sent. ◐ [HP1 p.17] See [`RMT`](./commands/RMT.md) and [`AUF`](./commands/AUF.md).
 
 ## What the parser really checks
 

@@ -160,7 +160,7 @@ Note the direction: FTX writes to the radio; FPR then FRX read from it. ◐ [PLA
 
 ### The HomePatrol's audio feed
 
-The HomePatrol-1's tab-separated `AUF` command set hands the radio's replay recordings to a controller one file at a time, deleting each after it is sent. ◐ [HP1 pp.16–17] The SDS100 answers a bare `AUF` with a checksummed `ERR`. ● [RESEARCH undocumented-commands.md] Uniden's audio-feeding sample program connected to it but received no files. ◔ [RESEARCH sources/owner-notes-2026-10-01.json] See [`AUF`](./commands/AUF.md).
+The HomePatrol-1's tab-separated `AUF` command set hands the radio's replay recordings to a controller one file at a time, deleting each after it is sent. ◐ [HP1 pp.16–17] The SDS100 answers a bare `AUF` with a checksummed `ERR`. ● [RESEARCH undocumented-commands.md] Uniden's audio-feeding sample program connected to it but received no files. ◔ [RESEARCH sources/owner-notes-2026-10-01.json] With the checksum field in place the SDS100 feeds them: `STS ON`, `INFO`, `INFO ACK`, `DATA` and `DATA ACK` until `EOT`, in 2048-byte blocks sent as hex. Each file is a WAV whose `LIST INFO` chunk names the system, department, channel, favorites list, time, NAC and unit ID. ● [RADIO 2026-10-05 fw 1.23.15] See [`AUF`](./commands/AUF.md).
 
 ## `.hpe` exchange files
 

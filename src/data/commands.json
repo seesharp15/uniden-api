@@ -3152,7 +3152,7 @@
       "title": "HomePatrol audio feed (tab-separated, checksummed)",
       "protocol": "hp-tab",
       "status": "undocumented",
-      "summary": "Audio-feeding sub-commands that hand the radio's inner (replay) recordings to a controller file by file, deleting each after it is sent. Frames are tab-separated and end in a decimal byte-sum checksum.",
+      "summary": "Audio-feeding sub-commands that hand the radio's inner (replay) recordings to a controller file by file, deleting each after it is sent. Frames are tab-separated and end in a decimal byte-sum checksum (modulo 65536).",
       "confidence": "documented",
       "documentedIn": {
         "HP1": "2.05"
@@ -3163,9 +3163,9 @@
           "note": "STS, INFO, DATA documented in HP1 V2.05; scan mode only"
         },
         "SDS100": {
-          "status": "conflicting",
+          "status": "measured",
           "firmware": "1.23.15",
-          "note": "the layer is present; bare AUF answers AUF<TAB>ERR<TAB>471; Uniden's HomePatrol Audio Feeding Sample Program connected but received no files"
+          "note": "Works (2026-10-05): STS ON, INFO, INFO ACK, DATA and DATA ACK fed a recording out block by block. Blocks are 2048 bytes (4096 hex characters); the checksum is the byte sum modulo 65536."
         },
         "SDS150": {
           "status": "reported",
@@ -3229,7 +3229,8 @@
             "hp-checksum-off"
           ],
           "notes": [
-            "Name, size and timestamp of the next file in INNER REC; the controller answers ACK, NAK or CAN. Works only when AUF STS is ON."
+            "Name, size and timestamp of the next file in INNER REC; the controller answers ACK, NAK or CAN. Works only when AUF STS is ON.",
+            "The controller's INFO ACK gets no reply on the SDS100; DATA follows it."
           ]
         },
         {
@@ -3238,7 +3239,7 @@
           "fields": [],
           "reply": [
             {
-              "pattern": "AUF\tDATA\t<blk 1-255>\t<4096 bytes>\t<sum>"
+              "pattern": "AUF\tDATA\t<blk>\t<block as hex>\t<sum>"
             },
             {
               "pattern": "AUF\tDATA\tEOT\t<sum>",
@@ -3254,7 +3255,7 @@
             "hp-checksum-off"
           ],
           "notes": [
-            "Sends the file in 4096-byte blocks; the controller answers ACK, NAK <blk> or CAN; EOT ends a file.",
+            "Sends the file in blocks; the controller answers ACK, NAK <blk> or CAN; EOT ends a file. HP-1: 4096-byte blocks; SDS100: 2048 bytes as 4096 hex characters, block 1 starting with the RIFF header.",
             "Each file is deleted from INNER REC once it is sent, so feeding destroys the radio's own recordings. Works only when AUF STS is ON."
           ]
         }
@@ -3280,6 +3281,14 @@
             "ref": "RESEARCH",
             "file": "sources/sds100-observed.json"
           }
+        },
+        {
+          "date": "2026-10-05",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "sent": "AUF<TAB>STS<TAB>ON<TAB><sum>, AUF<TAB>INFO<TAB><sum>, AUF<TAB>INFO<TAB>ACK<TAB><sum>, AUF<TAB>DATA<TAB><sum>, AUF<TAB>DATA<TAB>ACK<TAB><sum>",
+          "received": "AUF<TAB>STS<TAB>OK<TAB>651; AUF<TAB>INFO<TAB>2026-10-05_21-51-47.wav<TAB>53880<TAB>10/05/2026 21:51:50<TAB>3136; none; AUF<TAB>DATA<TAB>1<TAB><4096 hex><TAB>10260; blocks 2-5 alike",
+          "note": "The owner's hand console (uniden_rosettastone tools/console, capture 20261005-213203). 10260 is the byte sum 206868 modulo 65536."
         }
       ],
       "sources": [
@@ -3327,12 +3336,14 @@
         }
       ],
       "errata": [
-        "Designed for the HP-1; on the SDS100 Uniden's own sample program connected but received no audio files, so the SDS may not implement the feed."
+        "HP1 V2.05 sends DATA in 4096-byte blocks; the SDS100 sends 2048-byte blocks, as 4096 hex characters."
       ],
       "notes": [
-        "Frame: AUF<TAB><SUB><TAB>[args<TAB>...]<SUM><CR>, the same tab layer as RMT.",
-        "On the SDS100 a frame needs a correct checksum or cdb,M,0.",
-        "Open: does AUF<TAB>STS<TAB>ON with a correct checksum succeed on the SDS100?"
+        "Frame: AUF<TAB><SUB><TAB>[args<TAB>...]<SUM><CR>, the same tab layer as RMT. SUM is the decimal byte sum of everything before it, modulo 65536 (DATA replies pass 65535).",
+        "On the SDS100 the field after the last tab is always taken as the checksum: AUF<TAB>STS<TAB>ON is a read (ON is the checksum slot) and AUF<TAB>STS<TAB>ON<TAB><sum> sets it. A frame with no checksum field answers <SUB><TAB>ERR. A wrong value (1, ACK, empty) was accepted; whether cdb,M,0 was in effect then is unknown.",
+        "Sequence measured on the SDS100 (2026-10-05), as HPe-rc runs it: STS ON (STS OK); INFO (file name, size, date); INFO ACK (no reply); DATA (block 1); DATA ACK for each next block until EOT; DATA ACK after EOT.",
+        "A second INFO before INFO ACK answers INFO NG. After a muddled exchange INFO answered ERR until STS OFF then STS ON, which clears it.",
+        "Each file is a RIFF WAVE whose LIST INFO chunk carries the recording's context: IART system, IGNR department, INAM channel, ISBJ favorites list, ICRD time (yyyyMMddHHmmss), ISRC NAC and slot, ITCH unit ID, IPRD BCDx36HP; then IKEY (binary) and a 2048-byte unid chunk before the audio."
       ],
       "reviewed": true
     },
@@ -19024,12 +19035,12 @@
         }
       ],
       "errata": [
-        "The HP-1 spec calls the checksum '2 byte'; the SDS100 sends it as 3-4 decimal digits (471, 494, 1018).",
+        "The HP-1 spec calls the checksum '2 byte': the SDS100 sends the byte sum modulo 65536 as decimal digits (471, 494, 1018; AUF DATA replies wrap).",
         "RMT VERSION should return firmware, HPDB and help versions, but the SDS100 returned the model."
       ],
       "notes": [
-        "Frame: RMT<TAB><SUB><TAB>[args<TAB>...]<SUM><CR>, where SUM is the decimal sum of every byte before it, including the last TAB; replies split on tab and end the same way.",
-        "On the SDS100 a frame needs either a correct checksum or cdb,M,0 (checksum check off); hence hp-checksum-off on the SDS-side requires.",
+        "Frame: RMT<TAB><SUB><TAB>[args<TAB>...]<SUM><CR>, where SUM is the decimal sum of every byte before it, including the last TAB, modulo 65536; replies split on tab and end the same way.",
+        "On the SDS100 the field after the last tab is taken as the checksum and must be there: RMT<TAB>MODEL answers RMT<TAB>MODEL<TAB>ERR, RMT<TAB>MODEL<TAB>1 answers RMT<TAB>MODEL<TAB>SDS100<TAB>1018 (2026-10-05; whether cdb,M,0 was in effect is unknown); hence hp-checksum-off on the SDS-side requires.",
         "The HP-1 modes replay and raw-data-monitor have no value in the SDS requires enum and are noted per form.",
         "The SDS equivalents of the holds, stepping, volume, squelch, mode jump and avoids are the comma commands HLD, NXT, PRV, VOL, SQL, JPM, URC and AVD.",
         "Measured 2026-10-04 on the SDS100 (1.23.15), in program mode: RMT<TAB>EPG<TAB>481, RMT<TAB>MODEL<TAB>630, RMT<TAB>rbt and RMT<TAB>RBS all answered RMT<TAB>ERR<TAB>494 (the checksum of RMT<TAB>ERR<TAB>), so the layer is refused there; outside program mode not yet tried."

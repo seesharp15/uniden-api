@@ -101,7 +101,7 @@ Every serial command any source knows for the Uniden HomePatrol family, generate
 
 | Command | Meaning | Effect | SDS100 | SDS150 | SDS200 | BCD436HP | BCD536HP | HP-1 | HP-2 | RC2 | RC200 | RC001 | X36 | PLAN017 | HP1 | BCD396T | Confidence |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [`AUF`](./AUF.md) | HomePatrol audio feed (tab-separated, checksummed) | destructive | ≠ | ◔ | · | · | · | ◐ | · |  |  |  |  |  | 2.05 |  | documented |
+| [`AUF`](./AUF.md) | HomePatrol audio feed (tab-separated, checksummed) | destructive | ● | ◔ | · | · | · | ◐ | · |  |  |  |  |  | 2.05 |  | documented |
 | [`RMT`](./RMT.md) | HomePatrol remote command family (tab-separated, checksummed) | setting | ≠ | ◔ | · | · | · | ◐ | · |  |  |  |  |  | 2.05 |  | documented |
 
 ## SDS100 sub-CPU console

@@ -378,13 +378,13 @@ Reply: `RMT	CAVOID	NG	<sum>`
 
 ## Errata
 
-- The HP-1 spec calls the checksum '2 byte'; the SDS100 sends it as 3-4 decimal digits (471, 494, 1018).
+- The HP-1 spec calls the checksum '2 byte': the SDS100 sends the byte sum modulo 65536 as decimal digits (471, 494, 1018; AUF DATA replies wrap).
 - RMT VERSION should return firmware, HPDB and help versions, but the SDS100 returned the model.
 
 ## Notes
 
-- Frame: RMT<TAB><SUB><TAB>[args<TAB>...]<SUM><CR>, where SUM is the decimal sum of every byte before it, including the last TAB; replies split on tab and end the same way.
-- On the SDS100 a frame needs either a correct checksum or cdb,M,0 (checksum check off); hence hp-checksum-off on the SDS-side requires.
+- Frame: RMT<TAB><SUB><TAB>[args<TAB>...]<SUM><CR>, where SUM is the decimal sum of every byte before it, including the last TAB, modulo 65536; replies split on tab and end the same way.
+- On the SDS100 the field after the last tab is taken as the checksum and must be there: RMT<TAB>MODEL answers RMT<TAB>MODEL<TAB>ERR, RMT<TAB>MODEL<TAB>1 answers RMT<TAB>MODEL<TAB>SDS100<TAB>1018 (2026-10-05; whether cdb,M,0 was in effect is unknown); hence hp-checksum-off on the SDS-side requires.
 - The HP-1 modes replay and raw-data-monitor have no value in the SDS requires enum and are noted per form.
 - The SDS equivalents of the holds, stepping, volume, squelch, mode jump and avoids are the comma commands HLD, NXT, PRV, VOL, SQL, JPM, URC and AVD.
 - Measured 2026-10-04 on the SDS100 (1.23.15), in program mode: RMT<TAB>EPG<TAB>481, RMT<TAB>MODEL<TAB>630, RMT<TAB>rbt and RMT<TAB>RBS all answered RMT<TAB>ERR<TAB>494 (the checksum of RMT<TAB>ERR<TAB>), so the layer is refused there; outside program mode not yet tried.
