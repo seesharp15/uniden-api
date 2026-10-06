@@ -12,7 +12,7 @@ import { AnalysisSessions, AnalysisState, MemorySessionStore, type SessionStore 
 import { CommandTimeout, CommandRefused, APIError, ArgumentError, PortError, ProtocolError } from "../errors.js";
 import { FrameError, decodeLatin1, isErrorFrame, type Frame } from "../framing.js";
 import { enterProgramMode, leaveProgramMode, listCardFolder, readCardFile, writeCardFile } from "../card.js";
-import { applyHold, audioFeedState, monitorLists, pullRecording, resumeScan, setAudioFeed, setListMonitor, type HoldKind, type MonitorOutcome, type Recording } from "../routines.js";
+import { applyHold, audioFeedState, monitorLists, peekRecording, pullRecording, resumeScan, setAudioFeed, setListMonitor, skipRecording, type HoldKind, type MonitorOutcome } from "../routines.js";
 import type { Scanner } from "../scanner.js";
 import type { Snapshot } from "../snapshot.js";
 import type { XmlNode } from "../xml.js";
@@ -213,8 +213,13 @@ export function createApi(scanner: Scanner, options: ApiOptions = {}): Api {
   // A list load can take a minute or more, so a toggle runs as a background job.
   const jobs = new Map<string, ToggleJob>();
   // one recording is pulled at a time: two pulls at once would interleave on the radio's one feed
-  let pulling: Promise<Recording | null> = Promise.resolve(null);
-  const pullNext = () => (pulling = pulling.catch(() => null).then(() => pullRecording(scanner)));
+  let feed: Promise<unknown> = Promise.resolve(null);
+  const onFeed = <T>(work: () => Promise<T>): Promise<T> => {
+    const next = feed.catch(() => null).then(work);
+    feed = next;
+    return next;
+  };
+  const pullNext = () => onFeed(() => pullRecording(scanner));
 
   const jobView = (j: ToggleJob): ToggleJob => ({ ...j, elapsed: Math.round(((j.finished ?? now()) - j.started) * 1000) / 1000 });
 
@@ -412,6 +417,8 @@ export function createApi(scanner: Scanner, options: ApiOptions = {}): Api {
         return { recording: r ? { name: r.name, size: r.size, date: r.date, wav_base64: base64(r.wav) } : null };
       },
     },
+    { method: "GET", path: "/v1/audio-feed/peek", tag: "Streams", summary: "The next recording waiting (name, size, date by the radio's clock) without taking it; null when none. The radio hands them out oldest first.", effect: "read-only", handler: async () => ({ recording: await onFeed(() => peekRecording(scanner)) }) },
+    { method: "POST", path: "/v1/audio-feed/skip", tag: "Streams", summary: "Drops the next recording without sending it (INFO CAN); says which, or null when none was waiting.", effect: "destructive", handler: async () => ({ skipped: await onFeed(() => skipRecording(scanner)) }) },
     { method: "POST", path: "/v1/card/program-mode", tag: "Card", summary: "Stops the status push and enters program mode (PRG), where the card's files can be read and written. Only MSM leaves it, with a reboot.", effect: "hazardous", handler: async () => (await enterProgramMode(scanner), { program_mode: true }) },
     { method: "GET", path: "/v1/card/folder", tag: "Card", summary: "DIR in program mode: a folder's files and folders.", effect: "read-only", queryParams: { path: "e.g. /BCDx36HP/favorites_lists" }, handler: async ({ query }) => (await listCardFolder(scanner, str(query.get("path"), "path"))).map((e) => ({ name: e.name, is_dir: e.isDir, date: e.date, size: e.size })) },
     {

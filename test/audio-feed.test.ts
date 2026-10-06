@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { Connection, Scanner, ScriptedPort, classifierFrom, createApi, pullRecording, setAudioFeed, type ScannerData } from "../src/core/index.js";
+import { Connection, Scanner, ScriptedPort, classifierFrom, createApi, peekRecording, pullRecording, setAudioFeed, skipRecording, type ScannerData } from "../src/core/index.js";
 import { COMMANDS, ENUMS, MODEL_RECORDS, SCAN_RULES, SENTINELS } from "../src/data/index.js";
 
 const data: ScannerData = { commands: COMMANDS, enums: ENUMS, scanRules: SCAN_RULES, sentinels: SENTINELS, models: MODEL_RECORDS };
@@ -116,5 +116,53 @@ describe("the audio feed (AUF)", () => {
     expect(port.written.slice(before).filter((l) => l.startsWith("AUF"))).toEqual([]);
     await status("Mute");
     expect((await pulling)?.name).toBe("2026-10-05_21-51-47.wav");
+  });
+});
+
+/** Two recordings waiting, oldest first; INFO opens a transfer (a second INFO is NG until STS resets it); INFO CAN drops the file. */
+function queueRadio() {
+  const files = [
+    ["2026-10-06_13-15-57.wav", "19000", "10/06/2026 13:15:58"],
+    ["2026-10-06_13-16-51.wav", "66360", "10/06/2026 13:16:54"],
+  ];
+  let opened = false;
+  const handler = (line: string): string | undefined => {
+    const [, sub, ...rest] = line.split("\t").slice(0, -1);
+    if (sub === "STS") {
+      opened = false;
+      return rest[0] ? tab("STS", "OK") : tab("STS", "ON");
+    }
+    if (sub === "INFO" && rest[0] === "CAN") {
+      files.shift();
+      opened = false;
+      return undefined;
+    }
+    if (sub === "INFO") {
+      if (opened) return tab("INFO", "NG");
+      if (!files.length) return tab("INFO", "", "", "");
+      opened = true;
+      return tab("INFO", ...(files[0] as string[]));
+    }
+    return tab(sub ?? "", "ERR");
+  };
+  return { files, handler };
+}
+
+describe("the audio feed's queue", () => {
+  it("is peeked without taking anything, oldest first, and a skip drops one without sending it", async () => {
+    const { files, handler } = queueRadio();
+    const conn = new Connection(new ScriptedPort({ handler }), { timeout: 300, classifier: classifierFrom(COMMANDS) });
+    await conn.open();
+    open.push(conn);
+    const scanner = new Scanner(conn, data);
+    expect(await peekRecording(scanner)).toEqual({ name: "2026-10-06_13-15-57.wav", size: 19000, date: "10/06/2026 13:15:58" });
+    // a peek leaves no transfer open: the same file again
+    expect((await peekRecording(scanner))?.name).toBe("2026-10-06_13-15-57.wav");
+    expect((await skipRecording(scanner))?.name).toBe("2026-10-06_13-15-57.wav");
+    expect(files.length).toBe(1);
+    expect((await peekRecording(scanner))?.name).toBe("2026-10-06_13-16-51.wav");
+    expect((await skipRecording(scanner))?.name).toBe("2026-10-06_13-16-51.wav");
+    expect(await peekRecording(scanner)).toBeNull();
+    expect(await skipRecording(scanner)).toBeNull();
   });
 });

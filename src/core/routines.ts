@@ -406,7 +406,8 @@ export async function audioFeedState(scanner: Scanner): Promise<boolean | null> 
  * Rec are off, and each recording `pullRecording` takes is deleted from the radio.
  */
 export async function setAudioFeed(scanner: Scanner, on: boolean): Promise<void> {
-  const f = feedFields(await ask(scanner, ["AUF", "STS", on ? "ON" : "OFF"]));
+  // STS ON can take several seconds to answer (measured 2026-10-06)
+  const f = feedFields(await scanner.connection.requestTab(["AUF", "STS", on ? "ON" : "OFF"], { onTimeout: "abandon", timeout: 15_000 }));
   if (f[0] !== "STS" || f[1] !== "OK") throw new CommandRefused("AUF", f[1] === "NG" ? "NG" : "ERR", undefined, `STS ${on ? "ON" : "OFF"} answered ${f.join(" ") || "nothing"}${on ? "; the radio must be scanning, not in a menu" : ""}`);
 }
 
@@ -417,18 +418,65 @@ export async function setAudioFeed(scanner: Scanner, on: boolean): Promise<void>
  * closes it, and the radio deletes it. A transfer left open (INFO answers NG or ERR with the feed on) is
  * cleared with STS OFF then ON; with the feed off the pull is refused. Each exchange is its own request, so other commands go between blocks.
  */
-export async function pullRecording(scanner: Scanner, options: { retries?: number } = {}): Promise<Recording | null> {
-  const retries = options.retries ?? 3;
+/** What INFO says of the next recording, waiting on the radio. */
+export interface RecordingInfo {
+  name: string;
+  size: number;
+  /** As the radio writes it: MM/dd/yyyy HH:mm:ss, by the radio's clock. */
+  date: string;
+}
+
+/**
+ * INFO for the next recording, opening its transfer. A transfer left open (INFO answers NG or ERR with
+ * the feed on; also after any INFO not followed through) is cleared with STS OFF then ON.
+ */
+async function nextInfo(scanner: Scanner): Promise<string[]> {
   await quietMoment(scanner);
   let info = feedFields(await ask(scanner, ["AUF", "INFO"]));
   if (info[0] === "INFO" && (info[1] === "NG" || info[1] === "ERR")) {
     // NG while the feed is off; otherwise a transfer was left open
     if ((await audioFeedState(scanner)) === false) throw new CommandRefused("AUF", "NG", undefined, "the audio feed is off: turn it on first (AUF STS ON)");
-    await setAudioFeed(scanner, false);
-    await setAudioFeed(scanner, true);
+    await resetFeed(scanner);
     info = feedFields(await ask(scanner, ["AUF", "INFO"]));
   }
   if (info[0] !== "INFO" || info[1] === "NG" || info[1] === "ERR") throw new ProtocolError(`AUF INFO answered ${info.join(" ") || "nothing"}`);
+  return info;
+}
+
+const resetFeed = async (scanner: Scanner) => {
+  await setAudioFeed(scanner, false);
+  await setAudioFeed(scanner, true);
+};
+
+const infoOf = (info: string[]): RecordingInfo => ({ name: info[1] ?? "", size: Number(info[2] ?? 0), date: info[3] ?? "" });
+
+/**
+ * The next recording's name, size and time, without taking it, or null when none is waiting. The radio
+ * hands recordings out oldest first (measured on an SDS100 1.23.15, 2026-10-06), so this is the oldest
+ * one it holds. INFO opens a transfer, so the feed is turned off and on again after it: a second INFO
+ * names the same file.
+ */
+export async function peekRecording(scanner: Scanner): Promise<RecordingInfo | null> {
+  const info = await nextInfo(scanner);
+  if (!info[1]) return null;
+  await resetFeed(scanner);
+  return infoOf(info);
+}
+
+/**
+ * Drops the next recording without sending it (INFO, then INFO CAN, which gets no reply), or null when
+ * none is waiting. Measured on an SDS100 1.23.15 (2026-10-06): the next INFO names the file after it.
+ */
+export async function skipRecording(scanner: Scanner): Promise<RecordingInfo | null> {
+  const info = await nextInfo(scanner);
+  if (!info[1]) return null;
+  await scanner.connection.requestTab(["AUF", "INFO", "CAN"], { response: false });
+  return infoOf(info);
+}
+
+export async function pullRecording(scanner: Scanner, options: { retries?: number } = {}): Promise<Recording | null> {
+  const retries = options.retries ?? 3;
+  const info = await nextInfo(scanner);
   if (!info[1]) return null;
   // A fast status push tears into the 4 KB DATA replies (measured 2026-10-06: hundreds of torn lines a
   // minute at PSI,100). Once a second still tells quietMoment when a transmission starts.
