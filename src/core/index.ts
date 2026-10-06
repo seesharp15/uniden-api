@@ -51,3 +51,5 @@ export type { Api, ApiOptions, Method, Route, RouteContext, RouteEffect, ToggleJ
 export { createApi, frameText, frameToJson, toApiError } from "./http/api.js";
 export type { OpenApiOptions } from "./http/openapi.js";
 export { openApiDocument } from "./http/openapi.js";
+export type { CardEntry, CardFile } from "./card.js";
+export { cardChecksum, enterProgramMode, leaveProgramMode, listCardFolder, readCardFile, writeCardFile } from "./card.js";

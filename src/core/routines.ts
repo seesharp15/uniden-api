@@ -380,6 +380,16 @@ export interface Recording {
   wav: Uint8Array;
 }
 
+/**
+ * Waits while the radio hears a transmission (the pushed status says Mute="Unmute"): a command then makes
+ * it beep, and the beep ends up in the recording (the owner, 2026-10-05). With no push running there is
+ * nothing to go by, and no wait.
+ */
+async function quietMoment(scanner: Scanner, mostMs = 120_000): Promise<void> {
+  const until = Date.now() + mostMs;
+  while (Date.now() < until && scanner.pushedSnapshot()?.properties.Mute === "Unmute") await new Promise((r) => setTimeout(r, 100));
+}
+
 // A radio that does not answer an AUF request is let go (its late reply is dropped), not taken for a lost link
 const ask = (scanner: Scanner, fields: string[]) => scanner.connection.requestTab(fields, { onTimeout: "abandon" });
 
@@ -410,6 +420,7 @@ export async function setAudioFeed(scanner: Scanner, on: boolean): Promise<void>
 export async function pullRecording(scanner: Scanner, options: { retries?: number } = {}): Promise<Recording | null> {
   const conn = scanner.connection;
   const retries = options.retries ?? 3;
+  await quietMoment(scanner);
   let info = feedFields(await ask(scanner, ["AUF", "INFO"]));
   if (info[0] === "INFO" && (info[1] === "NG" || info[1] === "ERR")) {
     // NG while the feed is off; otherwise a transfer was left open
@@ -454,6 +465,7 @@ export async function pullRecording(scanner: Scanner, options: { retries?: numbe
     for (let i = 0; i < block.length; i++) block[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
     chunks.push(block);
     expected = (Number(fields[1]) % 255) + 1;
+    await quietMoment(scanner);
     reply = await ask(scanner, ["AUF", "DATA", "ACK"]);
   }
 }

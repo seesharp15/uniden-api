@@ -102,4 +102,19 @@ describe("the audio feed (AUF)", () => {
     expect(await api.call("PUT", "/v1/audio-feed", { on: false })).toEqual({ on: false });
     await expect(api.call("POST", "/v1/audio-feed/next")).rejects.toThrow(/feed is off/);
   });
+
+  it("sends nothing while the radio hears a transmission (a command then beeps into the recording)", async () => {
+    const { port, scanner } = await radio();
+    await setAudioFeed(scanner, true);
+    await scanner.push(100);
+    const status = (mute: string) => port.emit(`PSI,<XML>,\r<ScannerInfo Mode="Trunk Scan" V_Screen="trunk_scan"><Property Mute="${mute}" VOL="5"/></ScannerInfo>\r`);
+    await status("Unmute");
+    await new Promise((r) => setTimeout(r, 20));
+    const before = port.written.length;
+    const pulling = pullRecording(scanner);
+    await new Promise((r) => setTimeout(r, 300));
+    expect(port.written.slice(before).filter((l) => l.startsWith("AUF"))).toEqual([]);
+    await status("Mute");
+    expect((await pulling)?.name).toBe("2026-10-05_21-51-47.wav");
+  });
 });

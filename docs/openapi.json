@@ -2728,6 +2728,262 @@
         }
       }
     },
+    "/v1/card/program-mode": {
+      "post": {
+        "tags": [
+          "Card"
+        ],
+        "summary": "Stops the status push and enters program mode (PRG), where the card's files can be read and written. Only MSM leaves it, with a reboot.",
+        "operationId": "post_v1_card_program-mode",
+        "x-effect": "hazardous",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/card/folder": {
+      "get": {
+        "tags": [
+          "Card"
+        ],
+        "summary": "DIR in program mode: a folder's files and folders.",
+        "operationId": "get_v1_card_folder",
+        "x-effect": "read-only",
+        "parameters": [
+          {
+            "name": "path",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "e.g. /BCDx36HP/favorites_lists"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/card/file": {
+      "get": {
+        "tags": [
+          "Card"
+        ],
+        "summary": "FPR and FRX in program mode: one file, base64, with the radio's checksum checked.",
+        "operationId": "get_v1_card_file",
+        "x-effect": "read-only",
+        "parameters": [
+          {
+            "name": "path",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "the file"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Card"
+        ],
+        "summary": "FTX in program mode: writes (or replaces) one file, in paced pieces, checked against the radio's checksum.",
+        "operationId": "put_v1_card_file",
+        "x-effect": "destructive",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "description": "the file"
+                  },
+                  "data_base64": {
+                    "description": "its bytes"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/card/leave": {
+      "post": {
+        "tags": [
+          "Card"
+        ],
+        "summary": "MSM,<seconds>: the radio saves its state, shows Mass Storage and reboots back to Serial mode by itself; the port drops meanwhile.",
+        "operationId": "post_v1_card_leave",
+        "x-effect": "hazardous",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "seconds": {
+                    "description": "default 1"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/waterfall/push": {
       "post": {
         "tags": [

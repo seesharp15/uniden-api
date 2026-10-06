@@ -180,6 +180,37 @@ export class Connection {
     return run;
   }
 
+  /** The next `length` bytes are one raw frame named `command` (FRX); see FrameDecoder.expectRaw. */
+  expectRaw(command: string, length: number): void {
+    this.decoder.expectRaw(command, length);
+  }
+
+  /** Frames named here that arrive with nothing waiting are kept for `receive`, not passed on as unsolicited. */
+  private held: { expected: readonly string[]; frames: Frame[] } | null = null;
+
+  /**
+   * From now on, a frame named `expect` that arrives before `receive` waits for it is kept for it: the SUM
+   * after a file can come in the same read as the file's last bytes. Inside a transaction.
+   */
+  holdFor(expect: string | string[]): void {
+    this.held = { expected: Array.isArray(expect) ? expect : [expect], frames: [] };
+  }
+
+  /** Waits for a frame named `expect` without sending anything (the SUM after a file). Inside a transaction. */
+  async receive(expect: string | string[], options: RequestOptions = {}): Promise<Frame> {
+    const names = Array.isArray(expect) ? expect : [expect];
+    const early = this.held?.frames.find((f) => names.includes(f.command));
+    this.held = null;
+    if (early) return early;
+    return this.exchange(names[0] as string, new Uint8Array(0), { ...options, expect }) as Promise<Frame>;
+  }
+
+  /** Writes bytes as they are, with no terminator and no reply awaited (FTX's file). Inside a transaction. */
+  async writeRaw(bytes: Uint8Array): Promise<void> {
+    this.check();
+    await this.write(bytes);
+  }
+
   /** Sends one command and returns its reply. Serialized with every other request. */
   request(command: string, parameters: readonly (string | number)[] = [], options: RequestOptions = {}): Promise<Frame | null> {
     return this.transaction(() => this.send(command, parameters, options));
@@ -274,6 +305,7 @@ export class Connection {
   }
 
   private async write(payload: Uint8Array): Promise<void> {
+    if (!payload.length) return;
     try {
       await this.writer?.write(payload);
     } catch (e) {
@@ -326,6 +358,8 @@ export class Connection {
         }
         pending.settled = true;
         pending.resolve(frame);
+      } else if (this.held?.expected.includes(frame.command)) {
+        this.held.frames.push(frame);
       } else {
         for (const l of this.frameListeners) l(frame);
       }

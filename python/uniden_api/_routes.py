@@ -64,6 +64,11 @@ ROUTES: tuple[tuple[str, str, str, str], ...] = (
     ("get_v1_audio-feed", "GET", "/v1/audio-feed", "read-only"),
     ("put_v1_audio-feed", "PUT", "/v1/audio-feed", "setting"),
     ("post_v1_audio-feed_next", "POST", "/v1/audio-feed/next", "destructive"),
+    ("post_v1_card_program-mode", "POST", "/v1/card/program-mode", "hazardous"),
+    ("get_v1_card_folder", "GET", "/v1/card/folder", "read-only"),
+    ("get_v1_card_file", "GET", "/v1/card/file", "read-only"),
+    ("put_v1_card_file", "PUT", "/v1/card/file", "destructive"),
+    ("post_v1_card_leave", "POST", "/v1/card/leave", "hazardous"),
     ("post_v1_waterfall_push", "POST", "/v1/waterfall/push", "reversible"),
     ("post_v1_waterfall_read", "POST", "/v1/waterfall/read", "read-only"),
     ("post_v1_waterfall_binary", "POST", "/v1/waterfall/binary", "read-only"),
@@ -589,6 +594,54 @@ class Routes:
         POST /v1/audio-feed/next (Streams). Effect: destructive.
         """
         return self.request("POST", "/v1/audio-feed/next")
+
+    def post_v1_card_program_mode(self) -> Any:
+        """Stops the status push and enters program mode (PRG), where the card's files can be read and written. Only MSM leaves it, with a reboot.
+
+        POST /v1/card/program-mode (Card). Effect: hazardous.
+        """
+        return self.request("POST", "/v1/card/program-mode")
+
+    def get_v1_card_folder(self, *, path: Any | None = None) -> Any:
+        """DIR in program mode: a folder's files and folders.
+
+        GET /v1/card/folder (Card). Effect: read-only.
+
+        Args:
+            path: (query) e.g. /BCDx36HP/favorites_lists
+        """
+        return self.request("GET", "/v1/card/folder", query=_fields({"path": path}))
+
+    def get_v1_card_file(self, *, path: Any | None = None) -> Any:
+        """FPR and FRX in program mode: one file, base64, with the radio's checksum checked.
+
+        GET /v1/card/file (Card). Effect: read-only.
+
+        Args:
+            path: (query) the file
+        """
+        return self.request("GET", "/v1/card/file", query=_fields({"path": path}))
+
+    def put_v1_card_file(self, *, path: Any | None = None, data_base64: Any | None = None) -> Any:
+        """FTX in program mode: writes (or replaces) one file, in paced pieces, checked against the radio's checksum.
+
+        PUT /v1/card/file (Card). Effect: destructive.
+
+        Args:
+            path: (body) the file
+            data_base64: (body) its bytes
+        """
+        return self.request("PUT", "/v1/card/file", body=_fields({"path": path, "data_base64": data_base64}))
+
+    def post_v1_card_leave(self, *, seconds: Any | None = None) -> Any:
+        """MSM,<seconds>: the radio saves its state, shows Mass Storage and reboots back to Serial mode by itself; the port drops meanwhile.
+
+        POST /v1/card/leave (Card). Effect: hazardous.
+
+        Args:
+            seconds: (body) default 1
+        """
+        return self.request("POST", "/v1/card/leave", body=_fields({"seconds": seconds}))
 
     def post_v1_waterfall_push(self, *, on_off: str | None = None, fft_type: str | int | None = None) -> Any:
         """PWF.

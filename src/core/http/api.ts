@@ -11,6 +11,7 @@
 import { AnalysisSessions, AnalysisState, MemorySessionStore, type SessionStore } from "../analysis.js";
 import { CommandTimeout, CommandRefused, APIError, ArgumentError, PortError, ProtocolError } from "../errors.js";
 import { FrameError, decodeLatin1, isErrorFrame, type Frame } from "../framing.js";
+import { enterProgramMode, leaveProgramMode, listCardFolder, readCardFile, writeCardFile } from "../card.js";
 import { applyHold, audioFeedState, monitorLists, pullRecording, resumeScan, setAudioFeed, setListMonitor, type HoldKind, type MonitorOutcome, type Recording } from "../routines.js";
 import type { Scanner } from "../scanner.js";
 import type { Snapshot } from "../snapshot.js";
@@ -411,6 +412,26 @@ export function createApi(scanner: Scanner, options: ApiOptions = {}): Api {
         return { recording: r ? { name: r.name, size: r.size, date: r.date, wav_base64: base64(r.wav) } : null };
       },
     },
+    { method: "POST", path: "/v1/card/program-mode", tag: "Card", summary: "Stops the status push and enters program mode (PRG), where the card's files can be read and written. Only MSM leaves it, with a reboot.", effect: "hazardous", handler: async () => (await enterProgramMode(scanner), { program_mode: true }) },
+    { method: "GET", path: "/v1/card/folder", tag: "Card", summary: "DIR in program mode: a folder's files and folders.", effect: "read-only", queryParams: { path: "e.g. /BCDx36HP/favorites_lists" }, handler: async ({ query }) => (await listCardFolder(scanner, str(query.get("path"), "path"))).map((e) => ({ name: e.name, is_dir: e.isDir, date: e.date, size: e.size })) },
+    {
+      method: "GET", path: "/v1/card/file", tag: "Card", summary: "FPR and FRX in program mode: one file, base64, with the radio's checksum checked.", effect: "read-only", queryParams: { path: "the file" },
+      handler: async ({ query }) => {
+        const path = str(query.get("path"), "path");
+        const f = await readCardFile(scanner, path);
+        return { path, size: f.data.length, data_base64: base64(f.data), sum: f.sum, sum_ok: f.sumOk };
+      },
+    },
+    {
+      method: "PUT", path: "/v1/card/file", tag: "Card", summary: "FTX in program mode: writes (or replaces) one file, in paced pieces, checked against the radio's checksum.", effect: "destructive", body: { path: "the file", data_base64: "its bytes" },
+      handler: async ({ body }) => {
+        const path = str(body.path, "path");
+        const bytes = Uint8Array.from(atob(str(body.data_base64, "data_base64")), (c) => c.charCodeAt(0));
+        const r = await writeCardFile(scanner, path, bytes);
+        return { path, size: bytes.length, sum: r.sum };
+      },
+    },
+    { method: "POST", path: "/v1/card/leave", tag: "Card", summary: "MSM,<seconds>: the radio saves its state, shows Mass Storage and reboots back to Serial mode by itself; the port drops meanwhile.", effect: "hazardous", body: { seconds: "default 1" }, handler: async ({ body }) => (await leaveProgramMode(scanner, body.seconds === undefined ? 1 : num(body.seconds, "seconds")), { sent: true }) },
     { method: "POST", path: "/v1/waterfall/push", tag: "Streams", summary: "PWF.", effect: "reversible", body: { on_off: "ON or OFF", fft_type: "default 1" }, handler: async ({ body }) => { await scanner.configureWaterfallPush(str(body.on_off, "on_off"), (body.fft_type as string | number | undefined) ?? 1); return { sent: true, acknowledged: false }; } },
     { method: "POST", path: "/v1/waterfall/read", tag: "Streams", summary: "GWF: one 240-value frame.", effect: "read-only", body: { on_off: "ON", fft_type: "1" }, handler: async ({ body }) => frameToJson(await scanner.waterfall(str(body.on_off, "on_off", "ON"), (body.fft_type as string | number | undefined) ?? 1)) },
     { method: "POST", path: "/v1/waterfall/binary", tag: "Streams", summary: "GW2: a binary frame read by length.", effect: "read-only", body: { parameters: "default [1, ON]", payload_bytes: "default 240" }, handler: async ({ body }) => frameToJson(await scanner.waterfallBinary((body.parameters as (string | number)[] | undefined) ?? [1, "ON"], body.payload_bytes ? { payloadBytes: num(body.payload_bytes, "payload_bytes") } : {})) },

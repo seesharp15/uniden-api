@@ -178,6 +178,8 @@ export interface DecodeResult {
 export class FrameDecoder {
   private buffer = new Uint8Array(0);
   private readonly binary = new Map<string, number>();
+  /** The next `length` bytes are one raw payload (FRX: a card file, with no header). */
+  private raw: { command: string; length: number } | null = null;
   private xmlHeader: { command: string; raw: Uint8Array } | null = null;
   private readonly maxFrameBytes: number;
 
@@ -199,10 +201,21 @@ export class FrameDecoder {
     }
   }
 
+  /**
+   * Takes the next `length` bytes, whatever they hold, as one frame named `command` (kind binary).
+   * FRX sends a file's bytes with no header and the file's own CR and LF inside, so it cannot be read
+   * by line; the SUM=XXXX line after it is read as a frame named SUM.
+   */
+  expectRaw(command: string, length: number): void {
+    if (!Number.isInteger(length) || length < 0 || length > this.maxFrameBytes) throw new ArgumentError(command, "invalid raw payload length");
+    this.raw = { command, length };
+  }
+
   /** Drops everything held back (after a reconnect). */
   reset(): void {
     this.buffer = new Uint8Array(0);
     this.xmlHeader = null;
+    this.raw = null;
   }
 
   feed(chunk: Uint8Array): DecodeResult {
@@ -244,6 +257,13 @@ export class FrameDecoder {
         }
         continue;
       }
+      if (this.raw) {
+        if (this.buffer.length < this.raw.length) break;
+        const payload = this.consume(this.raw.length);
+        frames.push({ command: this.raw.command, fields: [], raw: payload, kind: "binary", binary: payload });
+        this.raw = null;
+        continue;
+      }
       if (!this.buffer.length) break;
       const first = this.buffer[0];
       if (first === CR || first === LF) {
@@ -260,6 +280,11 @@ export class FrameDecoder {
       if (end < 0) break;
       const raw = this.consume(end + 1);
       const line = decodeLatin1(raw.subarray(0, end));
+      // the checksum line after a file sent or received (FRX, FTX): SUM=XXXX
+      if (/^SUM=[0-9A-Fa-f]+$/.test(line)) {
+        frames.push({ command: "SUM", fields: [line.slice(4)], raw, kind: "text" });
+        continue;
+      }
       let fields = line.split(",");
       let ident = fields[0] as string;
       let kind: FrameKind = "text";
