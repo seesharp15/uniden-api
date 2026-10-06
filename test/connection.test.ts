@@ -173,12 +173,13 @@ describe("Connection", () => {
     expect(port.written).toEqual(["PRG"]);
   });
 
-  it("a fragment is counted but fails no request: the reply after it is still taken", async () => {
+  it("a fragment is counted apart and fails no request: the reply after it is still taken", async () => {
     const { conn } = await connect((line) => (line === "MDL" ? "??junk\rMDL,SDS100\r" : "VER,1\r"));
     expect((await conn.request("MDL"))?.fields).toEqual(["SDS100"]);
-    expect(conn.frameErrors).toBe(1);
-    expect(conn.lastFrameError).toBeInstanceOf(FrameError);
-    expect(conn.lastFrameError?.message).toMatch(/invalid reply identifier/);
+    expect(conn.frameErrors).toBe(0);
+    expect(conn.fragments).toBe(1);
+    expect(conn.lastFragment).toBeInstanceOf(FrameError);
+    expect(conn.lastFragment?.message).toMatch(/invalid reply identifier/);
     expect(conn.connected).toBe(true);
     expect((await conn.request("VER"))?.fields).toEqual(["1"]);
   });

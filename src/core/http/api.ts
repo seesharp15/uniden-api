@@ -260,7 +260,7 @@ export function createApi(scanner: Scanner, options: ApiOptions = {}): Api {
     },
     {
       method: "GET", path: "/v1/status", tag: "Status", summary: "One GSI reading with the folded scan state.", effect: "read-only",
-      handler: async () => ({ ...(await withState()), frame_errors: conn.frameErrors, last_frame_error: conn.lastFrameError?.message ?? null }),
+      handler: async () => ({ ...(await withState()), frame_errors: conn.frameErrors, last_frame_error: conn.lastFrameError?.message ?? null, fragments: conn.fragments, last_fragment: conn.lastFragment?.message ?? null }),
     },
     {
       method: "PUT", path: "/v1/push", tag: "Status", summary: "Has the radio push its state every interval_ms (PSI); 0 stops. While pushes arrive, /v1/status answers from the newest one.", effect: "reversible", body: { interval_ms: "integer, 0 to 60000" },
