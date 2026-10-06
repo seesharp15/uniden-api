@@ -158,7 +158,9 @@ describe("the audio feed's queue", () => {
     expect(await peekRecording(scanner)).toEqual({ name: "2026-10-06_13-15-57.wav", size: 19000, date: "10/06/2026 13:15:58" });
     // a peek leaves no transfer open: the same file again
     expect((await peekRecording(scanner))?.name).toBe("2026-10-06_13-15-57.wav");
-    expect((await skipRecording(scanner))?.name).toBe("2026-10-06_13-15-57.wav");
+    // only what is older than a time: the 13:15:57 call, not the 13:16:51 one after it
+    expect((await skipRecording(scanner, { before: "20261006131600" }))?.name).toBe("2026-10-06_13-15-57.wav");
+    expect(await skipRecording(scanner, { before: "20261006131600" })).toBeNull();
     expect(files.length).toBe(1);
     expect((await peekRecording(scanner))?.name).toBe("2026-10-06_13-16-51.wav");
     expect((await skipRecording(scanner))?.name).toBe("2026-10-06_13-16-51.wav");

@@ -465,14 +465,22 @@ export async function peekRecording(scanner: Scanner): Promise<RecordingInfo | n
 
 /**
  * Drops the next recording without sending it (INFO, then INFO CAN, which gets no reply), or null when
- * none is waiting. Measured on an SDS100 1.23.15 (2026-10-06): the next INFO names the file after it.
+ * none is waiting, or, with `before`, when the next one is not older than that. Measured on an SDS100 1.23.15 (2026-10-06): the next INFO names the file after it.
  */
-export async function skipRecording(scanner: Scanner): Promise<RecordingInfo | null> {
+export async function skipRecording(scanner: Scanner, options: { before?: string } = {}): Promise<RecordingInfo | null> {
   const info = await nextInfo(scanner);
   if (!info[1]) return null;
+  // only one from before then (yyyyMMddHHmmss by the radio's clock): a newer one is left, its transfer closed
+  if (options.before && !(startedAt(info[1]) < options.before)) {
+    await resetFeed(scanner);
+    return null;
+  }
   await scanner.connection.requestTab(["AUF", "INFO", "CAN"], { response: false });
   return infoOf(info);
 }
+
+/** When a recording started, from the radio's name for it (2026-10-05_21-51-47.wav), as yyyyMMddHHmmss; "" when the name says nothing. */
+export const startedAt = (name: string): string => /^(\d{4})-(\d{2})-(\d{2})_(\d{2})-(\d{2})-(\d{2})/.exec(name)?.slice(1).join("") ?? "";
 
 export async function pullRecording(scanner: Scanner, options: { retries?: number } = {}): Promise<Recording | null> {
   const retries = options.retries ?? 3;
