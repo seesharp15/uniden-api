@@ -145,7 +145,7 @@ sdsctl's working sequence on the SDS200 is: read `GST`, send `PWF,1,ON`, then `G
 
 | Stream | Owner's SDS100 1.23.15 | Other radios | Documents only |
 |---|---|---|---|
-| `PSI` | not exercised | ◔ SDS150 interval and rate; SDS100 and SDS200 1.26.01 three-minute stall | grammar undefined |
+| `PSI` | ● `PSI,n` every n ms down to `PSI,1`, `PSI,0` stops, second field ignored, `GSI` intact meanwhile (2026-10-05) | ◔ SDS150 interval and rate; SDS100 and SDS200 1.26.01 three-minute stall | grammar undefined |
 | `ALV`, `KAL` | ● `ALV` OK to anything | ◔ `KAL` silent on SDS150, `ERR` on SDS200E | `KAL` no response |
 | `AST` Current Activity, System Status, LCN Finder | ● rate, no frames, refusal | | ◐ |
 | `AST` LCN Monitor, Activity Log | not exercised | | ◐ |
