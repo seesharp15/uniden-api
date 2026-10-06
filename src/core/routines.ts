@@ -380,11 +380,14 @@ export interface Recording {
   wav: Uint8Array;
 }
 
+// A radio that does not answer an AUF request is let go (its late reply is dropped), not taken for a lost link
+const ask = (scanner: Scanner, fields: string[]) => scanner.connection.requestTab(fields, { onTimeout: "abandon" });
+
 const feedFields = (frame: { command: string; fields: string[] } | null): string[] => (frame?.command === "AUF" ? frame.fields.slice(0, -1) : []);
 
 /** The audio feed (AUF STS): on, off, or null when the radio does not say. */
 export async function audioFeedState(scanner: Scanner): Promise<boolean | null> {
-  const f = feedFields(await scanner.connection.requestTab(["AUF", "STS"]));
+  const f = feedFields(await ask(scanner, ["AUF", "STS"]));
   return f[0] === "STS" && (f[1] === "ON" || f[1] === "OFF") ? f[1] === "ON" : null;
 }
 
@@ -393,7 +396,7 @@ export async function audioFeedState(scanner: Scanner): Promise<boolean | null> 
  * Rec are off, and each recording `pullRecording` takes is deleted from the radio.
  */
 export async function setAudioFeed(scanner: Scanner, on: boolean): Promise<void> {
-  const f = feedFields(await scanner.connection.requestTab(["AUF", "STS", on ? "ON" : "OFF"]));
+  const f = feedFields(await ask(scanner, ["AUF", "STS", on ? "ON" : "OFF"]));
   if (f[0] !== "STS" || f[1] !== "OK") throw new CommandRefused("AUF", f[1] === "NG" ? "NG" : "ERR", undefined, `STS ${on ? "ON" : "OFF"} answered ${f.join(" ") || "nothing"}${on ? "; the radio must be scanning, not in a menu" : ""}`);
 }
 
@@ -407,13 +410,13 @@ export async function setAudioFeed(scanner: Scanner, on: boolean): Promise<void>
 export async function pullRecording(scanner: Scanner, options: { retries?: number } = {}): Promise<Recording | null> {
   const conn = scanner.connection;
   const retries = options.retries ?? 3;
-  let info = feedFields(await conn.requestTab(["AUF", "INFO"]));
+  let info = feedFields(await ask(scanner, ["AUF", "INFO"]));
   if (info[0] === "INFO" && (info[1] === "NG" || info[1] === "ERR")) {
     // NG while the feed is off; otherwise a transfer was left open
     if ((await audioFeedState(scanner)) === false) throw new CommandRefused("AUF", "NG", undefined, "the audio feed is off: turn it on first (AUF STS ON)");
     await setAudioFeed(scanner, false);
     await setAudioFeed(scanner, true);
-    info = feedFields(await conn.requestTab(["AUF", "INFO"]));
+    info = feedFields(await ask(scanner, ["AUF", "INFO"]));
   }
   if (info[0] !== "INFO" || info[1] === "NG" || info[1] === "ERR") throw new ProtocolError(`AUF INFO answered ${info.join(" ") || "nothing"}`);
   if (!info[1]) return null;
@@ -421,7 +424,7 @@ export async function pullRecording(scanner: Scanner, options: { retries?: numbe
   await conn.requestTab(["AUF", "INFO", "ACK"], { response: false });
   const chunks: Uint8Array[] = [];
   let expected = 1;
-  let reply = await conn.requestTab(["AUF", "DATA"]);
+  let reply = await ask(scanner, ["AUF", "DATA"]);
   for (;;) {
     let fields = feedFields(reply);
     for (let attempt = 0; ; attempt++) {
@@ -438,11 +441,11 @@ export async function pullRecording(scanner: Scanner, options: { retries?: numbe
       const good = reply?.checksumOk !== false && fields[0] === "DATA" && fields.length === 3 && /^\d+$/.test(fields[1] ?? "") && /^(?:[0-9A-Fa-f]{2})*$/.test(fields[2] ?? "");
       if (good) break;
       if (attempt >= retries) {
-        await conn.requestTab(["AUF", "DATA", "CAN"]).catch(() => null);
+        await ask(scanner, ["AUF", "DATA", "CAN"]).catch(() => null);
         throw new ProtocolError(`AUF DATA block ${expected} could not be read: ${fields.slice(0, 2).join(" ") || "no reply"}`);
       }
       // a garbled block is asked for again (HP1 V2.05: NAK <block>)
-      reply = await conn.requestTab(["AUF", "DATA", "NAK", String(expected)]);
+      reply = await ask(scanner, ["AUF", "DATA", "NAK", String(expected)]);
       fields = feedFields(reply);
     }
     const hex = fields[2] as string;
@@ -450,6 +453,6 @@ export async function pullRecording(scanner: Scanner, options: { retries?: numbe
     for (let i = 0; i < block.length; i++) block[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
     chunks.push(block);
     expected = (Number(fields[1]) % 255) + 1;
-    reply = await conn.requestTab(["AUF", "DATA", "ACK"]);
+    reply = await ask(scanner, ["AUF", "DATA", "ACK"]);
   }
 }
