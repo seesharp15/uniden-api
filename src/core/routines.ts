@@ -418,7 +418,6 @@ export async function setAudioFeed(scanner: Scanner, on: boolean): Promise<void>
  * cleared with STS OFF then ON; with the feed off the pull is refused. Each exchange is its own request, so other commands go between blocks.
  */
 export async function pullRecording(scanner: Scanner, options: { retries?: number } = {}): Promise<Recording | null> {
-  const conn = scanner.connection;
   const retries = options.retries ?? 3;
   await quietMoment(scanner);
   let info = feedFields(await ask(scanner, ["AUF", "INFO"]));
@@ -431,6 +430,24 @@ export async function pullRecording(scanner: Scanner, options: { retries?: numbe
   }
   if (info[0] !== "INFO" || info[1] === "NG" || info[1] === "ERR") throw new ProtocolError(`AUF INFO answered ${info.join(" ") || "nothing"}`);
   if (!info[1]) return null;
+  // A fast status push tears into the 4 KB DATA replies (measured 2026-10-06: hundreds of torn lines a
+  // minute at PSI,100). Once a second still tells quietMoment when a transmission starts.
+  const pushWas = scanner.pushing;
+  const slowed = pushWas > 0 && pushWas < PULL_PUSH_MS;
+  if (slowed) await scanner.push(PULL_PUSH_MS);
+  try {
+    return await transfer(scanner, info, retries);
+  } finally {
+    // put back unless someone set another interval meanwhile
+    if (slowed && scanner.pushing === PULL_PUSH_MS) await scanner.push(pushWas).catch(() => undefined);
+  }
+}
+
+/** The status push's interval while a recording comes through the audio feed. */
+const PULL_PUSH_MS = 1000;
+
+async function transfer(scanner: Scanner, info: string[], retries: number): Promise<Recording> {
+  const conn = scanner.connection;
   const [, name = "", sizeText = "0", date = ""] = info;
   await conn.requestTab(["AUF", "INFO", "ACK"], { response: false });
   const chunks: Uint8Array[] = [];
