@@ -80,6 +80,18 @@ describe("Scanner", () => {
     await expect(sds200.s.setLevel("SQL", 20)).rejects.toBeInstanceOf(ArgumentError);
   });
 
+  it("knows the levels of a model's variants and of the BCDx36HP, 0-15 as the SDS100's", async () => {
+    for (const model of ["BCD436HP", "BCD536HP", "SDS100E", "USDS100"]) {
+      const { port, s } = await scanner(radio(), model);
+      await s.setLevel("VOL", 15);
+      await s.setLevel("SQL", 15);
+      await expect(s.setLevel("VOL", 16)).rejects.toBeInstanceOf(ArgumentError);
+      expect(port.written).toEqual(["VOL,15", "SQL,15"]);
+    }
+    const { s } = await scanner(radio(), "SDS200E");
+    await s.setLevel("VOL", 29);
+  });
+
   it("folds a snapshot into scan state with the sentinel applied", async () => {
     const { s } = await scanner(radio());
     const state = await s.state();

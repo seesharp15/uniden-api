@@ -266,8 +266,12 @@ export class Scanner {
     const range = kind === "VOL" ? record?.ranges?.volume : record?.ranges?.squelch;
     if (range) return range;
     // Documented ranges (RC2 p.12-13) until the model records carry them.
-    if (model === "SDS200") return kind === "VOL" ? [0, 29] : [0, 19];
-    if (model === "SDS100" || model === "SDS150" || model === "SDS150GBT") return [0, 15];
+    // by family, so the variants (SDS100E, USDS100, SDS200E, SDS150GBT) are known too
+    if (/SDS200/i.test(model)) return kind === "VOL" ? [0, 29] : [0, 19];
+    if (/SDS1[05]0/i.test(model)) return [0, 15];
+    // BCD436HP/BCD536HP: VOL and SQL as the SDS100's, 0-15 (the owner, 2026-10-06; VOL,3 answered VOL,OK on
+    // 1.28.15), though X36 V1.05 lists no such command
+    if (/BCD[45]36HP/i.test(model)) return [0, 15];
     throw new ArgumentError(kind, `the ${kind} range of model ${model} is not known; send it raw with command()`);
   }
 
