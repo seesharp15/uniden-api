@@ -14,7 +14,7 @@
  *   radio's memory, so those written in program mode are lost; list files (f_NNNNNN.hpd) are kept.
  * - A status push (PSI) still running would mix its documents into a file read, so it is stopped first.
  */
-import { CommandRefused, ProtocolError } from "./errors.js";
+import { CommandRefused, CommandTimeout, ProtocolError } from "./errors.js";
 import type { Scanner } from "./scanner.js";
 
 export interface CardEntry {
@@ -46,13 +46,32 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
  * Enters program mode: the status push is stopped (and what it had queued allowed to arrive), then PRG.
  * Inside a menu PRG is refused (NG): leave the menu first.
  */
-export async function enterProgramMode(scanner: Scanner, options: { settleMs?: number } = {}): Promise<void> {
+export async function enterProgramMode(scanner: Scanner, options: { settleMs?: number; replyMs?: number; enterMs?: number } = {}): Promise<void> {
   await scanner.push(0);
   // documents already queued keep arriving for a moment after PSI,0
   await sleep(options.settleMs ?? 600);
-  // PRG, FTX and MSM are on the deny list for automated runs: these routines are the deliberate use of them
-  const reply = await scanner.connection.request("PRG", [], { timeout: 10_000, allowDenied: true });
-  if (reply?.fields[0] !== "OK") throw new ProtocolError(`PRG answered ${reply ? [reply.command, ...reply.fields].join(",") : "nothing"}`);
+  // PRG, FTX and MSM are on the deny list for automated runs: these routines are the deliberate use of them.
+  // The SDS100 often enters program mode without answering PRG for over 10 s (FINDINGS 2026-10-06), so the
+  // answer is waited for briefly, then DIR asks whether it is in: NG outside program mode, a listing inside.
+  let reply: Awaited<ReturnType<Scanner["connection"]["request"]>> | null = null;
+  try {
+    reply = await scanner.connection.request("PRG", [], { timeout: options.replyMs ?? 2_000, allowDenied: true, onTimeout: "abandon" });
+  } catch (error) {
+    if (!(error instanceof CommandTimeout)) throw error;
+  }
+  if (reply) {
+    if (reply.fields[0] !== "OK") throw new ProtocolError(`PRG answered ${[reply.command, ...reply.fields].join(",")}`);
+    return;
+  }
+  for (const until = Date.now() + (options.enterMs ?? 20_000); Date.now() < until; await sleep(750)) {
+    try {
+      await listCardFolder(scanner, "/BCDx36HP");
+      return;
+    } catch {
+      // not in program mode yet (DIR answered NG), or no answer
+    }
+  }
+  throw new ProtocolError("PRG answered nothing, and the radio never came into program mode");
 }
 
 /** DIR,<path> in program mode: the folder's files and folders, in the radio's order. */

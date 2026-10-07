@@ -14,7 +14,7 @@ const enc = (s: string) => Uint8Array.from(s, (c) => c.charCodeAt(0));
  * A radio with a card, as measured: program mode gates the file commands, FRX sends raw bytes then SUM,
  * FTX takes a size then the bytes. It loses the end of a write that comes in one burst bigger than 8 KB.
  */
-function cardRadio(files: Record<string, Uint8Array>) {
+function cardRadio(files: Record<string, Uint8Array>, options: { silentPrg?: boolean } = {}) {
   let controller!: ReadableStreamDefaultController<Uint8Array>;
   let text = "";
   let prg = false;
@@ -33,7 +33,8 @@ function cardRadio(files: Record<string, Uint8Array>) {
     sent.push(l);
     const [name, ...f] = l.split(",");
     if (name === "PSI") return;
-    if (name === "PRG") return reply("PRG,OK\r");
+    // a radio that goes into program mode without saying so (the SDS100, often)
+    if (name === "PRG") return options.silentPrg ? undefined : reply("PRG,OK\r");
     if (name === "MSM") return reply("MSM,OK\r");
     if (!prg && ["DIR", "FPR", "FRX", "FTX"].includes(name ?? "")) return reply(`${name},NG\r`);
     if (name === "DIR") {
@@ -95,8 +96,8 @@ function cardRadio(files: Record<string, Uint8Array>) {
   return { port, files, sent };
 }
 
-async function radio(files: Record<string, Uint8Array>) {
-  const r = cardRadio(files);
+async function radio(files: Record<string, Uint8Array>, options: { silentPrg?: boolean } = {}) {
+  const r = cardRadio(files, options);
   const conn = new Connection(r.port, { timeout: 2000, classifier: classifierFrom(COMMANDS) });
   await conn.open();
   open.push(conn);
@@ -120,6 +121,16 @@ describe("the SD card over serial", () => {
     expect(file.data).toEqual(list);
     expect(file.sumOk).toBe(true);
     // the connection reads replies normally after a raw file
+    expect((await listCardFolder(scanner, "/BCDx36HP/favorites_lists")).length).toBe(2);
+  });
+
+  it("takes program mode as entered when DIR answers, though PRG never did", async () => {
+    const { scanner, sent } = await radio({ "/BCDx36HP/favorites_lists/f_000001.hpd": list }, { silentPrg: true });
+    const started = Date.now();
+    await enterProgramMode(scanner, { settleMs: 10, replyMs: 50 });
+    expect(Date.now() - started).toBeLessThan(1500);
+    expect(sent.slice(0, 3)).toEqual(["PSI,0", "PRG", "DIR,/BCDx36HP"]);
+    // and the link still works
     expect((await listCardFolder(scanner, "/BCDx36HP/favorites_lists")).length).toBe(2);
   });
 
