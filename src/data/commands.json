@@ -3206,7 +3206,8 @@
           "effect": "setting",
           "requires": [
             "scan-mode",
-            "hp-checksum-off"
+            "hp-checksum-off",
+            "replay-on"
           ],
           "notes": [
             "Get or set the audio-feeding function ON/OFF. HP-1 scan mode. While it is on, REPLAY and USER REC are disabled."
@@ -3231,7 +3232,8 @@
           "effect": "read-only",
           "requires": [
             "scan-mode",
-            "hp-checksum-off"
+            "hp-checksum-off",
+            "replay-on"
           ],
           "notes": [
             "Name, size and timestamp of the next file in INNER REC; the controller answers ACK, NAK or CAN. Works only when AUF STS is ON.",
@@ -3257,7 +3259,8 @@
           "effect": "destructive",
           "requires": [
             "scan-mode",
-            "hp-checksum-off"
+            "hp-checksum-off",
+            "replay-on"
           ],
           "notes": [
             "Sends the file in blocks; the controller answers ACK, NAK <blk> or CAN; EOT ends a file. HP-1: 4096-byte blocks; SDS100: 2048 bytes as 4096 hex characters, block 1 starting with the RIFF header.",
@@ -3305,6 +3308,17 @@
           "source": {
             "ref": "RESEARCH",
             "file": "uniden_rosettastone tools/filexfer/FINDINGS.md"
+          }
+        },
+        {
+          "date": "2026-10-07",
+          "model": "SDS100",
+          "sent": "AUF<TAB>INFO with Set Replay Duration at Off, then at 240 sec",
+          "received": "no valid INFO while Off; valid INFO replies as soon as it was back on",
+          "note": "The feed hands out the replay (inner) recordings, so with replay off there are none.",
+          "source": {
+            "ref": "OWNER",
+            "file": "RadioFreq session 2026-10-07"
           }
         }
       ],
@@ -3360,7 +3374,8 @@
         "On the SDS100 the field after the last tab is always taken as the checksum: AUF<TAB>STS<TAB>ON is a read (ON is the checksum slot) and AUF<TAB>STS<TAB>ON<TAB><sum> sets it. A frame with no checksum field answers <SUB><TAB>ERR. A wrong value (1, ACK, empty) was accepted; whether cdb,M,0 was in effect then is unknown.",
         "Sequence measured on the SDS100 (2026-10-05), as HPe-rc runs it: STS ON (STS OK); INFO (file name, size, date); INFO ACK (no reply); DATA (block 1); DATA ACK for each next block until EOT; DATA ACK after EOT.",
         "A second INFO before INFO ACK answers INFO NG. After a muddled exchange INFO answered ERR until STS OFF then STS ON, which clears it.",
-        "Each file is a RIFF WAVE whose LIST INFO chunk carries the recording's context: IART system, IGNR department, INAM channel, ISBJ favorites list, ICRD time (yyyyMMddHHmmss), ISRC NAC and slot, ITCH unit ID, IPRD BCDx36HP; then IKEY (binary) and a 2048-byte unid chunk before the audio."
+        "Each file is a RIFF WAVE whose LIST INFO chunk carries the recording's context: IART system, IGNR department, INAM channel, ISBJ favorites list, ICRD time (yyyyMMddHHmmss), ISRC NAC and slot, ITCH unit ID, IPRD BCDx36HP; then IKEY (binary) and a 2048-byte unid chunk before the audio.",
+        "Needs the radio's replay recording on: with Settings > Replay Options > Set Replay Duration at Off (a firmware update reset it so), INFO gave no valid answer and nothing was fed; set back to 240 sec, INFO answered at once (the owner, SDS100, 2026-10-07)."
       ],
       "reviewed": "2026-10-07"
     },
