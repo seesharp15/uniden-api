@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-04",
+  "generated": "2026-10-07",
   "source": "uniden_rosettastone build/data/commands (private workshop); see DATA-SCHEMA in the knowledge base",
   "count": 225,
   "commands": [
@@ -3170,6 +3170,11 @@
         "SDS150": {
           "status": "reported",
           "note": "radiocli: AUF<TAB>ERR<TAB>471"
+        },
+        "BCD436HP": {
+          "status": "measured",
+          "note": "Works as on the SDS100 (2026-10-06): STS ON answered STS OK 651; INFO names the next recording, oldest first; INFO CAN (no reply) drops it and moves to the next. In a menu STS, INFO and DATA answer NG.",
+          "firmware": "1.28.15"
         }
       },
       "forms": [
@@ -3289,6 +3294,18 @@
           "sent": "AUF<TAB>STS<TAB>ON<TAB><sum>, AUF<TAB>INFO<TAB><sum>, AUF<TAB>INFO<TAB>ACK<TAB><sum>, AUF<TAB>DATA<TAB><sum>, AUF<TAB>DATA<TAB>ACK<TAB><sum>",
           "received": "AUF<TAB>STS<TAB>OK<TAB>651; AUF<TAB>INFO<TAB>2026-10-05_21-51-47.wav<TAB>53880<TAB>10/05/2026 21:51:50<TAB>3136; none; AUF<TAB>DATA<TAB>1<TAB><4096 hex><TAB>10260; blocks 2-5 alike",
           "note": "The owner's hand console (uniden_rosettastone tools/console, capture 20261005-213203). 10260 is the byte sum 206868 modulo 65536."
+        },
+        {
+          "date": "2026-10-06",
+          "model": "BCD436HP",
+          "firmware": "1.28.15",
+          "sent": "AUF<TAB>STS<TAB>ON, AUF<TAB>INFO, AUF<TAB>INFO<TAB>CAN",
+          "received": "AUF<TAB>STS<TAB>OK<TAB>651; INFO 2026-10-06_19-58-11.wav 54200 ...; no reply to CAN, then the next file",
+          "note": "Captures 20261006-194206 to 194752. INFO CAN deletes the recording from the radio unsent.",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "uniden_rosettastone tools/filexfer/FINDINGS.md"
+          }
         }
       ],
       "sources": [
@@ -3345,7 +3362,7 @@
         "A second INFO before INFO ACK answers INFO NG. After a muddled exchange INFO answered ERR until STS OFF then STS ON, which clears it.",
         "Each file is a RIFF WAVE whose LIST INFO chunk carries the recording's context: IART system, IGNR department, INAM channel, ISBJ favorites list, ICRD time (yyyyMMddHHmmss), ISRC NAC and slot, ITCH unit ID, IPRD BCDx36HP; then IKEY (binary) and a 2048-byte unid chunk before the audio."
       ],
-      "reviewed": true
+      "reviewed": "2026-10-07"
     },
     {
       "name": "AVD",
@@ -6234,8 +6251,9 @@
           "note": "radiocli: DIR,NG, the first command seen refusing with NG rather than ERR"
         },
         "BCD436HP": {
-          "status": "documented",
-          "note": "PLAN017; marked Delete; absent from V1.05"
+          "status": "absent",
+          "note": "Answers NG (no program mode to enter), measured 2026-10-06",
+          "firmware": "1.28.15"
         },
         "BCD536HP": {
           "status": "documented",
@@ -6328,7 +6346,21 @@
         "Behind PRG, which has no working exit on the SDS but a power cycle.",
         "The scanner-manager wiki (2026) says SD file I/O is impossible in Serial mode, and its probes never send PRG; measured here 2026-10-04 that DIR, FPR and FRX read the card inside program mode."
       ],
-      "reviewed": true
+      "reviewed": "2026-10-07",
+      "measured": [
+        {
+          "date": "2026-10-06",
+          "model": "BCD436HP",
+          "firmware": "1.28.15",
+          "sent": "DIR,/  DIR,//  DIR,\\BCDx36HP  DIR,/BCDx36HP/favorites_lists",
+          "received": "NG",
+          "note": "No program mode on the x36.",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "uniden_rosettastone tools/filexfer/FINDINGS.md"
+          }
+        }
+      ]
     },
     {
       "name": "DLC",
@@ -7613,8 +7645,9 @@
           "note": "radiocli: FPR,NG"
         },
         "BCD436HP": {
-          "status": "documented",
-          "note": "PLAN017; marked Delete; absent from V1.05"
+          "status": "absent",
+          "note": "Answers NG (no program mode to enter), measured 2026-10-06",
+          "firmware": "1.28.15"
         },
         "BCD536HP": {
           "status": "documented",
@@ -7710,7 +7743,33 @@
       "notes": [
         "Pairs with FRX (read a file out) and FTX (write a file in), all behind program mode."
       ],
-      "reviewed": true
+      "reviewed": "2026-10-07",
+      "measured": [
+        {
+          "date": "2026-10-06",
+          "model": "BCD436HP",
+          "firmware": "1.28.15",
+          "sent": "FPR,/BCDx36HP/scanner.inf",
+          "received": "NG",
+          "note": "No program mode on the x36.",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "uniden_rosettastone tools/filexfer/FINDINGS.md"
+          }
+        },
+        {
+          "date": "2026-10-06",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "sent": "FPR of a file that does not exist",
+          "received": "no reply (10 s timeout)",
+          "note": "Not an error reply: list the folder first.",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "uniden_rosettastone tools/filexfer/FINDINGS.md"
+          }
+        }
+      ]
     },
     {
       "name": "FQK",
@@ -7961,8 +8020,9 @@
           "note": "radiocli: FRX,NG"
         },
         "BCD436HP": {
-          "status": "documented",
-          "note": "PLAN017; marked Delete; absent from V1.05"
+          "status": "absent",
+          "note": "Answers NG (no program mode to enter), measured 2026-10-06",
+          "firmware": "1.28.15"
         },
         "BCD536HP": {
           "status": "documented",
@@ -8055,7 +8115,7 @@
       "notes": [
         "The harmless direction of the pair; FTX is the card write."
       ],
-      "reviewed": true
+      "reviewed": "2026-10-07"
     },
     {
       "name": "FTX",
@@ -8181,7 +8241,21 @@
       "notes": [
         "Behind PRG, which has no working exit on the SDS but a power cycle."
       ],
-      "reviewed": true
+      "reviewed": "2026-10-07",
+      "measured": [
+        {
+          "date": "2026-10-06",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "sent": "FTX to a file in a folder that does not exist (/BCDx36HP/rf-ftx-test/probe.txt, two levels down, at the root, backslash and relative forms)",
+          "received": "ERR,0001",
+          "note": "FTX makes no folders: 0001 is no such folder (0002 is a full card). A control write into an existing folder in the same session wrote and read back intact.",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "uniden_rosettastone tools/filexfer/FINDINGS.md"
+          }
+        }
+      ]
     },
     {
       "name": "FWD",
@@ -14359,8 +14433,9 @@
           "note": "radiocli: MSM,OK then the port disappears and the card mounts; one-way until a power cycle"
         },
         "BCD436HP": {
-          "status": "documented",
-          "note": "added in firmware 1.15.00 as MSM,nnn (Uniden staff)"
+          "status": "measured",
+          "note": "MSM exists on 1.28.15 (the owner, 2026-10-06): MSM,nnn stays in Mass Storage for nnn seconds, then reboots to Serial",
+          "firmware": "1.28.15"
         },
         "BCD536HP": {
           "status": "documented",
@@ -14471,7 +14546,7 @@
         "Measured 2026-10-04 (owner): MSM,<seconds> reboots the radio by itself after that many seconds, so PRG, the file reads (DIR, FPR, FRX), then MSM,<seconds> read the card over serial with nobody at the radio.",
         "Measured 2026-10-04 (owner): MSM,1 is the way out of program mode: Mass Storage for a moment, then a reboot straight back to Serial mode."
       ],
-      "reviewed": true
+      "reviewed": "2026-10-07"
     },
     {
       "name": "MSN",
@@ -15750,8 +15825,9 @@
           "note": "radiocli: PRG,OK; Remote Mode screen; no working exit; power cycle leaves it clean"
         },
         "BCD436HP": {
-          "status": "reported",
-          "note": "the remote EPG exit was fixed in x36 firmware 1.10.02, so PRG/EPG existed there"
+          "status": "absent",
+          "note": "No program mode: ERR in every form (PRG, PRG,, PRG,1, PRG<TAB>, lowercase prg, RMT<TAB>PRG answers RMT<TAB>ERR<TAB>494), measured 2026-10-06",
+          "firmware": "1.28.15"
         },
         "BCD536HP": {
           "status": "reported",
@@ -15828,6 +15904,30 @@
             "ref": "RESEARCH",
             "file": "sources/sds100-observed.json"
           }
+        },
+        {
+          "date": "2026-10-06",
+          "model": "BCD436HP",
+          "firmware": "1.28.15",
+          "sent": "PRG, PRG,, PRG,1, PRG,,ON, PRG<TAB>, prg, RMT<TAB>PRG",
+          "received": "ERR (RMT<TAB>ERR<TAB>494 for the RMT form)",
+          "note": "The x36 card is reached only as Mass Storage.",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "uniden_rosettastone tools/filexfer/FINDINGS.md"
+          }
+        },
+        {
+          "date": "2026-10-06",
+          "model": "SDS100",
+          "firmware": "1.23.15",
+          "sent": "PRG",
+          "received": "no reply within 10 s, yet DIR answered right after",
+          "note": "PRG can take over 10 s while the radio does enter program mode. Check with DIR before giving up; never send MSM unless program mode is confirmed (outside it MSM switches to Mass Storage).",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "uniden_rosettastone tools/filexfer/FINDINGS.md"
+          }
         }
       ],
       "sources": [
@@ -15884,7 +15984,7 @@
         "Measured 2026-10-04: inside program mode the HomePatrol layer is refused (RMT<TAB>EPG<TAB>481 and RMT<TAB>MODEL<TAB>630 both answer RMT<TAB>ERR<TAB>494), and a bare EPG once left the radio answering nothing (MDL, GSI timed out) until it was power cycled.",
         "The scanner-manager project keeps PRG and EPG on its never-send list, so it has not seen program mode or the file commands it opens."
       ],
-      "reviewed": true
+      "reviewed": "2026-10-07"
     },
     {
       "name": "PRI",
@@ -20542,8 +20642,9 @@
           "note": "Range 0-19 [RC2 p.13]; on 1.26.01 over UDP, squelch set 2 to 3 to 2 with SQL,OK each time and confirmed by reads [SDSCTL supported-models.md]"
         },
         "BCD436HP": {
-          "status": "reported",
-          "note": "Not in X36 1.05 [X36 p.3]; the RH-536HP client sends SQL and reads the level back [RH536 Form1.cs]"
+          "status": "measured",
+          "note": "Works on 1.28.15, range 0-15 as on the SDS100 (the owner, 2026-10-06); VOL,3 then VOL read back 3",
+          "firmware": "1.28.15"
         },
         "BCD536HP": {
           "status": "reported",
@@ -20780,7 +20881,7 @@
           }
         }
       ],
-      "reviewed": true
+      "reviewed": "2026-10-07"
     },
     {
       "name": "SQV",
@@ -24096,8 +24197,9 @@
           "note": "Range 0-29 [RC2 p.12]; on 1.26.01 over UDP, volume set 0 to 1 to 0 with VOL,OK each time and confirmed by reads [SDSCTL supported-models.md]"
         },
         "BCD436HP": {
-          "status": "reported",
-          "note": "Not in X36 1.05 [X36 p.3]; Uniden's RH-536HP mkII client (for the x36 line) sends VOL and reads the level back [RH536 Form1.cs]"
+          "status": "measured",
+          "note": "Works on 1.28.15, range 0-15 as on the SDS100 (the owner, 2026-10-06); VOL,3 then VOL read back 3",
+          "firmware": "1.28.15"
         },
         "BCD536HP": {
           "status": "reported",
@@ -24319,6 +24421,18 @@
             "ref": "RESEARCH",
             "file": "sources/sds100-observed.json"
           }
+        },
+        {
+          "date": "2026-10-06",
+          "model": "BCD436HP",
+          "firmware": "1.28.15",
+          "sent": "VOL,3 then VOL",
+          "received": "VOL,OK then VOL,3",
+          "note": "",
+          "source": {
+            "ref": "RESEARCH",
+            "file": "uniden_rosettastone tools/filexfer/FINDINGS.md"
+          }
         }
       ],
       "sources": [
@@ -24428,7 +24542,7 @@
           }
         }
       ],
-      "reviewed": true
+      "reviewed": "2026-10-07"
     },
     {
       "name": "W",
