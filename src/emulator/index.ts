@@ -17,6 +17,8 @@ export type { ScreenKind, Timers, Timing } from "./radio.js";
 export { DEFAULT_TIMING, EmulatedRadio } from "./radio.js";
 export { MenuEngine } from "./menu.js";
 export { recordScenario, type RecordOptions } from "./record.js";
+export { AUF_BLOCK, MAX_RECORDINGS, SAMPLE_RATE, recordingFile, silence, type CallAudio, type CallDetails, type Recording } from "./audio.js";
+import type { CallAudio } from "./audio.js";
 export * as render from "./render.js";
 
 export const EMULATOR_MODELS = ["SDS100"] as const;
@@ -34,6 +36,11 @@ export interface EmulatorOptions {
   replyDelayMs?: number;
   menuTree?: MenuTree;
   enums?: EnumsFile;
+  /**
+   * Each call's audio, 16-bit mono PCM at 8 kHz (its length sets how long the call lasts); silence when absent
+   * or null. The radio records every call while the audio feed (AUF) is on and hands the WAVs over as an SDS100 does.
+   */
+  callAudio?: CallAudio;
 }
 
 /** The port the emulator answers on: a RadioPort whose writes are command lines and whose reads are replies. */
@@ -70,6 +77,10 @@ export class EmulatorPort implements RadioPort {
     if (this.opened) return Promise.reject(new PortError("in-use", "The emulator port is already open."));
     this.opened = true;
     this.radio.wedged = false; // reopening the port clears a wedged link, as reconnecting does
+    // PSI's pushed documents go out on this port
+    this.radio.push = (text) => {
+      this.emit(text + "\r");
+    };
     this.readableStream = new ReadableStream<Uint8Array>({
       start: (controller) => {
         this.controller = controller;
@@ -109,6 +120,8 @@ export class EmulatorPort implements RadioPort {
   close(): Promise<void> {
     if (!this.opened) return Promise.resolve();
     this.opened = false;
+    this.radio.push = null;
+    this.radio.setPush(0);
     for (const h of this.pending) this.timers.clearTimeout(h);
     this.pending = [];
     try {
@@ -145,6 +158,7 @@ export function createEmulator(options: EmulatorOptions = {}): Emulator {
   if (options.clock) radioOptions.clock = options.clock;
   if (options.timers) radioOptions.timers = options.timers;
   if (options.seed !== undefined) radioOptions.seed = options.seed;
+  if (options.callAudio) radioOptions.callAudio = options.callAudio;
   const radio = new EmulatedRadio(radioOptions);
   const portOptions: { replyDelayMs?: number; timers?: Timers } = {};
   if (options.replyDelayMs !== undefined) portOptions.replyDelayMs = options.replyDelayMs;

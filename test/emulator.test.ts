@@ -252,7 +252,7 @@ describe("the emulated SDS100, through the real library", () => {
     expect(doc).toContain('<SiteFrequency Freq=" 851.012500MHz" IFX="Off" SAS="NAC Search" SAD="NAC 3A4h" />');
     expect(doc).toContain('<Site Name="North Simulcast" Index="200" Avoid="Off" Q_Key="None" Hold="On" Mod="NFM" />');
     expect(doc).toContain('    <InfoArea1 Text="SITE HOLD" />\r    <OverWrite Text="ID Searching..." />');
-    expect(doc).toMatch(/<Property F="Off" VOL="5" SQL="5" Sig="\d" Att="Off" Rec="Off" KeyLock="Off" P25Status="\w+" Mute="Mute" Backlight="100" A_Led="Off" Dir="Up" Rssi="-?\d+" \/>/);
+    expect(doc).toMatch(/<Property F="Off" VOL="5" SQL="5" Sig="\d" Att="Off" Rec="Off" KeyLock="Off" P25Status="\w+" Mute="(?:Un)?[Mm]ute" Backlight="100" A_Led="Off" Dir="Up" Rssi="-?\d+" \/>/);
     emu.stop();
   });
 

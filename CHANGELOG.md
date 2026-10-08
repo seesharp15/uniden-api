@@ -26,4 +26,8 @@ breaking change is named under **Breaking** in its release.
   hardware-anchored vectors; the generated command specification pages.
 - Docs: ten topic pages, eight model pages, the library pages; every claim marked and sourced.
 - Python: a typed client generated from the OpenAPI document.
+- Emulator: the audio feed (AUF STS, INFO, DATA with ACK, NAK and CAN) over recordings of each call
+  made while it is on, as the SDS100 makes them (8 kHz 16-bit WAV, LIST INFO naming system, department,
+  channel and list, a unid chunk), from `callAudio` or silence; PSI pushes GSI's document every interval
+  until PSI,0; PWF answers OK; Mute is Unmute while a call is heard.
 - Not yet: the card package (in progress), the hardware conformance report, the tagged release.

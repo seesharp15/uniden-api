@@ -5,6 +5,7 @@
  */
 import type { EnumsFile, MenuTree } from "../data/types.js";
 import { MenuEngine } from "./menu.js";
+import { AudioFeed, SAMPLE_RATE, silence, type CallAudio, type CallDetails } from "./audio.js";
 import { MSI_PROMPT, MSI_TYPE_ERROR, STS_TAIL, esc, inputLines, menuLines, popupLines, renderGlt, renderGsi, renderMsiInput, renderMsiPages, renderSts, scanLines, xmlReply, type GsiContext, type Line } from "./render.js";
 import type { Scenario, ScenarioChannel, ScenarioList, ScenarioSystem } from "./scenario.js";
 
@@ -40,6 +41,8 @@ export interface RadioOptions {
   clock?: () => number;
   timers?: Timers;
   seed?: number;
+  /** Each call's audio (audio.ts); silence when absent. */
+  callAudio?: CallAudio;
 }
 
 export type ScreenKind = "scanning" | "func" | "menu" | "popup" | "hold" | "knob" | "program" | "replay" | "quick-key-nav";
@@ -110,7 +113,14 @@ export class EmulatedRadio {
    * A call on the channel at `pos`: received until `endsAt`, then held for the channel's delay until
    * `delayUntil`, then scanning resumes. Null while scanning between calls.
    */
-  call: { endsAt: number; delayUntil: number } | null = null;
+  call: { endsAt: number; delayUntil: number; startedAt?: number; details?: CallDetails; pcm?: Uint8Array | null } | null = null;
+  /** The recordings of calls, and the audio feed (AUF) that hands them over (audio.ts). */
+  readonly feed = new AudioFeed();
+  private readonly callAudio: CallAudio | undefined;
+  /** Where PSI's pushed documents go: the open port, or null while it is closed. */
+  push: ((text: string) => void) | null = null;
+  private pushMs = 0;
+  private pushHandle: unknown = null;
   private nextCallAt = 0;
   /** The level the knob steps: the soft key last pressed, for SELECT_MS or while the knob keeps turning it. */
   private selected: { level: HoldLevel; until: number } | null = null;
@@ -149,6 +159,7 @@ export class EmulatedRadio {
     this.clock = options.clock ?? (() => Date.now());
     this.timers = options.timers ?? { setTimeout: (fn, ms) => setTimeout(fn, ms), clearTimeout: (h) => { clearTimeout(h as ReturnType<typeof setTimeout>); } };
     this.random = rng(options.seed ?? 1);
+    this.callAudio = options.callAudio;
     this.menu = new MenuEngine({
       tree: options.menuTree,
       scenario: options.scenario,
@@ -351,12 +362,44 @@ export class EmulatedRadio {
     }
     const here = this.at();
     const delay = Number(here?.channel?.delay ?? "2");
-    const endsAt = now + 2000 + Math.floor(this.random() * 6000);
+    const details: CallDetails = { list: here?.list.name ?? "", system: here?.system.name ?? "", department: here?.department?.name ?? "", channel: here?.channel?.name ?? "" };
+    if (here?.channel?.frequency) details.frequency = here.channel.frequency;
+    // a call's own audio sets how long it lasts; with none it is two to eight seconds of silence
+    const pcm = this.callAudio?.(details) ?? null;
+    const randomLength = 2000 + Math.floor(this.random() * 6000);
+    const endsAt = now + (pcm ? Math.max(1000, Math.round((pcm.length / 2 / SAMPLE_RATE) * 1000)) : randomLength);
     this.callRssi = -105 + Math.floor(this.random() * 45);
-    this.call = { endsAt, delayUntil: endsAt + Math.max(0, Number.isFinite(delay) ? delay : 2) * 1000 };
+    this.call = { endsAt, delayUntil: endsAt + Math.max(0, Number.isFinite(delay) ? delay : 2) * 1000, startedAt: now, details, pcm };
     this.receiving = true;
     this.alertUntil = endsAt;
     this.notify();
+  }
+
+  /** A call that ran its course, recorded while the audio feed is on (AUF hands it over). */
+  private recordCall(call: NonNullable<EmulatedRadio["call"]>): void {
+    if (!this.feed.on || !call.details || call.startedAt === undefined) return;
+    this.feed.record(call.details, new Date(call.startedAt), new Date(call.endsAt), call.pcm ?? silence((call.endsAt - call.startedAt) / 1000));
+  }
+
+  /**
+   * PSI,<ms>: the ScannerInfo document (GSI's) pushed every `ms` until PSI,0 or the port closes (measured on
+   * the SDS100: PSI,250 pushes every 250 ms). The first comes at once, in place of a reply.
+   */
+  setPush(ms: number): void {
+    if (this.pushHandle) this.timers.clearTimeout(this.pushHandle);
+    this.pushHandle = null;
+    this.pushMs = ms > 0 ? Math.max(20, ms) : 0;
+    if (!this.pushMs) return;
+    const beat = () => {
+      this.pushHandle = null;
+      if (!this.push || !this.pushMs) {
+        this.pushMs = 0;
+        return;
+      }
+      this.push(xmlReply("PSI", renderGsi(this.gsiContext())));
+      this.pushHandle = this.timers.setTimeout(beat, this.pushMs);
+    };
+    this.pushHandle = this.timers.setTimeout(beat, 0);
   }
 
   /** Between calls the radio sweeps: the sites of a trunked system (unless a site is held), then the next system. */
@@ -389,6 +432,8 @@ export class EmulatedRadio {
       const receiving = now < this.call.endsAt;
       if (receiving !== this.receiving) {
         this.receiving = receiving;
+        // the call is over: the radio keeps its recording for the feed
+        if (!receiving) this.recordCall(this.call);
         this.notify();
       }
       if (now < this.call.delayUntil) return;
@@ -708,7 +753,7 @@ export class EmulatedRadio {
   }
 
   private property(): GsiContext["property"] {
-    return { F: this.func ? "On" : "Off", VOL: this.volume, SQL: this.squelch, Sig: this.receiving ? this.signalLevel() : 0, Att: this.attenuator ? "On" : "Off", Rec: this.recording ? "On" : "Off", KeyLock: "Off", P25Status: this.receiving ? "Data" : "None", Mute: "Mute", Backlight: this.backlight, A_Led: this.alertLight(), Dir: this.dir, Rssi: this.receiving ? String(this.callRssi) : "-999" };
+    return { F: this.func ? "On" : "Off", VOL: this.volume, SQL: this.squelch, Sig: this.receiving ? this.signalLevel() : 0, Att: this.attenuator ? "On" : "Off", Rec: this.recording ? "On" : "Off", KeyLock: "Off", P25Status: this.receiving ? "Data" : "None", Mute: this.receiving ? "Unmute" : "Mute", Backlight: this.backlight, A_Led: this.alertLight(), Dir: this.dir, Rssi: this.receiving ? String(this.callRssi) : "-999" };
   }
 
   /** The signal of the call as the radio's 0-5 Sig and its two meter glyphs, from its RSSI. */
@@ -1143,6 +1188,8 @@ export class EmulatedRadio {
     if (this.log.length > 500) this.log.shift();
     if (this.loadingUntil && this.clock() < this.loadingUntil) return null; // loading a list: nothing answers
     this.loadingUntil = 0;
+    // the audio feed's tab-layer lines: AUF<TAB>fields<TAB>checksum (audio.ts)
+    if (line.startsWith("AUF\t")) return this.feed.reply(line.split("\t").slice(1, -1), !this.menu.open && !this.programMode);
     const [name = "", ...args] = line.split(",");
     const inMenu = this.menu.open;
     switch (name) {
@@ -1306,9 +1353,16 @@ export class EmulatedRadio {
       case "GCS":
         return "GCS,ERR";
       case "KAL":
-      case "PSI":
-      case "PWF":
         return null;
+      case "PSI": {
+        if (args.length === 0) return `PSI,${this.pushMs}`;
+        const ms = Number(args[0]);
+        if (!Number.isInteger(ms) || ms < 0) return "ERR";
+        this.setPush(ms);
+        return ms === 0 ? "PSI,OK" : null;
+      }
+      case "PWF":
+        return "PWF,OK";
       case "POF":
         return "POF,OK";
       case "ALV":
@@ -1395,8 +1449,9 @@ export class EmulatedRadio {
 
   /** Clears every timer. */
   stop(): void {
-    for (const h of [this.popupHandle, this.funcHandle, this.knobHandle, this.sweepHandle, ...this.timersHeld]) if (h) this.timers.clearTimeout(h);
-    this.popupHandle = this.funcHandle = this.knobHandle = this.sweepHandle = null;
+    for (const h of [this.popupHandle, this.funcHandle, this.knobHandle, this.sweepHandle, this.pushHandle, ...this.timersHeld]) if (h) this.timers.clearTimeout(h);
+    this.popupHandle = this.funcHandle = this.knobHandle = this.sweepHandle = this.pushHandle = null;
+    this.pushMs = 0;
     this.timersHeld = [];
   }
 }
