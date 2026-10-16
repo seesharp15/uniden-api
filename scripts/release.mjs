@@ -6,9 +6,10 @@
 // Usage: node scripts/release.mjs <version>     (for example 0.1.0)
 //
 // Steps: the tree must be clean and on main; CHANGELOG.md must have a "## vX.Y.Z" heading;
-// run the full check; build; commit package.json's version bump on main; then make one
-// extra commit that force-adds dist/, tag it vX.Y.Z, and move main back to the bump
-// commit. Push main and the tag. Nothing is pushed until every step has passed.
+// bump package.json's version and regenerate docs/openapi.json, which carries it; run the full
+// check on that tree; build; commit the bump on main; then make one extra commit that force-adds
+// dist/, tag it vX.Y.Z, and move main back to the bump commit. Push main and the tag. Nothing is
+// pushed until every step has passed.
 
 import { execSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -28,14 +29,18 @@ if (sh(`git tag -l ${tag}`)) throw new Error(`${tag} already exists`);
 const changelog = readFileSync("CHANGELOG.md", "utf8");
 if (!changelog.includes(`## ${tag}`)) throw new Error(`CHANGELOG.md has no "## ${tag}" section`);
 
+// The version goes in first, so the check runs on the tree that is released: the OpenAPI document
+// carries the version and is regenerated with it (v0.1.0's first cut failed its own check there).
+const pkg = JSON.parse(readFileSync("package.json", "utf8"));
+pkg.version = version;
+writeFileSync("package.json", JSON.stringify(pkg, null, 2) + "\n");
+run("npx tsx scripts/openapi.mjs");
 run("npm run check");
 run("npm run clean");
 run("npm run build");
 
-const pkg = JSON.parse(readFileSync("package.json", "utf8"));
-pkg.version = version;
-writeFileSync("package.json", JSON.stringify(pkg, null, 2) + "\n");
-run(`git commit -q -am "Release ${tag}"`);
+run("git add package.json docs/openapi.json");
+run(`git commit -q -m "Release ${tag}"`);
 const bump = sh("git rev-parse HEAD");
 
 run("git add -f dist");

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "uniden-api scanner service",
-    "version": "0.0.0",
+    "version": "0.1.0",
     "description": "Control of a Uniden HomePatrol-family scanner over its serial protocol. One owner serializes commands; replies carry no transaction ids, so a timeout leaves the outcome unknown."
   },
   "paths": {

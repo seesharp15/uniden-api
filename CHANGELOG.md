@@ -27,6 +27,8 @@ The first tagged release. Installed from GitHub (`npm install github:seesharp15/
 - CI (`.github/workflows/ci.yml`): `npm run check`, the conformance suite and a build on every pull request
   and push to `main`.
 - The publish check no longer takes a `yyyyMMddHHmmss` timestamp for a serial number.
+- The release script bumps the version and regenerates the OpenAPI document before the check, so the released
+  tree is the checked one.
 - README rewritten for an engineer who has never seen a scanner: the protocol, the command data model, the
   emulator and what it reproduces byte for byte, the deny list and read-only mode, and running with no
   hardware.
