@@ -35,6 +35,10 @@ export type { CloseListener, CommandClassifier, ConnectionOptions, EffectClass, 
 export { Connection, PAGED, isLastPage, joinPages } from "./connection.js";
 export type { ScriptedPortOptions } from "./ports/memory.js";
 export { MemoryPort, ScriptedPort } from "./ports/memory.js";
+export type { FaultPlan, InjectedBytes } from "./ports/faults.js";
+export { FaultyPort } from "./ports/faults.js";
+export type { Session, SessionExchange, SessionMismatch } from "./ports/session.js";
+export { RecordingPort, SessionPort } from "./ports/session.js";
 export type { Display, DisplayLine, ParseDisplayOptions } from "./display.js";
 export { GST_TAIL_NAMES, STS_TAIL_NAMES, parseDisplay } from "./display.js";
 export type { SentinelRule, Snapshot } from "./snapshot.js";

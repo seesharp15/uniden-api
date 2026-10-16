@@ -18,7 +18,7 @@ Switches the radio from Serial Port to USB Mass Storage over the wire; the seria
 |---|---|---|---|
 | SDS100 | ● measured | 1.23.15 | confirmed on 1.03.01 and 1.23.15; the bare and comma forms both reboot |
 | SDS150 | ◔ reported |  | radiocli: MSM,OK then the port disappears and the card mounts; one-way until a power cycle |
-| BCD436HP | ◐ documented |  | added in firmware 1.15.00 as MSM,nnn (Uniden staff) |
+| BCD436HP | ● measured | 1.28.15 | MSM exists on 1.28.15 (the owner, 2026-10-06): MSM,nnn stays in Mass Storage for nnn seconds, then reboots to Serial |
 | BCD536HP | ◐ documented |  | added in firmware 1.15.00 as MSM,nnn (Uniden staff) |
 
 ## Forms

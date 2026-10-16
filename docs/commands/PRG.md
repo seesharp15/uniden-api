@@ -18,7 +18,7 @@ Enters program mode: the screen shows 'Remote Mode' / 'Keypad Lock' and the keyp
 |---|---|---|---|
 | SDS100 | ● measured | 1.23.15 | PRG,OK from scan mode, PRG,NG inside a menu; active on 1.03.01 and 1.23.15 |
 | SDS150 | ◔ reported |  | radiocli: PRG,OK; Remote Mode screen; no working exit; power cycle leaves it clean |
-| BCD436HP | ◔ reported |  | the remote EPG exit was fixed in x36 firmware 1.10.02, so PRG/EPG existed there |
+| BCD436HP | × absent | 1.28.15 | No program mode: ERR in every form (PRG, PRG,, PRG,1, PRG<TAB>, lowercase prg, RMT<TAB>PRG answers RMT<TAB>ERR<TAB>494), measured 2026-10-06 |
 | BCD536HP | ◔ reported |  | the remote EPG exit was fixed in x36 firmware 1.10.02, so PRG/EPG existed there |
 
 ## Forms
@@ -43,6 +43,8 @@ Reply: `PRG,NG`
 | 2026-09-28 | SDS100 1.23.15 | `PRG` | `PRG,OK` | Enters program mode and locks the keypad. (RESEARCH sources/sds100-observed.json) |
 | 2026-10-01 | SDS100 1.23.15 | `PRG (inside a menu)` | `PRG,NG` | Refused in a menu, exactly the BCD396T rule; NG means invalid at this time. (RESEARCH sources/sds100-observed.json) |
 | 2026-09-28 | SDS100 1.23.15 | `EPG` | `ERR` | The family's exit does not work; power cycle to leave. (RESEARCH sources/sds100-observed.json) |
+| 2026-10-06 | BCD436HP 1.28.15 | `PRG, PRG,, PRG,1, PRG,,ON, PRG<TAB>, prg, RMT<TAB>PRG` | `ERR (RMT<TAB>ERR<TAB>494 for the RMT form)` | The x36 card is reached only as Mass Storage. (RESEARCH uniden_rosettastone tools/filexfer/FINDINGS.md) |
+| 2026-10-06 | SDS100 1.23.15 | `PRG` | `no reply within 10 s, yet DIR answered right after` | PRG can take over 10 s while the radio does enter program mode. Check with DIR before giving up; never send MSM unless program mode is confirmed (outside it MSM switches to Mass Storage). (RESEARCH uniden_rosettastone tools/filexfer/FINDINGS.md) |
 
 ## Notes
 

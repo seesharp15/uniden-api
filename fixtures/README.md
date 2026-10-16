@@ -8,4 +8,4 @@ Nothing here comes from a real radio's card or from an owner's lists. Hardware-s
 vectors are recorded with the library's recorder, which strips the serial number,
 location, zip code and owner information before writing.
 
-Nothing here yet.
+`vectors/framing.json` and `vectors/scan-state.json` are the language-neutral test vectors. `sessions/sds100-first-session.json` is a session recorded from the emulator on a frozen clock by `scripts/record-session.ts`; `test/conformance/session.test.ts` proves it equals a fresh recording and replays it through the library byte for byte.

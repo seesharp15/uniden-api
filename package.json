@@ -52,6 +52,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "conformance": "vitest run test/conformance",
     "check": "npm run lint && npm run typecheck && npm test && node scripts/gen-docs.mjs --check && tsx scripts/openapi.mjs --check && node scripts/publish-check.mjs",
     "release": "node scripts/release.mjs",
     "docs:commands": "node scripts/gen-docs.mjs",

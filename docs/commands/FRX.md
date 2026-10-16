@@ -17,7 +17,7 @@ File receive: after FPR, bare FRX sends the prepared file's bytes exactly as on 
 |---|---|---|---|
 | SDS100 | ● measured | 1.23.15 | after FPR on a 117-byte file, FRX sent the 117 bytes then SUM=1B4F inside program mode (2026-10-04); FRX, (empty argument) answered ERR; NG outside program mode |
 | SDS150 | ◔ reported |  | radiocli: FRX,NG |
-| BCD436HP | ◐ documented |  | PLAN017; marked Delete; absent from V1.05 |
+| BCD436HP | × absent | 1.28.15 | Answers NG (no program mode to enter), measured 2026-10-06 |
 | BCD536HP | ◐ documented |  | PLAN017; marked Delete; absent from V1.05 |
 
 ## Forms

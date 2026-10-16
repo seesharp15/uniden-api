@@ -18,7 +18,7 @@ Reads or sets the master volume; 0-15 on the SDS100 and SDS150, 0-29 on the SDS2
 | SDS100 | ● measured | 1.23.15 | Range 0-15 [RC2 p.12]; set acknowledged VOL,OK [RADIO 2026-09-29]; answered on 1.03.01 in 2018 [RESEARCH sources/rbn-sieve-fw10301.json]; sdsctl validated volume on 1.26.01 [SDSCTL supported-models.md] |
 | SDS150 | ◔ reported |  | Range 0-15 [RC2 p.12]; a set is acknowledged with the bare name VOL on 1.00.37 [WEB radiocli protocol.md] |
 | SDS200 | ◔ reported |  | Range 0-29 [RC2 p.12]; on 1.26.01 over UDP, volume set 0 to 1 to 0 with VOL,OK each time and confirmed by reads [SDSCTL supported-models.md] |
-| BCD436HP | ◔ reported |  | Not in X36 1.05 [X36 p.3]; Uniden's RH-536HP mkII client (for the x36 line) sends VOL and reads the level back [RH536 Form1.cs] |
+| BCD436HP | ● measured | 1.28.15 | Works on 1.28.15, range 0-15 as on the SDS100 (the owner, 2026-10-06); VOL,3 then VOL read back 3 |
 | BCD536HP | ◔ reported |  | Not in X36 1.05 [X36 p.3]; polled by the RH-536HP client [RH536 Form1.cs] |
 
 ## Forms
@@ -72,6 +72,7 @@ Reply: `VOL`
 | 2026-09-29 | SDS100 1.23.15 | `VOL padded to 257 wire bytes` | `no reply; the link was wedged until reconnect` | The data exactly fills the 256-byte buffer and the CR has nowhere to go. Do not re-test casually. (RESEARCH sources/sds100-observed.json) |
 | 2026-09-29 | SDS100 1.23.15 | `VOL padded to 258 wire bytes` | `ERR` | A data byte overflows, the overflow check fires, and the link survives. (RESEARCH sources/sds100-observed.json) |
 | 2026-09-28 | SDS100 1.23.15 | `VOL in program mode (after PRG)` | `answered unchanged` | Walk health check: VOL, SQL, DTM, URC and GLT,FL kept working while SVC and LCR answered ERR and FQK answered NG. (RESEARCH sources/sds100-observed.json) |
+| 2026-10-06 | BCD436HP 1.28.15 | `VOL,3 then VOL` | `VOL,OK then VOL,3` |  (RESEARCH uniden_rosettastone tools/filexfer/FINDINGS.md) |
 
 ## Reported
 

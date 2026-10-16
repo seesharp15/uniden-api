@@ -1,6 +1,6 @@
 # Command specification
 
-Every serial command any source knows for the Uniden HomePatrol family, generated from the data package on 2026-10-04. 225 commands. Marks: ● measured on hardware, ◐ documented by Uniden, ◔ reported by a third party, ? inferred, ≠ sources conflict, × absent, · unknown.
+Every serial command any source knows for the Uniden HomePatrol family, generated from the data package on 2026-10-07. 225 commands. Marks: ● measured on hardware, ◐ documented by Uniden, ◔ reported by a third party, ? inferred, ≠ sources conflict, × absent, · unknown.
 
 ## Remote command protocol, documented
 
@@ -36,12 +36,12 @@ Every serial command any source knows for the Uniden HomePatrol family, generate
 | [`PWF`](./PWF.md) | Push waterfall FFT | reversible | ◐ | ◔ | ◔ | · | · | · | · | 2.00 | 1.02 |  |  |  |  |  | conflicting |
 | [`QSH`](./QSH.md) | Tune and enter quick-search hold | reversible | ● | ◔ | ◐ | ◐ | ◐ | · | · | 2.00 | 1.02 | 0.01 | 1.05 | 0.17 |  | 7.13 | measured |
 | [`SQK`](./SQK.md) | System quick keys | setting | ● | ◐ | ◐ | ◐ | ◐ | · | · | 2.00 | 1.02 | 0.01 | 1.05 |  |  |  | conflicting |
-| [`SQL`](./SQL.md) | Read/write squelch | setting | ● | ◔ | ◔ | ◔ | ◔ | · | · | 2.00 |  |  |  |  |  | 7.13 | conflicting |
+| [`SQL`](./SQL.md) | Read/write squelch | setting | ● | ◔ | ◔ | ● | ◔ | · | · | 2.00 |  |  |  |  |  | 7.13 | conflicting |
 | [`STS`](./STS.md) | Read display text and style | read-only | ● | ◔ | ◐ | ◐ | ◐ | · | · | 2.00 | 1.02 | 0.01 | 1.05 | 0.17 |  | 7.13 | measured |
 | [`SVC`](./SVC.md) | Service type settings | setting | ● | ◔ | ◐ | ◐ | ◐ | · | · | 2.00 | 1.02 | 0.01 | 1.05 |  |  |  | conflicting |
 | [`URC`](./URC.md) | User record control | setting | ● | ◐ | ◐ | ◐ | ◐ | · | · | 2.00 | 1.02 | 0.01 | 1.05 |  |  |  | measured |
 | [`VER`](./VER.md) | Firmware identification | read-only | ● | ◔ | ◐ | ◐ | ◐ | · | · | 2.00 | 1.02 | 0.01 | 1.05 | 0.17 |  | 7.13 | measured |
-| [`VOL`](./VOL.md) | Read/write volume | setting | ● | ◔ | ◔ | ◔ | ◔ | · | · | 2.00 |  |  |  |  |  | 7.13 | measured |
+| [`VOL`](./VOL.md) | Read/write volume | setting | ● | ◔ | ◔ | ● | ◔ | · | · | 2.00 |  |  |  |  |  | 7.13 | measured |
 
 ## Remote command protocol, undocumented and preliminary
 
@@ -56,14 +56,14 @@ Every serial command any source knows for the Uniden HomePatrol family, generate
 | [`CFC`](./CFC.md) | Purpose unknown (undocumented) | read-only | · | ◔ | · | · | · | · | · |  |  |  |  |  |  |  | reported |
 | [`cli`](./cli.lc.md) | cli (lower case; purpose unknown) | read-only | ◔ | · | · | · | · | · | · |  |  |  |  |  |  |  | reported |
 | [`crg`](./crg.lc.md) | crg (lower case; purpose unknown) | read-only | ◔ | · | · | · | · | · | · |  |  |  |  |  |  |  | reported |
-| [`DIR`](./DIR.md) | Directory listing of the SD card (refused outside program mode) | read-only | ● | ◔ | · | ◐ | ◐ | · | · |  |  |  |  | 0.17 |  |  | measured |
+| [`DIR`](./DIR.md) | Directory listing of the SD card (refused outside program mode) | read-only | ● | ◔ | · | × | ◐ | · | · |  |  |  |  | 0.17 |  |  | measured |
 | [`DLC`](./DLC.md) | A counter or flag, possibly download progress | read-only | ● | ◔ | · | · | · | · | · |  |  |  |  |  |  |  | inferred |
 | [`EFM`](./EFM.md) | End FTP mode (SDS200) | setting | ● | ◔ | ◔ | · | · | · | · |  |  |  |  |  |  |  | conflicting |
 | [`EPG`](./EPG.md) | Exit program mode (absent on the SDS) | read-only | × | ◔ | · | ◔ | ◔ | ◐ | · |  |  |  |  |  |  | 7.13 | measured |
 | [`ESN`](./ESN.md) | Electronic serial number | read-only | ● | ◔ | · | · | · | · | · |  |  |  |  |  |  |  | measured |
 | [`esn`](./esn.lc.md) | Short serial number (lower case) | read-only | ● | · | · | · | · | · | · |  |  |  |  |  |  |  | measured |
-| [`FPR`](./FPR.md) | File prepare reception: open a card file and return its size | read-only | ● | ◔ | · | ◐ | ◐ | · | · |  |  |  |  | 0.17 |  |  | measured |
-| [`FRX`](./FRX.md) | File receive: read a prepared file out of the radio | read-only | ● | ◔ | · | ◐ | ◐ | · | · |  |  |  |  | 0.17 |  |  | measured |
+| [`FPR`](./FPR.md) | File prepare reception: open a card file and return its size | read-only | ● | ◔ | · | × | ◐ | · | · |  |  |  |  | 0.17 |  |  | measured |
+| [`FRX`](./FRX.md) | File receive: read a prepared file out of the radio | read-only | ● | ◔ | · | × | ◐ | · | · |  |  |  |  | 0.17 |  |  | measured |
 | [`FTX`](./FTX.md) | File transmit: write a file to the SD card | hazardous ⛔ | ● | ◔ | · | ◐ | ◐ | · | · |  |  |  |  | 0.17 |  |  | conflicting |
 | [`GFM`](./GFM.md) | Enter FTP mode (SDS200) | setting | ● | ◔ | ◔ | · | · | · | · |  |  |  |  |  |  |  | conflicting |
 | [`GGP`](./GGP.md) | Purpose unknown (undocumented) | read-only | · | ◔ | · | · | · | · | · |  |  |  |  |  |  |  | reported |
@@ -71,10 +71,10 @@ Every serial command any source knows for the Uniden HomePatrol family, generate
 | [`GRR`](./GRR.md) | Purpose unknown (undocumented) | read-only | · | ◔ | · | · | · | · | · |  |  |  |  |  |  |  | reported |
 | [`GS2`](./GS2.md) | Tagged screen read | read-only | · | ◔ | · | · | · | · | · |  |  |  |  |  |  |  | reported |
 | [`GSP`](./GSP.md) | Purpose unknown (undocumented) | read-only | · | ◔ | · | · | · | · | · |  |  |  |  |  |  |  | reported |
-| [`MSM`](./MSM.md) | Mass storage mode: reboots the radio | hazardous ⛔ | ● | ◔ | · | ◐ | ◐ | · | · |  |  |  |  |  |  |  | measured |
+| [`MSM`](./MSM.md) | Mass storage mode: reboots the radio | hazardous ⛔ | ● | ◔ | · | ● | ◐ | · | · |  |  |  |  |  |  |  | measured |
 | [`MSN`](./MSN.md) | Silent; purpose unknown | read-only | · | ◔ | · | · | · | · | · |  |  |  |  |  |  |  | reported |
 | [`pas`](./pas.lc.md) | pas (lower case; purpose unknown) | read-only | ◔ | · | · | · | · | · | · |  |  |  |  |  |  |  | reported |
-| [`PRG`](./PRG.md) | Enter program mode | hazardous ⛔ | ● | ◔ | · | ◔ | ◔ | · | · |  |  |  |  |  |  | 7.13 | measured |
+| [`PRG`](./PRG.md) | Enter program mode | hazardous ⛔ | ● | ◔ | · | × | ◔ | · | · |  |  |  |  |  |  | 7.13 | measured |
 | [`PST`](./PST.md) | Push status: an STS-shaped display dump | read-only | ● | ◔ | · | · | · | · | · |  |  |  |  |  |  |  | conflicting |
 | [`PWR`](./PWR.md) | Signal power: RSSI and current frequency | read-only | ● | ◔ | ◔ | · | · | · | · |  |  |  |  |  |  |  | measured |
 | [`QKS`](./QKS.md) | Quick search, probably | read-only | ● | ◔ | · | · | · | · | · |  |  |  |  |  |  |  | inferred |
@@ -101,7 +101,7 @@ Every serial command any source knows for the Uniden HomePatrol family, generate
 
 | Command | Meaning | Effect | SDS100 | SDS150 | SDS200 | BCD436HP | BCD536HP | HP-1 | HP-2 | RC2 | RC200 | RC001 | X36 | PLAN017 | HP1 | BCD396T | Confidence |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [`AUF`](./AUF.md) | HomePatrol audio feed (tab-separated, checksummed) | destructive | ● | ◔ | · | · | · | ◐ | · |  |  |  |  |  | 2.05 |  | documented |
+| [`AUF`](./AUF.md) | HomePatrol audio feed (tab-separated, checksummed) | destructive | ● | ◔ | · | ● | · | ◐ | · |  |  |  |  |  | 2.05 |  | documented |
 | [`RMT`](./RMT.md) | HomePatrol remote command family (tab-separated, checksummed) | setting | ≠ | ◔ | · | · | · | ◐ | · |  |  |  |  |  | 2.05 |  | documented |
 
 ## SDS100 sub-CPU console

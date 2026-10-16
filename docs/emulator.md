@@ -32,7 +32,7 @@ emulator.stop();
 | GLT | Favorites lists, systems, departments, sites, channels, paged by 20 |
 | Menus | The knob moves and wraps; E enters, takes a value or flips an On/Off row; Menu goes up with the cursor kept and from the main menu back to scanning; soft key 1 and Avoid leave; value lists reopen on the current setting; Set Date asks the year, then the month, then the day |
 | Keys while scanning | Func lights for 4 s; a popup shows for 2 s and swallows the next key; the knob push enters volume (or squelch with Func) and idles out after 10 s; a digit opens Quick Key Navigation; holds, Close Call and the attenuator toggle with their popups |
-| Timing | GSI trails the screen by 1.5 s; MSI describes the previous level briefly after a key; switching a favorites list silences the radio while it loads |
+| Timing | GSI trails the screen by 1.5 s; MSI describes the previous level briefly after a key; switching a favorites list (Select Lists to Monitor) silences the radio for `listLoadMs` from the toggle |
 
 Every timer is injectable, so a test runs on fake time and asserts the 4 s and the 2 s exactly.
 
@@ -64,6 +64,14 @@ A scenario built from a real card carries the owner's names, so it belongs under
 
 `emulator.radio` is the model behind the port: read `volume`, `holds`, `menu.level`, `screenKind()`, or call `reply(line)` directly for a unit test that needs no connection. `snapshot()` and `restore()` save and reload the state.
 
+## Conformance, faults and sessions
+
+`npm run conformance` runs `test/conformance`: the library's own device layer against the emulator.
+
+- `commands.test.ts` has an entry for every command record that carries a measurement on hardware (39 today): 32 are driven through the typed `Scanner`, the routines or a raw request and held to the measured reply; 7 are listed as not emulated with the reason (the card commands, the HomePatrol tab layer beyond `AUF`, `WIN`, and the debug and test modes). A behavior a measurement describes that the emulator does not model is recorded as a gap and printed at the end of the run, never hidden. A new measured record with no entry fails the first test.
+- `faults.test.ts` wraps the emulator's port in a `FaultyPort` (`uniden-api` core): bytes dropped from a reply, replies delayed past the timeout, and bytes pushed in that nobody asked for, on top of the emulator's own knobs (the lags, the 256-byte buffer, a mode changed behind the client's back).
+- `session.test.ts` replays `fixtures/sessions/sds100-first-session.json` through a `SessionPort`: every line the library sends must equal the recorded one, byte for byte, in order; a departure fails at the exchange where it happens. `scripts/record-session.ts` records the session from the emulator on a frozen clock, and the suite proves the committed file equals a fresh recording.
+
 ## What it does not do
 
-It does not decode audio, search, or run a database. Commands that would change the owner's data or the firmware answer as the radio does but change nothing. Behavior that has not been measured on a radio stays out: the `InfoArea1` text for holds other than a site hold, the `KEY` modes L and H, and the location entry are examples. The conformance tests in `test/emulator.test.ts` compare its output with captures from the owner's SDS100; a new capture that disagrees is a bug in the emulator.
+It does not decode audio, search, or run a database, and it has no card: the file commands answer `NG`, and the card routines are tested on a scripted radio built from the measurements (`test/card.test.ts`). Commands that would change the owner's data or the firmware answer as the radio does but change nothing. Behavior that has not been measured on a radio stays out: the `InfoArea1` text for holds other than a site hold, the `KEY` modes L and H, and the location entry are examples. `test/emulator.test.ts` compares its output with captures from the owner's SDS100, and the conformance run lists what is measured but not modeled; a capture that disagrees is a bug in the emulator.

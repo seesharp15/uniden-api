@@ -273,6 +273,8 @@ export class EmulatedRadio {
     const list = this.scenario.lists.find((x) => x.name === name);
     if (!list) return;
     list.monitor = on;
+    // measured 2026-10-03: switching a list leaves the radio silent while it loads (the menu exit timed out)
+    if (this.timing.listLoadMs > 0) this.loadingUntil = this.clock() + this.timing.listLoadMs;
     if (on && list.quickKey !== undefined) this.quickKeys.set(list.quickKey, "on");
   }
 
@@ -1211,8 +1213,9 @@ export class EmulatedRadio {
         return `${name},${name === "VOL" ? this.volume : this.squelch}`;
       }
       case "STS":
-      case "PST":
         return this.sts();
+      case "PST":
+        return this.sts().replace(/^STS/, "PST"); // measured: the reply carries the command's own name
       case "GST":
       case "GS2":
         return this.sts().replace(/^STS/, name) + ",,,";
@@ -1280,7 +1283,7 @@ export class EmulatedRadio {
       case "FQK":
       case "SQK":
       case "DQK": {
-        if (inMenu) return `${name},NG`;
+        if (inMenu || this.programMode) return `${name},NG`; // measured: NG inside a menu and in program mode
         const prefix = name === "FQK" ? 0 : name === "SQK" ? 1 : 2;
         if (args.length === prefix) {
           const states = Array.from({ length: 100 }, (_, i) => (name === "FQK" ? String(this.quickKeyState(String(i))) : "0"));
@@ -1297,7 +1300,8 @@ export class EmulatedRadio {
         return "ERR";
       }
       case "SVC":
-        if (inMenu) return "ERR";
+        if (this.programMode) return "ERR"; // measured: SVC and LCR answer ERR in program mode
+        if (inMenu) return "SVC,ERR"; // measured: SVC,ERR inside any menu
         if (args.length === 0) return ["SVC", ...this.services].join(",");
         if (args.length === 47) {
           this.services = args.map((a) => (a === "1" ? "1" : "0"));
@@ -1348,6 +1352,7 @@ export class EmulatedRadio {
         return args.length === 7 ? "DTM,OK" : "ERR";
       }
       case "LCR":
+        if (this.programMode) return "ERR";
         if (args.length === 0) return "LCR,0.000000,0.000000,10.0";
         return args.length === 3 ? "LCR,OK" : "ERR";
       case "GCS":
@@ -1370,6 +1375,7 @@ export class EmulatedRadio {
       case "PWR":
         return `PWR,${this.receiving ? "-101" : "-999"},${(this.at()?.channel?.frequency ?? "0").replace(".", "").padStart(8, "0")}`;
       case "GLG":
+        if (args.length) return "GLG,ERR"; // measured 2026-10-05: GLG, answers GLG,ERR
         return this.receiving ? `GLG,${this.at()?.channel?.frequency ?? ""},NFM,0,${this.at()?.system.name ?? ""},${this.at()?.department?.name ?? ""},${this.at()?.channel?.name ?? ""},1,0,,,NONE` : "GLG,,,,,,,,,,,,";
       case "PRG":
         if (inMenu) return "PRG,NG";

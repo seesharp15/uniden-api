@@ -99,7 +99,7 @@ describe("the emulated SDS100, through the real library", () => {
     expect(emu.radio.reply("ZZZ")).toBe("ERR");
     expect(emu.radio.reply("MNU,NOPE,")).toBe("MNU,OK");
     expect(emu.radio.reply("FQK")).toBe("FQK,NG");
-    expect(emu.radio.reply("SVC")).toBe("ERR");
+    expect(emu.radio.reply("SVC")).toBe("SVC,ERR"); // measured: SVC,ERR inside any menu
     expect(emu.radio.reply("QSH,1544150")).toBe("QSH,NG");
     emu.radio.reply("MSB,,RETURN_PREVOUS_MODE");
     expect(emu.radio.reply("QSH,1544150")).toBe("QSH,OK");

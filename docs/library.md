@@ -21,7 +21,7 @@ npm install serialport   # only for a real radio from Node
 
 Each layer knows only the one below it.
 
-1. **Port.** A `RadioPort` is a pair of byte streams with `open` and `close`: Web Serial's `SerialPort`, the Node wrapper, a TCP socket, or the emulator.
+1. **Port.** A `RadioPort` is a pair of byte streams with `open` and `close`: Web Serial's `SerialPort`, the Node wrapper, a TCP socket, or the emulator. For tests, `ScriptedPort` answers from a handler, `FaultyPort` damages another port's inbound bytes on purpose, and `RecordingPort` and `SessionPort` capture and replay a session.
 2. **Framing.** `encodeCommand` builds one line (`CMD,field,field\r`) and refuses anything over 256 bytes, the radio's buffer. `FrameDecoder` turns bytes into frames: a line, a multi-line XML reply, a binary reply, or a HomePatrol tab frame with its checksum verified.
 3. **Connection.** One request at a time. A reply is matched by its command name; a timeout fails closed by default (the connection closes, because a late reply would answer the next command). A request can opt to be abandoned instead, and then its late reply is discarded if nothing else expects that name. `transaction(fn)` keeps a sequence of requests together.
 4. **Commands.** `Scanner` wraps every known command as a method, checks the arguments against the data package, and refuses denied and hazardous commands unless asked. Read-only mode refuses every write.

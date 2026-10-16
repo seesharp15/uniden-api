@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "description": "A first session with an SDS100: identify, read and set the volume, take a snapshot, hold and release a channel, list the favorites lists, open and leave the main menu, read the quick keys, the service types and the recording switch, read the monitor menu, and resume scanning.",
+  "source": "synthetic: the SDS100 emulator on the shipped scenario, seed 1, a frozen clock and frozen timers, driven by scripts/record-session.ts",
+  "model": "SDS100",
+  "firmware": "1.23.15",
+  "exchanges": [
+    {
+      "sent": "MDL",
+      "received": [
+        "MDL,SDS100\r"
+      ]
+    },
+    {
+      "sent": "VER",
+      "received": [
+        "VER,Version 1.23.15\r"
+      ]
+    },
+    {
+      "sent": "VOL",
+      "received": [
+        "VOL,5\r"
+      ]
+    },
+    {
+      "sent": "VOL,6",
+      "received": [
+        "VOL,OK\r"
+      ]
+    },
+    {
+      "sent": "VOL",
+      "received": [
+        "VOL,6\r"
+      ]
+    },
+    {
+      "sent": "GSI",
+      "received": [
+        "GSI,<XML>,\r<?xml version=\"1.0\" encoding=\"utf-8\"?>\r<ScannerInfo Mode=\"Trunk Scan\" V_Screen=\"trunk_scan\">\r  <MonitorList Name=\"Demo County\" Index=\"0\" ListType=\"FL\" Q_Key=\"1\" N_Tag=\"None\" DB_Counter=\"0\" />\r  <System Name=\"Demo Trunk\" Index=\"100\" Avoid=\"Off\" SystemType=\"P25 Trunk\" Q_Key=\"1\" N_Tag=\"None\" Hold=\"Off\" />\r  <Department Index=\"4294967295\" Avoid=\"Off\" Q_Key=\"None\" Hold=\"Off\" />\r  <TGID Index=\"4294967295\" Avoid=\"Off\" TGID=\"TGID: ---\" SetSlot=\"Slot Any\" RecSlot=\"Slot None\" N_Tag=\"None\" Hold=\"Off\" P_Ch=\"Off\" LVL=\"0\" />\r  <UnitID />\r  <Site Name=\"North Simulcast\" Index=\"200\" Avoid=\"Off\" Q_Key=\"None\" Hold=\"Off\" Mod=\"NFM\" />\r  <SiteFrequency Freq=\" 851.012500MHz\" IFX=\"Off\" SAS=\"NAC Search\" SAD=\"NAC 3A4h\" />\r  <DualWatch PRI=\"Off\" CC=\"Off\" WX=\"Off\" />\r  <Property F=\"Off\" VOL=\"6\" SQL=\"5\" Sig=\"0\" Att=\"Off\" Rec=\"Off\" KeyLock=\"Off\" P25Status=\"None\" Mute=\"Mute\" Backlight=\"100\" A_Led=\"Off\" Dir=\"Up\" Rssi=\"-999\" />\r  <ViewDescription>\r    <OverWrite Text=\"ID Searching...\" />\r  </ViewDescription>\r</ScannerInfo>\r"
+      ]
+    },
+    {
+      "sent": "GSI",
+      "received": [
+        "GSI,<XML>,\r<?xml version=\"1.0\" encoding=\"utf-8\"?>\r<ScannerInfo Mode=\"Trunk Scan\" V_Screen=\"trunk_scan\">\r  <MonitorList Name=\"Demo County\" Index=\"0\" ListType=\"FL\" Q_Key=\"1\" N_Tag=\"None\" DB_Counter=\"0\" />\r  <System Name=\"Demo Trunk\" Index=\"100\" Avoid=\"Off\" SystemType=\"P25 Trunk\" Q_Key=\"1\" N_Tag=\"None\" Hold=\"Off\" />\r  <Department Index=\"4294967295\" Avoid=\"Off\" Q_Key=\"None\" Hold=\"Off\" />\r  <TGID Index=\"4294967295\" Avoid=\"Off\" TGID=\"TGID: ---\" SetSlot=\"Slot Any\" RecSlot=\"Slot None\" N_Tag=\"None\" Hold=\"Off\" P_Ch=\"Off\" LVL=\"0\" />\r  <UnitID />\r  <Site Name=\"North Simulcast\" Index=\"200\" Avoid=\"Off\" Q_Key=\"None\" Hold=\"Off\" Mod=\"NFM\" />\r  <SiteFrequency Freq=\" 851.012500MHz\" IFX=\"Off\" SAS=\"NAC Search\" SAD=\"NAC 3A4h\" />\r  <DualWatch PRI=\"Off\" CC=\"Off\" WX=\"Off\" />\r  <Property F=\"Off\" VOL=\"6\" SQL=\"5\" Sig=\"0\" Att=\"Off\" Rec=\"Off\" KeyLock=\"Off\" P25Status=\"None\" Mute=\"Mute\" Backlight=\"100\" A_Led=\"Off\" Dir=\"Up\" Rssi=\"-999\" />\r  <ViewDescription>\r    <OverWrite Text=\"ID Searching...\" />\r  </ViewDescription>\r</ScannerInfo>\r"
+      ]
+    },
+    {
+      "sent": "KEY,C,P",
+      "received": [
+        "KEY,OK\r"
+      ]
+    },
+    {
+      "sent": "GSI",
+      "received": [
+        "GSI,<XML>,\r<?xml version=\"1.0\" encoding=\"utf-8\"?>\r<ScannerInfo Mode=\"Trunk Scan Hold\" V_Screen=\"trunk_scan\">\r  <MonitorList Name=\"Demo County\" Index=\"0\" ListType=\"FL\" Q_Key=\"1\" N_Tag=\"None\" DB_Counter=\"0\" />\r  <System Name=\"Demo Trunk\" Index=\"100\" Avoid=\"Off\" SystemType=\"P25 Trunk\" Q_Key=\"1\" N_Tag=\"None\" Hold=\"Off\" />\r  <Department Name=\"Fire\" Index=\"300\" Avoid=\"Off\" Q_Key=\"None\" Hold=\"Off\" />\r  <TGID Name=\"Fire Dispatch\" Index=\"500\" Avoid=\"Off\" TGID=\"TGID:101\" SetSlot=\"Slot Any\" RecSlot=\"Slot None\" N_Tag=\"None\" Hold=\"On\" P_Ch=\"Off\" LVL=\"0\" />\r  <UnitID />\r  <Site Name=\"North Simulcast\" Index=\"200\" Avoid=\"Off\" Q_Key=\"None\" Hold=\"Off\" Mod=\"NFM\" />\r  <SiteFrequency Freq=\" 851.012500MHz\" IFX=\"Off\" SAS=\"NAC Search\" SAD=\"NAC 3A4h\" />\r  <DualWatch PRI=\"Off\" CC=\"Off\" WX=\"Off\" />\r  <Property F=\"Off\" VOL=\"6\" SQL=\"5\" Sig=\"0\" Att=\"Off\" Rec=\"Off\" KeyLock=\"Off\" P25Status=\"None\" Mute=\"Mute\" Backlight=\"100\" A_Led=\"Off\" Dir=\"Up\" Rssi=\"-999\" />\r  <ViewDescription>\r  </ViewDescription>\r</ScannerInfo>\r"
+      ]
+    },
+    {
+      "sent": "GSI",
+      "received": [
+        "GSI,<XML>,\r<?xml version=\"1.0\" encoding=\"utf-8\"?>\r<ScannerInfo Mode=\"Trunk Scan Hold\" V_Screen=\"trunk_scan\">\r  <MonitorList Name=\"Demo County\" Index=\"0\" ListType=\"FL\" Q_Key=\"1\" N_Tag=\"None\" DB_Counter=\"0\" />\r  <System Name=\"Demo Trunk\" Index=\"100\" Avoid=\"Off\" SystemType=\"P25 Trunk\" Q_Key=\"1\" N_Tag=\"None\" Hold=\"Off\" />\r  <Department Name=\"Fire\" Index=\"300\" Avoid=\"Off\" Q_Key=\"None\" Hold=\"Off\" />\r  <TGID Name=\"Fire Dispatch\" Index=\"500\" Avoid=\"Off\" TGID=\"TGID:101\" SetSlot=\"Slot Any\" RecSlot=\"Slot None\" N_Tag=\"None\" Hold=\"On\" P_Ch=\"Off\" LVL=\"0\" />\r  <UnitID />\r  <Site Name=\"North Simulcast\" Index=\"200\" Avoid=\"Off\" Q_Key=\"None\" Hold=\"Off\" Mod=\"NFM\" />\r  <SiteFrequency Freq=\" 851.012500MHz\" IFX=\"Off\" SAS=\"NAC Search\" SAD=\"NAC 3A4h\" />\r  <DualWatch PRI=\"Off\" CC=\"Off\" WX=\"Off\" />\r  <Property F=\"Off\" VOL=\"6\" SQL=\"5\" Sig=\"0\" Att=\"Off\" Rec=\"Off\" KeyLock=\"Off\" P25Status=\"None\" Mute=\"Mute\" Backlight=\"100\" A_Led=\"Off\" Dir=\"Up\" Rssi=\"-999\" />\r  <ViewDescription>\r  </ViewDescription>\r</ScannerInfo>\r"
+      ]
+    },
+    {
+      "sent": "KEY,C,P",
+      "received": [
+        "KEY,OK\r"
+      ]
+    },
+    {
+      "sent": "KEY,C,P",
+      "received": [
+        "KEY,OK\r"
+      ]
+    },
+    {
+      "sent": "GSI",
+      "received": [
+        "GSI,<XML>,\r<?xml version=\"1.0\" encoding=\"utf-8\"?>\r<ScannerInfo Mode=\"Trunk Scan Hold\" V_Screen=\"trunk_scan\">\r  <MonitorList Name=\"Demo County\" Index=\"0\" ListType=\"FL\" Q_Key=\"1\" N_Tag=\"None\" DB_Counter=\"0\" />\r  <System Name=\"Demo Trunk\" Index=\"100\" Avoid=\"Off\" SystemType=\"P25 Trunk\" Q_Key=\"1\" N_Tag=\"None\" Hold=\"Off\" />\r  <Department Name=\"Fire\" Index=\"300\" Avoid=\"Off\" Q_Key=\"None\" Hold=\"Off\" />\r  <TGID Name=\"Fire Tac 1\" Index=\"501\" Avoid=\"Off\" TGID=\"TGID:102\" SetSlot=\"Slot Any\" RecSlot=\"Slot None\" N_Tag=\"None\" Hold=\"On\" P_Ch=\"Off\" LVL=\"0\" />\r  <UnitID />\r  <Site Name=\"North Simulcast\" Index=\"200\" Avoid=\"Off\" Q_Key=\"None\" Hold=\"Off\" Mod=\"NFM\" />\r  <SiteFrequency Freq=\" 851.012500MHz\" IFX=\"Off\" SAS=\"NAC Search\" SAD=\"NAC 3A4h\" />\r  <DualWatch PRI=\"Off\" CC=\"Off\" WX=\"Off\" />\r  <Property F=\"Off\" VOL=\"6\" SQL=\"5\" Sig=\"0\" Att=\"Off\" Rec=\"Off\" KeyLock=\"Off\" P25Status=\"None\" Mute=\"Mute\" Backlight=\"100\" A_Led=\"Off\" Dir=\"Up\" Rssi=\"-999\" />\r  <ViewDescription>\r  </ViewDescription>\r</ScannerInfo>\r"
+      ]
+    },
+    {
+      "sent": "GLT,FL",
+      "received": [
+        "GLT,<XML>,\r<?xml version=\"1.0\" encoding=\"utf-8\"?>\r<GLT>\r<FL Index=\"0\" Name=\"Demo County\" Monitor=\"On\" Q_Key=\"1\" N_Tag=\"None\" />\r<FL Index=\"1\" Name=\"Demo Rail\" Monitor=\"On\" Q_Key=\"2\" N_Tag=\"None\" />\r<Footer No=\"1\" EOT=\"1\"/>\r</GLT>\r"
+      ]
+    },
+    {
+      "sent": "MNU,TOP,",
+      "received": [
+        "MNU,OK\r"
+      ]
+    },
+    {
+      "sent": "MSI",
+      "received": [
+        "MSI,<XML>,\r<?xml version=\"1.0\" encoding=\"utf-8\"?>\r<MSI Name=\"--- M E N U ---\" Index=\"4293037708\" MenuType=\"TypeSelect\" Value=\"Set Scan Selection\" Selected=\"0\" >\r  <MenuItem Name=\"Set Scan Selection\" Index=\"0\"  />\r  <MenuItem Name=\"Manage Full Database\" Index=\"1\"  />\r  <MenuItem Name=\"Manage Favorites\" Index=\"2\"  />\r  <MenuItem Name=\"Set Your Location\" Index=\"3\"  />\r  <MenuItem Name=\"Select Service Types\" Index=\"4\"  />\r  <MenuItem Name=\"Srch/CloCall Opt\" Index=\"5\"  />\r  <MenuItem Name=\"Search for...\" Index=\"6\"  />\r  <MenuItem Name=\"Close Call\" Index=\"7\"  />\r  <MenuItem Name=\"Discovery\" Index=\"9\"  />\r  <MenuItem Name=\"Priority Scan\" Index=\"10\"  />\r  <MenuItem Name=\"WX Operation\" Index=\"11\"  />\r  <MenuItem Name=\"Tone-Out for...\" Index=\"12\"  />\r  <MenuItem Name=\"Waterfall\" Index=\"13\"  />\r  <MenuItem Name=\"Display Options\" Index=\"14\"  />\r  <MenuItem Name=\"Settings\" Index=\"15\"  />\r  <Footer No=\"1\" EOT=\"1\"/>\r</MSI>\r"
+      ]
+    },
+    {
+      "sent": "MSB,,RETURN_PREVOUS_MODE",
+      "received": [
+        "MSB,OK\r"
+      ]
+    },
+    {
+      "sent": "FQK",
+      "received": [
+        "FQK,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\r"
+      ]
+    },
+    {
+      "sent": "SVC",
+      "received": [
+        "SVC,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\r"
+      ]
+    },
+    {
+      "sent": "URC",
+      "received": [
+        "URC,0\r"
+      ]
+    },
+    {
+      "sent": "MNU,MONITOR_LIST,",
+      "received": [
+        "MNU,OK\r"
+      ]
+    },
+    {
+      "sent": "MSI",
+      "received": [
+        "MSI,<XML>,\r<?xml version=\"1.0\" encoding=\"utf-8\"?>\r<MSI Name=\"Select Lists to Monitor\" Index=\"4293037708\" MenuType=\"TypeSelect\" Value=\"Full Database       :Off\" Selected=\"0\" >\r  <MenuItem Name=\"Full Database\" Index=\"0\" Value=\"Off\" />\r  <MenuItem Name=\"Search with Scan\" Index=\"1\" Value=\"Off\" />\r  <MenuItem Name=\"Demo County\" Index=\"2\" Value=\"On\" />\r  <MenuItem Name=\"Demo Rail\" Index=\"3\" Value=\"Off\" />\r  <Footer No=\"1\" EOT=\"1\"/>\r</MSI>\r"
+      ]
+    },
+    {
+      "sent": "MSB,,RETURN_PREVOUS_MODE",
+      "received": [
+        "MSB,OK\r"
+      ]
+    },
+    {
+      "sent": "GSI",
+      "received": [
+        "GSI,<XML>,\r<?xml version=\"1.0\" encoding=\"utf-8\"?>\r<ScannerInfo Mode=\"Trunk Scan Hold\" V_Screen=\"trunk_scan\">\r  <MonitorList Name=\"Demo County\" Index=\"0\" ListType=\"FL\" Q_Key=\"1\" N_Tag=\"None\" DB_Counter=\"0\" />\r  <System Name=\"Demo Trunk\" Index=\"100\" Avoid=\"Off\" SystemType=\"P25 Trunk\" Q_Key=\"1\" N_Tag=\"None\" Hold=\"Off\" />\r  <Department Name=\"Fire\" Index=\"300\" Avoid=\"Off\" Q_Key=\"None\" Hold=\"Off\" />\r  <TGID Name=\"Fire Tac 1\" Index=\"501\" Avoid=\"Off\" TGID=\"TGID:102\" SetSlot=\"Slot Any\" RecSlot=\"Slot None\" N_Tag=\"None\" Hold=\"On\" P_Ch=\"Off\" LVL=\"0\" />\r  <UnitID />\r  <Site Name=\"North Simulcast\" Index=\"200\" Avoid=\"Off\" Q_Key=\"None\" Hold=\"Off\" Mod=\"NFM\" />\r  <SiteFrequency Freq=\" 851.012500MHz\" IFX=\"Off\" SAS=\"NAC Search\" SAD=\"NAC 3A4h\" />\r  <DualWatch PRI=\"Off\" CC=\"Off\" WX=\"Off\" />\r  <Property F=\"Off\" VOL=\"6\" SQL=\"5\" Sig=\"0\" Att=\"Off\" Rec=\"Off\" KeyLock=\"Off\" P25Status=\"None\" Mute=\"Mute\" Backlight=\"100\" A_Led=\"Off\" Dir=\"Up\" Rssi=\"-999\" />\r  <ViewDescription>\r  </ViewDescription>\r</ScannerInfo>\r"
+      ]
+    },
+    {
+      "sent": "KEY,C,P",
+      "received": [
+        "KEY,OK\r"
+      ]
+    },
+    {
+      "sent": "GSI",
+      "received": [
+        "GSI,<XML>,\r<?xml version=\"1.0\" encoding=\"utf-8\"?>\r<ScannerInfo Mode=\"Trunk Scan\" V_Screen=\"trunk_scan\">\r  <MonitorList Name=\"Demo County\" Index=\"0\" ListType=\"FL\" Q_Key=\"1\" N_Tag=\"None\" DB_Counter=\"0\" />\r  <System Name=\"Demo Trunk\" Index=\"100\" Avoid=\"Off\" SystemType=\"P25 Trunk\" Q_Key=\"1\" N_Tag=\"None\" Hold=\"Off\" />\r  <Department Index=\"4294967295\" Avoid=\"Off\" Q_Key=\"None\" Hold=\"Off\" />\r  <TGID Index=\"4294967295\" Avoid=\"Off\" TGID=\"TGID: ---\" SetSlot=\"Slot Any\" RecSlot=\"Slot None\" N_Tag=\"None\" Hold=\"Off\" P_Ch=\"Off\" LVL=\"0\" />\r  <UnitID />\r  <Site Name=\"North Simulcast\" Index=\"200\" Avoid=\"Off\" Q_Key=\"None\" Hold=\"Off\" Mod=\"NFM\" />\r  <SiteFrequency Freq=\" 851.012500MHz\" IFX=\"Off\" SAS=\"NAC Search\" SAD=\"NAC 3A4h\" />\r  <DualWatch PRI=\"Off\" CC=\"Off\" WX=\"Off\" />\r  <Property F=\"Off\" VOL=\"6\" SQL=\"5\" Sig=\"0\" Att=\"Off\" Rec=\"Off\" KeyLock=\"Off\" P25Status=\"None\" Mute=\"Mute\" Backlight=\"100\" A_Led=\"Off\" Dir=\"Up\" Rssi=\"-999\" />\r  <ViewDescription>\r    <OverWrite Text=\"ID Searching...\" />\r  </ViewDescription>\r</ScannerInfo>\r"
+      ]
+    }
+  ]
+}

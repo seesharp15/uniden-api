@@ -48,6 +48,12 @@ Reply: `FTX,NG`
 
 - **RC Plan v0.17 (2015)**: Planned for the BCDx36HP and marked 'Delete' in the plan's index; absent from every published spec.
 
+## Measured
+
+| Date | Model / firmware | Sent | Received | Note |
+|---|---|---|---|---|
+| 2026-10-06 | SDS100 1.23.15 | `FTX to a file in a folder that does not exist (/BCDx36HP/rf-ftx-test/probe.txt, two levels down, at the root, backslash and relative forms)` | `ERR,0001` | FTX makes no folders: 0001 is no such folder (0002 is a full card). A control write into an existing folder in the same session wrote and read back intact. (RESEARCH uniden_rosettastone tools/filexfer/FINDINGS.md) |
+
 ## Errata
 
 - The local catalog once read FTX as the harmless read-out; the x36 plan says FTX writes to the card and FRX reads from it.

@@ -3,7 +3,35 @@
 All notable changes to this package are recorded here. Versions are semantic. Every
 breaking change is named under **Breaking** in its release.
 
-## Unreleased
+## v0.1.0 (2026-10-16)
+
+The first tagged release. Installed from GitHub (`npm install github:seesharp15/uniden-api#v0.1.0`); not on npm.
+
+- Conformance suite (`npm run conformance`, `test/conformance`, in CI): every command record with a
+  measurement on hardware is driven through the library against the emulator and held to what the radio
+  was measured to do; 32 of 39 are checked, 7 are listed as not emulated with the reason, and the run prints
+  the measured behaviors the emulator does not model yet. A new measured record with no entry fails the suite.
+- Fault injection: `FaultyPort` wraps any port and drops bytes, delays replies, or pushes bytes the client
+  never asked for; the suite covers a lost terminator (fail closed, no retry), a byte lost inside an XML
+  reply (that request fails, the link stays), slow replies with and without abandon, a stray frame, an
+  unsolicited ScannerInfo document, a bare ERR ahead of the reply, a mode changed behind the client's back,
+  and the 256-byte buffer.
+- Recorded sessions: `RecordingPort` captures every line sent and every byte answered; `SessionPort` replays
+  a session and refuses the first line that departs from it. `fixtures/sessions/sds100-first-session.json`
+  (26 exchanges, synthetic, from the emulator on a frozen clock) is proved equal to a fresh recording and
+  replayed through the library byte for byte.
+- Emulator, from the measurements: `SVC` answers `SVC,ERR` inside a menu and `ERR` in program mode; `LCR`
+  answers `ERR` and the quick-key reads `NG` in program mode; `GLG` with an argument answers `GLG,ERR`; `PST`'s
+  reply carries its own name; switching a favorites list now silences the radio for `listLoadMs` (the knob
+  was declared and never set).
+- CI (`.github/workflows/ci.yml`): `npm run check`, the conformance suite and a build on every pull request
+  and push to `main`.
+- The publish check no longer takes a `yyyyMMddHHmmss` timestamp for a serial number.
+- README rewritten for an engineer who has never seen a scanner: the protocol, the command data model, the
+  emulator and what it reproduces byte for byte, the deny list and read-only mode, and running with no
+  hardware.
+
+### Before the tag
 
 - Repository scaffolding: entry points, strict TypeScript, ESLint, Vitest, the publish check,
   the release script, the VitePress site.
@@ -30,4 +58,4 @@ breaking change is named under **Breaking** in its release.
   made while it is on, as the SDS100 makes them (8 kHz 16-bit WAV, LIST INFO naming system, department,
   channel and list, a unid chunk), from `callAudio` or silence; PSI pushes GSI's document every interval
   until PSI,0; PWF answers OK; Mute is Unmute while a call is heard.
-- Not yet: the card package (in progress), the hardware conformance report, the tagged release.
+- Not yet: the card package (in progress), the hardware conformance report.

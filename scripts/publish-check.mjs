@@ -18,7 +18,9 @@ const textExtensions = new Set([".ts", ".js", ".mjs", ".cjs", ".json", ".md", ".
 /** Patterns whose presence in a text file fails the check. Each has a reason. */
 const forbiddenPatterns = [
   // A Uniden electronic serial number is 14 digits, often followed by ",113".
-  { re: /\b\d{14}\b/, reason: "a 14-digit number that may be a scanner serial number (ESN)" },
+  // A timestamp the radio writes (yyyyMMddHHmmss, as in a recording's ICRD or AUF's `before`) is 14 digits too.
+  { re: /\b\d{14}\b/, reason: "a 14-digit number that may be a scanner serial number (ESN)",
+    test: (m) => !/^20\d\d(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])([01]\d|2[0-3])[0-5]\d[0-5]\d$/.test(m[0]) },
   // Uniden's FTP host and credentials appear in decompiled vendor software.
   { re: /ftp\.uniden|uniden.*ftp.*(user|pass)/i, reason: "a vendor FTP reference" },
   // Decompilation artefacts: the decompiler's banner and C# namespaces of the vendor's software.

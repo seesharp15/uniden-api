@@ -2728,6 +2728,103 @@
         }
       }
     },
+    "/v1/audio-feed/peek": {
+      "get": {
+        "tags": [
+          "Streams"
+        ],
+        "summary": "The next recording waiting (name, size, date by the radio's clock) without taking it; null when none. The radio hands them out oldest first.",
+        "operationId": "get_v1_audio-feed_peek",
+        "x-effect": "read-only",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/audio-feed/skip": {
+      "post": {
+        "tags": [
+          "Streams"
+        ],
+        "summary": "Drops the next recording without sending it (INFO CAN); says which, or null when none was waiting. With before (yyyyMMddHHmmss, the radio's clock), only one recorded before then.",
+        "operationId": "post_v1_audio-feed_skip",
+        "x-effect": "destructive",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "4XX": {
+            "description": "Refused: 404 no route, 405 method, 409 the radio refused or a handle went stale, 422 a bad argument",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "502 an unreadable reply, 503 the connection is down, 504 a timeout with the outcome unknown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "before": {
+                    "description": "optional yyyyMMddHHmmss"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/card/program-mode": {
       "post": {
         "tags": [

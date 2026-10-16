@@ -18,7 +18,7 @@ Reads or sets the squelch level; 0-15 on the SDS100 and SDS150, 0-19 on the SDS2
 | SDS100 | ● measured | 1.23.15 | Range 0-15 [RC2 p.13]; answered every health check including in program mode, median 2.1 ms, reply text not saved [RESEARCH consolidation/agent-reports/2026-10-01-old-session-findings.md] [RADIO 2026-09-28]; validated by sdsctl on 1.26.01 [SDSCTL supported-models.md] |
 | SDS150 | ◔ reported |  | Range 0-15 [RC2 p.13]; set acknowledged with the bare name on 1.00.37 [WEB radiocli protocol.md] |
 | SDS200 | ◔ reported |  | Range 0-19 [RC2 p.13]; on 1.26.01 over UDP, squelch set 2 to 3 to 2 with SQL,OK each time and confirmed by reads [SDSCTL supported-models.md] |
-| BCD436HP | ◔ reported |  | Not in X36 1.05 [X36 p.3]; the RH-536HP client sends SQL and reads the level back [RH536 Form1.cs] |
+| BCD436HP | ● measured | 1.28.15 | Works on 1.28.15, range 0-15 as on the SDS100 (the owner, 2026-10-06); VOL,3 then VOL read back 3 |
 | BCD536HP | ◔ reported |  | Not in X36 1.05 [X36 p.3] [RH536 Form1.cs] |
 
 ## Forms

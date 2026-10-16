@@ -17,7 +17,7 @@ Lists a path on the SD card as an XML DirInfo document of DIR and FILE entries. 
 |---|---|---|---|
 | SDS100 | ● measured | 1.23.15 | DIR,/BCDx36HP answered DIR,<XML> inside program mode (2026-10-04); NG outside it (1.03.01, 1.23.15) |
 | SDS150 | ◔ reported |  | radiocli: DIR,NG, the first command seen refusing with NG rather than ERR |
-| BCD436HP | ◐ documented |  | PLAN017; marked Delete; absent from V1.05 |
+| BCD436HP | × absent | 1.28.15 | Answers NG (no program mode to enter), measured 2026-10-06 |
 | BCD536HP | ◐ documented |  | PLAN017; marked Delete; absent from V1.05 |
 
 ## Forms
@@ -42,6 +42,12 @@ Reply: `DIR,NG`
 ## History
 
 - **RC Plan v0.17 (2015)**: Planned for the BCDx36HP and marked 'Delete' in the plan's index; absent from every published spec.
+
+## Measured
+
+| Date | Model / firmware | Sent | Received | Note |
+|---|---|---|---|---|
+| 2026-10-06 | BCD436HP 1.28.15 | `DIR,/  DIR,//  DIR,\BCDx36HP  DIR,/BCDx36HP/favorites_lists` | `NG` | No program mode on the x36. (RESEARCH uniden_rosettastone tools/filexfer/FINDINGS.md) |
 
 ## Notes
 

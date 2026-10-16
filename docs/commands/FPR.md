@@ -17,7 +17,7 @@ File prepare reception: opens a file on the SD card to be read out and answers F
 |---|---|---|---|
 | SDS100 | ● measured | 1.23.15 | FPR,/BCDx36HP/scanner.inf answered FPR,OK,117 inside program mode (2026-10-04), the size DIR lists; NG outside it |
 | SDS150 | ◔ reported |  | radiocli: FPR,NG |
-| BCD436HP | ◐ documented |  | PLAN017; marked Delete; absent from V1.05 |
+| BCD436HP | × absent | 1.28.15 | Answers NG (no program mode to enter), measured 2026-10-06 |
 | BCD536HP | ◐ documented |  | PLAN017; marked Delete; absent from V1.05 |
 
 ## Forms
@@ -46,6 +46,13 @@ Reply: `FPR,NG`
 ## History
 
 - **RC Plan v0.17 (2015)**: Planned for the BCDx36HP and marked 'Delete' in the plan's index; absent from every published spec.
+
+## Measured
+
+| Date | Model / firmware | Sent | Received | Note |
+|---|---|---|---|---|
+| 2026-10-06 | BCD436HP 1.28.15 | `FPR,/BCDx36HP/scanner.inf` | `NG` | No program mode on the x36. (RESEARCH uniden_rosettastone tools/filexfer/FINDINGS.md) |
+| 2026-10-06 | SDS100 1.23.15 | `FPR of a file that does not exist` | `no reply (10 s timeout)` | Not an error reply: list the folder first. (RESEARCH uniden_rosettastone tools/filexfer/FINDINGS.md) |
 
 ## Notes
 
