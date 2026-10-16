@@ -1,6 +1,6 @@
 {
   "name": "uniden-api",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Unofficial library for controlling Uniden HomePatrol-family scanners (SDS100, SDS150, SDS200, BCD436HP, BCD536HP) over their serial protocol, with an emulator and the protocol as data",
   "license": "MIT",
   "author": "seesharp15",
