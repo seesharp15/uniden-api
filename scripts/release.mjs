@@ -39,8 +39,9 @@ run("npm run check");
 run("npm run clean");
 run("npm run build");
 
+// A re-cut of a version whose bump is already on main has nothing to commit here.
 run("git add package.json docs/openapi.json");
-run(`git commit -q -m "Release ${tag}"`);
+if (sh("git diff --cached --name-only")) run(`git commit -q -m "Release ${tag}"`);
 const bump = sh("git rev-parse HEAD");
 
 run("git add -f dist");

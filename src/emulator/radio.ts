@@ -1392,7 +1392,7 @@ export class EmulatedRadio {
       case "MSM":
         return "MSM,OK";
       case "ESN":
-        return `ESN,${"0".repeat(14)},113,1`; // the emulator has no serial number
+        return `ESN,${"0".repeat(14)},000,1`; // the emulator has no serial number; the suffix is part of the one a radio shows
       case "AST":
         return args.length >= 1 ? (args[0] === "SYSTEM_STATUS" ? "AST,OK" : null) : "ERR";
       case "APR":

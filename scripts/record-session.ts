@@ -7,11 +7,12 @@
  *
  *   npx tsx scripts/record-session.ts        # rewrites fixtures/sessions/sds100-first-session.json
  *
- * Nothing here comes from a radio: the scenario is the shipped synthetic one.
+ * Nothing here comes from a radio: the scenario is the shipped synthetic one. The same script recorded
+ * from a radio is scripts/record-hardware-session.ts.
  */
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { Connection, RecordingPort, Scanner, applyHold, classifierFrom, monitorLists, resumeScan, type ScannerData, type Session } from "../src/core/index.js";
+import { Connection, RecordingPort, Scanner, applyHold, classifierFrom, monitorLists, resumeScan, type Identity, type ScannerData, type Session } from "../src/core/index.js";
 import { COMMANDS, ENUMS, MODEL_RECORDS, SCAN_RULES, SENTINELS } from "../src/data/index.js";
 import { createEmulator, type Timers } from "../src/emulator/index.js";
 
@@ -44,11 +45,15 @@ export function frozenTimers(): Timers {
   };
 }
 
-/** The script: typed calls and routines only, nothing whose reply depends on the clock or the time zone. */
-export async function runSessionScript(s: Scanner): Promise<void> {
-  await s.identity();
-  await s.level("VOL");
-  await s.setLevel("VOL", 6);
+/**
+ * The script: typed calls and routines only, nothing whose reply depends on the clock or the time zone.
+ * It is also what scripts/record-hardware-session.ts runs against a radio, so it changes nothing there:
+ * the volume is set to the value it read, and every hold and menu is released.
+ */
+export async function runSessionScript(s: Scanner): Promise<Identity> {
+  const identity = await s.identity();
+  const volume = await s.level("VOL");
+  await s.setLevel("VOL", volume);
   await s.level("VOL");
   await s.snapshotNow();
   await applyHold(s, "channel", true);
@@ -62,6 +67,7 @@ export async function runSessionScript(s: Scanner): Promise<void> {
   await s.isRecording();
   await monitorLists(s);
   await resumeScan(s);
+  return identity;
 }
 
 /** Runs the script on the emulator and returns what went over the wire. */

@@ -42,6 +42,9 @@ naming the serial port. They:
 - never send anything on the deny list in `src/data` (program mode, test mode, debug modes,
   mass storage, power off, the receiver stream, deletes).
 
+`scripts/record-hardware-session.ts` records a session from the radio under the same rules; the
+file it writes is reviewed for the names the radio shows before it is committed.
+
 ## Toolchain
 
 Node 24 or newer, npm workspaces, strict TypeScript, ESLint 9, Vitest.

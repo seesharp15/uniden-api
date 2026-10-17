@@ -4,7 +4,7 @@ uniden-api is a TypeScript library that drives a line of radio receivers over a 
 
 The devices are the Uniden SDS100, SDS150, SDS200, BCD436HP and BCD536HP, handheld and mobile receivers that step through many frequencies and talkgroups and stop on whichever is transmitting. They expose the protocol on a USB serial port. Nothing in this repository requires having seen one.
 
-**Status:** version 0.1.0 is the first tagged release. It is installed from GitHub and is not on npm.
+**Status:** version 0.1.0 is the first release and a pre-release: the typed command layer, the routines and the HTTP API can still change before 1.0, and every breaking change is named in [CHANGELOG.md](CHANGELOG.md). It is published on npm as `uniden-api` and tagged on GitHub.
 
 ## Components
 
@@ -147,14 +147,22 @@ emulator.stop();
 
 For a real device, replace the port: `new NodeSerialPort("/dev/cu.usbmodem11101")` from `uniden-api/node`, or `await requestPort()` from `uniden-api/web` in a Chromium browser.
 
-## Installing
-
-Releases are tagged commits that include the built JavaScript and type declarations, so installing from GitHub needs no build step:
+With a radio on the USB port, one command records the session the replay test uses from the radio itself, in the same format as the synthetic one:
 
 ```sh
-npm install github:seesharp15/uniden-api#v0.1.0
+UNIDEN_API_PORT=/dev/cu.usbmodem11101 npx tsx scripts/record-hardware-session.ts
+```
+
+It leaves the radio as it found it (the volume is set to the value it read, the hold and the menu are released, scanning resumes), replays the fresh recording through the library before keeping it, and writes `fixtures/sessions/<model>-hardware-session.json`, which the conformance suite then replays byte for byte beside the synthetic session. The file carries the names the radio shows; review it before committing it.
+
+## Installing
+
+```sh
+npm install uniden-api
 npm install serialport   # only for a real device from Node
 ```
+
+Releases are also tagged commits that include the built JavaScript and type declarations, so the same version installs from GitHub with no build step: `npm install github:seesharp15/uniden-api#v0.1.0`.
 
 Node 24 or newer for the Node entry point; a Chromium-based desktop browser for Web Serial. ESM only.
 

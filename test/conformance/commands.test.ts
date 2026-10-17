@@ -391,7 +391,7 @@ const CHECKS: Check[] = [
     run: async ({ s }) => {
       const esn = await s.command("ESN");
       expect(esn.fields[0]).toMatch(/^\d{14}$/);
-      expect(esn.fields[1]).toBe("113");
+      expect(esn.fields[1]).toMatch(/^\d{3}$/);
       expect(esn.fields[2]).toBe("1");
     },
   },

@@ -3,9 +3,9 @@
 All notable changes to this package are recorded here. Versions are semantic. Every
 breaking change is named under **Breaking** in its release.
 
-## v0.1.0 (2026-10-16)
+## v0.1.0 (2026-10-17)
 
-The first tagged release. Installed from GitHub (`npm install github:seesharp15/uniden-api#v0.1.0`); not on npm.
+The first release, published on npm as `uniden-api` and tagged on GitHub (`npm install github:seesharp15/uniden-api#v0.1.0`).
 
 - Conformance suite (`npm run conformance`, `test/conformance`, in CI): every command record with a
   measurement on hardware is driven through the library against the emulator and held to what the radio
@@ -18,8 +18,13 @@ The first tagged release. Installed from GitHub (`npm install github:seesharp15/
   and the 256-byte buffer.
 - Recorded sessions: `RecordingPort` captures every line sent and every byte answered; `SessionPort` replays
   a session and refuses the first line that departs from it. `fixtures/sessions/sds100-first-session.json`
-  (26 exchanges, synthetic, from the emulator on a frozen clock) is proved equal to a fresh recording and
-  replayed through the library byte for byte.
+  (26 exchanges, synthetic, from the emulator on a frozen clock) is proved equal to a fresh recording, and
+  every session under `fixtures/sessions/` is replayed through the library byte for byte.
+  `scripts/record-hardware-session.ts` records the same session from a radio on `UNIDEN_API_PORT`, in the
+  same format, and keeps it only once it has replayed with no departure. The session script sets the volume
+  to the value it read, so it changes nothing on a radio.
+- The emulator's `ESN` reply is all zeros in the suffix as well as the serial: the suffix is part of the
+  number a radio shows, and nothing captured from one is in this repository.
 - Emulator, from the measurements: `SVC` answers `SVC,ERR` inside a menu and `ERR` in program mode; `LCR`
   answers `ERR` and the quick-key reads `NG` in program mode; `GLG` with an argument answers `GLG,ERR`; `PST`'s
   reply carries its own name; switching a favorites list now silences the radio for `listLoadMs` (the knob
