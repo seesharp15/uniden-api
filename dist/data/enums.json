@@ -1,0 +1,5479 @@
+{
+    "generated": "2026-10-04",
+    "note": "Enumerations the library, its docs and the emulator share. Lists that RadioFreq's catalog.json already carries (analyses, cadence, parameters, values, avoidTargets, enums, listParents, menus, modes, navTargets, serviceTypes, targetLabels, targets) keep that structure under the same names so the public build can regenerate it; each item adds its sources. Modes and screens (the GSI vocabulary) are left to the XML dictionaries. Per-model command availability lives on the command records.",
+    "keys": [
+        {
+            "code": "M",
+            "label": "Menu",
+            "labels": {
+                "SDS100": "Menu",
+                "BCD536HP": "MENU",
+                "BCD436HP": "Menu"
+            },
+            "models": {
+                "SDS100": true,
+                "SDS150": true,
+                "SDS200": true,
+                "BCD436HP": true,
+                "BCD536HP": true,
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "Menu Key.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 37
+                },
+                {
+                    "ref": "X36",
+                    "page": 36
+                }
+            ]
+        },
+        {
+            "code": "F",
+            "label": "Func",
+            "labels": {
+                "SDS100": "Func",
+                "BCD536HP": "(Rotary nob)",
+                "BCD436HP": "Func"
+            },
+            "models": {
+                "SDS100": true,
+                "SDS150": true,
+                "SDS200": true,
+                "BCD436HP": true,
+                "BCD536HP": true,
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "F Key. On the BCD536HP the function is a push of the rotary knob; on the SDS100 a side button, on the SDS200 a press of the scroll control (Mark's). GSI's F attribute shows the layer; Func expires after about 4 s on the SDS100 (measured).",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 37
+                },
+                {
+                    "ref": "X36",
+                    "page": 36
+                }
+            ],
+            "measured": [
+                {
+                    "date": "2026-09-28",
+                    "model": "SDS100",
+                    "firmware": "1.23.15",
+                    "sent": "KEY,F,H then KEY,F,R",
+                    "received": "KEY,OK each",
+                    "source": {
+                        "ref": "RESEARCH",
+                        "file": "sources/sds100-observed.json"
+                    }
+                }
+            ]
+        },
+        {
+            "code": "L",
+            "label": "Avoid",
+            "labels": {
+                "SDS100": "AVOID",
+                "BCD536HP": "AVOID",
+                "BCD436HP": "AVOID"
+            },
+            "models": {
+                "SDS100": true,
+                "SDS150": true,
+                "SDS200": true,
+                "BCD436HP": true,
+                "BCD536HP": true,
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "Avoid Key. Also exits all menus (manual).",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 37
+                },
+                {
+                    "ref": "X36",
+                    "page": 36
+                }
+            ]
+        },
+        {
+            "code": "0",
+            "label": "Keypad 0",
+            "labels": {
+                "SDS100": "0",
+                "BCD536HP": "0",
+                "BCD436HP": "0"
+            },
+            "models": {
+                "SDS100": true,
+                "SDS150": true,
+                "SDS200": true,
+                "BCD436HP": true,
+                "BCD536HP": true,
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "0 Key.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 37
+                },
+                {
+                    "ref": "X36",
+                    "page": 36
+                }
+            ]
+        },
+        {
+            "code": "1",
+            "label": "Keypad 1",
+            "labels": {
+                "SDS100": "1",
+                "BCD536HP": "1",
+                "BCD436HP": "1"
+            },
+            "models": {
+                "SDS100": true,
+                "SDS150": true,
+                "SDS200": true,
+                "BCD436HP": true,
+                "BCD536HP": true,
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "1 Key.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 37
+                },
+                {
+                    "ref": "X36",
+                    "page": 36
+                }
+            ]
+        },
+        {
+            "code": "2",
+            "label": "Keypad 2",
+            "labels": {
+                "SDS100": "2",
+                "BCD536HP": "2",
+                "BCD436HP": "2"
+            },
+            "models": {
+                "SDS100": true,
+                "SDS150": true,
+                "SDS200": true,
+                "BCD436HP": true,
+                "BCD536HP": true,
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "2 Key.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 37
+                },
+                {
+                    "ref": "X36",
+                    "page": 36
+                }
+            ]
+        },
+        {
+            "code": "3",
+            "label": "Keypad 3",
+            "labels": {
+                "SDS100": "3",
+                "BCD536HP": "3",
+                "BCD436HP": "3"
+            },
+            "models": {
+                "SDS100": true,
+                "SDS150": true,
+                "SDS200": true,
+                "BCD436HP": true,
+                "BCD536HP": true,
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "3 Key.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 37
+                },
+                {
+                    "ref": "X36",
+                    "page": 36
+                }
+            ]
+        },
+        {
+            "code": "4",
+            "label": "Keypad 4",
+            "labels": {
+                "SDS100": "4",
+                "BCD536HP": "4",
+                "BCD436HP": "4"
+            },
+            "models": {
+                "SDS100": true,
+                "SDS150": true,
+                "SDS200": true,
+                "BCD436HP": true,
+                "BCD536HP": true,
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "4 Key.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 37
+                },
+                {
+                    "ref": "X36",
+                    "page": 36
+                }
+            ]
+        },
+        {
+            "code": "5",
+            "label": "Keypad 5",
+            "labels": {
+                "SDS100": "5",
+                "BCD536HP": "5",
+                "BCD436HP": "5"
+            },
+            "models": {
+                "SDS100": true,
+                "SDS150": true,
+                "SDS200": true,
+                "BCD436HP": true,
+                "BCD536HP": true,
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "5 Key.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 37
+                },
+                {
+                    "ref": "X36",
+                    "page": 36
+                }
+            ]
+        },
+        {
+            "code": "6",
+            "label": "Keypad 6",
+            "labels": {
+                "SDS100": "6",
+                "BCD536HP": "6",
+                "BCD436HP": "6"
+            },
+            "models": {
+                "SDS100": true,
+                "SDS150": true,
+                "SDS200": true,
+                "BCD436HP": true,
+                "BCD536HP": true,
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "6 Key.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 37
+                },
+                {
+                    "ref": "X36",
+                    "page": 36
+                }
+            ]
+        },
+        {
+            "code": "7",
+            "label": "Keypad 7",
+            "labels": {
+                "SDS100": "7",
+                "BCD536HP": "7",
+                "BCD436HP": "7"
+            },
+            "models": {
+                "SDS100": true,
+                "SDS150": true,
+                "SDS200": true,
+                "BCD436HP": true,
+                "BCD536HP": true,
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "7 Key.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 37
+                },
+                {
+                    "ref": "X36",
+                    "page": 36
+                }
+            ]
+        },
+        {
+            "code": "8",
+            "label": "Keypad 8",
+            "labels": {
+                "SDS100": "8",
+                "BCD536HP": "8",
+                "BCD436HP": "8"
+            },
+            "models": {
+                "SDS100": true,
+                "SDS150": true,
+                "SDS200": true,
+                "BCD436HP": true,
+                "BCD536HP": true,
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "8 Key.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 37
+                },
+                {
+                    "ref": "X36",
+                    "page": 36
+                }
+            ]
+        },
+        {
+            "code": "9",
+            "label": "Keypad 9",
+            "labels": {
+                "SDS100": "9",
+                "BCD536HP": "9",
+                "BCD436HP": "9"
+            },
+            "models": {
+                "SDS100": true,
+                "SDS150": true,
+                "SDS200": true,
+                "BCD436HP": true,
+                "BCD536HP": true,
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "9 Key.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 37
+                },
+                {
+                    "ref": "X36",
+                    "page": 36
+                }
+            ]
+        },
+        {
+            "code": ".",
+            "label": "Dot / No",
+            "labels": {
+                "SDS100": ". NO",
+                "BCD536HP": ". NO",
+                "BCD436HP": ". NO"
+            },
+            "models": {
+                "SDS100": true,
+                "SDS150": true,
+                "SDS200": true,
+                "BCD436HP": true,
+                "BCD536HP": true,
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "Dot key; the No answer to a popup (RC2 p.25 shows the USB-mode popup's '.' (No) button).",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 37
+                },
+                {
+                    "ref": "X36",
+                    "page": 36
+                }
+            ]
+        },
+        {
+            "code": "E",
+            "label": "Enter / Yes",
+            "labels": {
+                "SDS100": "E yes",
+                "BCD536HP": "E yes",
+                "BCD436HP": "E yes"
+            },
+            "models": {
+                "SDS100": true,
+                "SDS150": true,
+                "SDS200": true,
+                "BCD436HP": true,
+                "BCD536HP": true,
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "Enter Key; the Yes answer. RC2 p.25: when a popup's E (Yes) button is pressed the app should send KEY,E,P.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 37
+                },
+                {
+                    "ref": "X36",
+                    "page": 36
+                }
+            ]
+        },
+        {
+            "code": ">",
+            "label": "Rotary right",
+            "labels": {
+                "SDS100": "(Rotary nob)",
+                "BCD536HP": "(Rotary nob)",
+                "BCD436HP": "(Rotary nob)"
+            },
+            "models": {
+                "SDS100": true,
+                "SDS150": true,
+                "SDS200": true,
+                "BCD436HP": true,
+                "BCD536HP": true,
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "Rotary Right. The BCD396T's VFO right took P only. On the SDS100 < and > flip GSI Dir about 0.4 s later (measured). Uniden's client maps the mouse wheel to < and >.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 37
+                },
+                {
+                    "ref": "X36",
+                    "page": 36
+                }
+            ]
+        },
+        {
+            "code": "<",
+            "label": "Rotary left",
+            "labels": {
+                "SDS100": "(Rotary nob)",
+                "BCD536HP": "(Rotary nob)",
+                "BCD436HP": "(Rotary nob)"
+            },
+            "models": {
+                "SDS100": true,
+                "SDS150": true,
+                "SDS200": true,
+                "BCD436HP": true,
+                "BCD536HP": true,
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "Rotary Left.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 37
+                },
+                {
+                    "ref": "X36",
+                    "page": 36
+                }
+            ]
+        },
+        {
+            "code": "^",
+            "label": "Rotary push",
+            "labels": {
+                "SDS100": "(Rotary nob)",
+                "BCD536HP": "(Rotary nob)",
+                "BCD436HP": "(Rotary nob)"
+            },
+            "models": {
+                "SDS100": true,
+                "SDS150": true,
+                "SDS200": true,
+                "BCD436HP": true,
+                "BCD536HP": true,
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "Rotary nob push.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 37
+                },
+                {
+                    "ref": "X36",
+                    "page": 36
+                }
+            ]
+        },
+        {
+            "code": "V",
+            "label": "Volume knob push / Backlight",
+            "labels": {
+                "SDS100": "Backlight",
+                "BCD536HP": "VOL",
+                "BCD436HP": "Backlight"
+            },
+            "models": {
+                "SDS100": true,
+                "SDS150": "unknown",
+                "SDS200": "unknown",
+                "BCD436HP": true,
+                "BCD536HP": true,
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "'Volume nob push' in the note column. The SDS100 and BCD436HP have no volume knob push, so V is the Backlight key there. SDS200: no column in any spec version; its Power/VOL knob press toggles the backlight dimmer (Mark's), so the mapping is unknown.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 37
+                },
+                {
+                    "ref": "X36",
+                    "page": 36
+                }
+            ]
+        },
+        {
+            "code": "Q",
+            "label": "Squelch knob push",
+            "labels": {
+                "SDS100": "(none)",
+                "BCD536HP": "SQ",
+                "BCD436HP": "(none)"
+            },
+            "models": {
+                "SDS100": false,
+                "SDS150": "unknown",
+                "SDS200": "unknown",
+                "BCD436HP": false,
+                "BCD536HP": true,
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "'Squelch nob push'. (none) on the SDS100 and BCD436HP. SDS200 has a Squelch/Menu knob whose press opens the menu (Mark's); whether Q reaches it is unknown.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 37
+                },
+                {
+                    "ref": "X36",
+                    "page": 36
+                }
+            ]
+        },
+        {
+            "code": "Y",
+            "label": "Replay",
+            "labels": {
+                "SDS100": "REPLAY",
+                "BCD536HP": "REPLAY",
+                "BCD436HP": "REPLAY"
+            },
+            "models": {
+                "SDS100": true,
+                "SDS150": true,
+                "SDS200": true,
+                "BCD436HP": true,
+                "BCD536HP": true,
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "Replay Key.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 37
+                },
+                {
+                    "ref": "X36",
+                    "page": 36
+                }
+            ]
+        },
+        {
+            "code": "A",
+            "label": "Soft key 1 / System",
+            "labels": {
+                "SDS100": "SOFT 1",
+                "BCD536HP": "SYSTEM (X36) / SOFT 1 (RC2)",
+                "BCD436HP": "SYSTEM"
+            },
+            "models": {
+                "SDS100": true,
+                "SDS150": true,
+                "SDS200": true,
+                "BCD436HP": true,
+                "BCD536HP": true,
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "RC2's note column says 'BCD436HP : System'; X36 says 'System Key'. On the SDS100 KEY,A,P leaves an analysis and resumes scanning (observed; the source does not describe it).",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 37
+                },
+                {
+                    "ref": "X36",
+                    "page": 36
+                }
+            ]
+        },
+        {
+            "code": "B",
+            "label": "Soft key 2 / Department",
+            "labels": {
+                "SDS100": "SOFT 2",
+                "BCD536HP": "DEPT (X36) / SOFT 2 (RC2)",
+                "BCD436HP": "DEPT"
+            },
+            "models": {
+                "SDS100": true,
+                "SDS150": true,
+                "SDS200": true,
+                "BCD436HP": true,
+                "BCD536HP": true,
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "RC2 note 'BCD436HP : Dept'.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 37
+                },
+                {
+                    "ref": "X36",
+                    "page": 36
+                }
+            ]
+        },
+        {
+            "code": "C",
+            "label": "Soft key 3 / Channel",
+            "labels": {
+                "SDS100": "SOFT 3",
+                "BCD536HP": "CHANNEL (X36) / SOFT 3 (RC2)",
+                "BCD436HP": "CHAN"
+            },
+            "models": {
+                "SDS100": true,
+                "SDS150": true,
+                "SDS200": true,
+                "BCD436HP": true,
+                "BCD536HP": true,
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "RC2 note 'BCD436HP : Channel'; X36 'Channel Key'. Releases a channel hold (measured through RadioFreq's hold endpoint).",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 37
+                },
+                {
+                    "ref": "X36",
+                    "page": 36
+                }
+            ]
+        },
+        {
+            "code": "Z",
+            "label": "Zip",
+            "labels": {
+                "SDS100": "Zip",
+                "BCD536HP": "ZIP",
+                "BCD436HP": "Zip"
+            },
+            "models": {
+                "SDS100": true,
+                "SDS150": true,
+                "SDS200": true,
+                "BCD436HP": true,
+                "BCD536HP": true,
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "Zip Key.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 37
+                },
+                {
+                    "ref": "X36",
+                    "page": 36
+                }
+            ]
+        },
+        {
+            "code": "T",
+            "label": "Service type",
+            "labels": {
+                "SDS100": "(none)",
+                "BCD536HP": "SREV",
+                "BCD436HP": "(none)"
+            },
+            "models": {
+                "SDS100": false,
+                "SDS150": "unknown",
+                "SDS200": "unknown",
+                "BCD436HP": false,
+                "BCD536HP": true,
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "Service Type Key; (none) on the SDS100 and BCD436HP (there Func + Zip/Services). SDS200/SDS150 unknown.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 37
+                },
+                {
+                    "ref": "X36",
+                    "page": 36
+                }
+            ]
+        },
+        {
+            "code": "R",
+            "label": "Range",
+            "labels": {
+                "SDS100": "RANG",
+                "BCD536HP": "RANG",
+                "BCD436HP": "RANG"
+            },
+            "models": {
+                "SDS100": true,
+                "SDS150": true,
+                "SDS200": true,
+                "BCD436HP": true,
+                "BCD536HP": true,
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "Range Key.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 37
+                },
+                {
+                    "ref": "X36",
+                    "page": 36
+                }
+            ]
+        }
+    ],
+    "keysNotes": [
+        "RC2 p.37 has columns for the BCD536HP and SDS100 only; X36 p.36 for the BCD536HP and BCD436HP. SDS200 and SDS150 entries are inferred from RC2's document scope (p.1), and V, Q and T are unknown there. HP-1/HP-2 use the tab protocol and are unknown throughout.",
+        "The sheet is missing from spec V0.01; V1.02 shades the A/B/C rows (soft keys).",
+        "Quick-key toggles made on the radio send nothing over serial; they are readable only by polling FQK/SQK/DQK (ProScan author)."
+    ],
+    "legacyKeys": [
+        {
+            "code": "H",
+            "label": "Hold",
+            "models": {
+                "SDS100": false,
+                "SDS150": false,
+                "SDS200": false,
+                "BCD436HP": false,
+                "BCD536HP": false,
+                "HP-1": false,
+                "HP-2": false
+            },
+            "note": "BCD396T only (codes M F H S L 0-9 . E > < ^ P). Not in the RC2 or X36 sheet.",
+            "sources": [
+                {
+                    "ref": "BCD396T",
+                    "page": 10
+                }
+            ]
+        },
+        {
+            "code": "S",
+            "label": "Scan",
+            "models": {
+                "SDS100": false,
+                "SDS150": false,
+                "SDS200": false,
+                "BCD436HP": false,
+                "BCD536HP": false,
+                "HP-1": false,
+                "HP-2": false
+            },
+            "note": "BCD396T only; F+SCAN was KEY,F,H then KEY,S,P then KEY,F,R.",
+            "sources": [
+                {
+                    "ref": "BCD396T",
+                    "page": 10
+                }
+            ]
+        },
+        {
+            "code": "P",
+            "label": "Power",
+            "models": {
+                "SDS100": false,
+                "SDS150": false,
+                "SDS200": false,
+                "BCD436HP": false,
+                "BCD536HP": false,
+                "HP-1": false,
+                "HP-2": false
+            },
+            "note": "BCD396T only; KEY,P does not turn the scanner off. POF is the power-off command (RC2 V1.03+).",
+            "sources": [
+                {
+                    "ref": "BCD396T",
+                    "page": 10
+                },
+                {
+                    "ref": "RC2",
+                    "page": 12
+                }
+            ]
+        }
+    ],
+    "keyModes": [
+        {
+            "value": "P",
+            "label": "Press",
+            "documented": true,
+            "models": {
+                "SDS100": true,
+                "SDS150": true,
+                "SDS200": true,
+                "BCD436HP": true,
+                "BCD536HP": true,
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "The only mode RC2 and X36 demonstrate (KEY,E,P on p.25). Uniden's remote head sends P for display-area clicks (PopupScreenForm.cs).",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 25
+                },
+                {
+                    "ref": "X36",
+                    "page": 25
+                },
+                {
+                    "ref": "RH536",
+                    "file": "PopupScreenForm.cs"
+                },
+                {
+                    "ref": "BCD396T",
+                    "page": 10
+                }
+            ]
+        },
+        {
+            "value": "L",
+            "label": "Long press",
+            "documented": false,
+            "models": {
+                "SDS100": "unknown",
+                "SDS150": "unknown",
+                "SDS200": "unknown",
+                "BCD436HP": "unknown",
+                "BCD536HP": "unknown",
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "Defined by the BCD396T spec; not shown in RC2 or X36; untested on the SDS100 (README open experiment 2).",
+            "sources": [
+                {
+                    "ref": "BCD396T",
+                    "page": 10
+                }
+            ]
+        },
+        {
+            "value": "H",
+            "label": "Hold until release",
+            "documented": false,
+            "models": {
+                "SDS100": "measured",
+                "SDS150": "unknown",
+                "SDS200": "unknown",
+                "BCD436HP": "inferred",
+                "BCD536HP": "inferred",
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "BCD396T definition. Uniden's RH-536HP client sends KEY,<code>,H on mouse-down for every key button (Form1.cs button_x_MouseDown). KEY,F,H answered KEY,OK on the SDS100 (2026-09-28); whether it behaves as a hold is unverified, since OK proves little.",
+            "sources": [
+                {
+                    "ref": "BCD396T",
+                    "page": 10
+                },
+                {
+                    "ref": "RH536",
+                    "file": "Form1.cs"
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "sources/sds100-observed.json"
+                }
+            ]
+        },
+        {
+            "value": "R",
+            "label": "Release",
+            "documented": false,
+            "models": {
+                "SDS100": "measured",
+                "SDS150": "unknown",
+                "SDS200": "unknown",
+                "BCD436HP": "inferred",
+                "BCD536HP": "inferred",
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "BCD396T definition. The RH-536HP client sends KEY,<code>,R on mouse-up (Form1.cs button_x_MouseUp). KEY,F,R answered KEY,OK on the SDS100.",
+            "sources": [
+                {
+                    "ref": "BCD396T",
+                    "page": 10
+                },
+                {
+                    "ref": "RH536",
+                    "file": "Form1.cs"
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "sources/sds100-observed.json"
+                }
+            ]
+        }
+    ],
+    "avoidStatus": [
+        {
+            "value": 1,
+            "label": "Permanent Avoid",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 7
+                }
+            ]
+        },
+        {
+            "value": 2,
+            "label": "Temporary Avoid",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 7
+                }
+            ]
+        },
+        {
+            "value": 3,
+            "label": "Stop Avoiding",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 7
+                }
+            ]
+        }
+    ],
+    "avoidReported": [
+        {
+            "value": "Off",
+            "label": "Not avoided",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 19
+                },
+                {
+                    "ref": "RC2",
+                    "page": 15
+                }
+            ]
+        },
+        {
+            "value": "T-Avoid",
+            "label": "Temporarily avoided",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 19
+                },
+                {
+                    "ref": "RC2",
+                    "page": 15
+                }
+            ]
+        },
+        {
+            "value": "Avoid",
+            "label": "Permanently avoided",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 19
+                }
+            ]
+        }
+    ],
+    "quickKeyStatus": [
+        {
+            "value": "0",
+            "label": "Quick key does not exist; when sent, the radio ignores it (leave unchanged)",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 6
+                }
+            ]
+        },
+        {
+            "value": "1",
+            "label": "Exists and is disabled",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 6
+                }
+            ]
+        },
+        {
+            "value": "2",
+            "label": "Exists and is enabled",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 6
+                }
+            ]
+        }
+    ],
+    "recordingStatus": [
+        {
+            "value": "0",
+            "label": "Stop",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 9
+                }
+            ]
+        },
+        {
+            "value": "1",
+            "label": "Start",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 9
+                }
+            ]
+        }
+    ],
+    "holdTargets": [
+        "BAND_SCOPE",
+        "CC",
+        "CCHIT",
+        "CFREQ",
+        "CS_FREQ",
+        "DEPT",
+        "FTO",
+        "IREC_FILE",
+        "QS_FREQ",
+        "RPTR_FREQ",
+        "SITE",
+        "STGID",
+        "SWS_FREQ",
+        "SYS",
+        "TGID",
+        "UREC_FILE",
+        "WX"
+    ],
+    "holdTargetsNotes": [
+        "RC2 p.7: HLD holds a system, department or channel; it cannot hold a favorites list or a site frequency. Measured: HLD needs both option fields even when the second is empty.",
+        "A system hold keeps Mode 'Scan Mode' with Hold=\"On\" on the element; a channel hold renames the mode to 'Scan Hold' (conventional) or 'Trunk Scan Hold' (trunked); both are in the p.19 list, which lacks 'Audio Replay' (measured 2026-09-29). Engaging confirms in 0.25 s; releasing a system hold took 2.06 s (SDS100 1.23.15, 2026-09-28)."
+    ],
+    "navTargets": [
+        "BAND_SCOPE",
+        "CC",
+        "CCHIT",
+        "CFREQ",
+        "CS_FREQ",
+        "DEPT",
+        "FTO",
+        "IREC_FILE",
+        "QS_FREQ",
+        "RPTR_FREQ",
+        "SITE",
+        "STGID",
+        "SWS_FREQ",
+        "SYS",
+        "TGID",
+        "UREC_FILE",
+        "WX"
+    ],
+    "navTargetsNotes": [
+        "NXT and PRV take [tkw],[xxx1],[xxx2],[COUNT] with COUNT 1-8 slide counts (RC2 pp.5-6). Uniden's client sends NXT/PRV/HLD/AVD as 3- or 4-parameter commands (RH536 RemoteCommand.cs)."
+    ],
+    "avoidTargets": [
+        "AFREQ",
+        "ATGID",
+        "CCHIT",
+        "CFREQ",
+        "CNV_DISCOV",
+        "DEPT",
+        "SITE",
+        "SYS",
+        "TGID",
+        "TRN_DISCOV"
+    ],
+    "targets": {
+        "AFREQ": {
+            "avoid": [
+                "frequency",
+                "empty"
+            ],
+            "hold": null,
+            "hold_note": "unsupported",
+            "label": "Search frequency to avoid",
+            "nav": null,
+            "nav_note": "unsupported",
+            "parent": "empty",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 14
+                }
+            ],
+            "note": "Note 1 on p.14: to avoid 406.0 MHz in Quick Search send AVD,AFREQ,4060000,,1; AVD,QS_FREQ,… is a bad command."
+        },
+        "ATGID": {
+            "avoid": [
+                "TGID",
+                "parent system Index"
+            ],
+            "hold": null,
+            "hold_note": "unsupported",
+            "label": "Avoided talkgroup",
+            "nav": null,
+            "nav_note": "unsupported",
+            "parent": "system Index",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 14
+                }
+            ]
+        },
+        "BAND_SCOPE": {
+            "avoid": null,
+            "avoid_note": "unsupported",
+            "hold": [
+                "frequency",
+                "empty"
+            ],
+            "label": "Band scope frequency",
+            "nav": [
+                "frequency",
+                "empty"
+            ],
+            "parent": "unsupported",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 14
+                }
+            ]
+        },
+        "CC": {
+            "avoid": null,
+            "avoid_note": "use AFREQ",
+            "hold": [
+                "empty",
+                "empty"
+            ],
+            "label": "Current Close Call hit",
+            "nav": [
+                "empty",
+                "empty"
+            ],
+            "parent": "unsupported",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 14
+                }
+            ]
+        },
+        "CCHIT": {
+            "avoid": [
+                "CC channel Index",
+                "empty"
+            ],
+            "hold": [
+                "CC channel Index",
+                "empty"
+            ],
+            "label": "Close Call hits channel",
+            "nav": [
+                "CC channel Index",
+                "empty"
+            ],
+            "parent": "department Index",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 14
+                }
+            ]
+        },
+        "CFREQ": {
+            "avoid": [
+                "channel Index",
+                "empty"
+            ],
+            "hold": [
+                "channel Index",
+                "empty"
+            ],
+            "label": "Conventional channel",
+            "nav": [
+                "channel Index",
+                "empty"
+            ],
+            "parent": "department Index",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 14
+                }
+            ],
+            "measured": [
+                {
+                    "date": "2026-10-01",
+                    "model": "SDS100",
+                    "firmware": "1.23.15",
+                    "sent": "HLD,CFREQ,107 then HLD,CFREQ,107,",
+                    "received": "ERR then HLD,OK",
+                    "note": "HLD needs both option fields even when the second is empty; a missing one is a wrong field count (bare ERR).",
+                    "source": {
+                        "ref": "RESEARCH",
+                        "file": "sources/sds100-observed.json"
+                    }
+                }
+            ]
+        },
+        "CNV_DISCOV": {
+            "avoid": [
+                "frequency",
+                "empty"
+            ],
+            "hold": null,
+            "hold_note": "unsupported",
+            "label": "Conventional discovery session",
+            "nav": null,
+            "nav_note": "unsupported",
+            "parent": "empty",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 14
+                }
+            ]
+        },
+        "CS_BANK": {
+            "avoid": null,
+            "avoid_note": "unsupported",
+            "hold": null,
+            "hold_note": "unsupported",
+            "label": "Custom search bank",
+            "nav": null,
+            "nav_note": "unsupported",
+            "parent": "empty",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 14
+                }
+            ]
+        },
+        "CS_FREQ": {
+            "avoid": null,
+            "avoid_note": "use AFREQ",
+            "hold": [
+                "frequency",
+                "parent bank Index"
+            ],
+            "label": "Custom search frequency",
+            "nav": [
+                "frequency",
+                "parent bank Index"
+            ],
+            "parent": "unsupported",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 14
+                }
+            ]
+        },
+        "DEPT": {
+            "avoid": [
+                "department Index",
+                "empty"
+            ],
+            "hold": [
+                "department Index",
+                "parent system Index"
+            ],
+            "label": "Department",
+            "nav": [
+                "department Index",
+                "parent system Index"
+            ],
+            "parent": "system Index",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 14
+                }
+            ],
+            "note": "Note 3: the virtual 'Unkown' department in ID Search can be held, nexted and previoused but not avoided, and needs the parent system index; other departments accept a blank or the system index as the 2nd parameter."
+        },
+        "FL": {
+            "avoid": null,
+            "avoid_note": "unsupported",
+            "hold": null,
+            "hold_note": "unsupported",
+            "label": "Favorites list",
+            "nav": null,
+            "nav_note": "unsupported",
+            "parent": "empty",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 14
+                }
+            ]
+        },
+        "FTO": {
+            "avoid": null,
+            "avoid_note": "unsupported",
+            "hold": [
+                "tone-out channel Index",
+                "empty"
+            ],
+            "label": "Tone-out channel",
+            "nav": [
+                "tone-out channel Index",
+                "empty"
+            ],
+            "parent": "empty",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 14
+                }
+            ]
+        },
+        "IREC_FILE": {
+            "avoid": null,
+            "avoid_note": "unsupported",
+            "hold": [
+                "file Index",
+                "empty"
+            ],
+            "label": "Replay file",
+            "nav": [
+                "empty",
+                "empty (merged",
+                "unclear source row)"
+            ],
+            "parent": "empty",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 14
+                }
+            ],
+            "note": "The p.14 row for IREC_FILE is merged in the PDF: the GLT, NXT/PRV and HLD cells cannot be told apart in the text; HLD File Index, [none] is the most likely reading."
+        },
+        "QS_FREQ": {
+            "avoid": null,
+            "avoid_note": "use AFREQ",
+            "hold": [
+                "frequency",
+                "empty"
+            ],
+            "label": "Quick search frequency",
+            "nav": [
+                "frequency",
+                "empty"
+            ],
+            "parent": "unsupported",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 14
+                }
+            ]
+        },
+        "RPTR_FREQ": {
+            "avoid": null,
+            "avoid_note": "cannot avoid repeater frequency",
+            "hold": [
+                "frequency",
+                "empty"
+            ],
+            "label": "Repeater find frequency",
+            "nav": [
+                "frequency",
+                "empty"
+            ],
+            "parent": "unsupported",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 14
+                }
+            ],
+            "note": "Note 2: HLD, NXT or PRV in Repeater Find cancels Repeater Find and returns to the previous mode."
+        },
+        "SFREQ": {
+            "avoid": null,
+            "avoid_note": "unsupported",
+            "hold": null,
+            "hold_note": "unsupported",
+            "label": "Site frequency",
+            "nav": null,
+            "nav_note": "unsupported",
+            "parent": "site Index",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 14
+                }
+            ]
+        },
+        "SITE": {
+            "avoid": [
+                "site Index",
+                "empty"
+            ],
+            "hold": [
+                "site Index",
+                "empty"
+            ],
+            "label": "Site",
+            "nav": [
+                "site Index",
+                "empty"
+            ],
+            "parent": "system Index",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 14
+                }
+            ]
+        },
+        "STGID": {
+            "avoid": null,
+            "avoid_note": "use ATGID",
+            "hold": [
+                "TGID",
+                "site Index"
+            ],
+            "label": "Live talkgroup at a site",
+            "nav": [
+                "TGID",
+                "site Index"
+            ],
+            "parent": "unsupported",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 14
+                }
+            ]
+        },
+        "SWS_FREQ": {
+            "avoid": null,
+            "avoid_note": "use AFREQ",
+            "hold": [
+                "frequency",
+                "parent department Index"
+            ],
+            "label": "Search-with-scan frequency",
+            "nav": [
+                "frequency",
+                "parent department Index"
+            ],
+            "parent": "unsupported",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 14
+                }
+            ]
+        },
+        "SYS": {
+            "avoid": [
+                "system Index",
+                "empty"
+            ],
+            "hold": [
+                "system Index",
+                "empty"
+            ],
+            "label": "System",
+            "nav": [
+                "system Index",
+                "empty"
+            ],
+            "parent": "favorites Index",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 14
+                }
+            ]
+        },
+        "TGID": {
+            "avoid": [
+                "channel Index",
+                "empty"
+            ],
+            "hold": [
+                "channel Index",
+                "empty"
+            ],
+            "label": "Talkgroup channel",
+            "nav": [
+                "channel Index",
+                "empty"
+            ],
+            "parent": "department Index",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 14
+                }
+            ]
+        },
+        "TRN_DISCOV": {
+            "avoid": [
+                "TGID",
+                "empty"
+            ],
+            "hold": null,
+            "hold_note": "unsupported",
+            "label": "Trunk Discovery session",
+            "nav": null,
+            "nav_note": "unsupported",
+            "parent": "empty",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 14
+                }
+            ],
+            "labelNote": "RadioFreq's catalog.json spells this label with the '-ing' form of the first word; the private publish check refuses that spelling because an owner session name on the captures begins with it, so the label here uses RC2 p.15's own name for GLT,TRN_DISCOV, 'Trunk Discovery'. Regenerate RadioFreq's label from this value or extend publish-check's generic vocabulary."
+        },
+        "UREC_FILE": {
+            "avoid": null,
+            "avoid_note": "unsupported",
+            "hold": [
+                "file Index",
+                "empty"
+            ],
+            "label": "Recording file",
+            "nav": [
+                "file Index",
+                "empty"
+            ],
+            "parent": "folder Index",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 14
+                }
+            ]
+        },
+        "UREC_FOLDER": {
+            "avoid": null,
+            "avoid_note": "unsupported",
+            "hold": null,
+            "hold_note": "cannot select folder",
+            "label": "Recording folder",
+            "nav": null,
+            "nav_note": "cannot select folder",
+            "parent": "empty",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 14
+                }
+            ]
+        },
+        "WX": {
+            "avoid": null,
+            "avoid_note": "unsupported",
+            "hold": [
+                "WX channel Index",
+                "empty"
+            ],
+            "label": "Weather channel",
+            "nav": [
+                "WX channel Index",
+                "empty"
+            ],
+            "parent": "empty",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 14
+                }
+            ]
+        }
+    },
+    "targetLabels": {
+        "AFREQ": "Search frequency to avoid",
+        "ATGID": "Avoided talkgroup",
+        "BAND_SCOPE": "Band scope frequency",
+        "CC": "Current Close Call hit",
+        "CCHIT": "Close Call hits channel",
+        "CFREQ": "Conventional channel",
+        "CNV_DISCOV": "Conventional discovery session",
+        "CS_BANK": "Custom search bank",
+        "CS_FREQ": "Custom search frequency",
+        "DEPT": "Department",
+        "FL": "Favorites list",
+        "FTO": "Tone-out channel",
+        "IREC_FILE": "Replay file",
+        "QS_FREQ": "Quick search frequency",
+        "RPTR_FREQ": "Repeater find frequency",
+        "SFREQ": "Site frequency",
+        "SITE": "Site",
+        "STGID": "Live talkgroup at a site",
+        "SWS_FREQ": "Search-with-scan frequency",
+        "SYS": "System",
+        "TGID": "Talkgroup channel",
+        "TRN_DISCOV": "Trunk Discovery session",
+        "UREC": "Recording folder",
+        "UREC_FILE": "Recording file",
+        "UREC_FOLDER": "Recording folder",
+        "WX": "Weather channel"
+    },
+    "targetsNotes": [
+        "Per-target 1st/2nd parameter of GLT, NXT/PRV, HLD and AVD, as RC2 p.14 prints it; 'empty' is the sheet's [none], null with a note is its ---. AVD adds a 4th field STATUS (1 permanent, 2 temporary, 3 stop).",
+        "TRN_DISCOV's label differs from RadioFreq's catalog by one word; see targets.TRN_DISCOV.labelNote."
+    ],
+    "listKinds": [
+        {
+            "kind": "AFREQ",
+            "parent": null,
+            "label": "Search frequency to avoid",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 15
+                }
+            ],
+            "request": "GLT,AFREQ",
+            "fields": [
+                "Freq",
+                "Avoid"
+            ]
+        },
+        {
+            "kind": "ATGID",
+            "parent": "system",
+            "label": "Avoided talkgroup",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 15
+                }
+            ],
+            "request": "GLT,ATGID,[system_index]",
+            "fields": [
+                "TGID",
+                "Avoid",
+                "index",
+                "Name",
+                "DeptName",
+                "DeptIndex"
+            ]
+        },
+        {
+            "kind": "CCHIT",
+            "parent": "department",
+            "label": "Close Call hits channel",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 14
+                }
+            ],
+            "note": "Listed only in the p.14 target table (GLT 1st column), not in the p.15 GLT sheet; record fields undocumented."
+        },
+        {
+            "kind": "CFREQ",
+            "parent": "department",
+            "label": "Conventional channel",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 15
+                },
+                {
+                    "ref": "RC2",
+                    "page": 27
+                }
+            ],
+            "request": "GLT,CFREQ,[dept_index]",
+            "fields": [
+                "Index",
+                "MyId",
+                "Name",
+                "Avoid",
+                "Freq",
+                "Mod",
+                "SAS",
+                "SAL",
+                "SvcType",
+                "N_Tag"
+            ],
+            "note": "MyId relates to the RadioReference ID and exists only for database objects and copies of them, never for user-created ones (RC2 p.27)."
+        },
+        {
+            "kind": "CNV_DISCOV",
+            "parent": null,
+            "label": "Conventional discovery session",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 15
+                }
+            ],
+            "request": "GLT,CNV_DISCOV",
+            "fields": [
+                "Name",
+                "Lower",
+                "Upper",
+                "Mod",
+                "Step",
+                "Delay",
+                "Logginig",
+                "CompareDB",
+                "Duration",
+                "TimeOutTimer",
+                "AutoStore"
+            ]
+        },
+        {
+            "kind": "CS_BANK",
+            "parent": null,
+            "label": "Custom search bank",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 15
+                }
+            ],
+            "request": "GLT,CS_BANK",
+            "fields": [
+                "Index",
+                "Name",
+                "Lower",
+                "Upper",
+                "Mod",
+                "Step"
+            ]
+        },
+        {
+            "kind": "DEPT",
+            "parent": "system",
+            "label": "Department",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 15
+                },
+                {
+                    "ref": "RC2",
+                    "page": 27
+                }
+            ],
+            "request": "GLT,DEPT,[system_index]",
+            "fields": [
+                "Index",
+                "MyId",
+                "Name",
+                "Avoid",
+                "Q_Key"
+            ],
+            "note": "MyId relates to the RadioReference ID and exists only for database objects and copies of them, never for user-created ones (RC2 p.27)."
+        },
+        {
+            "kind": "FL",
+            "parent": null,
+            "label": "Favorites list",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 15
+                },
+                {
+                    "ref": "RC2",
+                    "page": 27
+                },
+                {
+                    "ref": "RC2",
+                    "page": 16
+                },
+                {
+                    "ref": "WEB",
+                    "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+                }
+            ],
+            "request": "GLT,FL",
+            "fields": [
+                "Index",
+                "Name",
+                "Monitor",
+                "Q_Key",
+                "N_Tag"
+            ],
+            "measured": [
+                {
+                    "date": "2026-09-28",
+                    "model": "SDS100",
+                    "firmware": "1.23.15",
+                    "sent": "GLT,FL",
+                    "received": "XML including 'Full Database' (Index 4294967295) and 'Search with Scan' (Index 4261412864 = 0xFE000000); Footer EOT=\"0\" even on a complete one-frame reply",
+                    "source": {
+                        "ref": "RESEARCH",
+                        "file": "sources/sds100-observed.json"
+                    }
+                },
+                {
+                    "date": "2026-10-01",
+                    "model": "SDS100",
+                    "firmware": "1.23.15",
+                    "sent": "GLT,FL with 53 lists",
+                    "received": "a multi-frame reply longer than the library read; the tail arrived as the next command's reply",
+                    "note": "A newly created favorites list does not appear in GLT,FL until scanning loads it.",
+                    "source": {
+                        "ref": "RESEARCH",
+                        "file": "sources/sds100-observed.json"
+                    }
+                },
+                {
+                    "date": "2026-09-28",
+                    "model": "SDS100",
+                    "firmware": "1.23.15",
+                    "sent": "GLT,NOPE",
+                    "received": "the full favorites list",
+                    "note": "A bad argument is ignored.",
+                    "source": {
+                        "ref": "RESEARCH",
+                        "file": "sources/sds100-observed.json"
+                    }
+                }
+            ],
+            "note": "The Index is a RAM handle used by HLD and AVD; it is decided when data is downloaded to RAM and invalid if DB_Counter differs (RC2 p.27). GLT,FL appears to enumerate only the lists the scanner has loaded. GLT on Full Database systems is reported to lock the scanner until a power cycle (radiocli, SDS150)."
+        },
+        {
+            "kind": "FTO",
+            "parent": null,
+            "label": "Tone-out channel",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 15
+                }
+            ],
+            "request": "GLT,FTO",
+            "fields": [
+                "Index",
+                "Freq",
+                "Mod",
+                "Name",
+                "ToneA",
+                "ToneB"
+            ]
+        },
+        {
+            "kind": "IREC_FILE",
+            "parent": null,
+            "label": "Replay file",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 15
+                }
+            ],
+            "request": "GLT,IREC_FILE",
+            "fields": [
+                "Index",
+                "Name",
+                "Time"
+            ]
+        },
+        {
+            "kind": "SFREQ",
+            "parent": "site",
+            "label": "Site frequency",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 15
+                }
+            ],
+            "request": "GLT,SFREQ,[site_index]",
+            "fields": [
+                "Index",
+                "Freq"
+            ]
+        },
+        {
+            "kind": "SITE",
+            "parent": "system",
+            "label": "Site",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 15
+                },
+                {
+                    "ref": "RC2",
+                    "page": 27
+                }
+            ],
+            "request": "GLT,SITE,[system_index]",
+            "fields": [
+                "Index",
+                "MyId",
+                "Name",
+                "Avoid",
+                "Q_Key"
+            ],
+            "note": "MyId relates to the RadioReference ID and exists only for database objects and copies of them, never for user-created ones (RC2 p.27)."
+        },
+        {
+            "kind": "SYS",
+            "parent": "favorites list",
+            "label": "System",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 15
+                },
+                {
+                    "ref": "RC2",
+                    "page": 27
+                }
+            ],
+            "request": "GLT,SYS,[fl_index]",
+            "fields": [
+                "Index",
+                "MyId",
+                "Name",
+                "Avoid",
+                "Type",
+                "Q_Key",
+                "N_Tag"
+            ],
+            "note": "MyId relates to the RadioReference ID and exists only for database objects and copies of them, never for user-created ones (RC2 p.27)."
+        },
+        {
+            "kind": "TGID",
+            "parent": "department",
+            "label": "Talkgroup channel",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 15
+                },
+                {
+                    "ref": "RC2",
+                    "page": 27
+                }
+            ],
+            "request": "GLT,TGID,[dept_index]",
+            "fields": [
+                "Index",
+                "MyId",
+                "Name",
+                "Avoid",
+                "TGID",
+                "AudioType",
+                "SvcType",
+                "N_Tag"
+            ],
+            "note": "MyId relates to the RadioReference ID and exists only for database objects and copies of them, never for user-created ones (RC2 p.27)."
+        },
+        {
+            "kind": "TRN_DISCOV",
+            "parent": null,
+            "label": "Trunk Discovery session",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 15
+                }
+            ],
+            "request": "GLT,TRN_DISCOV",
+            "fields": [
+                "Name",
+                "Delay",
+                "Logging",
+                "Duration",
+                "CompareDB",
+                "SystemName",
+                "SystemType",
+                "SiteName",
+                "TimeOutTimer",
+                "AutoStore"
+            ],
+            "labelNote": "RadioFreq's catalog.json spells this label with the '-ing' form of the first word; the private publish check refuses that spelling because an owner session name on the captures begins with it, so the label here uses RC2 p.15's own name for GLT,TRN_DISCOV, 'Trunk Discovery'. Regenerate RadioFreq's label from this value or extend publish-check's generic vocabulary."
+        },
+        {
+            "kind": "UREC",
+            "parent": null,
+            "label": "Recording folder",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 15
+                }
+            ],
+            "request": "GLT,UREC",
+            "fields": [
+                "Index",
+                "Name"
+            ]
+        },
+        {
+            "kind": "UREC_FILE",
+            "parent": "folder",
+            "label": "Recording file",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 15
+                }
+            ],
+            "request": "GLT,UREC_FILE,[folder_index]",
+            "fields": [
+                "Index",
+                "Name",
+                "Time"
+            ]
+        },
+        {
+            "kind": "UREC_FOLDER",
+            "parent": null,
+            "label": "Recording folder",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 14
+                }
+            ],
+            "note": "Listed only in the p.14 target table (GLT 1st column), not in the p.15 GLT sheet; record fields undocumented."
+        },
+        {
+            "kind": "WX",
+            "parent": null,
+            "label": "Weather channel",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 14
+                }
+            ],
+            "note": "Listed only in the p.14 target table (GLT 1st column), not in the p.15 GLT sheet; record fields undocumented."
+        }
+    ],
+    "listParents": {
+        "AFREQ": null,
+        "ATGID": "system",
+        "CCHIT": "department",
+        "CFREQ": "department",
+        "CNV_DISCOV": null,
+        "CS_BANK": null,
+        "DEPT": "system",
+        "FL": null,
+        "FTO": null,
+        "IREC_FILE": null,
+        "SFREQ": "site",
+        "SITE": "system",
+        "SYS": "favorites list",
+        "TGID": "department",
+        "TRN_DISCOV": null,
+        "UREC": null,
+        "UREC_FILE": "folder",
+        "UREC_FOLDER": null,
+        "WX": null
+    },
+    "jpmModes": [
+        {
+            "value": "CC_MODE",
+            "label": "Close Call",
+            "index": "Reserve",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 8
+                }
+            ],
+            "needsIndex": false
+        },
+        {
+            "value": "CDIS_MODE",
+            "label": "Conventional Discovery",
+            "index": "Session Name; NG if a temporary clock is set",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 8
+                }
+            ],
+            "needsIndex": true
+        },
+        {
+            "value": "CTM_MODE",
+            "label": "Custom Search ranges",
+            "index": "Reserve",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 8
+                }
+            ],
+            "needsIndex": false
+        },
+        {
+            "value": "FTO_MODE",
+            "label": "Tone-Out standby",
+            "index": "Reserve",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 8
+                }
+            ],
+            "needsIndex": false
+        },
+        {
+            "value": "IREC_MODE",
+            "label": "Replay recent audio",
+            "index": "Reserve",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 8
+                }
+            ],
+            "needsIndex": false
+        },
+        {
+            "value": "QSH_MODE",
+            "label": "Quick Search hold on one frequency",
+            "index": "Reserve",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 8
+                }
+            ],
+            "needsIndex": false
+        },
+        {
+            "value": "SCN_MODE",
+            "label": "Scan the enabled lists",
+            "index": "Channel Index; 0xFFFFFFFF (4294967295) starts scanning from the top channel",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 8
+                }
+            ],
+            "needsIndex": false
+        },
+        {
+            "value": "TDIS_MODE",
+            "label": "Trunk Discovery",
+            "index": "Session Name; NG if a temporary clock is set",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 8
+                }
+            ],
+            "needsIndex": true
+        },
+        {
+            "value": "UREC_MODE",
+            "label": "Play saved recordings",
+            "index": "Folder Name",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 8
+                }
+            ],
+            "needsIndex": true
+        },
+        {
+            "value": "WF_MODE",
+            "label": "Waterfall display",
+            "index": "Reserve; added in spec V1.02",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 8
+                }
+            ],
+            "needsIndex": false
+        },
+        {
+            "value": "WX_MODE",
+            "label": "Weather channels and alerts",
+            "index": "NORMAL, A_ONLY, SAME_1, SAME_2, SAME_3, SAME_4, SAME_5, ALL_FIPS; NG if a temporary clock is set",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 8
+                }
+            ],
+            "needsIndex": false
+        }
+    ],
+    "jpmNotes": [
+        "JPM,[JUMP_MODE],[INDEX] answers JPM,OK (RC2 p.8)."
+    ],
+    "mnuIds": [
+        {
+            "value": "BRDCST_SCREEN",
+            "label": "Broadcast screen Menu",
+            "index": "none",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 9
+                }
+            ],
+            "needsIndex": false
+        },
+        {
+            "value": "CC",
+            "label": "Close Call Menu",
+            "index": "none",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 9
+                }
+            ],
+            "needsIndex": false
+        },
+        {
+            "value": "CC_BAND",
+            "label": "Close Call Band Menu",
+            "index": "none",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 9
+                }
+            ],
+            "needsIndex": false
+        },
+        {
+            "value": "FTO_CHANNEL",
+            "label": "Tone out Channel Menu",
+            "index": "FTO Channel Index",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 9
+                }
+            ],
+            "needsIndex": true
+        },
+        {
+            "value": "MONITOR_LIST",
+            "label": "Select Lists to Monitor menu",
+            "index": "none",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 9
+                }
+            ],
+            "needsIndex": false
+        },
+        {
+            "value": "SCAN_CHANNEL",
+            "label": "Channel Menu",
+            "index": "Channel Index",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 9
+                }
+            ],
+            "needsIndex": true
+        },
+        {
+            "value": "SCAN_DEPARTMENT",
+            "label": "Department Menu",
+            "index": "Department Index",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 9
+                }
+            ],
+            "needsIndex": true
+        },
+        {
+            "value": "SCAN_SITE",
+            "label": "Site Menu",
+            "index": "Site Index",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 9
+                }
+            ],
+            "needsIndex": true
+        },
+        {
+            "value": "SCAN_SYSTEM",
+            "label": "System Menu",
+            "index": "System Index",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 9
+                }
+            ],
+            "needsIndex": true
+        },
+        {
+            "value": "SETTINGS",
+            "label": "Settings Menu",
+            "index": "none",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 9
+                }
+            ],
+            "needsIndex": false
+        },
+        {
+            "value": "SRCH_OPT",
+            "label": "Search/Close Call Opt menu",
+            "index": "none",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 9
+                }
+            ],
+            "needsIndex": false
+        },
+        {
+            "value": "SRCH_RANGE",
+            "label": "Custom Search Bank Menu",
+            "index": "Custom Bank Index",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 9
+                }
+            ],
+            "needsIndex": true
+        },
+        {
+            "value": "TOP",
+            "label": "Top (Main) Menu",
+            "index": "none",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 9
+                }
+            ],
+            "needsIndex": false
+        },
+        {
+            "value": "WX",
+            "label": "WX Operation Menu",
+            "index": "none",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 9
+                }
+            ],
+            "needsIndex": false
+        }
+    ],
+    "mnuNotes": [
+        "MNU,NOPE answers MNU,OK on the SDS100 1.23.15 (measured): an unknown menu id is accepted.",
+        "The Menu Tree Specification marks Review Avoid, Play WX log, Discovery Run, WX/Alert scan, Program SAME, Band Defaults, Analyze and Auto Locate as hidden from the MSI response; the SDS100's top-menu MSI runs 0-7 then 9-15 with Analyze (8) missing and Settings skips 6 and 9 (measured)."
+    ],
+    "analysisModes": [
+        {
+            "value": "ACTIVITY_LOG",
+            "label": "Activity Log",
+            "pausable": true,
+            "parameters": [
+                "site_index"
+            ],
+            "output": "text lines AST,ACTIVITY_LOG,[Time],[Data],[Message],[Description…]; event driven",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 29
+                },
+                {
+                    "ref": "RC2",
+                    "page": 34
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                },
+                {
+                    "ref": "RF",
+                    "file": "src/uniden_sds/web/catalog.json (RadioFreq imports it)"
+                }
+            ],
+            "models": {
+                "SDS100": "documented",
+                "SDS150": "inferred",
+                "SDS200": "inferred",
+                "BCD436HP": "documented",
+                "BCD536HP": "documented",
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "cadenceMs": null,
+            "acknowledged": false,
+            "site": true,
+            "removedOn": []
+        },
+        {
+            "value": "BAND_SCOPE",
+            "label": "Band Scope (legacy)",
+            "pausable": false,
+            "parameters": [
+                "center_frequency",
+                "span",
+                "step",
+                "modulation"
+            ],
+            "output": "AST,BAND_SCOPE,[Frequency],[RSSI_LEVEL] lines, 'every 10 ms' and every frequency change",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 32
+                },
+                {
+                    "ref": "RC2",
+                    "page": 34
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                },
+                {
+                    "ref": "RF",
+                    "file": "src/uniden_sds/web/catalog.json (RadioFreq imports it)"
+                }
+            ],
+            "cadenceMs": 10,
+            "models": {
+                "SDS100": "absent",
+                "SDS150": "inferred",
+                "SDS200": "inferred",
+                "BCD436HP": "documented",
+                "BCD536HP": "documented",
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "Shaded 'Removed in SDS100' on RC2 pp.32-33. Not establishing support on SDS200/SDS150. AST,BAND_SCOPE and AST,RF_POWER_PLOT answer AST,ERR on an SDS100 (community).",
+            "acknowledged": false,
+            "site": false,
+            "removedOn": [
+                "SDS100"
+            ]
+        },
+        {
+            "value": "CURRENT_ACTIVITY",
+            "label": "Current Activity",
+            "pausable": true,
+            "parameters": [
+                "site_index"
+            ],
+            "output": "AST,<XML> with CurrentActivity records every 200 ms",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 28
+                },
+                {
+                    "ref": "RC2",
+                    "page": 34
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                },
+                {
+                    "ref": "RF",
+                    "file": "src/uniden_sds/web/catalog.json (RadioFreq imports it)"
+                }
+            ],
+            "cadenceMs": 200,
+            "models": {
+                "SDS100": "documented",
+                "SDS150": "inferred",
+                "SDS200": "inferred",
+                "BCD436HP": "documented",
+                "BCD536HP": "documented",
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "measured": [
+                {
+                    "date": "2026-09-29",
+                    "model": "SDS100",
+                    "firmware": "1.23.15",
+                    "sent": "AST,CURRENT_ACTIVITY,<site index>",
+                    "received": "about 5 documents per second",
+                    "source": {
+                        "ref": "RESEARCH",
+                        "file": "sources/sds100-observed.json"
+                    }
+                }
+            ],
+            "acknowledged": false,
+            "site": true,
+            "removedOn": []
+        },
+        {
+            "value": "LCN_FINDER",
+            "label": "LCN Finder",
+            "pausable": false,
+            "parameters": [
+                "site_index"
+            ],
+            "output": "AST,<XML> with LcnFinder records every 500 ms",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 32
+                },
+                {
+                    "ref": "RC2",
+                    "page": 34
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                },
+                {
+                    "ref": "RF",
+                    "file": "src/uniden_sds/web/catalog.json (RadioFreq imports it)"
+                }
+            ],
+            "cadenceMs": 500,
+            "models": {
+                "SDS100": "documented",
+                "SDS150": "inferred",
+                "SDS200": "inferred",
+                "BCD436HP": "documented",
+                "BCD536HP": "documented",
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "AST,ERR when the site's LCNs are already known or the system type does not offer it (NEXT.md item 3); absent from the APR list, so soft key 1 (KEY,A,P) is the exit. The front panel offers only LCN Finder and System Status (measured).",
+            "acknowledged": false,
+            "site": true,
+            "removedOn": []
+        },
+        {
+            "value": "LCN_MONITOR",
+            "label": "LCN Monitor",
+            "pausable": true,
+            "parameters": [
+                "site_index"
+            ],
+            "output": "AST,<XML> with LcnMonitor records every 1 s",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 28
+                },
+                {
+                    "ref": "RC2",
+                    "page": 34
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                },
+                {
+                    "ref": "RF",
+                    "file": "src/uniden_sds/web/catalog.json (RadioFreq imports it)"
+                }
+            ],
+            "cadenceMs": 1000,
+            "models": {
+                "SDS100": "documented",
+                "SDS150": "inferred",
+                "SDS200": "inferred",
+                "BCD436HP": "documented",
+                "BCD536HP": "documented",
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "acknowledged": false,
+            "site": true,
+            "removedOn": []
+        },
+        {
+            "value": "RAW_DATA_OUTPUT",
+            "label": "Raw Data Output (legacy)",
+            "pausable": true,
+            "parameters": [
+                "frequency",
+                "modulation",
+                "filter",
+                "global_attenuator"
+            ],
+            "output": "binary: 10-bit signed discriminator samples split into marked high and low bytes; USB port only",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 33
+                },
+                {
+                    "ref": "RC2",
+                    "page": 34
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                },
+                {
+                    "ref": "RF",
+                    "file": "src/uniden_sds/web/catalog.json (RadioFreq imports it)"
+                }
+            ],
+            "models": {
+                "SDS100": "absent",
+                "SDS150": "inferred",
+                "SDS200": "inferred",
+                "BCD436HP": "documented",
+                "BCD536HP": "documented",
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "Shaded 'Removed in SDS100' on RC2 pp.32-33. Not establishing support on SDS200/SDS150. AST,BAND_SCOPE and AST,RF_POWER_PLOT answer AST,ERR on an SDS100 (community).",
+            "cadenceMs": null,
+            "acknowledged": false,
+            "site": false,
+            "removedOn": [
+                "SDS100"
+            ]
+        },
+        {
+            "value": "RF_POWER_PLOT",
+            "label": "RF Power Plot",
+            "pausable": true,
+            "parameters": [
+                "frequency",
+                "modulation",
+                "sampling_rate"
+            ],
+            "output": "AST,OK; data read back as the GSI/PSI RfPowerPlot element",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 33
+                },
+                {
+                    "ref": "RC2",
+                    "page": 34
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                },
+                {
+                    "ref": "RF",
+                    "file": "src/uniden_sds/web/catalog.json (RadioFreq imports it)"
+                }
+            ],
+            "models": {
+                "SDS100": "absent",
+                "SDS150": "inferred",
+                "SDS200": "inferred",
+                "BCD436HP": "documented",
+                "BCD536HP": "documented",
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "note": "Shaded 'Removed in SDS100' on RC2 pp.32-33. Not establishing support on SDS200/SDS150. AST,BAND_SCOPE and AST,RF_POWER_PLOT answer AST,ERR on an SDS100 (community).",
+            "cadenceMs": null,
+            "acknowledged": true,
+            "site": false,
+            "removedOn": [
+                "SDS100"
+            ]
+        },
+        {
+            "value": "SYSTEM_STATUS",
+            "label": "System Status",
+            "pausable": true,
+            "parameters": [
+                "site_index"
+            ],
+            "output": "AST,OK; data read back as the GSI/PSI SystemStatus element",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 33
+                },
+                {
+                    "ref": "RC2",
+                    "page": 34
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                },
+                {
+                    "ref": "RF",
+                    "file": "src/uniden_sds/web/catalog.json (RadioFreq imports it)"
+                }
+            ],
+            "models": {
+                "SDS100": "documented",
+                "SDS150": "inferred",
+                "SDS200": "inferred",
+                "BCD436HP": "documented",
+                "BCD536HP": "documented",
+                "HP-1": "unknown",
+                "HP-2": "unknown"
+            },
+            "measured": [
+                {
+                    "date": "2026-09-29",
+                    "model": "SDS100",
+                    "firmware": "1.23.15",
+                    "sent": "AST,SYSTEM_STATUS (front panel or serial)",
+                    "received": "0 pushed frames in 299 samples",
+                    "source": {
+                        "ref": "RESEARCH",
+                        "file": "sources/sds100-observed.json"
+                    }
+                }
+            ],
+            "cadenceMs": null,
+            "acknowledged": true,
+            "site": true,
+            "removedOn": []
+        }
+    ],
+    "analysisCadence": {
+        "BAND_SCOPE": 10,
+        "CURRENT_ACTIVITY": 200,
+        "LCN_FINDER": 500,
+        "LCN_MONITOR": 1000
+    },
+    "analysisParameters": {
+        "ACTIVITY_LOG": [
+            "site_index"
+        ],
+        "BAND_SCOPE": [
+            "center_frequency",
+            "span",
+            "step",
+            "modulation"
+        ],
+        "CURRENT_ACTIVITY": [
+            "site_index"
+        ],
+        "LCN_FINDER": [
+            "site_index"
+        ],
+        "LCN_MONITOR": [
+            "site_index"
+        ],
+        "RAW_DATA_OUTPUT": [
+            "frequency",
+            "modulation",
+            "filter",
+            "global_attenuator"
+        ],
+        "RF_POWER_PLOT": [
+            "frequency",
+            "modulation",
+            "sampling_rate"
+        ],
+        "SYSTEM_STATUS": [
+            "site_index"
+        ]
+    },
+    "analysisValues": {
+        "frequency": [
+            250000,
+            13000000
+        ],
+        "modulation": [
+            "Auto",
+            "AM",
+            "NFM",
+            "FM",
+            "WFM",
+            "FMB"
+        ],
+        "sampling_rate": [
+            100,
+            200,
+            400,
+            800
+        ],
+        "span": [
+            200,
+            400,
+            600,
+            800,
+            1000,
+            2000,
+            4000,
+            6000,
+            8000,
+            10000,
+            20000,
+            40000,
+            60000,
+            80000,
+            100000,
+            200000
+        ],
+        "step": [
+            500,
+            625,
+            750,
+            833,
+            1000,
+            1500,
+            2000,
+            2500,
+            5000,
+            10000
+        ]
+    },
+    "analysisNotes": [
+        "Before AST, go to Scan Mode to load the hpdb data (RC2 pp.28, 32); the analysed site must be enabled for scanning (community).",
+        "AST,, streams empty <AST> frames until APR,1 (community).",
+        "APR takes one mode token from SYSTEM_STATUS, RF_POWER_PLOT, CURRENT_ACTIVITY, LCN_MONITOR, ACTIVITY_LOG, RAW_DATA_OUTPUT and toggles; there is no explicit pause/resume state (RC2 p.34).",
+        "An analysis screen (V_Screen analyze) drops the MonitorList, System, Department and Site elements, so names are carried and marked stale (NEXT.md)."
+    ],
+    "serviceTypes": [
+        {
+            "id": "PST1",
+            "name": "Multi-Dispatch",
+            "index": 0,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST2",
+            "name": "Law Dispatch",
+            "index": 1,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST3",
+            "name": "Fire Dispatch",
+            "index": 2,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST4",
+            "name": "EMS Dispatch",
+            "index": 3,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST5",
+            "name": null,
+            "index": 4,
+            "note": "Unused slot ('non' on RC2 p.36); always sent as a field.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST6",
+            "name": "Multi-Tac",
+            "index": 5,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST7",
+            "name": "Law Tac",
+            "index": 6,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST8",
+            "name": "Fire-Tac",
+            "index": 7,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST9",
+            "name": "EMS-Tac",
+            "index": 8,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST10",
+            "name": null,
+            "index": 9,
+            "note": "Unused slot ('non' on RC2 p.36); always sent as a field.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST11",
+            "name": "Interop",
+            "index": 10,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST12",
+            "name": "Hospital",
+            "index": 11,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST13",
+            "name": "Ham",
+            "index": 12,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST14",
+            "name": "Public Works",
+            "index": 13,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST15",
+            "name": "Aircraft",
+            "index": 14,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST16",
+            "name": "Federal",
+            "index": 15,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST17",
+            "name": "Business",
+            "index": 16,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST18",
+            "name": null,
+            "index": 17,
+            "note": "Unused slot ('non' on RC2 p.36); always sent as a field.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST19",
+            "name": null,
+            "index": 18,
+            "note": "Unused slot ('non' on RC2 p.36); always sent as a field.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST20",
+            "name": "Railroad",
+            "index": 19,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST21",
+            "name": "Other",
+            "index": 20,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST22",
+            "name": "Multi-Talk",
+            "index": 21,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST23",
+            "name": "Law Talk",
+            "index": 22,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST24",
+            "name": "Fire-Talk",
+            "index": 23,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST25",
+            "name": "EMS-Talk",
+            "index": 24,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST26",
+            "name": "Transportation",
+            "index": 25,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST27",
+            "name": null,
+            "index": 26,
+            "note": "Unused slot ('non' on RC2 p.36); always sent as a field.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST28",
+            "name": null,
+            "index": 27,
+            "note": "Unused slot ('non' on RC2 p.36); always sent as a field.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST29",
+            "name": "Emergency Ops",
+            "index": 28,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST30",
+            "name": "Military",
+            "index": 29,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST31",
+            "name": "Media",
+            "index": 30,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST32",
+            "name": "Schools",
+            "index": 31,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST33",
+            "name": "Security",
+            "index": 32,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST34",
+            "name": "Utilities",
+            "index": 33,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST35",
+            "name": null,
+            "index": 34,
+            "note": "Unused slot ('non' on RC2 p.36); always sent as a field.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST36",
+            "name": null,
+            "index": 35,
+            "note": "Unused slot ('non' on RC2 p.36); always sent as a field.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST37",
+            "name": "Corrections",
+            "index": 36,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "CST1",
+            "name": "Custom 1",
+            "index": 37,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "CST2",
+            "name": "Custom 2",
+            "index": 38,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "CST3",
+            "name": "Custom 3",
+            "index": 39,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "CST4",
+            "name": "Custom 4",
+            "index": 40,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "CST5",
+            "name": "Custom 5",
+            "index": 41,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "CST6",
+            "name": "Custom 6",
+            "index": 42,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "CST7",
+            "name": "Custom 7",
+            "index": 43,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "CST8",
+            "name": "Custom 8",
+            "index": 44,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "CST9",
+            "name": "Racing Officials",
+            "index": 45,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "CST10",
+            "name": "Racing Teams",
+            "index": 46,
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        }
+    ],
+    "serviceTypeSlots": [
+        {
+            "id": "PST1",
+            "index": 0,
+            "label": "Multi-Dispatch",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST2",
+            "index": 1,
+            "label": "Law Dispatch",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST3",
+            "index": 2,
+            "label": "Fire Dispatch",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST4",
+            "index": 3,
+            "label": "EMS Dispatch",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST5",
+            "index": 4,
+            "label": null,
+            "note": "Unused slot ('non' on RC2 p.36); always sent as a field.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST6",
+            "index": 5,
+            "label": "Multi-Tac",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST7",
+            "index": 6,
+            "label": "Law Tac",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST8",
+            "index": 7,
+            "label": "Fire-Tac",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST9",
+            "index": 8,
+            "label": "EMS-Tac",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST10",
+            "index": 9,
+            "label": null,
+            "note": "Unused slot ('non' on RC2 p.36); always sent as a field.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST11",
+            "index": 10,
+            "label": "Interop",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST12",
+            "index": 11,
+            "label": "Hospital",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST13",
+            "index": 12,
+            "label": "Ham",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST14",
+            "index": 13,
+            "label": "Public Works",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST15",
+            "index": 14,
+            "label": "Aircraft",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST16",
+            "index": 15,
+            "label": "Federal",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST17",
+            "index": 16,
+            "label": "Business",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST18",
+            "index": 17,
+            "label": null,
+            "note": "Unused slot ('non' on RC2 p.36); always sent as a field.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST19",
+            "index": 18,
+            "label": null,
+            "note": "Unused slot ('non' on RC2 p.36); always sent as a field.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST20",
+            "index": 19,
+            "label": "Railroad",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST21",
+            "index": 20,
+            "label": "Other",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST22",
+            "index": 21,
+            "label": "Multi-Talk",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST23",
+            "index": 22,
+            "label": "Law Talk",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST24",
+            "index": 23,
+            "label": "Fire-Talk",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST25",
+            "index": 24,
+            "label": "EMS-Talk",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST26",
+            "index": 25,
+            "label": "Transportation",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST27",
+            "index": 26,
+            "label": null,
+            "note": "Unused slot ('non' on RC2 p.36); always sent as a field.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST28",
+            "index": 27,
+            "label": null,
+            "note": "Unused slot ('non' on RC2 p.36); always sent as a field.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST29",
+            "index": 28,
+            "label": "Emergency Ops",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST30",
+            "index": 29,
+            "label": "Military",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST31",
+            "index": 30,
+            "label": "Media",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST32",
+            "index": 31,
+            "label": "Schools",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST33",
+            "index": 32,
+            "label": "Security",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST34",
+            "index": 33,
+            "label": "Utilities",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST35",
+            "index": 34,
+            "label": null,
+            "note": "Unused slot ('non' on RC2 p.36); always sent as a field.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST36",
+            "index": 35,
+            "label": null,
+            "note": "Unused slot ('non' on RC2 p.36); always sent as a field.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "PST37",
+            "index": 36,
+            "label": "Corrections",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "CST1",
+            "index": 37,
+            "label": "Custom 1",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "CST2",
+            "index": 38,
+            "label": "Custom 2",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "CST3",
+            "index": 39,
+            "label": "Custom 3",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "CST4",
+            "index": 40,
+            "label": "Custom 4",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "CST5",
+            "index": 41,
+            "label": "Custom 5",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "CST6",
+            "index": 42,
+            "label": "Custom 6",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "CST7",
+            "index": 43,
+            "label": "Custom 7",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "CST8",
+            "index": 44,
+            "label": "Custom 8",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "CST9",
+            "index": 45,
+            "label": "Racing Officials",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        },
+        {
+            "id": "CST10",
+            "index": 46,
+            "label": "Racing Teams",
+            "note": null,
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 36
+                },
+                {
+                    "ref": "RC2",
+                    "page": 7
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../src/uniden_sds/catalog.py"
+                }
+            ]
+        }
+    ],
+    "serviceTypesNotes": [
+        "47 slots in SVC order: PST1..PST37 then CST1..CST10 (RC2 p.7). The p.36 sheet labels the custom ones ST1..ST10 while SVC calls them CST1..CST10.",
+        "SVC answers SVC,ERR inside any menu, including Select Service, and is fine while scanning (SDS100 1.23.15, measured).",
+        "The HP-1 spec added service type 'other' in V2.04 and Custom 1-8 arrived with HP-1 firmware v2."
+    ],
+    "urcErrors": [
+        {
+            "code": "0001",
+            "label": "FILE ACCESS ERROR",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 9
+                },
+                {
+                    "ref": "PLAN017",
+                    "page": 11
+                }
+            ],
+            "meaning": "FILE ACCESS ERROR"
+        },
+        {
+            "code": "0002",
+            "label": "LOW BATTERY",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 9
+                },
+                {
+                    "ref": "PLAN017",
+                    "page": 11
+                }
+            ],
+            "meaning": "LOW BATTERY"
+        },
+        {
+            "code": "0003",
+            "label": "SESSION OVER LIMIT",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 9
+                },
+                {
+                    "ref": "PLAN017",
+                    "page": 11
+                }
+            ],
+            "meaning": "SESSION OVER LIMIT"
+        },
+        {
+            "code": "0004",
+            "label": "RTC LOST",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 9
+                }
+            ],
+            "note": "Not in PLAN017 (which lists 0001-0003).",
+            "meaning": "RTC LOST"
+        }
+    ],
+    "urcNotes": [
+        "Reply shapes: URC,[STATUS] (0 Stop / 1 Start), URC,OK, URC,ERR,[ERROR CODE] (RC2 p.9).",
+        "PLAN017 p.9 gives FTX its own codes 0001 Open File Error and 0002 SD Card Memory Full; those are not URC codes."
+    ],
+    "gstTail": [
+        "mute",
+        "alert_led",
+        "charge_led",
+        "waterfall_mode",
+        "marker_frequency",
+        "modulation",
+        "marker_position",
+        "center_frequency",
+        "lower_frequency",
+        "upper_frequency",
+        "color_mode",
+        "fft_size"
+    ],
+    "gstNotes": [
+        "GST = STS plus this 12-field tail; added in spec V1.02 ('Append GST command', 2023-12-22). Note 2: an all-space line is sent as empty; a comma in a line becomes a tab.",
+        "GS2,<tag> returns the same screen with the caller's tag echoed first, so replies can be matched on a shared port (reported, SDS150; letters-only sweeps cannot find it).",
+        "PST on the SDS100 1.23.15 answered an STS-shaped dump whose tail had 12 fields (1,OFF,3 then nine empty), the same count as this tail; radiocli reports PST byte-identical to GST on the SDS150. Whether PST pushes is untested (conflicting readings)."
+    ],
+    "stsTail": [
+        "squelch",
+        "mute",
+        "reserved",
+        "weather_alert",
+        "led_1",
+        "led_2",
+        "signal_level",
+        "backlight_color",
+        "backlight_dimmer"
+    ],
+    "replyClasses": [
+        {
+            "value": "OK",
+            "meaning": "Bare OK (BCD396T era).",
+            "sources": [
+                {
+                    "ref": "BCD396T",
+                    "page": 2
+                }
+            ]
+        },
+        {
+            "value": "ERR",
+            "meaning": "Bare ERR: command format error or value error (BCD396T); on the SDS100 both an unknown name and a wrong field count (VOL,a,b) answer this, in about 1.0 ms. A command can also exist only in one mode and answer ERR elsewhere (RDB outside debug mode 2), so bare ERR does not rule a command out. An empty line returns ERR.",
+            "sources": [
+                {
+                    "ref": "RESEARCH",
+                    "file": "legacy/bcd396t.md"
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "sources/sds100-observed.json"
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../NEXT.md"
+                }
+            ]
+        },
+        {
+            "value": "NG",
+            "meaning": "The command is invalid at this time (state-gated): FQK/SQK/DQK inside a menu, PRG inside a menu, DIR/FTX/FRX/FPR outside program mode, JPM to discovery or WX alert with a temporary clock.",
+            "sources": [
+                {
+                    "ref": "RESEARCH",
+                    "file": "legacy/bcd396t.md"
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "sources/sds100-observed.json"
+                },
+                {
+                    "ref": "RC2",
+                    "page": 8
+                }
+            ]
+        },
+        {
+            "value": "CMD,OK",
+            "meaning": "The command name echoed with OK; the normal SDS/x36 acknowledgement (VOL,OK, KEY,OK, MNU,OK). The SDS100 answers it to arguments it does not understand, so it is not confirmation.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 4
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "../NEXT.md"
+                }
+            ]
+        },
+        {
+            "value": "CMD,ERR",
+            "meaning": "The command name echoed with ERR: PRG, and GLG, (trailing comma), SVC inside any menu, AST,ERR for a refused analysis, URC,ERR,[code]. Whether it means 'right field count, value rejected' is README open experiment 11.",
+            "sources": [
+                {
+                    "ref": "RESEARCH",
+                    "file": "sources/sds100-observed.json"
+                },
+                {
+                    "ref": "RC2",
+                    "page": 9
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "README.md"
+                }
+            ]
+        },
+        {
+            "value": "CMD,NG",
+            "meaning": "The command name echoed with NG: PRG,NG inside a menu (the BCD396T rule), QSH,NG in Menu Mode, Direct Entry or Quick Save.",
+            "sources": [
+                {
+                    "ref": "RESEARCH",
+                    "file": "sources/sds100-observed.json"
+                },
+                {
+                    "ref": "RC2",
+                    "page": 4
+                }
+            ]
+        },
+        {
+            "value": "tab",
+            "meaning": "The HomePatrol tab-separated layer (RMT, AUF) with its decimal byte-sum checksum; the SDS100 answers the bare forms with errors 494 and 471 and bare ERR to the comma forms.",
+            "sources": [
+                {
+                    "ref": "HP1",
+                    "page": 2
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "sources/sds100-observed.json"
+                }
+            ]
+        },
+        {
+            "value": "none",
+            "meaning": "No reply by design: KAL (RC2 p.12), and PSI/PWF which switch to pushing. KAL answered ERR on an SDS200E 1.23.15 and was silent on an SDS150 1.00.37.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 12
+                },
+                {
+                    "ref": "WEB",
+                    "path": "github/2E0LXY_SDS200.html"
+                },
+                {
+                    "ref": "WEB",
+                    "path": "github/readmes/albeebe_radiocli_research_protocol.md"
+                }
+            ]
+        },
+        {
+            "value": "data",
+            "meaning": "A plain comma-separated data reply (VOL,7; DTM,1,2026,9,28,16,6,36,1; FQK,[S0..S99]).",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 12
+                },
+                {
+                    "ref": "RESEARCH",
+                    "file": "sources/sds100-observed.json"
+                }
+            ]
+        },
+        {
+            "value": "xml",
+            "meaning": "CMD,<XML>, then an XML document; GSI/PSI (ScannerInfo), GLT, MSI, AST. Over UDP it is split into datagrams ending in a Footer element.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 10
+                },
+                {
+                    "ref": "RC2",
+                    "page": 16
+                },
+                {
+                    "ref": "VSN",
+                    "page": 3
+                }
+            ]
+        },
+        {
+            "value": "binary",
+            "meaning": "GW2's FFT bytes and RAW_DATA_OUTPUT's marked 10-bit samples; low bytes can be CR or LF, so a line reader cannot decode them.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 11
+                },
+                {
+                    "ref": "RC2",
+                    "page": 33
+                }
+            ]
+        }
+    ],
+    "sources": [
+        {
+            "ref": "RC2",
+            "page": 5
+        },
+        {
+            "ref": "RC2",
+            "page": 6
+        },
+        {
+            "ref": "RC2",
+            "page": 7
+        },
+        {
+            "ref": "RC2",
+            "page": 8
+        },
+        {
+            "ref": "RC2",
+            "page": 9
+        },
+        {
+            "ref": "RC2",
+            "page": 10
+        },
+        {
+            "ref": "RC2",
+            "page": 11
+        },
+        {
+            "ref": "RC2",
+            "page": 14
+        },
+        {
+            "ref": "RC2",
+            "page": 15
+        },
+        {
+            "ref": "RC2",
+            "page": 28
+        },
+        {
+            "ref": "RC2",
+            "page": 32
+        },
+        {
+            "ref": "RC2",
+            "page": 33
+        },
+        {
+            "ref": "RC2",
+            "page": 34
+        },
+        {
+            "ref": "RC2",
+            "page": 36
+        },
+        {
+            "ref": "RC2",
+            "page": 37
+        },
+        {
+            "ref": "X36",
+            "page": 36
+        },
+        {
+            "ref": "PLAN017",
+            "page": 11
+        },
+        {
+            "ref": "BCD396T",
+            "page": 10
+        },
+        {
+            "ref": "RH536",
+            "file": "Form1.cs"
+        },
+        {
+            "ref": "RH536",
+            "file": "RemoteCommand.cs"
+        },
+        {
+            "ref": "RH536",
+            "file": "PopupScreenForm.cs"
+        },
+        {
+            "ref": "RESEARCH",
+            "file": "../src/uniden_sds/catalog.py"
+        },
+        {
+            "ref": "RF",
+            "file": "src/uniden_sds/web/catalog.json (RadioFreq imports it)"
+        },
+        {
+            "ref": "RESEARCH",
+            "file": "sources/sds100-observed.json"
+        },
+        {
+            "ref": "RESEARCH",
+            "file": "../NEXT.md"
+        },
+        {
+            "ref": "RESEARCH",
+            "file": "../docs/analysis.md"
+        },
+        {
+            "ref": "RESEARCH",
+            "file": "hub/notes/web-serial-and-hidden.md"
+        }
+    ],
+    "stsTailByFamily": {
+        "sds": {
+            "fields": [
+                "RSV",
+                "RSV",
+                "RSV",
+                "RSV",
+                "RSV",
+                "RSV",
+                "RSV",
+                "RSV",
+                "RSV"
+            ],
+            "example": "0,1,0,0,,,0,OFF,3",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 4
+                },
+                {
+                    "ref": "RC2",
+                    "page": 5
+                }
+            ],
+            "note": "RC2 names all nine tail fields RSV; the p.5 example ends 0,1,0,0,,,0,OFF,3."
+        },
+        "x36": {
+            "fields": [
+                "RSV",
+                "RSV",
+                "RSV",
+                "RSV",
+                "RSV",
+                "RSV",
+                "RSV",
+                "BK_COLOR",
+                "BK_DIMMER"
+            ],
+            "sources": [
+                {
+                    "ref": "X36",
+                    "page": 5
+                },
+                {
+                    "ref": "PLAN017",
+                    "page": 4
+                }
+            ],
+            "note": "'STS Command is compatible with old scanner. PSI is better than STS.'"
+        },
+        "rh536": {
+            "fields": [
+                "SQL",
+                "MUT",
+                "RSV",
+                "WAT",
+                "LED_1",
+                "LED_2",
+                "SIG_LVL",
+                "BK_COLOR",
+                "BK_DIMMER"
+            ],
+            "meanings": {
+                "SQL": "Squelch status 0 CLOSE / 1 OPEN",
+                "MUT": "Mute status 0 OFF / 1 ON",
+                "RSV": "Reserve, always 0",
+                "WAT": "Weather alert 0 No Alert / 1 Alert / $$$ SAME code",
+                "LED_1": "CC LED 0 OFF / 1 ON",
+                "LED_2": "Alert LED 0 OFF / 1 ON",
+                "SIG_LVL": "Signal level 0-5",
+                "BK_COLOR": "backlight colour name looked up in the client's colour dictionary",
+                "BK_DIMMER": "backlight dimmer value shown as text"
+            },
+            "sources": [
+                {
+                    "ref": "RH536",
+                    "file": "Form1.cs"
+                }
+            ],
+            "note": "How Uniden's own client reads the nine fields (StsResponse in Form1.cs). Read against RC2's example this gives SQL 0, MUT 1, RSV 0, WAT 0, LED_1 and LED_2 empty, SIG_LVL 0, BK_COLOR OFF, BK_DIMMER 3 (inferred alignment)."
+        },
+        "bcd396t": {
+            "fields": [
+                "SQL",
+                "MUT",
+                "BAT",
+                "WAT"
+            ],
+            "sources": [
+                {
+                    "ref": "BCD396T",
+                    "page": 12
+                }
+            ],
+            "note": "Up to 8 lines of 16 characters; BAT is the low-battery flag."
+        },
+        "hp1": {
+            "note": "The HP-1 STS is a tab-separated status with named fields (…name3, sql, mute, sig_lev, name4, name5), not a line dump.",
+            "sources": [
+                {
+                    "ref": "HP1",
+                    "page": 16
+                }
+            ]
+        }
+    },
+    "gstTailDetail": [
+        {
+            "field": "MUTE",
+            "values": "mute state (not enumerated)",
+            "note": "V1.02 had [MUTE],[RSV],[RSV] where V2.00 has MUTE, LED1, LED2.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 10
+                },
+                {
+                    "ref": "RC2",
+                    "page": 11
+                }
+            ]
+        },
+        {
+            "field": "LED1",
+            "values": "Alert LED: 0 OFF, 1 BLUE, 2 RED, 3 MAGENTA, 4 GREEN, 5 CYAN, 6 YELLOW, 7 WHITE",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 10
+                },
+                {
+                    "ref": "RC2",
+                    "page": 11
+                }
+            ]
+        },
+        {
+            "field": "LED2",
+            "values": "Battery charge LED, same colour codes",
+            "note": "Only SDS150 (RC2 p.11 Note 3).",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 10
+                },
+                {
+                    "ref": "RC2",
+                    "page": 11
+                }
+            ]
+        },
+        {
+            "field": "WF_MODE",
+            "values": "0 Normal Mode, 1 Waterfall, 2 Menu/Direct Entry",
+            "note": "Normal means SDS Link is not in an effective mode (scan, search, …).",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 10
+                },
+                {
+                    "ref": "RC2",
+                    "page": 11
+                }
+            ]
+        },
+        {
+            "field": "FREQ",
+            "values": "Mark Frequency",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 10
+                },
+                {
+                    "ref": "RC2",
+                    "page": 11
+                }
+            ]
+        },
+        {
+            "field": "MOD",
+            "values": "Modulation",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 10
+                },
+                {
+                    "ref": "RC2",
+                    "page": 11
+                }
+            ]
+        },
+        {
+            "field": "MF_POS",
+            "values": "Marker position",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 10
+                },
+                {
+                    "ref": "RC2",
+                    "page": 11
+                }
+            ]
+        },
+        {
+            "field": "CF",
+            "values": "Center Frequency",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 10
+                },
+                {
+                    "ref": "RC2",
+                    "page": 11
+                }
+            ]
+        },
+        {
+            "field": "LOWER",
+            "values": "Lower Frequency",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 10
+                },
+                {
+                    "ref": "RC2",
+                    "page": 11
+                }
+            ]
+        },
+        {
+            "field": "UPPER",
+            "values": "Upper Frequency",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 10
+                },
+                {
+                    "ref": "RC2",
+                    "page": 11
+                }
+            ]
+        },
+        {
+            "field": "COLOR_MODE",
+            "values": "0 Color, 1 Black back, 2 White back",
+            "note": "[RSV] in V1.02.",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 10
+                },
+                {
+                    "ref": "RC2",
+                    "page": 11
+                }
+            ]
+        },
+        {
+            "field": "FFT_SIZE",
+            "values": "FFT area: 0 25%, 1 50%, 2 75%, 3 100%",
+            "sources": [
+                {
+                    "ref": "RC2",
+                    "page": 10
+                },
+                {
+                    "ref": "RC2",
+                    "page": 11
+                }
+            ]
+        }
+    ]
+}
