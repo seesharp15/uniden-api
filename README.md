@@ -4,7 +4,7 @@ uniden-api is a TypeScript library that drives a line of radio receivers over a 
 
 The devices are the Uniden SDS100, SDS150, SDS200, BCD436HP and BCD536HP, handheld and mobile receivers that step through many frequencies and talkgroups and stop on whichever is transmitting. They expose the protocol on a USB serial port. Nothing in this repository requires having seen one.
 
-**Status:** version 0.1.0 is the first release and a pre-release: the typed command layer, the routines and the HTTP API can still change before 1.0, and every breaking change is named in [CHANGELOG.md](CHANGELOG.md). It is published on npm as `uniden-api` and tagged on GitHub.
+**Status:** version 0.1.0 is the first release and a pre-release: the typed command layer, the routines and the HTTP API can still change before 1.0, and every breaking change is named in [CHANGELOG.md](CHANGELOG.md). It is tagged on GitHub as `v0.1.0` and not yet published to npm.
 
 ## Components
 
